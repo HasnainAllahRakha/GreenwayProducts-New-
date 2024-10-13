@@ -1,7 +1,13 @@
-import "./App.css";
+import React from 'react'
+import Footer from './components/Footer'
 
-function App() {
-	return <h1 className="text-3xl font-bold underline">Hello world!</h1>;
+const App = () => {
+  return (
+	<>
+	<Footer/>
+	
+	</>
+  )
 }
 
-export default App;
+export default App
