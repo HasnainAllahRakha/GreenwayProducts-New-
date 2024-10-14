@@ -24,7 +24,7 @@ const AboutCard = () => {
         <div className="bg-white rounded-lg p-6 shadow-lg max-w-sm mx-auto">
           <h3 className="text-xl font-bold mb-4 relative text-center">
             Ensuring Superior Quality
-            <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1/2 border-b-[3px] border-[#58addc]"></span>
+            <span className="absolute mt-8 left-1/2 transform -translate-x-1/2 w-1/2 border-b-[3px] border-[#58addc]"></span>
           </h3>
           <p className="text-[20px]">
             Our unwavering commitment is to produce top-notch cleaning materials
@@ -35,7 +35,7 @@ const AboutCard = () => {
         <div className="bg-white rounded-lg p-6 shadow-lg max-w-sm mx-auto">
           <h3 className="text-xl font-bold mb-4 relative text-center">
             Placing Emphasis On Hygiene
-            <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1/2 border-b-[3px] border-[#58addc]"></span>
+            <span className="absolute mt-8 left-1/2 transform -translate-x-1/2 w-1/2 border-b-[3px] border-[#58addc]"></span>
           </h3>
           <p className="text-[20px]">
             Our products are meticulously crafted to adhere to the highest
@@ -46,7 +46,7 @@ const AboutCard = () => {
         <div className="bg-white rounded-lg p-6 shadow-lg max-w-sm mx-auto">
           <h3 className="text-xl font-bold mb-4 relative text-center">
             Pioneering For The Future
-            <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1/2 border-b-[3px] border-[#58addc]"></span>
+            <span className="absolute  mt-8 left-1/2 transform -translate-x-1/2 w-1/2 border-b-[3px] border-[#58addc]"></span>
           </h3>
           <p className="text-[20px]">
             We prioritize R&D to adopt new technologies and aim to be the
