@@ -1,17 +1,14 @@
-import "./App.css";
-import Catalog from "./components/Catalog";
-import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 
 import React from "react";
 import Footer from "./components/Footer";
+import Home from "./pages/Home";
 
-function App() {
+export default function App() {
 	return (
 		<>
 			<Navbar />
-			<Catalog />
-			<Hero />
+			<Home />
 			<Footer />
 		</>
 	);
