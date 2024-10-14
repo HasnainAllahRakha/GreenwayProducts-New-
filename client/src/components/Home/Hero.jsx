@@ -1,38 +1,56 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import Hero1 from "../../assets/Hero1.png";
+import Hero2 from "../../assets/Hero2.png";
 
 const Hero = () => {
+	const [currentImage, setCurrentImage] = useState(Hero1); // Start with Hero1
+	const [isImageVisible, setIsImageVisible] = useState(true); // State to control image visibility
+
+	const switchImage = () => {
+		setIsImageVisible(false); // Fade out current image
+		setTimeout(() => {
+			setCurrentImage((prevImage) => (prevImage === Hero1 ? Hero2 : Hero1));
+			setIsImageVisible(true); // Fade in new image
+		}, 500); // Match timeout duration with CSS transition duration
+	};
+
+	useEffect(() => {
+		const interval = setInterval(switchImage, 3000); // Switch images every 3 seconds
+		return () => clearInterval(interval); // Cleanup on unmount
+	}, []); // Empty dependency array means this effect runs once on mount
+
 	return (
-		<div className="section-container">
-			<div className="mx-4 my-7 py-6 flex flex-col md:flex-row-reverse justify-between items-center gap-8">
-				<div className="md:w-1/2 hidden md:block">
-					{" "}
-					{/* Hide on small screens, show on medium and above */}
-					<img
-						src="/src/assets/_image.webp"
-						alt="ML Cloud"
-						className="w-full h-auto"
-					/>
+		<div className="bg-sky-50 min-h-[calc(100vh-64px)] flex items-center justify-center p-4 mt-1">
+			<div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center space-y-8 lg:space-y-0 lg:space-x-8">
+				{/* Left side content */}
+				<div className="lg:w-1/2 space-y-6">
+					<h1 className="text-4xl md:text-5xl font-bold text-text leading-tight">
+						BUY TOP QUALITY
+						<br />
+						CLEANING{" "}
+						<span className="bg-primary focus-within:text-white px-2 my-3">
+							PRODUCTS
+						</span>
+					</h1>
+					<p className="text-text font-regular text-lg">
+						Streamline Your Cleaning Routine With Our Organizational Products.
+						From Bins To Baskets, Greenway Products Helps You Keep Your Cleaning
+						Tools In Order.
+					</p>
+					<button className="bg-primary text-white font-medium py-3 px-6 rounded-md hover:bg-sky-500 transition duration-300">
+						FREE QUOTE
+					</button>
 				</div>
 
-				<div className="md:w-1/2 space-y-7 px-4">
-					<h2 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-center md:text-left">
-						The ML Cloud
-					</h2>
-
-					<p className="text-lg md:text-xl text-[#4A4A4A] text-center md:text-left">
-						Premium dedicated GPU servers and clusters Model inference services
-					</p>
-
-					<div className="flex justify-center w-full md:justify-start">
-						<button className="btn bg-primary rounded-md px-4 py-2 font-bold text-lg text-white flex items-center justify-center space-x-1">
-							<span>Get Started</span>
-							{/*<IoIosArrowRoundForward className="text-2xl" />*/}
-						</button>
-					</div>
-
-					<p className="text-gray-500 text-center md:text-left">
-						Easy sign up · Pay as you go
-					</p>
+				{/* Right side image */}
+				<div className="lg:w-1/2 overflow-hidden">
+					<img
+						src={currentImage}
+						alt="Cleaning Products"
+						className={`rounded-3xl shadow-lg w-full h-[400px] object-cover transition-opacity duration-500 ease-in-out ${
+							isImageVisible ? "opacity-100" : "opacity-0"
+						}`}
+					/>
 				</div>
 			</div>
 		</div>

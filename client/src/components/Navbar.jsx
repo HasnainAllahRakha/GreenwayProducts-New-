@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import logo from "../assets/logo.png";
 import bgHeader from "../assets/bgHeader.png";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 const Navbar = () => {
 	const [activeLink, setActiveLink] = useState("");
@@ -65,13 +65,13 @@ const Navbar = () => {
 
 			<div className="navbar bg-base-100 px-4 lg:px-16 shadow-md">
 				<div className="navbar-start">
-					<a className="text-xl" onClick={() => handleClick("/")}>
+					<Link className="text-xl" to="/">
 						<img
 							src={logo}
 							alt="Logo"
 							className="h-auto max-w-full sm:max-w-[150px] md:max-w-[200px] lg:max-w-[250px] object-contain"
 						/>
-					</a>
+					</Link>
 				</div>
 
 				{/* Dropdown button - Moved to the right side */}
@@ -104,22 +104,32 @@ const Navbar = () => {
 						className={`menu menu-sm absolute right-0 mt-2 bg-base-100 rounded-box shadow-lg w-52 p-2 transition-all duration-300 ease-in-out z-50 transform ${
 							isDropdownOpen ? "translate-y-0" : "translate-y-[-20px] hidden"
 						}`}
-						style={{ top: "100%", left: "-150px" }} // Position adjusted towards left and bottom
+						style={{ top: "100%", left: "-150px" }}
 					>
 						<li>
-							<a onClick={() => handleClick("/")}>Home</a>
+							<Link to="/" onClick={() => handleClick("/")}>
+								Home
+							</Link>
 						</li>
 						<li>
-							<a onClick={() => handleClick("/products")}>Products</a>
+							<Link to="/products" onClick={() => handleClick("/products")}>
+								Products
+							</Link>
 						</li>
 						<li>
-							<a onClick={() => handleClick("/blog")}>Blog</a>
+							<Link to="/blog" onClick={() => handleClick("/blog")}>
+								Blog
+							</Link>
 						</li>
 						<li>
-							<a onClick={() => handleClick("/aboutus")}>About Us</a>
+							<Link to="/aboutus" onClick={() => handleClick("/aboutus")}>
+								About Us
+							</Link>
 						</li>
 						<li>
-							<a onClick={() => handleClick("/contactus")}>Contact</a>
+							<Link to="/contactus" onClick={() => handleClick("/contactus")}>
+								Contact
+							</Link>
 						</li>
 
 						{/* Search bar inside dropdown on mobile */}
@@ -145,64 +155,69 @@ const Navbar = () => {
 				<div className="navbar-center hidden lg:flex font-regular text-lg">
 					<ul className="menu menu-horizontal space-x-3">
 						<li>
-							<a
+							<Link
 								className={`text-lg ${
 									activeLink === "/"
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
-								}`}
+								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+								to="/"
 								onClick={() => handleClick("/")}
 							>
 								Home
-							</a>
+							</Link>
 						</li>
 						<li>
-							<a
+							<Link
 								className={`text-lg ${
 									activeLink === "/products"
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
-								}`}
+								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+								to="/products"
 								onClick={() => handleClick("/products")}
 							>
 								Products
-							</a>
+							</Link>
 						</li>
 						<li>
-							<a
+							<Link
 								className={`text-lg ${
 									activeLink === "/blog"
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
-								}`}
+								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+								to="/blog"
 								onClick={() => handleClick("/blog")}
 							>
 								Blog
-							</a>
+							</Link>
 						</li>
 						<li>
-							<a
+							<Link
 								className={`text-lg ${
 									activeLink === "/aboutus"
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
-								}`}
+								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+								to="/aboutus"
 								onClick={() => handleClick("/aboutus")}
 							>
 								About
-							</a>
+							</Link>
 						</li>
 						<li>
-							<a
+							<Link
 								className={`text-lg ${
 									activeLink === "/contactus"
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
-								}`}
+								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+								to="/contactus"
 								onClick={() => handleClick("/contactus")}
 							>
 								Contact
-							</a>
+							</Link>
 						</li>
 					</ul>
 				</div>
