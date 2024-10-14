@@ -72,10 +72,10 @@ exports.updateProduct = async (req, res) => {
 
     // Create an object with only the fields that are not undefined
     const updateData = {};
-    if (name !== undefined) updateData.name = name;
-    if (description !== undefined) updateData.description = description;
-    if (category !== undefined) updateData.category = category;
-    if (images !== undefined) updateData.images = images;
+    if (name) updateData.name = name;
+    if (description) updateData.description = description;
+    if (category) updateData.category = category;
+    if (images) updateData.images = images;
 
     const updatedProduct = await Product.findByIdAndUpdate(
       req.params.id,
