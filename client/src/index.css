@@ -3,15 +3,31 @@
 @tailwind utilities;
 
 @font-face {
-    font-family: 'Gotham';
-    src: url('./assets/fonts/Gotham-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-  }
-  
-  @font-face {
-    font-family: 'Gotham';
-    src: url('./assets/fonts/Gotham-Bold.ttf') format('truetype');
-    font-weight: bold;
-    font-style: normal;
-  }
+	font-family: "Regular";
+	src: local("GothamLight"),
+		url("./assets/fonts/GothamLight.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Medium";
+	src: local("GothamMedium"),
+		url("./assets/fonts/GothamMedium.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Bold";
+	src: local("GothamBold"),
+		url("./assets/fonts/GothamBold.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "Gotham";
+	src: url("./assets/fonts/Gotham-Regular.ttf") format("truetype");
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: "Gotham";
+	src: url("./assets/fonts/Gotham-Bold.ttf") format("truetype");
+	font-weight: bold;
+	font-style: normal;
+}
