@@ -1,45 +1,34 @@
 // Calling Packages
-require("dotenv").config()
-const express = require("express") 
-const mongoose = require("mongoose")
-
-
+require("dotenv").config();
+const express = require("express");
+const mongoose = require("mongoose");
+const routes = require("./Routes/index");
 
 // Creating Constants
-const app = express()
+const app = express();
 
-// Using Express to Handle Json Response 
-app.use(express.json())
+// Using Express to Handle Json Response
+app.use(express.json());
 
 // Use to Print the Path and method of the routes
-app.use((req,res, next) => {
-    console.log(req.path, req.method)
-    next()
+app.use((req, res, next) => {
+  console.log(req.path, req.method);
+  next();
+});
 
-})
+// Assigning Path to Api
+app.use(routes);
 
-
-
-// Assigning Path to Api 
-
-
-
-
-
-
-
-
-
-// Mongo DB, Server setup & connection 
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => {
-
-        app.listen(process.env.PORT, () => {
-            console.log("MongoDB is Setup and Server is running on " + process.env.PORT)
-        })
-
-    })
-    .catch((error) => {
-        console.log(error)
-    })
-
+// Mongo DB, Server setup & connection
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => {
+    app.listen(process.env.PORT, () => {
+      console.log(
+        "MongoDB is Setup and Server is running on " + process.env.PORT
+      );
+    });
+  })
+  .catch((error) => {
+    console.log(error);
+  });
