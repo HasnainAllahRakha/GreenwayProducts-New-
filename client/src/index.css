@@ -17,3 +17,17 @@
 	src: local("GothamBold"),
 		url("./assets/fonts/GothamBold.ttf") format("truetype");
 }
+
+@font-face {
+	font-family: "Gotham";
+	src: url("./assets/fonts/Gotham-Regular.ttf") format("truetype");
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: "Gotham";
+	src: url("./assets/fonts/Gotham-Bold.ttf") format("truetype");
+	font-weight: bold;
+	font-style: normal;
+}
