@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import logo from "../assets/logo.png";
 import bgHeader from "../assets/bgHeader.png";
+import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
 	const [activeLink, setActiveLink] = useState("");
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+	const navigate = useNavigate();
 
 	const SearchIcon = () => (
 		<svg
@@ -23,6 +25,7 @@ const Navbar = () => {
 
 	const handleClick = (link) => {
 		setActiveLink(link);
+		navigate(link); // Navigate to the respective route
 		setIsDropdownOpen(false);
 	};
 
@@ -62,7 +65,7 @@ const Navbar = () => {
 
 			<div className="navbar bg-base-100 px-4 lg:px-16 shadow-md">
 				<div className="navbar-start">
-					<a className="text-xl">
+					<a className="text-xl" onClick={() => handleClick("/")}>
 						<img
 							src={logo}
 							alt="Logo"
@@ -104,19 +107,19 @@ const Navbar = () => {
 						style={{ top: "100%", left: "-150px" }} // Position adjusted towards left and bottom
 					>
 						<li>
-							<a onClick={() => handleClick("home")}>Home</a>
+							<a onClick={() => handleClick("/")}>Home</a>
 						</li>
 						<li>
-							<a onClick={() => handleClick("products")}>Products</a>
+							<a onClick={() => handleClick("/products")}>Products</a>
 						</li>
 						<li>
-							<a onClick={() => handleClick("services")}>Services</a>
+							<a onClick={() => handleClick("/blog")}>Blog</a>
 						</li>
 						<li>
-							<a onClick={() => handleClick("about")}>About</a>
+							<a onClick={() => handleClick("/aboutus")}>About Us</a>
 						</li>
 						<li>
-							<a onClick={() => handleClick("contact")}>Contact</a>
+							<a onClick={() => handleClick("/contactus")}>Contact</a>
 						</li>
 
 						{/* Search bar inside dropdown on mobile */}
@@ -144,11 +147,11 @@ const Navbar = () => {
 						<li>
 							<a
 								className={`text-lg ${
-									activeLink === "home"
+									activeLink === "/"
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
 								}`}
-								onClick={() => handleClick("home")}
+								onClick={() => handleClick("/")}
 							>
 								Home
 							</a>
@@ -156,11 +159,11 @@ const Navbar = () => {
 						<li>
 							<a
 								className={`text-lg ${
-									activeLink === "products"
+									activeLink === "/products"
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
 								}`}
-								onClick={() => handleClick("products")}
+								onClick={() => handleClick("/products")}
 							>
 								Products
 							</a>
@@ -168,23 +171,23 @@ const Navbar = () => {
 						<li>
 							<a
 								className={`text-lg ${
-									activeLink === "services"
+									activeLink === "/blog"
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
 								}`}
-								onClick={() => handleClick("services")}
+								onClick={() => handleClick("/blog")}
 							>
-								Services
+								Blog
 							</a>
 						</li>
 						<li>
 							<a
 								className={`text-lg ${
-									activeLink === "about"
+									activeLink === "/aboutus"
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
 								}`}
-								onClick={() => handleClick("about")}
+								onClick={() => handleClick("/aboutus")}
 							>
 								About
 							</a>
@@ -192,11 +195,11 @@ const Navbar = () => {
 						<li>
 							<a
 								className={`text-lg ${
-									activeLink === "contact"
+									activeLink === "/contactus"
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
 								}`}
-								onClick={() => handleClick("contact")}
+								onClick={() => handleClick("/contactus")}
 							>
 								Contact
 							</a>
