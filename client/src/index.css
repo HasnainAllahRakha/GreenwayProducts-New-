@@ -31,3 +31,95 @@
 	font-weight: bold;
 	font-style: normal;
 }
+
+
+
+
+
+
+
+
+
+
+.text {
+	text-align: center; /* Center align text */
+  }
+  
+  .carousel-container {
+	display: flex;
+	align-items: center; /* Center items vertically */
+	justify-content: center; /* Center items horizontally */
+	position: relative; /* Position for buttons */
+  }
+  
+  .carousel-wrapper {
+	display: flex;
+	overflow: hidden; /* Hide overflow for carousel effect */
+  }
+  
+  .carousel-item {
+	flex: 0 0 auto; /* Prevent items from shrinking */
+	margin: 60px 10px; /* Add margin between items */
+	text-align: center; /* Center text */
+	transition: transform 0.5s ease; /* Smooth transition */
+  }
+  
+  .carousel-item img {
+	width: 230px; /* Set image width */
+	height: 230px; /* Set image height */
+	border-radius: 50%; /* Make images round */
+	border: 2px solid blue; /* Add a blue border */
+	padding: 5px; /* Optional: add padding */
+	box-sizing: border-box; /* Include padding and border in total width/height */
+  }
+  
+  .carousel-btn {
+	background-color: deepskyblue; /* Sky blue background */
+	border: none; /* No border */
+	cursor: pointer; /* Pointer cursor */
+	font-size: 15px; /* Size for the button */
+	transform: translateY(-40px); /* Move buttons upward */
+	margin: 0 50px; /* Increase horizontal margin */
+	border-radius: 50%; /* Make the background round */
+	padding: 15px; /* Add padding for a larger button area */
+	transition: background-color 0.3s; /* Smooth background transition */
+  }
+  
+  /* Optional: Change background on hover */
+  .carousel-btn:hover {
+	background-color: deepskyblue; /* Darker shade on hover */
+  }
+  
+  /* Media Query for Mobile Screens */
+  @media (max-width: 768px) {
+	.carousel-item {
+		display: none; /* Hide all items */
+	}
+  
+	.carousel-item.active {
+		display: block; /* Show only the active item */
+		flex: 0 0 100%; /* Make it take full width */
+	}
+  }
+  
+  /* Media Query for Medium Screens */
+  @media (min-width: 769px) and (max-width: 1024px) {
+	.carousel-wrapper {
+	  justify-content: center; /* Center items in the carousel */
+	}
+  
+	.carousel-item {
+	  flex: 0 0 45%; /* Allow two items to fit side by side */
+	  margin: 20px; /* Adjust margin between items */
+	}
+  }
+  
+  /* Media Query for Large Screens */
+  @media (min-width: 1025px) {
+	.carousel-item {
+	  flex: 0 0 23%; /* Allow four items to fit side by side */
+	  margin: 10px; /* Adjust margin between items */
+	  overflow: hidden;
+	}
+  }
+  
