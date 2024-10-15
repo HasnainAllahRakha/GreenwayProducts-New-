@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import logo from "../assets/logo.png";
-import bgHeader from "../assets/bgHeader.png";
+import logo from "../../assets/logo.png";
+import bgHeader from "../../assets/bgHeader.png";
 import { useNavigate, Link } from "react-router-dom";
 
 const Navbar = () => {

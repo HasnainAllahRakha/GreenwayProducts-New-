@@ -1,7 +1,6 @@
 import React from "react";
-import footerLogo from "../assets/footerLogo.png";
-import footerBg from "../assets/footerBg.png";
-import machine from "../assets/machine.png";
+import footerLogo from "../../assets/footerLogo.png"
+import footerBg from "../../assets/footerBg.png"
 
 const Footer = () => {
   return (

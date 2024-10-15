@@ -1,7 +1,7 @@
-import Navbar from "./components/Navbar";
+import Navbar from "./components/ReuseableComponents/Navbar.jsx"
 
 import React from "react";
-import Footer from "./components/Footer";
+import Footer from "./components/ReuseableComponents/Footer.jsx"
 import Home from "./pages/Home.jsx";
 import Product from "./pages/Product.jsx";
 import ContactUs from "./pages/ContactUs.jsx";
