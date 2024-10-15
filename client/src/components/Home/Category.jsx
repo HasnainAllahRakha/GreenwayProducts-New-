@@ -49,15 +49,16 @@ export function Category() {
 	}, [currentIndex, itemsPerPage]);
 
 	return (
-		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8">
-			<h2 className="text-3xl font-bold text-center mb-4 text-gray-800">
+		<div className="bg-white py-12 px-4 sm:px-6 lg:px-8">
+			<h2 className="text-4xl font-bold text-center mb-4 text-gray-800">
 				Our Categories
 			</h2>
-			<div className="flex items-center justify-center">
+			<div className="relative flex items-center justify-center">
 				{/* Left Arrow */}
 				<button
 					onClick={moveLeft}
-					className="bg-primary w-12 h-12 flex items-center justify-center rounded-full hover:bg-primary transition duration-300 mr-4 text-white"
+					className="absolute left-0 bg-primary w-12 h-12 flex items-center justify-center rounded-full hover:bg-primary transition duration-300 text-white"
+					style={{ top: "50%", transform: "translateY(-50%)" }}
 				>
 					❮
 				</button>
@@ -81,7 +82,8 @@ export function Category() {
 				{/* Right Arrow */}
 				<button
 					onClick={moveRight}
-					className="bg-primary w-12 h-12 flex items-center justify-center rounded-full hover:bg-primary transition duration-300 ml-4 text-white"
+					className="absolute right-0 bg-primary w-12 h-12 flex items-center justify-center rounded-full hover:bg-primary transition duration-300 text-white"
+					style={{ top: "50%", transform: "translateY(-50%)" }}
 				>
 					❯
 				</button>
