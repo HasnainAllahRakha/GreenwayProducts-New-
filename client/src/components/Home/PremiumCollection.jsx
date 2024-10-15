@@ -48,15 +48,17 @@ const PremiumCollection = () => {
 				</p>
 
 				{/* Center the grid with consistent gaps */}
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-3 mx-auto">
-					{/* Each card has its own gap */}
-					{products.map((product, index) => (
-						<ProductCard key={index} product={product} />
-					))}
+				<div className="flex justify-center">
+					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mx-auto">
+						{/* Each card has its own gap */}
+						{products.map((product, index) => (
+							<ProductCard key={index} product={product} />
+						))}
+					</div>
 				</div>
 
 				<div className="text-center mt-8">
-					<button className="bg-sky-400 w-[350px] h-[60px] text-white font-medium rounded-md hover:bg-sky-500 transition duration-300">
+					<button className="bg-sky-400 w-[320px] h-[60px] text-white font-medium rounded-md hover:bg-sky-500 transition duration-300">
 						SEE ALL PRODUCTS
 					</button>
 				</div>
