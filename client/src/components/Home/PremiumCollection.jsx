@@ -35,16 +35,16 @@ const PremiumCollection = () => {
 	return (
 		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8">
 			<div className="max-w-7xl mx-auto">
-				<h2 className="text-3xl font-bold text-center mb-4 text-gray-800">
+				<h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 text-gray-800">
 					DISCOVER OUR PREMIUM COLLECTION
 				</h2>
-				<p className="text-center h-[121px] font-medium text-text mb-8 max-w-3xl w-[690px] mx-auto">
+				<p className="text-center font-medium text-text mb-8 max-w-full sm:max-w-2xl md:max-w-3xl w-full mx-auto leading-relaxed sm:leading-snug h-auto sm:h-[100px] md:h-[121px] px-4">
 					We Provide A Wide Range Of Cleaning Essentials.
-					<br /> From Mops, Bins, And Baskets To Advanced Floor And Washroom
-					<br />
-					Liquids, Our Products Are Crafted To Deliver Top-Notch Cleanliness
-					<br />
-					With Ease And Efficiency.
+					<br className="hidden sm:block" /> From Mops, Bins, And Baskets To
+					Advanced Floor And Washroom
+					<br className="hidden sm:block" /> Liquids, Our Products Are Crafted
+					To Deliver Top-Notch Cleanliness
+					<br className="hidden sm:block" /> With Ease And Efficiency.
 				</p>
 
 				{/* Center the grid with consistent gaps */}
