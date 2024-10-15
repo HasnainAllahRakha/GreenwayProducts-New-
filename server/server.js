@@ -9,6 +9,7 @@ const app = express();
 
 // Using Express to Handle Json Response
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // Use to Print the Path and method of the routes
 app.use((req, res, next) => {
