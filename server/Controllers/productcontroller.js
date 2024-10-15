@@ -6,7 +6,7 @@ exports.createProduct = async (req, res) => {
   try {
     const { name, description, category, images } = req.body;
 
-    if (!name || !description || !category || !images) {
+    if (!name || !description || !category) {
       return res.status(400).json({ message: "All fields are required" });
     }
 
@@ -18,11 +18,22 @@ exports.createProduct = async (req, res) => {
       });
     }
 
+    if (!req.files || req.files.length === 0) {
+      return res
+        .status(400)
+        .json({ status: false, message: "No images uploaded" });
+    }
+
+    // Collect all uploaded image URLs
+    const imageUrls = req.files.map(
+      (file) => `/uploads/images/${file.filename}`
+    );
+
     const product = new Product({
       name,
       description,
       category,
-      images,
+      images: imageUrls,
     });
 
     await product.save();

@@ -35,23 +35,30 @@ const PremiumCollection = () => {
 	return (
 		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8">
 			<div className="max-w-7xl mx-auto">
-				<h2 className="text-3xl font-bold text-center mb-4 text-gray-800">
+				<h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 text-gray-800">
 					DISCOVER OUR PREMIUM COLLECTION
 				</h2>
-				<p className="text-center h-[121px] font-medium text-text mb-8 max-w-3xl w-[690px] mx-auto">
-					We Provide A Wide Range Of Cleaning Essentials. From Mops, Bins, And
-					Baskets To Advanced Floor And Washroom Liquids, Our Products Are
-					Crafted To Deliver Top-Notch Cleanliness With Ease And Efficiency.
+				<p className="text-center font-medium text-text mb-8 max-w-full sm:max-w-2xl md:max-w-3xl w-full mx-auto leading-relaxed sm:leading-snug h-auto sm:h-[100px] md:h-[121px] px-4">
+					We Provide A Wide Range Of Cleaning Essentials.
+					<br className="hidden sm:block" /> From Mops, Bins, And Baskets To
+					Advanced Floor And Washroom
+					<br className="hidden sm:block" /> Liquids, Our Products Are Crafted
+					To Deliver Top-Notch Cleanliness
+					<br className="hidden sm:block" /> With Ease And Efficiency.
 				</p>
 
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-					{products.map((product, index) => (
-						<ProductCard key={index} product={product} />
-					))}
+				{/* Center the grid with consistent gaps */}
+				<div className="flex justify-center">
+					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mx-auto">
+						{/* Each card has its own gap */}
+						{products.map((product, index) => (
+							<ProductCard key={index} product={product} />
+						))}
+					</div>
 				</div>
 
 				<div className="text-center mt-8">
-					<button className="bg-sky-400 text-white font-semibold py-2 px-6 rounded-md hover:bg-sky-500 transition duration-300">
+					<button className="bg-sky-400 w-[320px] h-[60px] text-white font-medium rounded-md hover:bg-sky-500 transition duration-300">
 						SEE ALL PRODUCTS
 					</button>
 				</div>
@@ -65,27 +72,28 @@ const ProductCard = ({ product }) => {
 
 	return (
 		<div
-			className="bg-white rounded-lg shadow-md overflow-hidden relative"
+			className={`bg-white rounded-lg overflow-hidden relative w-[350px] h-[430px] shadow-md transition-shadow duration-300 ${
+				isHovered ? "shadow-lg" : "shadow-md" // Adjust shadow on hover
+			}`}
 			onMouseEnter={() => setIsHovered(true)}
 			onMouseLeave={() => setIsHovered(false)}
 		>
 			{/* Image Container */}
-			<div className="w-[381] h-[483px] relative overflow-hidden">
+			<div className="flex items-center justify-center h-[300px] relative overflow-hidden">
 				<img
 					src={product.image}
 					alt={product.name}
-					className={`w-full h-full object-contain transition-transform duration-300 ${
-						isHovered ? "scale-90" : "scale-100" // Scale down on hover
-					}`}
+					className={`transition-transform duration-300 ${
+						isHovered ? "scale-95" : "scale-100" // Scale down on hover
+					} w-full h-full object-contain`} // Ensured the image takes full width and height of the container
 				/>
-
 				{/* Overlay and Buttons on Hover */}
 				{isHovered && (
 					<div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">
-						<button className="bg-white text-text rounded-md font-semibold py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300">
+						<button className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300">
 							GET QUOTE
 						</button>
-						<button className="bg-white text-text font-semibold py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300">
+						<button className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300">
 							QUICK VIEW
 						</button>
 					</div>
