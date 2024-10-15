@@ -3,7 +3,7 @@ import React from "react";
 const catalog = () => {
 	return (
 		<div className="bg-white flex flex-col items-center justify-center p-4 mt-[60px] mb-[60px]">
-			<h1 className="text-[23px] font-bold mb-8 text-center">
+			<h1 className="text-[23px] text-text font-bold mb-8 text-center">
 				DOWNLOAD OUR CATALOG
 			</h1>
 
@@ -11,13 +11,13 @@ const catalog = () => {
 				<input
 					type="email"
 					placeholder="Email"
-					className="flex-grow p-3 border border-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 md:w-1/2"
+					className="w-[553] h-[60] flex-grow py-3 px-2  border border-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 md:w-1/2"
 					required
 				/>
 
 				<button
 					type="submit"
-					className="bg-primary text-white px-6 py-3 rounded-md hover:bg-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-400 transition-colors duration-300 sm:w-auto w-full"
+					className="bg-primary border-none text-white px-6 py-3 rounded-md hover:bg-sky-500  transition-colors duration-300 sm:w-auto w-full"
 				>
 					SEND ME
 				</button>

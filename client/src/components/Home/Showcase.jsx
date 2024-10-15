@@ -17,7 +17,7 @@ const Showcase = () => {
 
 					{/* Product Description */}
 					<div className="w-full md:w-1/2 md:pl-12">
-						<h2 className="text-4xl  font-medium mb-2">EXPLORE</h2>
+						<h2 className="text-4xl  font-regular mb-2">EXPLORE</h2>
 						<h1 className="text-4xl font-bold mb-6">
 							GREENWAY{" "}
 							<span className="bg-primary font-bold text-white px-2">
@@ -30,7 +30,7 @@ const Showcase = () => {
 							Specialized Floor And Washroom Liquids, Our Products Are Designed
 							To Meet All Your Cleaning Needs Efficiently And Effectively.
 						</p>
-						<button className="bg-primary text-white font-semibold py-3 px-6 rounded-md hover:bg-sky-500 transition duration-300">
+						<button className="bg-primary text-white font-medium py-3 px-6 rounded-md hover:bg-sky-500 transition duration-300">
 							FREE QUOTE
 						</button>
 					</div>
