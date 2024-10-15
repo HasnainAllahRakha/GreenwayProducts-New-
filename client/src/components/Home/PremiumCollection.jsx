@@ -35,10 +35,10 @@ const PremiumCollection = () => {
 	return (
 		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8">
 			<div className="max-w-7xl mx-auto">
-				<h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 text-gray-800">
+				<h2 className="text-3xl font-bold text-center mb-4 text-gray-800">
 					DISCOVER OUR PREMIUM COLLECTION
 				</h2>
-				<p className="text-center h-auto font-medium text-text mb-8 max-w-3xl mx-auto px-4 text-sm sm:text-base md:text-lg">
+				<p className="text-center h-[121px] font-medium text-text mb-8 max-w-3xl w-[690px] mx-auto">
 					We Provide A Wide Range Of Cleaning Essentials.
 					<br /> From Mops, Bins, And Baskets To Advanced Floor And Washroom
 					<br />
@@ -48,7 +48,7 @@ const PremiumCollection = () => {
 				</p>
 
 				{/* Center the grid with consistent gaps */}
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mx-auto">
+				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-3 mx-auto">
 					{/* Each card has its own gap */}
 					{products.map((product, index) => (
 						<ProductCard key={index} product={product} />
@@ -56,7 +56,7 @@ const PremiumCollection = () => {
 				</div>
 
 				<div className="text-center mt-8">
-					<button className="bg-sky-400 w-full sm:w-[350px] h-[60px] text-white font-medium rounded-md hover:bg-sky-500 transition duration-300 text-sm sm:text-base">
+					<button className="bg-sky-400 w-[350px] h-[60px] text-white font-medium rounded-md hover:bg-sky-500 transition duration-300">
 						SEE ALL PRODUCTS
 					</button>
 				</div>
@@ -70,7 +70,7 @@ const ProductCard = ({ product }) => {
 
 	return (
 		<div
-			className={`bg-white rounded-lg overflow-hidden relative w-full sm:w-[350px] h-[430px] shadow-md transition-shadow duration-300 ${
+			className={`bg-white rounded-lg overflow-hidden relative w-[350px] h-[430px] shadow-md transition-shadow duration-300 ${
 				isHovered ? "shadow-lg" : "shadow-md" // Adjust shadow on hover
 			}`}
 			onMouseEnter={() => setIsHovered(true)}
@@ -88,10 +88,10 @@ const ProductCard = ({ product }) => {
 				{/* Overlay and Buttons on Hover */}
 				{isHovered && (
 					<div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">
-						<button className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300 text-sm sm:text-base">
+						<button className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300">
 							GET QUOTE
 						</button>
-						<button className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300 text-sm sm:text-base">
+						<button className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300">
 							QUICK VIEW
 						</button>
 					</div>
@@ -100,7 +100,7 @@ const ProductCard = ({ product }) => {
 
 			{/* Product Name */}
 			<div className="p-4">
-				<h3 className="text-sm sm:text-base font-medium text-text text-center">
+				<h3 className="text-sm font-medium text-text text-center">
 					{product.name}
 				</h3>
 			</div>
