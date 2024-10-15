@@ -4,11 +4,11 @@ const Content = ({ items, image1, image2 }) => {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="flex flex-col md:flex-row items-center mb-16 gap-8">
-        <div className="md:w-1/2">
+        <div className="md:w-3/1">
           <img src={image1} alt="Factory interior" className="w-full" />
         </div>
         <div className="md:w-1/2 flex flex-col justify-center h-full">
-          <h2 className="text-4xl font-bold mb-4 text-center md:text-left font-bold md:text-[46px]">
+          <h2 className="text-4xl font-bold mb-4 text-center md:text-left font-bold md:text-[46px] leading-snug">
             {items[0].heading1}
             <span className="bg-sky-400 text-white px-2">
               {items[0].heading2}
@@ -22,7 +22,7 @@ const Content = ({ items, image1, image2 }) => {
       {items[1] && (
   <div className={`flex flex-col md:flex-row items-center gap-8 ${items.display ? items.display : ""}`}>
     <div className="md:w-1/2 flex flex-col justify-center h-full">
-      <h2 className="text-4xl font-bold mb-4 text-center md:text-left font-bold md:text-[46px] md:leading-[50px]">
+      <h2 className="text-4xl font-bold mb-4 text-center md:text-left font-bold md:text-[46px] leading-snug">
         {items[1].heading1}
         <span className="bg-sky-400 text-white px-2">
           {items[1].heading2}

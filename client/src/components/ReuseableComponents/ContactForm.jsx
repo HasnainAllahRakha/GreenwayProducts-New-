@@ -6,7 +6,7 @@ import trust from "../../assets/trust.png";
 
 const ContactForm = () => {
   return (
-    <div className="relative min-h-screen mt-[100px]" style={{
+    <div className="relative mt-[100px]" style={{
         backgroundImage: `url(${Form})`}}>
       <div
         className="absolute top-0 left-1/2 transform -translate-x-1/2 w-4/5 bg-[#323232] text-white py-6 z-10"
@@ -97,7 +97,7 @@ const ContactForm = () => {
               </div>
               <button
                 type="submit"
-                className="bg-primary text-white py-2 px-6 rounded lg:w-1/4"
+                className="bg-primary text-white py-2 px-6 rounded lg:w-2/4"
               >
                 SUBMIT
               </button>

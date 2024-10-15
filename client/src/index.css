@@ -31,3 +31,6 @@
 	font-weight: bold;
 	font-style: normal;
 }
+.text-stroke-3 {
+    -webkit-text-stroke: 3px black;
+}

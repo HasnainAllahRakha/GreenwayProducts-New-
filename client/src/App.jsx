@@ -27,7 +27,7 @@ export default function App() {
 				<Route path="/mops" element={<Mops />} />
 				<Route path="/error" element={<ErrorPage />} />
 			</Routes>
-			<Footer />
+			<Footer/>
 		</>
 	);
 }
