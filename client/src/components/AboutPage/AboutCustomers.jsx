@@ -37,17 +37,11 @@ const AboutCustomers = () => {
   ];
 
   const handlePrev = () => {
-    setCurrentIndex((prevIndex) => {
-      const newIndex = prevIndex === 0 ? 0 : prevIndex - 1;
-      return Math.max(0, newIndex);
-    });
+    setCurrentIndex((prevIndex) => Math.max(prevIndex - 1, 0));
   };
 
   const handleNext = () => {
-    setCurrentIndex((prevIndex) => {
-      const newIndex = prevIndex === logos.length - 3 ? logos.length - 3 : prevIndex + 1;
-      return Math.min(newIndex, logos.length - 3);
-    });
+    setCurrentIndex((prevIndex) => Math.min(prevIndex + 1, logos.length - 1));
   };
 
   return (
@@ -64,12 +58,12 @@ const AboutCustomers = () => {
           Prev
         </button>
 
-        <div className="flex space-x-8 mb-10 items-center">
-         
+        <div className="flex space-x-8 mb-10 items-center lg:gap-14">
           {logos.slice(currentIndex, currentIndex + 1).map((logo) => (
             <div
               key={logo.id}
-              className="w-60 h-44 bg-white rounded shadow-lg p-4 flex items-center justify-center"
+              className="w-60 h-44 bg-white rounded shadow-xl p-4 flex items-center justify-center"
+              style={{ marginTop: '10px' }} // Add margin for better shadow visibility
             >
               <img
                 src={logo.image}
@@ -79,13 +73,13 @@ const AboutCustomers = () => {
             </div>
           ))}
 
-        
           {currentIndex + 1 < logos.length && (
             <div className="hidden md:flex">
               {logos.slice(currentIndex + 1, currentIndex + 2).map((logo) => (
                 <div
                   key={logo.id}
-                  className="w-60 h-44 bg-white rounded shadow-lg p-4 flex items-center justify-center" 
+                  className="w-60 h-44 bg-white rounded shadow-xl p-4 flex items-center justify-center"
+                  style={{ marginTop: '10px' }}
                 >
                   <img
                     src={logo.image}
@@ -102,7 +96,8 @@ const AboutCustomers = () => {
               {logos.slice(currentIndex + 2, currentIndex + 3).map((logo) => (
                 <div
                   key={logo.id}
-                  className="w-60 h-44 bg-white rounded shadow-lg p-4 flex items-center justify-center"
+                  className="w-60 h-44 bg-white rounded shadow-xl p-4 flex items-center justify-center"
+                  style={{ marginTop: '10px' }}
                 >
                   <img
                     src={logo.image}
