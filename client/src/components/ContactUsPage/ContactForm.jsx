@@ -10,7 +10,7 @@ const ContactForm = () => {
         backgroundImage: `url(${Form})`}}>
       <div
         className="absolute top-0 left-1/2 transform -translate-x-1/2 w-4/5 bg-[#323232] text-white py-6 z-10"
-        style={{ marginTop: "-70px" }}
+        style={{ marginTop: "-120px" }}
       >
         <div className="container mx-auto px-4 flex justify-between items-center flex-col lg:flex-row w-4/5">
           <div className="text-center">
@@ -66,38 +66,38 @@ const ContactForm = () => {
                 <input
                   type="text"
                   placeholder="Full Name"
-                  className="w-1/2 p-2 border rounded border-1 border-black"
+                  className="w-1/2 p-2 border rounded border-1 border-black placeholder-black"
                 />
                 <input
                   type="tel"
                   placeholder="Phone No"
-                  className="w-1/2 p-2 border border-1 border-black rounded"
+                  className="w-1/2 p-2 border border-1 border-black rounded placeholder-black"
                 />
               </div>
               <div className="mb-4">
                 <input
                   type="email"
                   placeholder="Email"
-                  className="w-full p-2 border border-1 border-black rounded"
+                  className="w-full p-2 border border-1 border-black rounded placeholder-black"
                 />
               </div>
               <div className="mb-4">
                 <input
                   type="text"
                   placeholder="Address"
-                  className="w-full p-2 border border-1 border-black rounded"
+                  className="w-full p-2 border border-1 border-black rounded placeholder-black"
                 />
               </div>
               <div className="mb-4">
                 <textarea
                   placeholder="Message.."
                   rows={4}
-                  className="w-full p-2 border border-1 border-black rounded"
+                  className="w-full p-2 border border-1 border-black rounded placeholder-black"
                 ></textarea>
               </div>
               <button
                 type="submit"
-                className="bg-primary text-white py-2 px-6 rounded"
+                className="bg-primary text-white py-2 px-6 rounded lg:w-1/4"
               >
                 SUBMIT
               </button>
