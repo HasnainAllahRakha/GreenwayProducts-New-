@@ -7,19 +7,23 @@ import PC4 from "../../assets/PC4.png";
 const PremiumCollection = () => {
 	const products = [
 		{
-			name: "Mop Bucket With Wringer (30 Liters)",
+			name: "Mop Bucket With Wringer",
+			capacity: "30 Liters",
 			image: PC1,
 		},
 		{
-			name: "Bucket Trolley Plastic Double Professional (30 Liters)",
+			name: "Bucket Trolley Plastic Double Professional",
+			capacity: "30 Liters",
 			image: PC2,
 		},
 		{
-			name: "Spray Bottle (600ML)",
+			name: "Spray Bottle",
+			capacity: "600ML",
 			image: PC3,
 		},
 		{
-			name: "Spanish Bucket (6 Liters)",
+			name: "Spanish Bucket",
+			capacity: "6 Liters",
 			image: PC4,
 		},
 		{
@@ -100,11 +104,21 @@ const ProductCard = ({ product }) => {
 				)}
 			</div>
 
-			{/* Product Name */}
+			{/* Product Name and Capacity */}
 			<div className="p-4">
 				<h3 className="text-sm font-medium text-text text-center">
 					{product.name}
 				</h3>
+				{/* Conditional rendering for capacity */}
+				<div className="text-center mt-2">
+					{product.capacity ? (
+						<span className="text-sm font-regular text-text block">
+							{product.capacity}
+						</span>
+					) : (
+						<span className="text-sm font-regular text-text block"></span>
+					)}
+				</div>
 			</div>
 		</div>
 	);
