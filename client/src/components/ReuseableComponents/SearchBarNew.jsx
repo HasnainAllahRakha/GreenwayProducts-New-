@@ -1,7 +1,6 @@
-// src/components/SearchBarNew.js
 import React from "react";
 
-const SearchBarNew = ({ placeholder, onSearch }) => {
+const SearchBarNew = ({ placeholder, onSearch, className, ...rest }) => {
 	const handleSubmit = (e) => {
 		e.preventDefault();
 		const searchTerm = e.target.elements.search.value;
@@ -17,7 +16,7 @@ const SearchBarNew = ({ placeholder, onSearch }) => {
 				type="text"
 				name="search"
 				placeholder={placeholder}
-				className="w-full max-w-[400px] h-[37px] px-2 py-2 text-text font-medium bg-white border border-primary rounded-l-md"
+				className={`w-full h-[37px] px-2 py-2 text-text font-medium bg-white border border-primary rounded-l-md ${className}`} // Add className here
 			/>
 			<button
 				type="submit"

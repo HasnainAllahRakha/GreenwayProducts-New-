@@ -28,12 +28,54 @@ const AllBlogs = () => {
 			heading: "Organize Your Cleaning Supplies",
 			description: "Discover how to keep your cleaning supplies organized.",
 		},
-		// Add more blogs if needed
+		{
+			image: Blog1,
+			heading: "Top Quality Cleaning Products",
+			description:
+				"Discover the best cleaning products in our latest blog post.",
+		},
+		{
+			image: Blog2,
+			heading: "Cleaning Tips for Every Home",
+			description: "Learn the best cleaning tips to keep your home spotless.",
+		},
+		{
+			image: Blog3,
+			heading: "Eco-Friendly Cleaning",
+			description: "Check out our eco-friendly products for a greener clean.",
+		},
+		{
+			image: Blog4,
+			heading: "Organize Your Cleaning Supplies",
+			description: "Discover how to keep your cleaning supplies organized.",
+		},
+		{
+			image: Blog1,
+			heading: "Top Quality Cleaning Products",
+			description:
+				"Discover the best cleaning products in our latest blog post.",
+		},
+		{
+			image: Blog2,
+			heading: "Cleaning Tips for Every Home",
+			description: "Learn the best cleaning tips to keep your home spotless.",
+		},
+		{
+			image: Blog3,
+			heading: "Eco-Friendly Cleaning",
+			description: "Check out our eco-friendly products for a greener clean.",
+		},
+		{
+			image: Blog4,
+			heading: "Organize Your Cleaning Supplies",
+			description: "Discover how to keep your cleaning supplies organized.",
+		},
+		// Repeat or add more blog objects as needed
 	];
 
 	// State for pagination
 	const [currentPage, setCurrentPage] = useState(1);
-	const blogsPerPage = 2; // Number of blogs to display per page
+	const blogsPerPage = 5; // Number of blogs to display per page
 
 	// Get current blogs for the page
 	const indexOfLastBlog = currentPage * blogsPerPage;
@@ -46,6 +88,7 @@ const AllBlogs = () => {
 	// Handle page change
 	const handlePageClick = (pageNumber) => {
 		setCurrentPage(pageNumber);
+		window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to the top smoothly
 	};
 
 	// Calculate page numbers to show
@@ -84,26 +127,35 @@ const AllBlogs = () => {
 			</div>
 
 			{/* Dynamic Pagination Controls */}
-			<div className="flex justify-center mt-8 space-x-2">
-				{paginationNumbers.map((number) => (
-					<button
-						key={number}
-						onClick={() => handlePageClick(number)}
-						className={`flex items-center justify-center w-10 h-10 text-white bg-primary  border-blue-500 rounded-lg cursor-pointer hover:bg-blue-600 transition duration-300 ${
-							currentPage === number ? "bg-blue-700" : ""
-						}`}
-					>
-						{number}
-					</button>
-				))}
-				{currentPage < totalPages && (
-					<button
-						onClick={() => handlePageClick(currentPage + 1)}
-						className="flex items-center justify-center w-10 h-10 text-white bg-primary  border-blue-500 rounded-lg cursor-pointer hover:bg-blue-600 transition duration-300"
-					>
-						<span className="text-xl">→</span> {/* Next Arrow */}
-					</button>
-				)}
+			<div className="flex justify-between items-center mt-8 bg-gray-100 p-4 rounded-md">
+				<div className="text-text font-regular pl-4 md:pl-7 text-sm md:text-base">
+					Showing Blogs {indexOfFirstBlog + 1} to{" "}
+					{Math.min(indexOfLastBlog, blogs.length)} of {blogs.length}
+				</div>
+
+				<div className="flex items-center space-x-2 ml-auto">
+					{paginationNumbers.map((number) => (
+						<button
+							key={number}
+							onClick={() => handlePageClick(number)}
+							className={`flex items-center justify-center w-10 h-10 border rounded-lg cursor-pointer transition duration-300 ${
+								currentPage === number
+									? "bg-primary text-white border-primary"
+									: "bg-white text-primary border-gray-400 hover:bg-gray-200"
+							}`}
+						>
+							{number}
+						</button>
+					))}
+					{currentPage < totalPages && (
+						<button
+							onClick={() => handlePageClick(currentPage + 1)}
+							className="flex items-center justify-center w-10 h-10 bg-white text-primary border border-gray-400 rounded-lg cursor-pointer hover:bg-gray-200 transition duration-300 ml-2"
+						>
+							<span className="text-md">❯</span> {/* Next Arrow */}
+						</button>
+					)}
+				</div>
 			</div>
 		</div>
 	);
