@@ -76,14 +76,14 @@ const ProductCard = ({ product }) => {
 
 	return (
 		<div
-			className={`bg-white rounded-lg overflow-hidden relative w-[350px] h-[430px] shadow-md transition-shadow duration-300 ${
+			className={`bg-white rounded-lg overflow-hidden relative w-[350px] h-[380px] shadow-md transition-shadow duration-300 ${
 				isHovered ? "shadow-lg" : "shadow-md" // Adjust shadow on hover
 			}`}
 			onMouseEnter={() => setIsHovered(true)}
 			onMouseLeave={() => setIsHovered(false)}
 		>
 			{/* Image Container */}
-			<div className="flex items-center justify-center h-[300px] relative overflow-hidden">
+			<div className="flex items-center justify-center h-[300px] relative overflow-hidden ">
 				<img
 					src={product.image}
 					alt={product.name}

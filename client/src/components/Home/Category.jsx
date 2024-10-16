@@ -66,11 +66,14 @@ export function Category() {
 				{/* Carousel Grid */}
 				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6 px-8 sm:px-12 md:px-16 lg:px-20 justify-center">
 					{visibleItems.map((item, index) => (
-						<div key={index} className="flex flex-col items-center">
+						<div
+							key={`${currentIndex}-${index}`}
+							className="flex flex-col items-center pt-6 transition-all duration-500 ease-out"
+						>
 							<img
 								src={item.img}
 								alt={item.alt}
-								className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-primary object-cover"
+								className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-blue-500 object-cover"
 							/>
 							<h3 className="mt-4 sm:mt-7 text-base sm:text-lg font-medium">
 								{item.title}
@@ -78,7 +81,6 @@ export function Category() {
 						</div>
 					))}
 				</div>
-
 				{/* Right Arrow */}
 				<button
 					onClick={moveRight}
