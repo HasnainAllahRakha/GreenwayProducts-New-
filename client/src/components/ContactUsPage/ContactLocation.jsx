@@ -33,7 +33,7 @@ const ContactLocation = () => {
       </div>
     </div>
 
-    <div className="flex flex-col items-center w-full">
+    <div className="flex flex-col items-center w-full mt-3 md:mt-0">
       <div className="aspect-square flex justify-center w-full">
         <img 
           src={DubaiOffice} 
