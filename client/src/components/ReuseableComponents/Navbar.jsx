@@ -2,31 +2,22 @@ import React, { useState } from "react";
 import logo from "../../assets/logo.png";
 import bgHeader from "../../assets/bgHeader.png";
 import { useNavigate, Link } from "react-router-dom";
+import SearchBarNew from "../ReuseableComponents/SearchBarNew"; // Import the SearchBarNew component
 
 const Navbar = () => {
 	const [activeLink, setActiveLink] = useState("");
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 	const navigate = useNavigate();
 
-	const SearchIcon = () => (
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			viewBox="0 0 16 16"
-			fill="currentColor"
-			className="h-4 w-4 text-white"
-		>
-			<path
-				fillRule="evenodd"
-				d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
-				clipRule="evenodd"
-			/>
-		</svg>
-	);
-
 	const handleClick = (link) => {
 		setActiveLink(link);
 		navigate(link); // Navigate to the respective route
 		setIsDropdownOpen(false);
+	};
+
+	const handleSearch = (term) => {
+		console.log("Searching for:", term);
+		// Add your search logic here, e.g., navigate or fetch results
 	};
 
 	return (
@@ -134,19 +125,7 @@ const Navbar = () => {
 
 						{/* Search bar inside dropdown on mobile */}
 						<li className="mt-2">
-							<input
-								type="text"
-								placeholder="Search"
-								className="w-full px-2 py-1 text-text font-medium bg-white border border-primary rounded-md"
-							/>
-						</li>
-						<li className="mt-1">
-							<button
-								type="submit"
-								className="w-full py-1 bg-primary border border-primary rounded-md text-white flex items-center justify-center"
-							>
-								<SearchIcon />
-							</button>
+							<SearchBarNew placeholder="Search" onSearch={handleSearch} />
 						</li>
 					</ul>
 				</div>
@@ -203,7 +182,7 @@ const Navbar = () => {
 								to="/aboutus"
 								onClick={() => handleClick("/aboutus")}
 							>
-								About
+								About Us
 							</Link>
 						</li>
 						<li>
@@ -222,20 +201,9 @@ const Navbar = () => {
 					</ul>
 				</div>
 
-				{/* Search Bar for larger screens */}
-				<div className="navbar-end hidden lg:flex">
-					<input
-						type="text"
-						placeholder="Search"
-						className="w-full max-w-[400px] h-[37px] px-2 py-2 text-text font-medium bg-white border border-primary rounded-l-md"
-					/>
-
-					<button
-						type="submit"
-						className="w-[57px] h-[37px] px-2 py-3 bg-primary border border-primary rounded-r-md hover:bg-primary focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 flex items-center justify-center"
-					>
-						<SearchIcon />
-					</button>
+				{/* Search bar for larger screens */}
+				<div className="navbar-end hidden lg:flex pr-4">
+					<SearchBarNew placeholder="Search" onSearch={handleSearch} />
 				</div>
 			</div>
 		</>
