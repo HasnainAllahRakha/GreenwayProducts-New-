@@ -1,21 +1,25 @@
 const mongoose = require("mongoose");
-const blogSchema = new mongoose.Schema({
-  title: {
-    type: String,
-    required: true,
+const blogSchema = new mongoose.Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+    },
+    content: {
+      type: String,
+      required: true,
+    },
+    author: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Admin",
+      required: true,
+    },
+    image: {
+      type: String,
+    },
   },
-  content: {
-    type: String,
-    required: true,
-  },
-  author: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Admin",
-  },
-  image: {
-    type: String,
-  },
-});
+  { timestamps: true }
+);
 
 const adminModel = mongoose.model("Blog", blogSchema);
 
