@@ -6,36 +6,37 @@ import trust from "../../assets/trust.png";
 
 const ContactForm = () => {
   return (
-    <div className="relative mt-[100px]" style={{
-        backgroundImage: `url(${Form})`}}>
+    <div
+      className="relative mt-[100px]"
+      style={{
+        backgroundImage: `url(${Form})`,
+      }}
+    >
       <div
         className="absolute top-0 left-1/2 transform -translate-x-1/2 w-4/5 bg-[#323232] text-white py-6 z-10"
         style={{ marginTop: "-120px" }}
       >
-        <div className="container mx-auto px-4 flex justify-between items-center flex-col lg:flex-row w-4/5">
+        <div className="container mx-auto px-4 flex justify-between items-center flex-col md:flex-row w-4/5">
           <div className="text-center">
-            <div className="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-2 ">
-              <img src={smallFactory}/>
-          
+            <div className="w-10 h-10 md:w-20 md:h-20 mx-auto mb-2 ">
+              <img src={smallFactory} />
             </div>
-            <p className="text-[20px] font-bold">STATE-OF-THE-ART</p>
-            <p className="text-[20px] font-bold">PRODUCTION</p>
+            <p className="text-[10px] md:text-[20px] font-bold">STATE-OF-THE-ART</p>
+            <p className="text-[10px] md:text-[20px] font-bold">PRODUCTION</p>
           </div>
           <div className="text-center">
-            <div className="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-2">
-           
-              <img src={achievement}/>
+            <div className="w-10 h-10 lg:w-20 lg:h-20 mx-auto mb-2">
+              <img src={achievement} />
             </div>
-            <p className="text-[20px] font-bold">TRUSTED BY</p>
-            <p className="text-[20px] font-bold">THOUSANDS</p>
+            <p className="text-[10px] md:text-[20px] font-bold">TRUSTED BY</p>
+            <p className=" text-[10px] md:text-[20px] font-bold">THOUSANDS</p>
           </div>
           <div className="text-center">
-            <div className="w-16 h-16 lg:w-20 lg:h-20 mx-auto mb-2">
-            
-              <img src={trust}/>
+            <div className="w-10 h-10 lg:w-20 lg:h-20 mx-auto mb-2">
+              <img src={trust} />
             </div>
-            <p className="text-[20px] font-bold">QUALITY ASSURANCE</p>
-            <p className="text-[20px] font-bold">GUARANTEED</p>
+            <p className="text-[10px] md:text-[20px] font-bold">QUALITY ASSURANCE</p>
+            <p className="text-[10px] md:text-[20px] font-bold">GUARANTEED</p>
           </div>
         </div>
       </div>
