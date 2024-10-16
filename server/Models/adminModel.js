@@ -3,7 +3,6 @@ const adminSchema = new mongoose.Schema({
   fullName: {
     type: String,
     required: true,
-    unique: true,
     maxLength: 28,
   },
   email: {
@@ -15,7 +14,6 @@ const adminSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true,
-    unique: true,
     minLength: 8,
   },
   contactNumber: {
@@ -45,6 +43,6 @@ const adminSchema = new mongoose.Schema({
   },
 });
 
-const Admin = mongoose.Model("Admin", adminSchema);
+const Admin = mongoose.model("Admin", adminSchema);
 
 module.exports = Admin;

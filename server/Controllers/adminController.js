@@ -11,16 +11,39 @@ exports.registerAdmin = async (req, res) => {
       address,
       dateOfBirth,
     } = req.body;
+
     if (!fullName) {
-      res.status(400).json({ status: false, message: "fullName is Required" });
+      return res
+        .status(400)
+        .json({ status: false, message: "fullName is Required" });
     }
 
     if (!email) {
-      req.status(400).json({ status: false, message: "Email is Required" });
+      return res
+        .status(400)
+        .json({ status: false, message: "Email is Required" });
     }
 
     if (!password) {
-      req.status(400).json({ status: false, message: "Password is Required " });
+      return res
+        .status(400)
+        .json({ status: false, message: "Password is Required " });
+    }
+
+    if (!contactNumber) {
+      return res
+        .status(400)
+        .json({ status: false, message: "Contact Number is Required " });
+    }
+
+    const existingAdmin = await Admin.findOne({
+      $or: [{ email }, { contactNumber }],
+    });
+    if (existingAdmin) {
+      return res.status(400).json({
+        status: false,
+        message: "Admin Already register please loging",
+      });
     }
 
     const admin = new Admin({
@@ -32,10 +55,12 @@ exports.registerAdmin = async (req, res) => {
       address,
       dateOfBirth,
     });
+
     admin.save();
+
     res.status(201).json({ status: true, data: admin });
   } catch (error) {
-    res.status(400).json({ status: false, message: error.message });
+    res.status(500).json({ status: false, message: error.message });
   }
 };
 
@@ -45,37 +70,62 @@ exports.getAllAdmins = async (req, res) => {
     const admins = await Admin.find();
     res.status(200).json(admins);
   } catch (err) {
-    res.status(500).json({ error: "Failed to fetch admins" });
+    res.status(500).json({ status: false, message: "Failed to fetch admins" });
   }
 };
 
 // Get Admin by ID
-const getAdminById = async (req, res) => {
+exports.getAdminById = async (req, res) => {
   try {
     const admin = await Admin.findById(req.params.id);
     if (!admin) {
-      return res.status(404).json({ error: "Admin not found" });
+      return res
+        .status(404)
+        .json({ status: false, message: "Admin not found" });
     }
     res.status(200).json(admin);
   } catch (err) {
-    res.status(500).json({ error: "Failed to fetch the admin" });
+    res
+      .status(500)
+      .json({ status: false, message: "Failed to fetch the admin" });
   }
 };
 
 // Update Admin by ID
-const updateAdmin = async (req, res) => {
+exports.updateAdmin = async (req, res) => {
   try {
     const admin = await Admin.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
       runValidators: true,
     });
     if (!admin) {
-      return res.status(404).json({ error: "Admin not found" });
+      return res
+        .status(404)
+        .json({ status: false, message: "Admin not found" });
+    }
+    res.status(200).json({
+      status: true,
+      message: "Admin updated successfully",
+      data: admin,
+    });
+  } catch (err) {
+    res.status(400).json({ status: false, message: err.message });
+  }
+};
+
+// Delete Admin by ID
+exports.deleteAdmin = async (req, res) => {
+  try {
+    const admin = await Admin.findByIdAndDelete(req.params.id);
+    if (!admin) {
+      return res
+        .status(404)
+        .json({ status: false, messages: "Admin not found" });
     }
     res
       .status(200)
-      .json({ message: "Admin updated successfully", data: admin });
+      .json({ status: true, message: "Admin deleted successfully" });
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    res.status(500).json({ status: false, message: "Failed to delete admin" });
   }
 };
