@@ -4,7 +4,7 @@ import footerBg from "../../assets/footerBg.png";
 import { useNavigate, Link } from "react-router-dom";
 
 const Footer = () => {
-  const navigate = useNavigate();
+
   return (
     <footer
       className="bg-grey text-white text-center md:text-start"

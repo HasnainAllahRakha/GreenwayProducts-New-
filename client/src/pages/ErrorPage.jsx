@@ -2,6 +2,7 @@ import React from "react";
 import wireBroken from "../assets/wireBroken.svg";
 import socket from "../assets/socket.svg";
 import logo from "../assets/logo.png";
+import { useNavigate, Link } from "react-router-dom";
 const ErrorPage = () => {
   return (
     <div className="flex flex-col items-center justify-center bg-white relative">
@@ -45,7 +46,9 @@ const ErrorPage = () => {
 
       <div className="mt-8 items-center mb-3">
         <button className="px-6 py-3 bg-primary text-white font-semibold rounded-lg">
-          BACK TO HOME
+          <Link to="/" onClick={() => handleClick("/")}>
+            BACK TO HOME
+          </Link>
         </button>
       </div>
     </div>
