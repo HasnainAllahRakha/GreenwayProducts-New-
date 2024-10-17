@@ -7,7 +7,7 @@ import Misc from "../../assets/Misc.png";
 import MopMicrofiber from "../../assets/MopMicrofiber.png";
 import WindowCleaning from "../../assets/WindowCleaning.png";
 import SpongesSpiral from "../../assets/SpongesSpiral.png";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
 const products = [
   { name: "Trolleys & Wringers", image: TrolleyWringers },
@@ -45,19 +45,21 @@ const ProductCard = ({ name, image }) => (
 const ProductDisplay = () => {
   return (
     <div className="bg-gray-100">
-      <div className="container mx-auto px-4 py-32">
-        <h1 className="text-[23px] md:text-[46px] font-bold text-center mb-4">
-          OUR CATEGORIES
-        </h1>
-        <p className="text-center mb-2 text-[12px] sm:text-[20px] font-medium">
-          Greenway Products Categorizes Its Extensive Range Into
-          Easy-To-Navigate Sections.
-        </p>
-        <p className="text-center mb-8 text-[12px] sm:text-[20px] font-medium">
-          Explore Our Categories Including Mops, Bins, Baskets, And A Variety Of
-          Cleaning Liquids To Find The Perfect Solutions For Every Corner Of
-          Your Home.
-        </p>
+      <div className="container mx-auto px-4">
+        <div className="py-32">
+          <h1 className="text-[23px] md:text-[46px] font-bold text-center mb-4">
+            OUR CATEGORIES
+          </h1>
+          <p className="text-center mb-2 text-[12px] sm:text-[20px] font-medium">
+            Greenway Products Categorizes Its Extensive Range Into
+            Easy-To-Navigate Sections.
+          </p>
+          <p className="text-center mb-8 text-[12px] sm:text-[20px] font-medium">
+            Explore Our Categories Including Mops, Bins, Baskets, And A Variety
+            Of Cleaning Liquids To Find The Perfect Solutions For Every Corner
+            Of Your Home.
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {products.map((product, index) => (
