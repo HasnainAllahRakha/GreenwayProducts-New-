@@ -2,7 +2,10 @@ import React, { useState, useRef } from "react";
 import logo from "../../assets/logo.png";
 import bgHeader from "../../assets/bgHeader.png";
 import { useNavigate, Link } from "react-router-dom";
-import SearchBarNew from "../ReuseableComponents/SearchBarNew"; // Import the SearchBarNew component
+import SearchBarNew from "../ReuseableComponents/SearchBarNew";
+import { FaFacebookF } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa6";
+import { FaLinkedinIn } from "react-icons/fa6";
 
 const Navbar = () => {
 	const [activeLink, setActiveLink] = useState("");
@@ -29,28 +32,22 @@ const Navbar = () => {
 				<h1 className="font-medium text-sm sm:text-md text-white truncate">
 					sales@greenwayproduct.com
 				</h1>
-				<div className="flex space-x-2 sm:space-x-4 pr-2 sm:pr-6">
-					<a href="https://instagram.com" target="_blank" rel="noreferrer">
-						<img
-							src="/path-to-instagram-icon.png"
-							alt="Instagram"
-							className="h-4 w-4 sm:h-5 sm:w-5"
-						/>
-					</a>
-					<a href="https://facebook.com" target="_blank" rel="noreferrer">
-						<img
-							src="/path-to-facebook-icon.png"
-							alt="Facebook"
-							className="h-4 w-4 sm:h-5 sm:w-5"
-						/>
-					</a>
-					<a href="https://linkedin.com" target="_blank" rel="noreferrer">
-						<img
-							src="/path-to-linkedin-icon.png"
-							alt="LinkedIn"
-							className="h-4 w-4 sm:h-5 sm:w-5"
-						/>
-					</a>
+				<div className="flex space-x-2 sm:space-x-4 pr-2 sm:pr-6 ">
+					<Link href="https://instagram.com" target="_blank" rel="noreferrer">
+						<div className=" flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
+							<FaInstagram />
+						</div>
+					</Link>
+					<Link href="https://facebook.com" target="_blank" rel="noreferrer">
+						<div className=" flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
+							<FaFacebookF />
+						</div>
+					</Link>
+					<Link href="https://linkedin.com" target="_blank" rel="noreferrer">
+						<div className=" flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
+							<FaLinkedinIn />
+						</div>
+					</Link>
 				</div>
 			</div>
 

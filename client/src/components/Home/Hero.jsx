@@ -59,7 +59,7 @@ you to all our visitors for your support!`,
 	const { image, heading, description } = contentData[currentIndex]; // Get current content
 
 	return (
-		<div className="bg-sky-50 min-h-[calc(100vh-64px)] flex items-center justify-center px-2  py-6 mt-1">
+		<div className="bg-sky-50 min-h-[calc(100vh-64px)] flex items-center justify-center px-2  py-6npm i react-icons mt-1">
 			<div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-center space-y-8 lg:space-y-0 lg:space-x-8">
 				{/* Left side content */}
 				<div className="lg:w-1/2 space-y-6 text-center lg:text-left">
