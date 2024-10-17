@@ -5,7 +5,7 @@ const quotationController = require("../Controllers/quotationController");
 quotationRouter.post("/create", quotationController.createQuotation);
 quotationRouter.get("/", quotationController.getAllQuotations);
 quotationRouter.get("/:id", quotationController.getQuotationById);
-// quotationRouter.patch("/:id", quotationController.updateBlogbyId);
-// quotationRouter.delete("/:id", quotationController.deleteBlogById);
+quotationRouter.patch("/:id", quotationController.updateQuotation);
+quotationRouter.delete("/:id", quotationController.deleteQuotation);
 
 module.exports = quotationRouter;

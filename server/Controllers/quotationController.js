@@ -50,3 +50,56 @@ exports.getQuotationById = async (req, res) => {
     res.status(400).json({ success: false, message: error.message });
   }
 };
+
+// Update an existing quotation by ID
+exports.updateQuotation = async (req, res) => {
+  try {
+    const { quantity, status } = req.body;
+
+    const updateData = {};
+    if (quantity) updateData.quantity = quantity;
+    if (status) updateData.status = status;
+
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "At least one field is required to update",
+      });
+    }
+
+    const updatedQuotation = await Quotation.findByIdAndUpdate(
+      req.params.id,
+      updateData,
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedQuotation) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Quotation not found" });
+    }
+
+    res.status(200).json({ success: true, data: updatedQuotation });
+  } catch (error) {
+    res.status(400).json({ success: false, message: error.message });
+  }
+};
+
+// Delete a quotation by ID
+exports.deleteQuotation = async (req, res) => {
+  try {
+    const deletedQuotation = await Quotation.findByIdAndDelete(req.params.id);
+
+    if (!deletedQuotation) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Quotation not found" });
+    }
+
+    res
+      .status(200)
+      .json({ success: true, message: "Quotation deleted successfully" });
+  } catch (error) {
+    res.status(400).json({ success: false, message: error.message });
+  }
+};
