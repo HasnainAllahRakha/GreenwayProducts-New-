@@ -1,0 +1,39 @@
+const Blog = require("../Models/blogModel");
+
+exports.createBlog = async (req, res) => {
+  try {
+    const { title, content, author, image } = req.body;
+
+    if (!title) {
+      return res
+        .status(400)
+        .json({ status: false, messsage: "Title is required" });
+    }
+    if (!content) {
+      return res
+        .status(400)
+        .json({ status: false, messsage: "Content is required" });
+    }
+    if (!author) {
+      return res
+        .status(400)
+        .json({ status: false, messsage: "author is required" });
+    }
+
+    const blog = new Blog({
+      title,
+      content,
+      author,
+      image,
+    });
+
+    await blog.save();
+    res.status(201).json({
+      status: true,
+      message: "Blog created successfully",
+      data: blog,
+    });
+  } catch (error) {
+    res.status(500).json({ status: false, message: error.message });
+  }
+};
