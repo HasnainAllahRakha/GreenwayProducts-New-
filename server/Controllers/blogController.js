@@ -60,3 +60,41 @@ exports.getBlogById = async (req, res) => {
     res.status(500).json({ status: false, message: error.message });
   }
 };
+
+exports.updateBlogbyId = async (req, res) => {
+  try {
+    console.log(req.params.id);
+    console.log(req.body);
+    const updatedBlog = await Blog.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
+
+    if (!updatedBlog) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Blog not found" });
+    }
+    res.status(200).json({ status: true, data: updatedBlog });
+  } catch (error) {
+    res.status(500).json({ status: false, message: error.message });
+  }
+};
+
+exports.deleteBlogById = async (req, res) => {
+  try {
+    const deletedBlog = await Blog.findByIdAndDelete(req.params.id);
+
+    if (!deletedBlog) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Blog not found" });
+    }
+
+    res
+      .status(200)
+      .json({ success: true, message: "Blog deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ status: false, message: error.message });
+  }
+};
