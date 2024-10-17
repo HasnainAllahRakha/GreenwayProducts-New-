@@ -80,3 +80,21 @@ exports.updateBlogbyId = async (req, res) => {
     res.status(500).json({ status: false, message: error.message });
   }
 };
+
+exports.deleteBlogById = async (req, res) => {
+  try {
+    const deletedBlog = await Blog.findByIdAndDelete(req.params.id);
+
+    if (!deletedBlog) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Blog not found" });
+    }
+
+    res
+      .status(200)
+      .json({ success: true, message: "Blog deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ status: false, message: error.message });
+  }
+};
