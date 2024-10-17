@@ -20,7 +20,7 @@ const Showcase = () => {
 						<h2 className="text-4xl  font-regular mb-2">EXPLORE</h2>
 						<h1 className="text-4xl font-bold mb-6">
 							GREENWAY{" "}
-							<span className="bg-primary font-bold text-white px-2">
+							<span className="bg-primary font-bold text-white px-2 inline-block">
 								PRODUCTS
 							</span>
 						</h1>
