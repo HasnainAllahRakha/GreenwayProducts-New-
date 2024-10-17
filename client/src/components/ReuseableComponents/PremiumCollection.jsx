@@ -3,7 +3,6 @@ import PC1 from "../../assets/PC1.png";
 import PC2 from "../../assets/PC2.png";
 import PC3 from "../../assets/PC3.png";
 import PC4 from "../../assets/PC4.png";
-
 const PremiumCollection = () => {
 	const products = [
 		{
@@ -94,7 +93,10 @@ const ProductCard = ({ product }) => {
 				{/* Overlay and Buttons on Hover */}
 				{isHovered && (
 					<div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">
-						<button className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300">
+						<button
+							className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300
+					"
+						>
 							GET QUOTE
 						</button>
 						<button className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300">
