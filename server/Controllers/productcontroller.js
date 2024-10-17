@@ -26,7 +26,7 @@ exports.createProduct = async (req, res) => {
 
     // Collect all uploaded image URLs
     const imageUrls = req.files.map(
-      (file) => `/uploads/images/${file.filename}`
+      (file) => `/uploads/product_images/${file.filename}`
     );
 
     const product = new Product({

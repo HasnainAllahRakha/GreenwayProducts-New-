@@ -20,11 +20,12 @@ exports.createBlog = async (req, res) => {
         .json({ status: false, messsage: "author is required" });
     }
 
+    const imageURL = `/uploads/blog_images/${req.file.filename}`;
     const blog = new Blog({
       title,
       content,
       author,
-      image,
+      image: imageURL,
     });
 
     await blog.save();
