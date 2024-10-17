@@ -8,7 +8,7 @@ const TopContent = ({ backgroundImage, headingText, breadcrumbText }) => {
     >
       <div className="absolute inset-0 bg-[rgba(88,173,220,0.72)]"></div>
 
-      <h1 className="relative z-10 text-white text-[48px] font-medium">
+      <h1 className="relative z-10 text-white text-[48px] font-medium uppercase">
         {headingText}
       </h1>
 
