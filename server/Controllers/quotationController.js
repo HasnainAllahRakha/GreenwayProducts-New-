@@ -23,3 +23,13 @@ exports.createQuotation = async (req, res) => {
     res.status(400).json({ success: false, message: error.message });
   }
 };
+
+// Get all quotations
+exports.getAllQuotations = async (req, res) => {
+  try {
+    const quotations = await Quotation.find();
+    res.status(200).json({ success: true, data: quotations });
+  } catch (error) {
+    res.status(400).json({ success: false, message: error.message });
+  }
+};
