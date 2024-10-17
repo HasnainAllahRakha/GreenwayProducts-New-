@@ -14,7 +14,7 @@ const ProductModal = ({ isOpen, onClose, product }) => {
 			className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-2 sm:p-4 z-50"
 			onClick={handleOverlayClick}
 		>
-			<div className="bg-white shadow-xl w-full max-w-[90%] sm:max-w-[95%] md:max-w-4xl overflow-hidden">
+			<div className="bg-white shadow-xl w-full max-w-[90%] sm:max-w-[95%] md:max-w-4xl overflow-hidden rounded-lg">
 				<div className="flex flex-col md:flex-row">
 					{/* Image Section */}
 					<div className="w-full md:w-1/2 p-4 sm:p-6 flex items-center justify-center">
