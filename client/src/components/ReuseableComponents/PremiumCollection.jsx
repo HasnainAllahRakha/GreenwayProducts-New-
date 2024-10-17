@@ -3,7 +3,12 @@ import PC1 from "../../assets/PC1.png";
 import PC2 from "../../assets/PC2.png";
 import PC3 from "../../assets/PC3.png";
 import PC4 from "../../assets/PC4.png";
+import ProductModal from "../Modals/ProductModal";
+
 const PremiumCollection = () => {
+	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [selectedProduct, setSelectedProduct] = useState(null); // Track selected product
+
 	const products = [
 		{
 			name: "Mop Bucket With Wringer",
@@ -35,6 +40,16 @@ const PremiumCollection = () => {
 		},
 	];
 
+	const handleOpenModal = (product) => {
+		setSelectedProduct(product); // Set the selected product
+		setIsModalOpen(true);
+	};
+
+	const handleCloseModal = () => {
+		setIsModalOpen(false);
+		setSelectedProduct(null); // Reset selected product
+	};
+
 	return (
 		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8">
 			<div className="max-w-7xl mx-auto">
@@ -55,7 +70,11 @@ const PremiumCollection = () => {
 					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mx-auto">
 						{/* Each card has its own gap */}
 						{products.map((product, index) => (
-							<ProductCard key={index} product={product} />
+							<ProductCard
+								key={index}
+								product={product}
+								handleOpenModal={handleOpenModal} // Pass function
+							/>
 						))}
 					</div>
 				</div>
@@ -65,18 +84,25 @@ const PremiumCollection = () => {
 						SEE ALL PRODUCTS
 					</button>
 				</div>
+
+				{/* Product Modal */}
+				<ProductModal
+					isOpen={isModalOpen}
+					onClose={handleCloseModal}
+					product={selectedProduct}
+				/>
 			</div>
 		</div>
 	);
 };
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, handleOpenModal }) => {
 	const [isHovered, setIsHovered] = useState(false);
 
 	return (
 		<div
 			className={`bg-white rounded-lg overflow-hidden relative w-[350px] h-[380px] shadow-md transition-shadow duration-300 ${
-				isHovered ? "shadow-lg" : "shadow-md" // Adjust shadow on hover
+				isHovered ? "shadow-lg" : "shadow-md"
 			}`}
 			onMouseEnter={() => setIsHovered(true)}
 			onMouseLeave={() => setIsHovered(false)}
@@ -87,19 +113,19 @@ const ProductCard = ({ product }) => {
 					src={product.image}
 					alt={product.name}
 					className={`transition-transform duration-300 ${
-						isHovered ? "scale-95" : "scale-100" // Scale down on hover
-					} w-full h-full object-contain`} // Ensured the image takes full width and height of the container
+						isHovered ? "scale-95" : "scale-100"
+					} w-full h-full object-contain`}
 				/>
 				{/* Overlay and Buttons on Hover */}
 				{isHovered && (
 					<div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">
-						<button
-							className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300
-					"
-						>
+						<button className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300">
 							GET QUOTE
 						</button>
-						<button className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300">
+						<button
+							onClick={() => handleOpenModal(product)} // Pass the product to open modal
+							className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300"
+						>
 							QUICK VIEW
 						</button>
 					</div>

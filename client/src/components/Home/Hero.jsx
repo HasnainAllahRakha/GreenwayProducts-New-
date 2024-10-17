@@ -61,7 +61,7 @@ you to all our visitors for your support!`,
 	return (
 		<div
 			style={{ backgroundImage: `url(${Background})` }}
-			className="bg-sky-50 bg-cover min-h-[calc(100vh-64px)] flex items-center justify-center px-2 py-6 mt-1"
+			className=" bg-cover min-h-[calc(100vh-64px)] flex items-center justify-center px-2 py-6 mt-1"
 		>
 			<div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-center space-y-8 lg:space-y-0 lg:space-x-8">
 				{/* Left side content */}
