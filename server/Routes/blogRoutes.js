@@ -6,5 +6,6 @@ const upload = require("../middlewares/blogMulter");
 blogRouter.post("/create", upload.single("image"), blogController.createBlog);
 blogRouter.get("/", blogController.getAllBlogs);
 blogRouter.get("/:id", blogController.getBlogById);
+blogRouter.patch("/:id", blogController.updateBlogbyId);
 
 module.exports = blogRouter;
