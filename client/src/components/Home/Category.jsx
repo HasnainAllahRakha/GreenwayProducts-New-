@@ -53,18 +53,17 @@ export function Category() {
 			<h2 className="text-4xl font-bold text-center mb-4 text-gray-800">
 				Our Categories
 			</h2>
-			<div className="relative flex items-center justify-center">
+			<div className="flex items-center justify-between relative mx-auto lg:mx-15">
 				{/* Left Arrow */}
 				<button
 					onClick={moveLeft}
-					className="absolute left-0 bg-primary w-12 h-12 flex items-center justify-center rounded-full hover:bg-primary transition duration-300 text-white"
-					style={{ top: "50%", transform: "translateY(-50%)" }}
+					className="bg-primary w-12 h-12 flex items-center justify-center rounded-full hover:bg-primary transition duration-300 text-white"
 				>
 					❮
 				</button>
 
 				{/* Carousel Grid */}
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6 px-8 sm:px-12 md:px-16 lg:px-20 justify-center">
+				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6 px-8 sm:px-12 md:px-16 lg:px-20 flex-grow mt-6">
 					{visibleItems.map((item, index) => (
 						<div
 							key={`${currentIndex}-${index}`}
@@ -81,11 +80,11 @@ export function Category() {
 						</div>
 					))}
 				</div>
+
 				{/* Right Arrow */}
 				<button
 					onClick={moveRight}
-					className="absolute right-0 bg-primary w-12 h-12 flex items-center justify-center rounded-full hover:bg-primary transition duration-300 text-white"
-					style={{ top: "50%", transform: "translateY(-50%)" }}
+					className="bg-primary w-12 h-12 flex items-center justify-center rounded-full hover:bg-primary transition duration-300 text-white"
 				>
 					❯
 				</button>
