@@ -6,6 +6,6 @@ quotationRouter.post("/create", quotationController.createQuotation);
 quotationRouter.get("/", quotationController.getAllQuotations);
 quotationRouter.get("/:id", quotationController.getQuotationById);
 quotationRouter.patch("/:id", quotationController.updateQuotation);
-// quotationRouter.delete("/:id", quotationController.deleteQuotation);
+quotationRouter.delete("/:id", quotationController.deleteQuotation);
 
 module.exports = quotationRouter;

@@ -84,3 +84,22 @@ exports.updateQuotation = async (req, res) => {
     res.status(400).json({ success: false, message: error.message });
   }
 };
+
+// Delete a quotation by ID
+exports.deleteQuotation = async (req, res) => {
+  try {
+    const deletedQuotation = await Quotation.findByIdAndDelete(req.params.id);
+
+    if (!deletedQuotation) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Quotation not found" });
+    }
+
+    res
+      .status(200)
+      .json({ success: true, message: "Quotation deleted successfully" });
+  } catch (error) {
+    res.status(400).json({ success: false, message: error.message });
+  }
+};
