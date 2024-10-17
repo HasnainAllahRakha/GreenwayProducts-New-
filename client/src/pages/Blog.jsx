@@ -12,7 +12,7 @@ const Blog = () => {
 		<>
 			{/* Top Content Section */}
 			<TopContent
-				headingText={"Blog"}
+				headingText={"BLOG"}
 				breadcrumbText={"Home/Blog"}
 				backgroundImage={BlogBG}
 			/>
