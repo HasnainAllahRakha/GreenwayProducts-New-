@@ -1,18 +1,21 @@
 import React from "react";
 import TopContent from "../components/ReuseableComponents/TopContent";
 import productBanner from "../assets/productBanner.png";
-import Carousel from "../components/ProductPage/carousel";
+import ProductDisplay from "../components/ProductPage/ProductDisplay";
+import Banner from "../components/ProductPage/Banner";
 
 const Product = () => {
-	return (
-		<>
-		<TopContent
+  return (
+    <>
+      <TopContent
         backgroundImage={productBanner}
         headingText="PRODUCTS"
         breadcrumbText="Home/Products"
       />
-	  <Carousel/>
-		</>
-	);
+      <Banner />
+      <ProductDisplay />
+    </>
+  );
 };
 export default Product;
+

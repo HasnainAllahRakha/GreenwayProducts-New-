@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Banner1 from "../../assets/Banner1.png";
 
-const Carousel = () => {
+const Banner = () => {
   const slides = [
     {
       id: 1,
@@ -69,4 +69,4 @@ const Carousel = () => {
   );
 };
 
-export default Carousel;
+export default Banner;
