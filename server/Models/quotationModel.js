@@ -19,7 +19,7 @@ const quotationSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: ["pending", "approved", "rejected"],
-      default: pending,
+      default: "pending",
     },
   },
   { timestamps: true }
