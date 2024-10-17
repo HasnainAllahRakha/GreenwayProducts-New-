@@ -45,7 +45,7 @@ const ProductCard = ({ name, image }) => (
 const ProductDisplay = () => {
   return (
     <div className="bg-gray-100">
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-32">
         <h1 className="text-[23px] md:text-[46px] font-bold text-center mb-4">
           OUR CATEGORIES
         </h1>
