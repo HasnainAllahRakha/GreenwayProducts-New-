@@ -1,155 +1,85 @@
-import React, { useState } from "react";
-import PC1 from "../../assets/PC1.png";
-import PC2 from "../../assets/PC2.png";
-import PC3 from "../../assets/PC3.png";
-import PC4 from "../../assets/PC4.png";
-import ProductModal from "../Modals/ProductModal";
+import React from "react";
+import { HiArrowLongRight } from "react-icons/hi2";
 
-const PremiumCollection = () => {
-	const [isModalOpen, setIsModalOpen] = useState(false);
-	const [selectedProduct, setSelectedProduct] = useState(null); // Track selected product
+const ProductModal = ({ isOpen, onClose, product }) => {
+	if (!isOpen || !product) return null;
 
-	const products = [
-		{
-			name: "Mop Bucket With Wringer",
-			capacity: "30 Liters",
-			image: PC1,
-		},
-		{
-			name: "Bucket Trolley Plastic Double Professional",
-			capacity: "30 Liters",
-			image: PC2,
-		},
-		{
-			name: "Spray Bottle",
-			capacity: "600ML",
-			image: PC3,
-		},
-		{
-			name: "Spanish Bucket",
-			capacity: "6 Liters",
-			image: PC4,
-		},
-		{
-			name: "Caution Sign",
-			image: PC4,
-		},
-		{
-			name: "Wringer Mop Buckets",
-			image: PC1,
-		},
-	];
-
-	const handleOpenModal = (product) => {
-		setSelectedProduct(product); // Set the selected product
-		setIsModalOpen(true);
+	const handleOverlayClick = (e) => {
+		if (e.target === e.currentTarget) {
+			onClose();
+		}
 	};
-
-	const handleCloseModal = () => {
-		setIsModalOpen(false);
-		setSelectedProduct(null); // Reset selected product
-	};
-
-	return (
-		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8">
-			<div className="max-w-7xl mx-auto">
-				<h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 text-gray-800">
-					DISCOVER OUR PREMIUM COLLECTION
-				</h2>
-				<p className="text-center font-medium text-text mb-8 max-w-full sm:max-w-2xl md:max-w-3xl w-full mx-auto leading-relaxed sm:leading-snug h-auto sm:h-[100px] md:h-[121px] px-4">
-					We Provide A Wide Range Of Cleaning Essentials.
-					<br className="hidden sm:block" /> From Mops, Bins, And Baskets To
-					Advanced Floor And Washroom
-					<br className="hidden sm:block" /> Liquids, Our Products Are Crafted
-					To Deliver Top-Notch Cleanliness
-					<br className="hidden sm:block" /> With Ease And Efficiency.
-				</p>
-
-				{/* Center the grid with consistent gaps */}
-				<div className="flex justify-center">
-					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mx-auto">
-						{/* Each card has its own gap */}
-						{products.map((product, index) => (
-							<ProductCard
-								key={index}
-								product={product}
-								handleOpenModal={handleOpenModal} // Pass function
-							/>
-						))}
-					</div>
-				</div>
-
-				<div className="text-center mt-8">
-					<button className="bg-sky-400 w-[320px] h-[60px] text-white font-medium rounded-md hover:bg-sky-500 transition duration-300">
-						SEE ALL PRODUCTS
-					</button>
-				</div>
-
-				{/* Product Modal */}
-				<ProductModal
-					isOpen={isModalOpen}
-					onClose={handleCloseModal}
-					product={selectedProduct}
-				/>
-			</div>
-		</div>
-	);
-};
-
-const ProductCard = ({ product, handleOpenModal }) => {
-	const [isHovered, setIsHovered] = useState(false);
 
 	return (
 		<div
-			className={`bg-white rounded-lg overflow-hidden relative w-[350px] h-[380px] shadow-md transition-shadow duration-300 ${
-				isHovered ? "shadow-lg" : "shadow-md"
-			}`}
-			onMouseEnter={() => setIsHovered(true)}
-			onMouseLeave={() => setIsHovered(false)}
+			className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-2 sm:p-4 z-50"
+			onClick={handleOverlayClick}
 		>
-			{/* Image Container */}
-			<div className="flex items-center justify-center h-[300px] relative overflow-hidden ">
-				<img
-					src={product.image}
-					alt={product.name}
-					className={`transition-transform duration-300 ${
-						isHovered ? "scale-95" : "scale-100"
-					} w-full h-full object-contain`}
-				/>
-				{/* Overlay and Buttons on Hover */}
-				{isHovered && (
-					<div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">
-						<button className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300">
-							GET QUOTE
-						</button>
-						<button
-							onClick={() => handleOpenModal(product)} // Pass the product to open modal
-							className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300"
-						>
-							QUICK VIEW
-						</button>
+			<div className="bg-white shadow-xl w-full max-w-[90%] sm:max-w-[95%] md:max-w-4xl overflow-hidden">
+				<div className="flex flex-col md:flex-row">
+					{/* Image Section */}
+					<div className="w-full md:w-1/2 p-4 sm:p-6 flex items-center justify-center">
+						<img
+							src={product.image}
+							alt={product.name}
+							className="max-w-full h-auto object-contain max-h-[300px] md:max-h-[400px]"
+						/>
 					</div>
-				)}
-			</div>
-
-			{/* Product Name and Capacity */}
-			<div className="p-4">
-				<h3 className="text-sm font-medium text-text text-center">
-					{product.name}
-				</h3>
-				{/* Conditional rendering for capacity */}
-				<div className="text-center mt-2">
-					{product.capacity ? (
-						<span className="text-sm font-regular text-text block">
-							{product.capacity}
-						</span>
-					) : (
-						<span className="text-sm font-regular text-text block"></span>
-					)}
+					{/* Divider Line */}
+					<div className="hidden md:block w-[1px] border-l border-black h-auto my-20"></div>
+					{/* Content Section */}
+					<div className="w-full md:w-1/2 p-4 sm:p-6 md:pl-8 md:pr-4 flex flex-col justify-center items-center">
+						<div className="text-center w-full">
+							<h2 className="text-xl sm:text-2xl font-bold mb-2">
+								{product.name}
+							</h2>
+							{product.capacity && (
+								<p className="text-sm sm:text-base font-regular text-text mb-2">
+									{product.capacity}
+								</p>
+							)}
+							<p className="text-sm sm:text-base font-regular text-text mb-4">
+								At Greenway Products, We Offer A Comprehensive Selection Of
+								House Cleaning Items. Whether You Need Mops, Bins, Baskets, Or
+								Specialized Cleaning Tools, We Have You Covered.
+							</p>
+						</div>
+						<div className="mt-2 flex flex-col items-center w-full">
+							<button className="bg-primary font-regular text-white py-2 px-2 rounded hover:bg-blue-600 transition duration-300 w-[150pxpx] h-[30px]  text-sm sm:text-base">
+								GET QUOTE
+							</button>
+							<div className="flex flex-row items-center">
+								<button className="text-text font-regular font-semibold px-2 hover:underline text-sm sm:text-base flex items-center">
+									View Full Details
+									<HiArrowLongRight className="ml-1" />
+								</button>
+							</div>
+						</div>
+					</div>
 				</div>
+				{/* Close Button */}
+				<button
+					onClick={onClose}
+					className="absolute top-2 right-2 sm:top-4 sm:right-4 text-gray-500 hover:text-gray-700"
+				>
+					<svg
+						className="w-6 h-6"
+						fill="none"
+						stroke="currentColor"
+						viewBox="0 0 24 24"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<path
+							strokeLinecap="round"
+							strokeLinejoin="round"
+							strokeWidth={2}
+							d="M6 18L18 6M6 6l12 12"
+						/>
+					</svg>
+				</button>
 			</div>
 		</div>
 	);
 };
 
-export default PremiumCollection;
+export default ProductModal;
