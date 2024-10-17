@@ -50,3 +50,13 @@ exports.getAllBlogs = async (req, res) => {
     res.status(500).json({ status: false, message: error.message });
   }
 };
+
+exports.getBlogById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const blog = await Blog.findById(id);
+    res.status(200).json({ status: true, data: blog });
+  } catch (error) {
+    res.status(500).json({ status: false, message: error.message });
+  }
+};
