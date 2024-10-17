@@ -7,6 +7,7 @@ import Misc from "../../assets/Misc.png";
 import MopMicrofiber from "../../assets/MopMicrofiber.png";
 import WindowCleaning from "../../assets/WindowCleaning.png";
 import SpongesSpiral from "../../assets/SpongesSpiral.png";
+import { Link } from 'react-router-dom';
 
 const products = [
   { name: "Trolleys & Wringers", image: TrolleyWringers },
@@ -24,19 +25,21 @@ const products = [
 ];
 
 const ProductCard = ({ name, image }) => (
-  <div className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col justify-center items-center group transition-colors duration-300 relative">
-    <div className="w-64 h-64 overflow-hidden flex justify-center items-center">
-      <img src={image} alt={name} className="object-contain" />
-    </div>
+  <Link to={`/categoryShow/${name}`}>
+    <div className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col justify-center items-center group transition-colors duration-300 relative cursor-pointer">
+      <div className="w-64 h-64 overflow-hidden flex justify-center items-center">
+        <img src={image} alt={name} className="object-contain" />
+      </div>
 
-    <div className="absolute inset-0 flex justify-center items-center bg-[rgba(88,173,220,0.72)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-      <h3 className="text-white text-xl font-semibold">{name}</h3>
-    </div>
+      <div className="absolute inset-0 flex justify-center items-center bg-[rgba(88,173,220,0.72)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <h3 className="text-white text-xl font-semibold">{name}</h3>
+      </div>
 
-    <div className="p-4 transition-opacity duration-300 group-hover:opacity-0">
-      <h3 className="text-[16px] font-light text-center">{name}</h3>
+      <div className="p-4 transition-opacity duration-300 group-hover:opacity-0">
+        <h3 className="text-[16px] font-light text-center">{name}</h3>
+      </div>
     </div>
-  </div>
+  </Link>
 );
 
 const ProductDisplay = () => {

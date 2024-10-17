@@ -15,8 +15,8 @@ const Product = () => {
         breadcrumbText="Home/Products"
       />
       <ProductDisplay />
-      <Catalog />
       <Banner />
+      <Catalog />
       <PremiumCollection />
     </>
   );

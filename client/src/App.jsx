@@ -10,6 +10,7 @@ import AboutUs from "./pages/AboutUs.jsx";
 import ProductDetails from "./pages/ProductDetails.jsx";
 import Mops from "./pages/Mops.jsx";
 import ErrorPage from "./pages/ErrorPage.jsx";
+import CategoryShow from "./components/ProductPage/ProductCategoryShow/CategoryShow.jsx";
 
 const validPaths = [
   "/",
@@ -23,10 +24,11 @@ const validPaths = [
 function App() {
   const location = useLocation();
 
-  // Check if the current path is valid or if it starts with '/product/'
+  // Check if the current path is valid or starts with '/product/' or '/categoryShow/'
   const isValidPath =
     validPaths.includes(location.pathname) ||
-    location.pathname.startsWith("/product/");
+    location.pathname.startsWith("/product/") ||
+    location.pathname.startsWith("/categoryShow/");
 
   return (
     <>
@@ -39,6 +41,7 @@ function App() {
         <Route path="/contactus" element={<ContactUs />} />
         <Route path="/product/:id" element={<ProductDetails />} />
         <Route path="/mops" element={<Mops />} />
+        <Route path="/categoryShow/:name" element={<CategoryShow />} />
 
         {/* Catch-all route for non-existent pages */}
         <Route path="*" element={<ErrorPage />} />
