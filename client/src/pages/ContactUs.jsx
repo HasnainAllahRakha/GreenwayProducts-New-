@@ -1,6 +1,6 @@
 import React from "react";
 import ContactLocation from "../components/ContactUsPage/ContactLocation";
-import ContactForm from "../components/ReuseableComponents/ContactForm"
+import ContactForm from "../components/ReuseableComponents/ContactForm";
 import TopContent from "../components/ReuseableComponents/TopContent";
 import MobilePhone from "../assets/MobilePhone.png";
 import Content from "../components/ReuseableComponents/Content";
@@ -15,9 +15,9 @@ const ContactUs = () => {
         headingText="CONTACT US"
         breadcrumbText="Home/Contact Us"
       />
-      <Content items={contactUs} image1={factory3}/>
+      <Content items={contactUs} image1={factory3} />
       <ContactForm />
-	  <ContactLocation />
+      <ContactLocation />
     </>
   );
 };
