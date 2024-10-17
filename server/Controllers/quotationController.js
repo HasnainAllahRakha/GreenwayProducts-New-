@@ -33,3 +33,20 @@ exports.getAllQuotations = async (req, res) => {
     res.status(400).json({ success: false, message: error.message });
   }
 };
+
+// Get a single quotation by ID
+exports.getQuotationById = async (req, res) => {
+  try {
+    const quotation = await Quotation.findById(req.params.id);
+
+    if (!quotation) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Quotation not found" });
+    }
+
+    res.status(200).json({ success: true, data: quotation });
+  } catch (error) {
+    res.status(400).json({ success: false, message: error.message });
+  }
+};
