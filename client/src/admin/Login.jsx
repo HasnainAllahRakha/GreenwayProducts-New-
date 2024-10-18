@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import Logo from "../assets/Logo/Logo.svg";
 import { useForm } from "react-hook-form";
-
+import ForgotPasswordModal from "../components/Modals/ForgotPasswordModal";
 import { Link } from "react-router-dom";
+
 const Login = () => {
+	const [isModalOpen, setIsModalOpen] = useState(false);
 	const {
 		register,
 		handleSubmit,
@@ -11,13 +13,10 @@ const Login = () => {
 	} = useForm();
 
 	const onLogin = (data) => {
-		// This is where you will integrate your API call for login
-		// Example:
-		// axios.post('/api/login', { email, password })
-		//   .then(response => console.log(response))
-		//   .catch(error => console.log(error));
+		// Check for errors
 
-		console.log("Sign Up data", data);
+		// This is where you will integrate your API call for login
+		console.log("Login data", data);
 	};
 
 	return (
@@ -40,32 +39,34 @@ const Login = () => {
 				</h1>
 				<form onSubmit={handleSubmit(onLogin)}>
 					<input
-						className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
+						className={`text-sm w-full px-4 py-2 border border-solid ${
+							errors.email ? "border-red-500" : "border-gray-300"
+						} rounded`}
 						type="email"
 						placeholder="Email Address"
 						{...register("email", { required: true })}
 					/>
-					{errors.email && (
-						<span className="text-red-500">Email is required</span>
-					)}
 					<input
-						className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded mt-4"
+						className={`text-sm w-full px-4 py-2 border border-solid ${
+							errors.password ? "border-red-500" : "border-gray-300"
+						} rounded mt-4`}
 						type="password"
 						placeholder="Password"
 						{...register("password", { required: true })}
 					/>
-					<div className="mt-4 flex justify-between font-meduim text-sm">
+					<div className="mt-4 flex justify-between font-medium text-sm">
 						<label className="flex text-text hover:text-slate-600 cursor-pointer">
 							<input className="mr-1" type="checkbox" />
 							<span>Remember Me</span>
 						</label>
-						<a
+						<button
+							onClick={() => setIsModalOpen(true)}
 							className="text-primary hover:text-text hover:underline hover:underline-offset-4"
-							href="#"
 						>
 							Forgot Password?
-						</a>
+						</button>
 					</div>
+
 					<div className="text-center md:text-left">
 						<button
 							className="mt-4 bg-primary hover:bg-text px-4 py-2 w-[100px] text-white uppercase rounded text-xs tracking-wider"
@@ -74,18 +75,32 @@ const Login = () => {
 							Login
 						</button>
 					</div>
+					<div className="flex w-auto h-auto flex-col text-md font-medium text-red-500 items-start justify-start py-2">
+						{(errors.email || errors.password) && (
+							<span className="text-sm font-medium text-start">
+								All fields are required
+							</span>
+						)}
+					</div>
+
+					{/* Display error message if there is a form error */}
 				</form>
 				<div className="mt-4 font-regular text-sm text-slate-500 text-center md:text-left">
 					Don&apos;t have an account?{" "}
 					<Link
 						to={"/admin/signup"}
 						className="text-red-600 hover:underline hover:underline-offset-4"
-						href="#"
 					>
 						Signup
 					</Link>
 				</div>
+
+				{/* Show error message if fields are empty */}
 			</div>
+			<ForgotPasswordModal
+				isOpen={isModalOpen}
+				onClose={() => setIsModalOpen(false)}
+			/>
 		</div>
 	);
 };

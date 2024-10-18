@@ -42,9 +42,6 @@ const Signup = () => {
 							placeholder="Full Name"
 							{...register("fullName", { required: true })}
 						/>
-						{errors.fullName && (
-							<span className="text-red-500">Full Name is required</span>
-						)}
 
 						<input
 							className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
@@ -52,9 +49,6 @@ const Signup = () => {
 							placeholder="Email Address"
 							{...register("email", { required: true })}
 						/>
-						{errors.email && (
-							<span className="text-red-500">Email is required</span>
-						)}
 
 						{/* Password */}
 						<input
@@ -63,9 +57,6 @@ const Signup = () => {
 							placeholder="Password"
 							{...register("password", { required: true })}
 						/>
-						{errors.password && (
-							<span className="text-red-500">Password is required</span>
-						)}
 
 						{/* Phone Number and Address in one row */}
 						<div className="flex flex-col md:flex-row md:space-x-4 md:space-y-0 space-y-4">
@@ -75,9 +66,6 @@ const Signup = () => {
 								placeholder="Phone Number"
 								{...register("phoneNo", { required: true })}
 							/>
-							{errors.phoneNo && (
-								<span className="text-red-500">Phone Number is required</span>
-							)}
 
 							<input
 								className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
@@ -100,17 +88,12 @@ const Signup = () => {
 								<option value="male">Male</option>
 								<option value="female">Female</option>
 							</select>
-							{errors.gender && (
-								<span className="text-red-500">Gender is required</span>
-							)}
+
 							<input
 								className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
 								type="date"
 								{...register("dob", { required: true })}
 							/>
-							{errors.dob && (
-								<span className="text-red-500">Date of Birth is required</span>
-							)}
 						</div>
 					</div>
 
