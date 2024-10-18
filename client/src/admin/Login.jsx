@@ -6,7 +6,6 @@ import { Link } from "react-router-dom";
 
 const Login = () => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
-	const [formError, setFormError] = useState(""); // State for form error message
 	const {
 		register,
 		handleSubmit,
