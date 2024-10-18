@@ -12,6 +12,7 @@ import Mops from "./pages/Mops.jsx";
 import ErrorPage from "./pages/ErrorPage.jsx";
 import CategoryShow from "./components/ProductPage/ProductCategoryShow/CategoryShow.jsx";
 import Login from "./admin/Login.jsx";
+import Signup from "./admin/Signup.jsx";
 
 const validPaths = [
 	"/",
@@ -44,6 +45,7 @@ function App() {
 				<Route path="/mops" element={<Mops />} />
 				<Route path="/categoryShow/:name" element={<CategoryShow />} />
 				<Route path="/admin/login" element={<Login />} />
+				<Route path="/admin/signUp" element={<Signup />} />
 
 				{/* Catch-all route for non-existent pages */}
 				<Route path="*" element={<ErrorPage />} />
