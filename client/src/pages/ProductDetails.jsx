@@ -1,7 +1,14 @@
-import React from "react";
+import React from 'react'
+import PhotosTables from '../components/ProductPage/ProductDetails/PhotosTables'
+import Catalog from '../components/ReuseableComponents/Catalog'
 
 const ProductDetails = () => {
-	return <div>ProductDetails</div>;
-};
+  return (
+	<>
+	<PhotosTables/>
+	<Catalog/>
+	</>
+  )
+}
 
-export default ProductDetails;
+export default ProductDetails
