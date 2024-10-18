@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 
 const Login = () => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [formError, setFormError] = useState(""); // State for form error message
 	const {
 		register,
 		handleSubmit,
@@ -75,7 +76,7 @@ const Login = () => {
 							Login
 						</button>
 					</div>
-					<div className="flex w-auto h-auto flex-col text-md font-medium text-red-500 items-start justify-start py-2">
+					<div className="flex w-auto h-auto flex-col text-md font-medium text-red-500 items-start justify-start py-">
 						{(errors.email || errors.password) && (
 							<span className="text-sm font-medium text-start">
 								All fields are required
