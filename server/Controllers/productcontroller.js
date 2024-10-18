@@ -124,3 +124,30 @@ exports.deleteProduct = async (req, res) => {
     res.status(400).json({ success: false, message: error.message });
   }
 };
+
+exports.deleteImagePath = async (req, res) => {
+  try {
+    // Find product by ID
+    const { imagePath } = req.body;
+
+    const product = await Product.findById(req.params.id);
+
+    if (!product) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Product not found" });
+    }
+
+    // Filter the image array to remove the specified link
+    product.images = product.images.filter((image) => image !== imagePath);
+
+    // Save the updated product
+    await product.save();
+
+    return res.status(200).json({ success: true, data: product });
+  } catch (error) {
+    return res
+      .status(500)
+      .json({ success: false, message: "Internal server error" });
+  }
+};

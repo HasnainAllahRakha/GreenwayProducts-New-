@@ -1,7 +1,7 @@
 const express = require("express");
 const blogRouter = express.Router();
 const blogController = require("../Controllers/blogController");
-const upload = require("../middlewares/blogMulter");
+const upload = require("../middlewares/blogMulter.middleware");
 
 blogRouter.post("/create", upload.single("image"), blogController.createBlog);
 blogRouter.get("/", blogController.getAllBlogs);

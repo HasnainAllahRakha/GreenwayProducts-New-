@@ -23,6 +23,7 @@ const adminSchema = new mongoose.Schema({
   },
   gender: {
     type: String,
+    required: true,
     enum: ["male", "female", "others"],
     default: "male",
   },
