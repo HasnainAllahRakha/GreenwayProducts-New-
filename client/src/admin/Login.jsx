@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Logo from "../assets/Logo/Logo.svg";
 
+import { Link } from "react-router-dom";
 const Login = () => {
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
@@ -79,12 +80,13 @@ const Login = () => {
 				</form>
 				<div className="mt-4 font-medium text-sm text-slate-500 text-center md:text-left">
 					Don&apos;t have an account?{" "}
-					<a
+					<Link
+						to={"/admin/signup"}
 						className="text-red-600 hover:underline hover:underline-offset-4"
 						href="#"
 					>
 						Register
-					</a>
+					</Link>
 				</div>
 			</div>
 		</div>

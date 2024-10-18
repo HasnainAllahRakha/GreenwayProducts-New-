@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Logo from "../assets/Logo/Logo.svg";
+import { Link } from "react-router-dom";
 
 const Signup = () => {
 	const [email, setEmail] = useState("");
@@ -103,7 +104,7 @@ const Signup = () => {
 						</div>
 
 						{/* Gender and DOB in one row */}
-						<div className="flex flex-row md:space-x-4 space-y-0 space-y-4 space-x-2">
+						<div className="flex flex-row md:space-x-4 space-y-0  space-x-2">
 							<select
 								className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
 								value={gender}
@@ -130,6 +131,15 @@ const Signup = () => {
 						>
 							Signup
 						</button>
+					</div>
+					<div className="mt-4 font-medium text-sm text-slate-500 text-center md:text-left">
+						Don&apos;t have an account?{" "}
+						<Link
+							to={"/admin/login"}
+							className="text-red-600 hover:underline hover:underline-offset-4"
+						>
+							Login
+						</Link>
 					</div>
 				</form>
 			</div>
