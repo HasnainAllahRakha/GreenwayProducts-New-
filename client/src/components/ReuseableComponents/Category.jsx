@@ -1,18 +1,8 @@
 import React, { useState, useEffect, useMemo } from "react";
-import absImage from "../../assets/abs.jfif";
-import cdeImage from "../../assets/cde.jpeg";
 
-export function Category() {
+export function Category({ items }) {
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [itemsPerPage, setItemsPerPage] = useState(4);
-
-	const items = [
-		{ img: absImage, alt: "Mops", title: "Mops" },
-		{ img: cdeImage, alt: "Wingers Mop Buckets", title: "Wingers Mop Buckets" },
-		{ img: cdeImage, alt: "Brooms", title: "Brooms" },
-		{ img: absImage, alt: "Cleaning Cloths", title: "Cleaning Cloths" },
-		{ img: absImage, alt: "Detergents", title: "Detergents" },
-	];
 
 	const updateItemsPerPage = () => {
 		if (window.innerWidth <= 640) setItemsPerPage(1);

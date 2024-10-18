@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import TopContent from "../components/ReuseableComponents/TopContent";
-import BlogCard from "../components/Blog/BlogCard";
+
 import BlogBG from "../assets/BlogBG.png";
 
 import AllBlogs from "../components/Blog/AllBlogs";
