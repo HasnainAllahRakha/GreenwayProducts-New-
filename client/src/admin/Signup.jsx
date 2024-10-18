@@ -1,43 +1,18 @@
-import React, { useState } from "react";
+import React from "react";
+import { useForm } from "react-hook-form";
 import Logo from "../assets/Logo/Logo.svg";
 import { Link } from "react-router-dom";
 
 const Signup = () => {
-	const [email, setEmail] = useState("");
-	const [password, setPassword] = useState("");
-	const [fullName, setFullName] = useState("");
-	const [phoneNo, setPhoneNo] = useState("");
-	const [address, setAddress] = useState("");
-	const [gender, setGender] = useState("");
-	const [dob, setDob] = useState("");
+	const {
+		register,
+		handleSubmit,
+		formState: { errors },
+	} = useForm();
 
-	const handleSignup = (e) => {
-		e.preventDefault();
-
-		// Basic validation
-		if (
-			!email ||
-			!password ||
-			!fullName ||
-			!phoneNo ||
-			!address ||
-			!gender ||
-			!dob
-		) {
-			alert("Please fill in all fields");
-			return;
-		}
-
+	const onSubmit = (data) => {
 		// Future API call for signup
-		console.log("Signup Data:", {
-			fullName,
-			email,
-			password,
-			phoneNo,
-			address,
-			gender,
-			dob,
-		});
+		console.log("Signup Data:", data);
 	};
 
 	return (
@@ -58,32 +33,39 @@ const Signup = () => {
 				<h1 className="text-3xl font-medium mb-5 text-primary w-full text-center">
 					Signup
 				</h1>
-				<form onSubmit={handleSignup}>
+				<form onSubmit={handleSubmit(onSubmit)}>
 					{/* Full Name and Email in one row for larger screens */}
 					<div className="flex flex-col space-y-4">
 						<input
 							className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
 							type="text"
 							placeholder="Full Name"
-							value={fullName}
-							onChange={(e) => setFullName(e.target.value)}
+							{...register("fullName", { required: true })}
 						/>
+						{errors.fullName && (
+							<span className="text-red-500">Full Name is required</span>
+						)}
+
 						<input
 							className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
 							type="email"
 							placeholder="Email Address"
-							value={email}
-							onChange={(e) => setEmail(e.target.value)}
+							{...register("email", { required: true })}
 						/>
+						{errors.email && (
+							<span className="text-red-500">Email is required</span>
+						)}
 
 						{/* Password */}
 						<input
 							className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded mt-4"
 							type="password"
 							placeholder="Password"
-							value={password}
-							onChange={(e) => setPassword(e.target.value)}
+							{...register("password", { required: true })}
 						/>
+						{errors.password && (
+							<span className="text-red-500">Password is required</span>
+						)}
 
 						{/* Phone Number and Address in one row */}
 						<div className="flex flex-col md:flex-row md:space-x-4 md:space-y-0 space-y-4">
@@ -91,35 +73,44 @@ const Signup = () => {
 								className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
 								type="tel"
 								placeholder="Phone Number"
-								value={phoneNo}
-								onChange={(e) => setPhoneNo(e.target.value)}
+								{...register("phoneNo", { required: true })}
 							/>
+							{errors.phoneNo && (
+								<span className="text-red-500">Phone Number is required</span>
+							)}
+
 							<input
 								className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
 								type="text"
 								placeholder="Address"
-								value={address}
-								onChange={(e) => setAddress(e.target.value)}
+								{...register("address", { required: true })}
 							/>
+							{errors.address && (
+								<span className="text-red-500">Address is required</span>
+							)}
 						</div>
 
 						{/* Gender and DOB in one row */}
-						<div className="flex flex-row md:space-x-4 space-y-0  space-x-2">
+						<div className="flex flex-row md:space-x-4 space-y-0 space-x-2">
 							<select
 								className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
-								value={gender}
-								onChange={(e) => setGender(e.target.value)}
+								{...register("gender", { required: true })}
 							>
 								<option value="">Select Gender</option>
 								<option value="male">Male</option>
 								<option value="female">Female</option>
 							</select>
+							{errors.gender && (
+								<span className="text-red-500">Gender is required</span>
+							)}
 							<input
 								className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
 								type="date"
-								value={dob}
-								onChange={(e) => setDob(e.target.value)}
+								{...register("dob", { required: true })}
 							/>
+							{errors.dob && (
+								<span className="text-red-500">Date of Birth is required</span>
+							)}
 						</div>
 					</div>
 
@@ -132,7 +123,7 @@ const Signup = () => {
 							Signup
 						</button>
 					</div>
-					<div className="mt-4 font-medium text-sm text-slate-500 text-center md:text-left">
+					<div className="mt-4 font-regular text-sm text-slate-500 text-center md:text-left">
 						Don&apos;t have an account?{" "}
 						<Link
 							to={"/admin/login"}
