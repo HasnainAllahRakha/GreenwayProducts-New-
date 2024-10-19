@@ -4,6 +4,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const routes = require("./Routes/index");
 const cors = require("cors");
+const path = require("path");
 
 // Creating Constants
 const app = express();
@@ -12,6 +13,8 @@ app.use(cors());
 // Using Express to Handle Json Response
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+// images path middleware setting
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Use to Print the Path and method of the routes
 app.use((req, res, next) => {

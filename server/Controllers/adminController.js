@@ -1,4 +1,5 @@
 const Admin = require("../Models/adminModel");
+// const jwt = require("")
 
 exports.registerAdmin = async (req, res) => {
   try {
@@ -57,8 +58,7 @@ exports.registerAdmin = async (req, res) => {
     });
 
     admin.save();
-
-    res.status(201).json({ status: true, data: admin });
+    const token = res.status(201).json({ status: true, data: admin });
   } catch (error) {
     res.status(500).json({ status: false, message: error.message });
   }
