@@ -22,23 +22,34 @@ export const login = createAsyncThunk(
 export const register = createAsyncThunk(
 	"auth/register",
 	async (userData, { rejectWithValue }) => {
-		// Simulate checking if the user already exists in the mockUsers array
-		const existingUser = mockUsers.find(
-			(user) => user.email === userData.email
-		);
-		if (existingUser) {
-			return rejectWithValue("User with this email already exists");
+		try {
+			const response = await fetch(
+				"http://localhost:5000/api/v1/admin/register",
+				{
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify(userData), // Send the user data as a JSON string
+				}
+			);
+
+			const result = await response.json();
+
+			if (!response.ok) {
+				// Handle non-200 status codes
+				return rejectWithValue(result.message || "Registration failed");
+			}
+
+			// Return the token and user data if successful
+			return {
+				token: result.token,
+				user: result.data,
+			};
+		} catch (error) {
+			// Handle any network or server errors
+			return rejectWithValue(error.message || "Something went wrong");
 		}
-
-		// If the user doesn't exist, simulate adding them to the mockUsers array
-		const newUser = {
-			...userData,
-			id: mockUsers.length + 1, // Generate a simple ID
-		};
-		mockUsers.push(newUser);
-
-		// Simulate a successful registration response
-		return newUser;
 	}
 );
 

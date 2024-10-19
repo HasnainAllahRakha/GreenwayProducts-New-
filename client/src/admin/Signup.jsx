@@ -3,7 +3,8 @@ import { useForm } from "react-hook-form";
 import Logo from "../assets/Logo/Logo.svg";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { register } from "../redux/reducers/authSlice"; // Import the register action from authSlice
+import { register } from "../redux/reducers/authSlice";
+import BackgroundLogin from "../assets/pics/BackgroundLogin.png";
 
 const Signup = () => {
 	const dispatch = useDispatch();
@@ -16,171 +17,231 @@ const Signup = () => {
 	} = useForm();
 
 	const onSubmit = (data) => {
-		// Dispatch the register action with form data
-		dispatch(register({ email: data.email, password: data.password }));
-		console.log("Signup Data:", data);
+		// Dispatch the register async thunk, passing the full user data
+		dispatch(
+			register({
+				fullName: data.fullName,
+				email: data.email,
+				password: data.password,
+				contactNumber: data.phoneNo,
+				gender: data.gender,
+				address: data.address,
+				dateOfBirth: data.dob,
+			})
+		);
 	};
 
 	return (
-		<div className="h-screen w-screen bg-white flex flex-col md:flex-row md:justify-evenly md:space-y-4 space-y-2 my-5 md:m-0 items-center px-6 md:px-8">
-			{/* Logo on the left */}
-			<div className="md:w-1/3 max-w-lg w-1/2 flex justify-start md:ml-16 md:mb-0 mb-10">
-				<img src={Logo} alt="Logo" className="w-[300px] h-auto" />
+		<div className="flex h-screen">
+			{/* Left Side - Gradient Background */}
+			<div
+				style={{ backgroundImage: `url(${BackgroundLogin})` }}
+				className="hidden lg:flex lg:w-1/2  items-center justify-center p-12"
+			>
+				<div className="text-center">
+					<img
+						src={Logo}
+						alt="Greenway Products"
+						className="w-64 h-auto mb-4"
+					/>
+					<p className="text-primary mt-2">V 1.0</p>
+				</div>
 			</div>
 
-			{/* Horizontal divider for small screens */}
-			<div className="block md:hidden w-full border-b border-gray-300 px-20"></div>
-
-			{/* Vertical divider for medium and larger screens */}
-			<div className="hidden md:block h-2/3 border-l border-gray-300"></div>
-
-			{/* Signup form */}
-			<div className="md:w-1/3 max-w-sm w-full md:ml-8 md:mb-0 mb-48">
-				<h1 className="text-3xl font-medium mb-5 text-primary w-full text-center">
-					Signup
-				</h1>
-				<form onSubmit={handleSubmit(onSubmit)}>
-					{/* Full Name and Email in one row for larger screens */}
-					<div className="flex flex-col space-y-4">
-						<input
-							className={`text-sm w-full px-4 py-2 border border-solid ${
-								errors.fullName ? "border-red-500" : "border-gray-300"
-							} rounded`}
-							type="text"
-							placeholder="Full Name"
-							{...formRegister("fullName", { required: true })}
-						/>
-
-						<input
-							className={`text-sm w-full px-4 py-2 border border-solid ${
-								errors.email ? "border-red-500" : "border-gray-300"
-							} rounded`}
-							type="email"
-							placeholder="Email Address"
-							{...formRegister("email", { required: true })}
-						/>
-
-						{/* Password */}
-						<input
-							className={`text-sm w-full px-4 py-2 border border-solid ${
-								errors.password ? "border-red-500" : "border-gray-300"
-							} rounded`}
-							type="password"
-							placeholder="Password"
-							{...formRegister("password", {
-								required: true,
-								minLength: {
-									value: 8,
-									message: "Password must be at least 8 characters long",
-								},
-								pattern: {
-									value:
-										/^(?=.*[A-Z])(?=.*[!@#$%^&*])(?=.*\d)[A-Za-z\d!@#$%^&*]{8,}$/,
-									message:
-										"Password must contain at least one uppercase letter, one special character, and one digit",
-								},
-							})}
-						/>
-
-						{/* Phone Number and Address in one row */}
-						<div className="flex flex-col md:flex-row md:space-x-4 md:space-y-0 space-y-4">
-							<input
-								className={`text-sm w-full px-4 py-2 border border-solid ${
-									errors.phoneNo ? "border-red-500" : "border-gray-300"
-								} rounded`}
-								type="tel"
-								placeholder="Phone Number"
-								{...formRegister("phoneNo", { required: true })}
-							/>
-
-							<input
-								className={`text-sm w-full px-4 py-2 border border-solid ${
-									errors.address ? "border-red-500" : "border-gray-300"
-								} rounded`}
-								type="text"
-								placeholder="Address"
-								{...formRegister("address", { required: true })}
-							/>
-						</div>
-
-						{/* Gender and DOB in one row */}
-						<div className="flex flex-row md:space-x-4 space-y-0 space-x-2">
-							<select
-								className={` select select-bordered max-w-xs text-sm w-full px-2 py-2 border border-solid ${
-									errors.gender ? "border-red-500" : "border-gray-300"
-								} rounded`}
-								{...formRegister("gender", { required: true })}
+			{/* Right Side - Signup Form */}
+			<div className="w-full lg:w-1/2 bg-[#E6EEF1] flex items-center justify-center p-4 md:p-3 overflow-hidden">
+				<div className="max-w-md w-full bg-[#E6EEF1] p-8 ">
+					<h2 className="text-2xl font-bold text-center text-text">SIGNUP</h2>
+					<form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+						<div>
+							<label
+								htmlFor="fullName"
+								className="block text-text text-sm font-bold mb-2"
 							>
-								<option disabled selected>
-									Gender
-								</option>
-								<option value="male">Male</option>
-								<option value="female">Female</option>
-							</select>
-
+								Full Name
+							</label>
 							<input
-								className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
-								type="date"
-								{...formRegister("dob", { required: true })}
+								id="fullName"
+								className={`text-sm w-full px-3 py-2 border border-solid font-regular ${
+									errors.fullName ? "border-red-500" : "border-gray-300"
+								} rounded-md focus:outline-none focus:ring-1 focus:ring-primary`}
+								type="text"
+								placeholder="Full Name"
+								{...formRegister("fullName", { required: true })}
 							/>
 						</div>
-					</div>
 
-					{/* Signup button */}
-					<div className="text-center md:text-left">
+						<div>
+							<label
+								htmlFor="email"
+								className="block text-text text-sm font-bold mb-2"
+							>
+								Email Address
+							</label>
+							<input
+								id="email"
+								className={`text-sm w-full px-3 py-2 border border-solid font-regular ${
+									errors.email ? "border-red-500" : "border-gray-300"
+								} rounded-md focus:outline-none focus:ring-1 focus:ring-primary`}
+								type="email"
+								placeholder="Email Address"
+								{...formRegister("email", { required: true })}
+							/>
+						</div>
+
+						<div>
+							<label
+								htmlFor="password"
+								className="block text-text text-sm font-bold mb-2"
+							>
+								Password
+							</label>
+							<input
+								id="password"
+								className={`text-sm w-full px-3 py-2 border border-solid font-regular ${
+									errors.password ? "border-red-500" : "border-gray-300"
+								} rounded-md focus:outline-none focus:ring-1 focus:ring-primary`}
+								type="password"
+								placeholder="Password"
+								{...formRegister("password", {
+									required: true,
+									minLength: {
+										value: 8,
+										message: "Password must be at least 8 characters long",
+									},
+									pattern: {
+										value:
+											/^(?=.*[A-Z])(?=.*[!@#$%^&*])(?=.*\d)[A-Za-z\d!@#$%^&*]{8,}$/,
+										message:
+											"Password must contain at least one uppercase letter, one special character, and one digit",
+									},
+								})}
+							/>
+						</div>
+
+						<div className="flex flex-col md:flex-row md:space-x-4">
+							<div className="w-full md:w-1/2">
+								<label
+									htmlFor="phoneNo"
+									className="block text-text text-sm font-bold mb-2"
+								>
+									Phone Number
+								</label>
+								<input
+									id="phoneNo"
+									className={`text-sm w-full px-3 py-2 border border-solid font-regular ${
+										errors.phoneNo ? "border-red-500" : "border-gray-300"
+									} rounded-md focus:outline-none focus:ring-1 focus:ring-primary`}
+									type="tel"
+									placeholder="Phone Number"
+									{...formRegister("phoneNo", { required: true })}
+								/>
+							</div>
+							<div className="w-full md:w-1/2 mt-4 md:mt-0">
+								<label
+									htmlFor="address"
+									className="block text-text text-sm font-bold mb-2"
+								>
+									Address
+								</label>
+								<input
+									id="address"
+									className={`text-sm w-full px-3 py-2 border border-solid font-regular ${
+										errors.address ? "border-red-500" : "border-gray-300"
+									} rounded-md focus:outline-none focus:ring-1 focus:ring-primary`}
+									type="text"
+									placeholder="Address"
+									{...formRegister("address", { required: true })}
+								/>
+							</div>
+						</div>
+
+						<div className="flex flex-row space-x-4">
+							<div className="w-1/2">
+								<label
+									htmlFor="gender"
+									className="block text-text text-sm font-bold mb-2"
+								>
+									Gender
+								</label>
+								<select
+									id="gender"
+									className={`text-sm w-full px-3 py-2 border border-solid font-regular ${
+										errors.gender ? "border-red-500" : "border-gray-300"
+									} rounded-md focus:outline-none focus:ring-1 focus:ring-primary`}
+									{...formRegister("gender", { required: true })}
+								>
+									<option value="" disabled selected>
+										Select Gender
+									</option>
+									<option value="male">Male</option>
+									<option value="female">Female</option>
+								</select>
+							</div>
+							<div className="w-1/2">
+								<label
+									htmlFor="dob"
+									className="block text-text text-sm font-bold mb-2"
+								>
+									Date of Birth
+								</label>
+								<input
+									id="dob"
+									className="text-sm w-full px-3 py-2 border border-solid font-regular border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary"
+									type="date"
+									{...formRegister("dob", { required: true })}
+								/>
+							</div>
+						</div>
+
 						<button
-							className="mt-4 bg-primary hover:bg-text px-4 py-2 w-[100px] text-white uppercase rounded text-xs tracking-wider"
+							className="w-full bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50"
 							type="submit"
 							disabled={loading}
 						>
-							Signup
+							{loading ? "Signing up..." : "Signup"}
 						</button>
-					</div>
 
-					{/* Error and success messages */}
-					<div className="flex w-auto h-auto flex-col text-md font-medium items-center md:items-start justify-start py-2">
-						{/* All fields are required */}
-						{(errors.fullName?.type === "required" ||
-							errors.email?.type === "required" ||
-							errors.password?.type === "required" ||
-							errors.phoneNo?.type === "required" ||
-							errors.address?.type === "required" ||
-							errors.gender?.type === "required") && (
-							<span className="text-sm font-medium text-red-500">
-								All fields are required
-							</span>
-						)}
+						{/* Error and success messages */}
+						<div className="text-center">
+							{(errors.fullName?.type === "required" ||
+								errors.email?.type === "required" ||
+								errors.password?.type === "required" ||
+								errors.phoneNo?.type === "required" ||
+								errors.address?.type === "required" ||
+								errors.gender?.type === "required") && (
+								<span className="text-sm font-medium text-red-500">
+									All fields are required
+								</span>
+							)}
 
-						{/* Password pattern error */}
-						{errors.password?.type === "pattern" && (
-							<span className="text-sm font-medium text-red-500">
-								{errors.password.message}
-							</span>
-						)}
+							{errors.password?.type === "pattern" && (
+								<span className="text-sm font-medium text-red-500">
+									{errors.password.message}
+								</span>
+							)}
 
-						{/* Registration error */}
-						{error && (
-							<span className="text-sm font-medium text-red-500">{error}</span>
-						)}
+							{error && (
+								<span className="text-sm font-medium text-red-500">
+									{error}
+								</span>
+							)}
 
-						{/* Success message */}
-						{user && (
-							<span className="text-sm font-medium text-green-500">
-								Registered successfully! Welcome, {user.email}
-							</span>
-						)}
-					</div>
+							{user && (
+								<span className="text-sm font-medium text-green-500">
+									Registered successfully! Welcome, {user.email}
+								</span>
+							)}
+						</div>
 
-					<div className="mt-4 font-regular text-sm text-slate-500 text-center md:text-left">
-						Already have an account?{" "}
-						<Link
-							to={"/admin/login"}
-							className="text-red-600 hover:underline hover:underline-offset-4"
-						>
-							Login
-						</Link>
-					</div>
-				</form>
+						<p className="mt-4 text-center text-sm text-gray-600">
+							Already have an account?{" "}
+							<Link to="/admin/login" className="text-primary hover:underline">
+								Login
+							</Link>
+						</p>
+					</form>
+				</div>
 			</div>
 		</div>
 	);
