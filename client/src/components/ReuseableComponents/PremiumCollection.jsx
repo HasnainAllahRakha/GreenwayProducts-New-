@@ -1,47 +1,34 @@
-// PremiumCollection.js
-import React, { useState } from "react";
-import PC1 from "../../assets/PC1.png";
-import PC2 from "../../assets/PC2.png";
-import PC3 from "../../assets/PC3.png";
-import PC4 from "../../assets/PC4.png";
+import React, { useEffect, useState } from "react";
 import ProductModal from "../Modals/ProductModal";
 import { useNavigate } from "react-router-dom";
 
 const PremiumCollection = () => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [selectedProduct, setSelectedProduct] = useState(null);
-	const navigate = useNavigate(); // Ensure useNavigate is called here
+	const [products, setProducts] = useState([]);
+	const navigate = useNavigate();
 
-	const products = [
-		{
-			name: "Mop Bucket With Wringer",
-			capacity: "30 Liters",
-			image: PC1,
-		},
-		{
-			name: "Bucket Trolley Plastic Double Professional",
-			capacity: "30 Liters",
-			image: PC2,
-		},
-		{
-			name: "Spray Bottle",
-			capacity: "600ML",
-			image: PC3,
-		},
-		{
-			name: "Spanish Bucket",
-			capacity: "6 Liters",
-			image: PC4,
-		},
-		{
-			name: "Caution Sign",
-			image: PC4,
-		},
-		{
-			name: "Wringer Mop Buckets",
-			image: PC1,
-		},
-	];
+	// Base URL for your backend API
+	const BASE_URL = "http://localhost:5000"; // Update this if your backend runs on a different port or domain
+
+	// Fetch products from the API
+	useEffect(() => {
+		const fetchProducts = async () => {
+			try {
+				const response = await fetch("http://localhost:5000/api/v1/product");
+				const data = await response.json();
+				if (data.success) {
+					setProducts(data.data); // Assuming data.data is an array of products
+				} else {
+					console.error("Failed to fetch products:", data.message);
+				}
+			} catch (error) {
+				console.error("Error fetching products:", error);
+			}
+		};
+
+		fetchProducts();
+	}, []);
 
 	const handleOpenModal = (product) => {
 		setSelectedProduct(product);
@@ -75,7 +62,8 @@ const PremiumCollection = () => {
 								key={index}
 								product={product}
 								handleOpenModal={handleOpenModal}
-								navigate={navigate} // Pass navigate as a prop
+								navigate={navigate}
+								baseUrl={BASE_URL} // Pass the base URL as a prop
 							/>
 						))}
 					</div>
@@ -97,7 +85,7 @@ const PremiumCollection = () => {
 	);
 };
 
-const ProductCard = ({ product, handleOpenModal, navigate }) => {
+const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
 	const [isHovered, setIsHovered] = useState(false);
 
 	return (
@@ -108,30 +96,24 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
 			onMouseEnter={() => setIsHovered(true)}
 			onMouseLeave={() => setIsHovered(false)}
 		>
-			{/* Image Container */}
 			<div className="flex items-center justify-center h-[300px] relative overflow-hidden">
 				<img
-					src={product.image}
+					src={`${baseUrl}${product.images[0]}`} // Concatenate base URL with the image path
 					alt={product.name}
 					className={`transition-transform duration-300 ${
 						isHovered ? "scale-95" : "scale-100"
 					} w-full h-full object-contain`}
 				/>
-				{/* Overlay and Buttons on Hover */}
 				{isHovered && (
 					<div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">
 						<button
-							onClick={() => {
-								console.log("Navigating to /contactus");
-								navigate("/contactus"); // Use navigate here
-							}}
+							onClick={() => navigate("/contactus")}
 							className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300"
 						>
 							GET QUOTE
 						</button>
-
 						<button
-							onClick={() => handleOpenModal(product)} // Open modal here
+							onClick={() => handleOpenModal(product)}
 							className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300"
 						>
 							QUICK VIEW
@@ -140,7 +122,6 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
 				)}
 			</div>
 
-			{/* Product Name and Capacity */}
 			<div className="p-4">
 				<h3 className="text-sm font-medium text-text text-center">
 					{product.name}
