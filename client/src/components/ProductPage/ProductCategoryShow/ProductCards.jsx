@@ -1,5 +1,5 @@
 // PremiumCollection.js
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import PC1 from "../../../assets/PC1.png";
 import PC2 from "../../../assets/PC2.png";
 import PC3 from "../../../assets/PC3.png";
@@ -7,54 +7,40 @@ import PC4 from "../../../assets/PC4.png";
 import ProductModal from "../../Modals/ProductModal";
 import { useNavigate } from "react-router-dom";
 
-const ProductCards = ({headingText}) => {
+const ProductCards = ({ headingText }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const navigate = useNavigate(); // Ensure useNavigate is called here
+  const [products, setProducts] = useState([]);
+  let baseUrl = "http://localhost:5000"; // Base URL
 
-  const products = [
-    {
-      name: "Mop Bucket With Wringer",
-      capacity: "30 Liters",
-      image: PC1,
-    },
-    {
-      name: "Bucket Trolley Plastic Double Professional",
-      capacity: "30 Liters",
-      image: PC2,
-    },
-    {
-      name: "Spray Bottle",
-      capacity: "600ML",
-      image: PC3,
-    },
-    {
-      name: "Spanish Bucket",
-      capacity: "6 Liters",
-      image: PC4,
-    },
-    {
-      name: "Caution Sign",
-      image: PC4,
-    },
-    {
-      name: "Wringer Mop Buckets",
-      image: PC1,
-    },
-    {
-      name: "Spanish Bucket",
-      capacity: "6 Liters",
-      image: PC4,
-    },
-    {
-      name: "Caution Sign",
-      image: PC4,
-    },
-    {
-      name: "Wringer Mop Buckets",
-      image: PC1,
-    },
-  ];
+  const fetchProducts = async () => {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/v1/products?categoryName=${headingText}`, // Fetch products based on the name
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const json = await response.json();
+      setProducts(json.data); // Assuming the response contains an array of products
+    } catch (error) {
+      console.error("Failed to fetch products:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
   // State for pagination
   const [currentPage, setCurrentPage] = useState(1);
   const blogsPerPage = 5; // Number of blogs to display per page
@@ -103,6 +89,11 @@ const ProductCards = ({headingText}) => {
     setIsModalOpen(false);
     setSelectedProduct(null);
   };
+
+  if (!products) {
+    return <div>Loading...</div>;
+  }
+
 
   return (
     <div className="">

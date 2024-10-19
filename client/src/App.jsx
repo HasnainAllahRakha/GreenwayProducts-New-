@@ -15,6 +15,7 @@ import Login from "./admin/Login.jsx";
 import Signup from "./admin/Signup.jsx";
 import ForgetPassword from "./admin/ForgetPassword.jsx";
 
+
 const validPaths = [
 	"/",
 	"/products",

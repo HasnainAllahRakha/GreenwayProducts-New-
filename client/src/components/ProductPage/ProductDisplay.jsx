@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import TrolleyWringers from "../../assets/TrolleyWringers.png";
 import Chemicals from "../../assets/Chemicals.png";
 import CartsTrolleys from "../../assets/CartsTrolleys.png";
@@ -9,26 +9,13 @@ import WindowCleaning from "../../assets/WindowCleaning.png";
 import SpongesSpiral from "../../assets/SpongesSpiral.png";
 import { Link } from "react-router-dom";
 
-const products = [
-  { name: "Trolleys & Wringers", image: TrolleyWringers },
-  { name: "Chemicals", image: Chemicals },
-  { name: "Carts Trolleys", image: CartsTrolleys },
-  { name: "Cleaning Cloths", image: CleaningCloths },
-  { name: "Misc", image: Misc },
-  { name: "Mop Microfiber", image: MopMicrofiber },
-  { name: "Window Cleaning", image: WindowCleaning },
-  { name: "SpongesSpiral", image: SpongesSpiral },
-  { name: "Trolley Wringers", image: TrolleyWringers },
-  { name: "Mop MicroFiber", image: MopMicrofiber },
-  { name: "Chemicals", image: Chemicals },
-  { name: "Sponges Spiral", image: CleaningCloths },
-];
-
+const BaseURL = "http://localhost:5000"
 const ProductCard = ({ name, image }) => (
   <Link to={`/categoryShow/${name}`}>
-    <div className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col justify-center items-center group transition-colors duration-300 relative cursor-pointer">
-      <div className="w-64 h-64 overflow-hidden flex justify-center items-center">
-        <img src={image} alt={name} className="object-contain" />
+   <div className="w-64 h-64 bg-white rounded-lg shadow-md overflow-hidden flex flex-col justify-center items-center group transition-colors duration-300 relative cursor-pointer">
+      <div className="overflow-hidden flex justify-center items-center">
+        {/* Change object-contain to object-cover */}
+        <img src={image} alt={name} className="object-contain w-full h-full" />
       </div>
 
       <div className="absolute inset-0 flex justify-center items-center bg-[rgba(88,173,220,0.72)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -43,6 +30,32 @@ const ProductCard = ({ name, image }) => (
 );
 
 const ProductDisplay = () => {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
+  const fetchProducts = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/v1/product", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const json = await response.json(); // Parse the text as JSON
+      console.log("Here's the data you requested:", json); // Log the fetched data
+      setProducts(json.data); // Assuming the response is an array of products
+    } catch (error) {
+      console.error("Failed to fetch products:", error); // Log the error
+    }
+  };
   return (
     <div className="bg-gray-100">
       <div className="container mx-auto px-4">
@@ -61,12 +74,12 @@ const ProductDisplay = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 py-4">
           {products.map((product, index) => (
             <ProductCard
               key={index}
-              name={product.name}
-              image={product.image}
+              name={product.category.name}
+              image={`${BaseURL}${product.images}`}
             />
           ))}
         </div>

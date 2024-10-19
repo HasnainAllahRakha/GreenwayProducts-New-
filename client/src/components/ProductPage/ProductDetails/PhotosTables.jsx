@@ -1,13 +1,49 @@
-import React, { useState } from "react";
-import chemicals from "../../../assets/chemicals.png"
-import PC1 from "../../../assets/PC1.png"
+import React, { useState, useEffect } from "react";
+import chemicals from "../../../assets/chemicals.png";
+import PC1 from "../../../assets/PC1.png";
 import QuoteModal from "../../ReuseableComponents/QuoteModel";
+import { useParams } from "react-router-dom";
 
 
 const PhotosTables = () => {
+  const { id } = useParams();
   const [selectedImage, setSelectedImage] = useState(0);
-  const images = [chemicals, chemicals, PC1];
+  // const images = [chemicals, chemicals, PC1];
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [product, setProduct] = useState(null);
+  let baseUrl ="http://localhost:5000"
+
+  const fetchProduct = async () => {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/v1/product/${id}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const json = await response.json(); // Parse the response as JSON
+      console.log("Here's the product you requested:", json.data); // Log the fetched data
+      setProduct(json.data); // Assuming the response contains a single product object
+    } catch (error) {
+      console.error("Failed to fetch product:", error); // Log the error
+    }
+  };
+
+  useEffect(() => {
+    fetchProduct(); // Fetch the product when the component mounts
+  }, []); // Re-fetch the product when the `id` changes
+
+  if (!product) {
+    return <div>Loading...</div>;
+  }
 
   return (
     <div className="container mx-auto px-8 py-8">
@@ -51,7 +87,7 @@ const PhotosTables = () => {
           </li>
           <li>
             <span className="text-gray-900">
-              Mop Bucket With Winger (30 Liters)
+            {product.name}
             </span>
           </li>
         </ol>
@@ -59,7 +95,7 @@ const PhotosTables = () => {
       <div className="flex flex-col lg:flex-row max-w-7xl mx-auto py-8 mb-24">
         {/* Three small images */}
         <div className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-4 lg:mr-4 mb-4 lg:mb-0 px-4">
-          {images.map((img, index) => (
+          {product.images.map((img, index) => (
             <div
               key={index}
               className={`cursor-pointer border-2 ${
@@ -68,7 +104,7 @@ const PhotosTables = () => {
               onClick={() => setSelectedImage(index)}
             >
               <img
-                src={img}
+                src={`${baseUrl}${img}`}
                 alt={`Mop Bucket ${index + 1}`}
                 className="object-contain sm:max-w-[100px] h-auto mx-auto max-w-[50px]" // Adjust size here
               />
@@ -80,7 +116,7 @@ const PhotosTables = () => {
         <div className="flex-grow mb-6 lg:mb-0">
           <div className="border-2 border-primary rounded-md p-2">
             <img
-              src={images[selectedImage]}
+              src={`${baseUrl}${product?.images[selectedImage]}`}
               alt="Mop Bucket"
               className="w-full h-[400px] object-contain" // Adjust size here
             />
@@ -95,12 +131,12 @@ const PhotosTables = () => {
             Mop Bucket With Winger (30 Liters)
           </h1>
           <p className="mb-6 text-[18px] leading-8 capitalize font-light">
-            Washable And Reusable Mini Mop Head Made With A More Robust Yarn For
-            A Highly Professional Finish. Color-Coded Socket Green For General
-            (Mops) Use But Made To A Higher Specification For More Durable Use.
-            200gm Affordable Green Mini (Mop) Set.
+          {product.description}
           </p>
-          <button className="bg-primary text-white font-medium py-3 px-8 rounded-lg hover:bg-blue-600 transition duration-300 sm:text-[23px] text-[15px]" onClick={() => setIsModalOpen(true)}>
+          <button
+            className="bg-primary text-white font-medium py-3 px-8 rounded-lg hover:bg-blue-600 transition duration-300 sm:text-[23px] text-[15px]"
+            onClick={() => setIsModalOpen(true)}
+          >
             FREE QUOTE
           </button>
         </div>
