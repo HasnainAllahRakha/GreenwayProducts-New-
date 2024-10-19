@@ -2,16 +2,22 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import Logo from "../assets/Logo/Logo.svg";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { register } from "../redux/reducers/authSlice"; // Import the register action from authSlice
 
 const Signup = () => {
+	const dispatch = useDispatch();
+	const { loading, error, user } = useSelector((state) => state.auth);
+
 	const {
-		register,
+		register: formRegister,
 		handleSubmit,
 		formState: { errors },
 	} = useForm();
 
 	const onSubmit = (data) => {
-		// Future API call for signup
+		// Dispatch the register action with form data
+		dispatch(register({ email: data.email, password: data.password }));
 		console.log("Signup Data:", data);
 	};
 
@@ -42,7 +48,7 @@ const Signup = () => {
 							} rounded`}
 							type="text"
 							placeholder="Full Name"
-							{...register("fullName", { required: true })}
+							{...formRegister("fullName", { required: true })}
 						/>
 
 						<input
@@ -51,7 +57,7 @@ const Signup = () => {
 							} rounded`}
 							type="email"
 							placeholder="Email Address"
-							{...register("email", { required: true })}
+							{...formRegister("email", { required: true })}
 						/>
 
 						{/* Password */}
@@ -61,7 +67,7 @@ const Signup = () => {
 							} rounded`}
 							type="password"
 							placeholder="Password"
-							{...register("password", {
+							{...formRegister("password", {
 								required: true,
 								minLength: {
 									value: 8,
@@ -84,7 +90,7 @@ const Signup = () => {
 								} rounded`}
 								type="tel"
 								placeholder="Phone Number"
-								{...register("phoneNo", { required: true })}
+								{...formRegister("phoneNo", { required: true })}
 							/>
 
 							<input
@@ -93,7 +99,7 @@ const Signup = () => {
 								} rounded`}
 								type="text"
 								placeholder="Address"
-								{...register("address", { required: true })}
+								{...formRegister("address", { required: true })}
 							/>
 						</div>
 
@@ -103,7 +109,7 @@ const Signup = () => {
 								className={` select select-bordered max-w-xs text-sm w-full px-2 py-2 border border-solid ${
 									errors.gender ? "border-red-500" : "border-gray-300"
 								} rounded`}
-								{...register("gender", { required: true })}
+								{...formRegister("gender", { required: true })}
 							>
 								<option disabled selected>
 									Gender
@@ -115,7 +121,7 @@ const Signup = () => {
 							<input
 								className="text-sm w-full px-4 py-2 border border-solid border-gray-300 rounded"
 								type="date"
-								{...register("dob", { required: true })}
+								{...formRegister("dob", { required: true })}
 							/>
 						</div>
 					</div>
@@ -125,33 +131,48 @@ const Signup = () => {
 						<button
 							className="mt-4 bg-primary hover:bg-text px-4 py-2 w-[100px] text-white uppercase rounded text-xs tracking-wider"
 							type="submit"
+							disabled={loading}
 						>
 							Signup
 						</button>
 					</div>
-					<div className="flex w-auto h-auto flex-col text-md font-medium text-red-500 items-center md:items-start justify-start py-2">
-						{/* Display 'All fields are required' only for missing required fields */}
+
+					{/* Error and success messages */}
+					<div className="flex w-auto h-auto flex-col text-md font-medium items-center md:items-start justify-start py-2">
+						{/* All fields are required */}
 						{(errors.fullName?.type === "required" ||
 							errors.email?.type === "required" ||
 							errors.password?.type === "required" ||
 							errors.phoneNo?.type === "required" ||
 							errors.address?.type === "required" ||
 							errors.gender?.type === "required") && (
-							<span className="text-sm font-medium text-start">
+							<span className="text-sm font-medium text-red-500">
 								All fields are required
 							</span>
 						)}
 
-						{/* Display password pattern error */}
+						{/* Password pattern error */}
 						{errors.password?.type === "pattern" && (
-							<span className="text-sm font-medium text-start">
+							<span className="text-sm font-medium text-red-500">
 								{errors.password.message}
+							</span>
+						)}
+
+						{/* Registration error */}
+						{error && (
+							<span className="text-sm font-medium text-red-500">{error}</span>
+						)}
+
+						{/* Success message */}
+						{user && (
+							<span className="text-sm font-medium text-green-500">
+								Registered successfully! Welcome, {user.email}
 							</span>
 						)}
 					</div>
 
 					<div className="mt-4 font-regular text-sm text-slate-500 text-center md:text-left">
-						Don&apos;t have an account?{" "}
+						Already have an account?{" "}
 						<Link
 							to={"/admin/login"}
 							className="text-red-600 hover:underline hover:underline-offset-4"
