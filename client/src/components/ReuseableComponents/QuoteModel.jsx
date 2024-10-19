@@ -1,6 +1,25 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 
 const QuoteModal = ({ setIsModalOpen }) => {
+  const modalRef = useRef(null);
+
+  // Function to handle closing the modal when clicking outside of it
+  const handleClickOutside = (event) => {
+    if (modalRef.current && !modalRef.current.contains(event.target)) {
+      setIsModalOpen(false); // Close the modal
+    }
+  };
+
+  useEffect(() => {
+    // Attach event listener for clicking outside
+    document.addEventListener("mousedown", handleClickOutside);
+    
+    // Cleanup event listener on unmount
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
     <div>
       {/* Dark background overlay */}
@@ -8,10 +27,13 @@ const QuoteModal = ({ setIsModalOpen }) => {
 
       {/* Modal content */}
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center shadow-lg"
+        className="fixed inset-0 z-50 flex items-center justify-center"
         style={{ boxShadow: "0px 4px 15px rgba(0, 0, 0, 1)" }}
       >
-        <div className="bg-white p-6 rounded-lg w-full max-w-lg">
+        <div
+          ref={modalRef}
+          className="bg-white p-6 rounded-lg w-full max-w-lg shadow-lg"
+        >
           {/* Form inside modal */}
           <div className="w-full mb-2">
             <div className="bg-white rounded-lg">

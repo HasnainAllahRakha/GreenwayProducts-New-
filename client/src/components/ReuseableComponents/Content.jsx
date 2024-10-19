@@ -4,7 +4,7 @@ const Content = ({ items, image1, image2 }) => {
   return (
     <div className="container mx-auto px-12 py-12">
       <div className="flex flex-col md:flex-row items-center mb-16 gap-8">
-        <div className="md:w-3/1">
+        <div className="sm:w-3/5">
           <img
             src={image1}
             alt="Factory interior"
@@ -44,7 +44,7 @@ const Content = ({ items, image1, image2 }) => {
               {items[1].text}
             </p>
           </div>
-          <div className="md:w-3/1">
+          <div className="sm:w-3/5">
             <img
               src={image2}
               alt="Cleaning in action"
