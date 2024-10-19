@@ -62,14 +62,14 @@ exports.registerAdmin = async (req, res) => {
       dateOfBirth,
     });
 
-    admin.save();
-
     // Generate JWT token
     const token = jwt.sign(
       { id: admin._id, email: admin.email },
       process.env.JWT_SECRET,
       { expiresIn: "3d" }
     );
+    if (token) admin.save();
+
     res.status(201).json({ status: true, token, data: admin });
   } catch (error) {
     res.status(500).json({ status: false, message: error.message });
