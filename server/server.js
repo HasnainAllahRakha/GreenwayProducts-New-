@@ -13,6 +13,7 @@ app.use(cors());
 // Using Express to Handle Json Response
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
 // images path middleware setting
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 

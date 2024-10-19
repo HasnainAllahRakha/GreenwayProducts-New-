@@ -1,5 +1,5 @@
 const Admin = require("../Models/adminModel");
-// const jwt = require("")
+const jwt = require("jsonwebtoken");
 
 exports.registerAdmin = async (req, res) => {
   try {
@@ -50,7 +50,7 @@ exports.registerAdmin = async (req, res) => {
     const admin = new Admin({
       fullName,
       email,
-      password,
+      password: hashedPassword,
       contactNumber,
       gender,
       address,
@@ -58,7 +58,14 @@ exports.registerAdmin = async (req, res) => {
     });
 
     admin.save();
-    const token = res.status(201).json({ status: true, data: admin });
+
+    // Generate JWT token
+    const token = jwt.sign(
+      { id: admin._id, email: admin.email },
+      process.env.JWT_SECRET,
+      { expiresIn: "3d" }
+    );
+    res.status(201).json({ status: true, token, data: admin });
   } catch (error) {
     res.status(500).json({ status: false, message: error.message });
   }
