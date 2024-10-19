@@ -1,5 +1,6 @@
 const Admin = require("../Models/adminModel");
 const jwt = require("jsonwebtoken");
+const bcrypt = require("bcryptjs");
 
 exports.registerAdmin = async (req, res) => {
   try {
@@ -46,6 +47,10 @@ exports.registerAdmin = async (req, res) => {
         message: "Admin Already register please loging",
       });
     }
+
+    //Password Hashing
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(password, saltRounds);
 
     const admin = new Admin({
       fullName,
