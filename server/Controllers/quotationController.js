@@ -3,20 +3,15 @@ const Quotation = require("../Models/quotationModel");
 // Create a new quotation
 exports.createQuotation = async (req, res) => {
   try {
-    const { user, product, quantity } = req.body;
+    const { product, fullName, phoneNumber, email } = req.body;
 
-    if (!user || !product || !quantity) {
+    if (!fullName || !product || !phoneNumber || email) {
       return res
         .status(400)
         .json({ success: false, message: "All fields are required" });
     }
 
-    const newQuotation = new Quotation({
-      user,
-      product,
-      quantity,
-    });
-
+    const newQuotation = new Quotation(req.body);
     await newQuotation.save();
     res.status(201).json({ success: true, data: newQuotation });
   } catch (error) {
@@ -54,10 +49,9 @@ exports.getQuotationById = async (req, res) => {
 // Update an existing quotation by ID
 exports.updateQuotation = async (req, res) => {
   try {
-    const { quantity, status } = req.body;
+    const { status } = req.body;
 
     const updateData = {};
-    if (quantity) updateData.quantity = quantity;
     if (status) updateData.status = status;
 
     if (Object.keys(updateData).length === 0) {

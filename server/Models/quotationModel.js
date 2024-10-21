@@ -1,25 +1,31 @@
 const mongoose = require("mongoose");
 const quotationSchema = new mongoose.Schema(
   {
-    user: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
-    },
     product: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Product",
       required: true,
     },
-    quantity: {
-      type: Number,
-      default: 1,
-      min: 1,
+    fullName: {
+      type: String,
+      required: true,
+    },
+    phoneNumber: {
+      type: String,
+      required: true,
+    },
+    email: {
+      type: String,
+      requried: true,
+      match: /.+\@.+\..+/,
     },
     status: {
       type: String,
       enum: ["pending", "approved", "rejected"],
       default: "pending",
+    },
+    message: {
+      type: String,
     },
   },
   { timestamps: true }
