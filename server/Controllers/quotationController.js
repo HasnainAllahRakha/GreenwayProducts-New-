@@ -5,7 +5,7 @@ exports.createQuotation = async (req, res) => {
   try {
     const { product, fullName, phoneNumber, email } = req.body;
 
-    if (!fullName || !product || !phoneNumber || email) {
+    if (!fullName || !product || !phoneNumber || !email) {
       return res
         .status(400)
         .json({ success: false, message: "All fields are required" });
