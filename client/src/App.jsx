@@ -15,47 +15,46 @@ import Login from "./admin/Login.jsx";
 import Signup from "./admin/Signup.jsx";
 import ForgetPassword from "./admin/ForgetPassword.jsx";
 
-
 const validPaths = [
-	"/",
-	"/products",
-	"/aboutus",
-	"/blog",
-	"/contactus",
-	"/mops",
+  "/",
+  "/products",
+  "/aboutus",
+  "/blog",
+  "/contactus",
+  "/mops",
 ];
 
 function App() {
-	const location = useLocation();
+  const location = useLocation();
 
-	// Check if the current path is valid or starts with '/product/' or '/categoryShow/'
-	const isValidPath =
-		validPaths.includes(location.pathname) ||
-		location.pathname.startsWith("/product/") ||
-		location.pathname.startsWith("/categoryShow/");
+  // Check if the current path is valid or starts with '/product/' or '/categoryShow/'
+  const isValidPath =
+    validPaths.includes(location.pathname) ||
+    location.pathname.startsWith("/product/") ||
+    location.pathname.startsWith("/categoryShow/");
 
-	return (
-		<>
-			{isValidPath && <Navbar />}
-			<Routes>
-				<Route path="/" element={<Home />} />
-				<Route path="/products" element={<Product />} />
-				<Route path="/aboutus" element={<AboutUs />} />
-				<Route path="/blog" element={<Blog />} />
-				<Route path="/contactus" element={<ContactUs />} />
-				<Route path="/product/:id" element={<ProductDetails />} />
-				<Route path="/mops" element={<Mops />} />
-				<Route path="/categoryShow/:name" element={<CategoryShow />} />
-				<Route path="/admin/login" element={<Login />} />
-				<Route path="/admin/signUp" element={<Signup />} />
-				<Route path="/admin/forgetpassword" element={<ForgetPassword />} />
+  return (
+    <>
+      {isValidPath && <Navbar />}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/products" element={<Product />} />
+        <Route path="/aboutus" element={<AboutUs />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/contactus" element={<ContactUs />} />
+        <Route path="/product/:id" element={<ProductDetails />} />
+        <Route path="/mops" element={<Mops />} />
+        <Route path="/categoryShow/:name" element={<CategoryShow />} />
+        <Route path="/admin/login" element={<Login />} />
+        <Route path="/admin/signUp" element={<Signup />} />
+        <Route path="/admin/forgetpassword" element={<ForgetPassword />} />
 
-				{/* Catch-all route for non-existent pages */}
-				<Route path="*" element={<ErrorPage />} />
-			</Routes>
-			{isValidPath && <Footer />}
-		</>
-	);
+        {/* Catch-all route for non-existent pages */}
+        <Route path="*" element={<ErrorPage />} />
+      </Routes>
+      {isValidPath && <Footer />}
+    </>
+  );
 }
 
 export default App;
