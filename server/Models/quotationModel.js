@@ -24,6 +24,9 @@ const quotationSchema = new mongoose.Schema(
       enum: ["pending", "approved", "rejected"],
       default: "pending",
     },
+    address: {
+      type: String,
+    },
     message: {
       type: String,
     },
