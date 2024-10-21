@@ -14,7 +14,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// images path middleware setting
+// file path middleware setting
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Use to Print the Path and method of the routes
