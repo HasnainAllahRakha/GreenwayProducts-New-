@@ -1,86 +1,228 @@
-import React, { useState } from "react";
-import { toast, ToastContainer } from "react-toastify";
-import 'react-toastify/dist/ReactToastify.css';
+import React, { useRef, useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 
-const Catalog = () => {
-  const [email, setEmail] = useState(""); // State to hold the email input
+const QuoteModal = ({ setIsModalOpen, productName, productId }) => {
+	const [successMessage, setSuccessMessage] = useState("");
+	const modalRef = useRef(null);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault(); // Prevent the default form submission
+	// Initialize the form with default values to optimize for autofill
+	const {
+		register,
+		handleSubmit,
+		formState: { errors },
+		reset,
+	} = useForm({
+		defaultValues: {
+			fullName: "", // Autofillable fields
+			phoneNumber: "",
+			email: "",
+			address: "",
+			message: "",
+			product: productId, // You can set the default value for product
+		},
+	});
 
-    // Check if the email field is empty
-    if (!email) {
-      toast.warn("Please enter your email!"); // Display warning notification
-      return; // Exit the function early if the field is empty
-    }
+	const onSubmit = async (data) => {
+		console.log(data);
+		try {
+			const response = await fetch(
+				"http://localhost:5000/api/v1/quotation/create",
+				{
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify(data),
+				}
+			);
 
-    try {
-      const response = await fetch("http://localhost:5000/api/v1/catalog/send-catalog", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email }), // Send the email in the request body
-      });
+			if (!response.ok) {
+				throw new Error("Failed to submit quote");
+			}
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
+			const result = await response.json();
+			console.log(result); // Handle the result as needed
 
-      // Static success message without using server response
-      toast.success("Your email has been received!"); // Display success notification
-      setEmail(""); // Clear the email input
-    } catch (error) {
-      toast.error("Failed to send the catalog. Please try again."); // Display error notification
-      console.error("Error:", error);
-    }
-  };
+			reset();
+			setSuccessMessage("Quote submitted successfully!");
+			setTimeout(() => {
+				setSuccessMessage("");
+				setIsModalOpen(false); // Optionally close the modal after submission
+			}, 2000);
+		} catch (error) {
+			console.error(error);
+			// Handle error (e.g., show an error message)
+		}
+	};
 
-  return (
-    <div className="bg-white flex flex-col items-center justify-center p-4 mt-[60px] mb-[60px]">
-      <ToastContainer
-        position="top-center" // Set position for notifications
-        autoClose={5000} // Duration for auto-close
-        hideProgressBar={false} // Show progress bar
-        closeOnClick
-        pauseOnHover
-        draggable
-        pauseOnFocusLoss
-      />
-      <h1 className="text-[23px] text-text font-bold mb-8 text-center">
-        DOWNLOAD OUR CATALOG
-      </h1>
+	// Function to handle closing the modal when clicking outside of it
+	const handleClickOutside = (event) => {
+		if (modalRef.current && !modalRef.current.contains(event.target)) {
+			setIsModalOpen(false); // Close the modal
+		}
+	};
 
-      <form onSubmit={handleSubmit} className="w-full max-w-lg flex flex-col sm:flex-row gap-4">
-        <input
-          type="email"
-          placeholder="Email"
-          className="w-full h-[60px] flex-grow py-3 px-2 border border-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 md:w-1/2"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)} // Update email state on input change
-        />
+	useEffect(() => {
+		// Attach event listener for clicking outside
+		document.addEventListener("mousedown", handleClickOutside);
 
-        <button
-          type="submit"
-          className="bg-primary border-none text-white px-6 py-3 rounded-md hover:bg-sky-500 transition-colors duration-300 sm:w-auto w-full"
-        >
-          SEND ME
-        </button>
-      </form>
+		// Cleanup event listener on unmount
+		return () => {
+			document.removeEventListener("mousedown", handleClickOutside);
+		};
+	}, []);
 
-      {/* Toast Container for notifications */}
-      <ToastContainer
-        position="top-center" // Set position for notifications
-        autoClose={5000} // Duration for auto-close
-        hideProgressBar={false} // Show progress bar
-        closeOnClick
-        pauseOnHover
-        draggable
-        pauseOnFocusLoss
-      />
-    </div>
-  );
+	return (
+		<div>
+			{/* Dark background overlay */}
+			<div className="fixed inset-0 bg-black bg-opacity-50 z-40"></div>
+
+			{/* Modal content */}
+			<div
+				className="fixed inset-0 z-50 flex items-center justify-center"
+				style={{ boxShadow: "0px 4px 15px rgba(0, 0, 0, 1)" }}
+			>
+				<div
+					ref={modalRef}
+					className="bg-white p-6 rounded-lg w-full max-w-lg shadow-lg"
+				>
+					{/* Form inside modal */}
+					<div className="w-full mb-2">
+						<div className="bg-white rounded-lg">
+							<h1 className="text-[32px] font-bold mb-10">GET FREE QUOTE</h1>
+							<form onSubmit={handleSubmit(onSubmit)}>
+								<div className="mb-4">
+									<select
+										{...register("product", {
+											required: "Please select a product",
+										})}
+										className="w-full p-2 border border-1 border-black rounded bg-white"
+									>
+										{/* Pre-select the current product */}
+										<option value={productId}>
+											{productName || "Loading..."}
+										</option>
+									</select>
+									{errors.product && (
+										<p className="text-red-500 text-xs mt-1">
+											{errors.product.message}
+										</p>
+									)}
+								</div>
+
+								<div className="flex mb-4 space-x-4">
+									{/* Full Name Field */}
+									<input
+										type="text"
+										placeholder="Full Name"
+										className="w-1/2 p-2 border rounded border-1 border-black placeholder-black"
+										{...register("fullName", {
+											required: "Please enter your full name",
+											minLength: {
+												value: 3,
+												message: "Full Name should be at least 3 characters",
+											},
+										})}
+									/>
+									{errors.fullName && (
+										<p className="text-red-500 text-xs mt-1">
+											{errors.fullName.message}
+										</p>
+									)}
+
+									{/* phoneNumber Number Field */}
+									<input
+										type="tel"
+										placeholder="Phone No"
+										className="w-1/2 p-2 border border-1 border-black rounded placeholder-black"
+										{...register("phoneNumber", {
+											required: "Please enter your phoneNumber number",
+											pattern: {
+												value: /^[0-9]{11}$/,
+												message: "Phone number must be 11 digits",
+											},
+										})}
+									/>
+									{errors.phoneNumber && (
+										<p className="text-red-500 text-xs mt-1">
+											{errors.phoneNumber.message}
+										</p>
+									)}
+								</div>
+
+								<div className="mb-4">
+									{/* Email Field */}
+									<input
+										type="email"
+										placeholder="Email"
+										className="w-full p-2 border border-1 border-black rounded placeholder-black"
+										{...register("email", {
+											required: "Please enter your email",
+											pattern: {
+												value: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/,
+												message: "Please enter a valid email address",
+											},
+										})}
+									/>
+									{errors.email && (
+										<p className="text-red-500 text-xs mt-1">
+											{errors.email.message}
+										</p>
+									)}
+								</div>
+
+								<div className="mb-4">
+									{/* Address Field */}
+									<input
+										type="text"
+										placeholder="Address"
+										className="w-full p-2 border border-1 border-black rounded placeholder-black"
+										{...register("address", {
+											required: "Please enter your address",
+										})}
+									/>
+									{errors.address && (
+										<p className="text-red-500 text-xs mt-1">
+											{errors.address.message}
+										</p>
+									)}
+								</div>
+
+								<div className="mb-4">
+									{/* Message Field */}
+									<textarea
+										placeholder="Message.."
+										rows={4}
+										className="w-full p-2 border border-1 border-black rounded placeholder-black"
+										{...register("message", {
+											required: "Please enter your message",
+										})}
+									></textarea>
+									{errors.message && (
+										<p className="text-red-500 text-xs mt-1">
+											{errors.message.message}
+										</p>
+									)}
+								</div>
+
+								<div className="flex flex-col justify-center items-center">
+									<button
+										type="submit"
+										className="bg-primary text-white py-2 px-6 rounded lg:w-2/4"
+									>
+										SUBMIT
+									</button>
+									<p className="text-sm font-bold py-3 text-green-500">
+										{successMessage}
+									</p>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	);
 };
 
-export default Catalog;
+export default QuoteModal;

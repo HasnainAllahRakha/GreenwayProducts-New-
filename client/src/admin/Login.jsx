@@ -58,17 +58,17 @@ const Login = () => {
 					<form onSubmit={handleSubmit(onLogin)}>
 						<div className="mb-4">
 							<label
-								htmlFor="email"
+								htmlFor="username"
 								className="block text-text text-sm font-bold mb-2"
 							>
-								Email
+								Username
 							</label>
 							<input
-								type="email"
-								id="email"
-								{...register("email", { required: true })}
-								className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
-								placeholder="mail@abc.com"
+								type="text"
+								id="username"
+								{...register("username", { required: true })}
+								className="w-full px-3 bg-[#E6EEF1] py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
+								placeholder="Username"
 							/>
 						</div>
 						<div className="mb-2">
@@ -82,7 +82,7 @@ const Login = () => {
 								type="password"
 								id="password"
 								{...register("password", { required: true })}
-								className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
+								className="w-full px-3 bg-[#E6EEF1] py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
 								placeholder="Password"
 							/>
 						</div>
@@ -93,7 +93,7 @@ const Login = () => {
 									id="remember"
 									checked={rememberMe}
 									onChange={() => setRememberMe(!rememberMe)}
-									className="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded"
+									className="h-4 w-4 bg-[#E6EEF1] text-primary focus:ring-primary border-gray-300 rounded"
 								/>
 								<label
 									htmlFor="remember"
@@ -127,7 +127,7 @@ const Login = () => {
 							to="/admin/signUp"
 							className="text-primary font-medium hover:underline"
 						>
-							Create an account
+							Request an account
 						</Link>
 					</p>
 				</div>

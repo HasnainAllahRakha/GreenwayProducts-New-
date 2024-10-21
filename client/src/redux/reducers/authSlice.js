@@ -1,19 +1,19 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 // Mock data for testing
-const mockUsers = [{ email: "testuser@example.com", password: "Password123!" }];
+const mockUsers = [{ username: "userexample", password: "Password123!" }];
 
 // Async thunk for login
 export const login = createAsyncThunk(
 	"auth/login",
-	async ({ email, password }, { rejectWithValue }) => {
+	async ({ username, password }, { rejectWithValue }) => {
 		const user = mockUsers.find(
-			(user) => user.email === email && user.password === password
+			(user) => user.username === username && user.password === password
 		);
 		if (user) {
-			return { email: user.email };
+			return { username: user.username };
 		} else {
-			return rejectWithValue("Invalid email or password");
+			return rejectWithValue("Invalid username or password");
 		}
 	}
 );
