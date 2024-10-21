@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from "react";
-import chemicals from "../../../assets/chemicals.png";
-import PC1 from "../../../assets/PC1.png";
 import QuoteModal from "../../ReuseableComponents/QuoteModel";
 import { useParams } from "react-router-dom";
 
@@ -8,7 +6,6 @@ import { useParams } from "react-router-dom";
 const PhotosTables = () => {
   const { id } = useParams();
   const [selectedImage, setSelectedImage] = useState(0);
-  // const images = [chemicals, chemicals, PC1];
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [product, setProduct] = useState(null);
   let baseUrl ="http://localhost:5000"
@@ -128,7 +125,7 @@ const PhotosTables = () => {
           {" "}
           {/* Adjust width here */}
           <h1 className="text-[24px] font-medium py-10">
-            Mop Bucket With Winger (30 Liters)
+            {product.name}
           </h1>
           <p className="mb-6 text-[18px] leading-8 capitalize font-light">
           {product.description}

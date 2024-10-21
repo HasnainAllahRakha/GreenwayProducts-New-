@@ -21,7 +21,7 @@ const Home = () => {
 	useEffect(() => {
 		setTimeout(() => {
 			setLoading(false);
-		}, 1000);
+		}, 8000);
 	}, []);
 	return (
 		<>
