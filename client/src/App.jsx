@@ -14,6 +14,8 @@ import CategoryShow from "./components/ProductPage/ProductCategoryShow/CategoryS
 import Login from "./admin/Login.jsx";
 import Signup from "./admin/Signup.jsx";
 import ForgetPassword from "./admin/ForgetPassword.jsx";
+import { ToastContainer } from "react-toastify"; // Import ToastContainer
+import "react-toastify/dist/ReactToastify.css"; // Import Toastify CSS
 
 const validPaths = [
   "/",
@@ -35,6 +37,19 @@ function App() {
 
   return (
     <>
+      {/* ToastContainer needs to be placed here for global usage */}
+      <ToastContainer
+        position="top-center"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
+
       {isValidPath && <Navbar />}
       <Routes>
         <Route path="/" element={<Home />} />
