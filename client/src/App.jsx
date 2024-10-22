@@ -18,7 +18,6 @@ import ForgetPassword from "./admin/ForgetPassword.jsx";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Admin from "./pages/Admin.jsx";
-import PrivateRoute from "./protectedroutes/PrivateRoute.jsx";
 
 const validPaths = [
 	"/",
@@ -38,19 +37,6 @@ function App() {
 		validPaths.includes(location.pathname) ||
 		location.pathname.startsWith("/product/") ||
 		location.pathname.startsWith("/categoryShow/");
-
-	useEffect(() => {
-		// Check if the user is authenticated based on localStorage
-		const token = localStorage.getItem("token");
-		if (token) {
-			console.log(token);
-			// If the user is logged in, navigate to the /admin route
-			navigate("/admin");
-		} else {
-			// If not logged in, navigate to the login page
-			navigate("/admin/login");
-		}
-	}, [navigate]); // Run effect on mount and when navigate changes
 
 	return (
 		<>
@@ -79,8 +65,8 @@ function App() {
 				<Route path="/admin/login" element={<Login />} />
 				<Route path="/admin/signUp" element={<Signup />} />
 				<Route path="/admin/forgetpassword" element={<ForgetPassword />} />
-				{/* Protect the /admin/ route */}
-				<Route path="/admin/*" element={<PrivateRoute element={<Admin />} />} />
+
+				<Route path="/admin/*" element={<Admin />} />
 				<Route path="*" element={<ErrorPage />} />
 			</Routes>
 			{isValidPath && <Footer />}

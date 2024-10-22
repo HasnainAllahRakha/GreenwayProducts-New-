@@ -81,8 +81,7 @@ const authSlice = createSlice({
 		logout: (state) => {
 			state.user = null;
 			state.isAuthenticated = false; // Set authentication status to false
-			Cookies.remove("token"); // Remove the token from cookies
-			// Clear user data from local storage
+
 			localStorage.removeItem("token");
 			localStorage.removeItem("username");
 			localStorage.removeItem("email");
@@ -99,7 +98,6 @@ const authSlice = createSlice({
 				state.loading = false;
 				state.user = action.payload.user; // Store user data in the state
 				state.isAuthenticated = true; // Set authentication status to true
-				Cookies.set("token", action.payload.token, { expires: 3 }); // Store token in cookies, expires in 3 days
 
 				// Store token, username, and email in local storage
 				localStorage.setItem("token", action.payload.token);
@@ -119,7 +117,6 @@ const authSlice = createSlice({
 				state.loading = false;
 				state.user = action.payload.user; // Store user data in the state
 				state.isAuthenticated = true; // Set authentication status to true
-				Cookies.set("token", action.payload.token, { expires: 3 }); // Store token in cookies, expires in 3 days
 
 				// Store token, username, and email in local storage
 				localStorage.setItem("token", action.payload.token);
