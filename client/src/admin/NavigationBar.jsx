@@ -50,23 +50,23 @@ const NavigationBar = () => {
                 <X className="w-6 h-6 text-white" />
               </button>
             </div>
-            <div className="flex flex-col gap-8">
-          {menuItems.map((item, index) => (
-            <button
-              key={index}
-              className="flex items-center gap-2 p-2 pl-4 rounded-md text-white w-full relative group"
-            >
-              {/* Background bar */}
-              <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-[95%] bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
+            <div className="flex flex-col gap-6">
+              {menuItems.map((item, index) => (
+                <button
+                  key={index}
+                  className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
+                >
+                  {/* Background bar */}
+                  <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
 
-              {/* Icon and Text */}
-              <div className="flex items-center gap-2 z-10 w-full">
-                {item.icon}
-                <span className="text-[20px]">{item.title}</span>
-              </div>
-            </button>
-          ))}
-        </div>
+                  {/* Icon and Text */}
+                  <div className="flex items-center gap-3 z-10 w-full">
+                    {item.icon}
+                    <span className="text-[20px]">{item.title}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       )}
@@ -77,17 +77,17 @@ const NavigationBar = () => {
           {/* Logo for Desktop */}
           <img src={logo} alt="Logo" className="w-36 h-auto mb-2" />
         </div>
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-4">
           {menuItems.map((item, index) => (
             <button
               key={index}
-              className="flex items-center gap-2 p-2 pl-4 rounded-md text-white w-full relative group"
+              className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
             >
               {/* Background bar */}
-              <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-[95%] bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
+              <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
 
               {/* Icon and Text */}
-              <div className="flex items-center gap-2 z-10 w-full">
+              <div className="flex items-center gap-3 z-10 w-full">
                 {item.icon}
                 <span className="text-[20px]">{item.title}</span>
               </div>
@@ -104,7 +104,7 @@ const NavigationBar = () => {
           </div>
         </div>
       </aside>
-
+      {/*Top NavBar code*/}
       <div className="flex-1 flex flex-col">
         <nav className="bg-white shadow-md fixed top-0 z-50 w-full lg:left-64 lg:w-[calc(100%-16rem)] p-4">
           <div className="flex justify-between items-center">
