@@ -66,7 +66,7 @@ function App() {
 				<Route path="/admin/signUp" element={<Signup />} />
 				<Route path="/admin/forgetpassword" element={<ForgetPassword />} />
 
-				<Route path="/admin/*" element={<Admin />} />
+				<Route path="/admin/" element={<Admin />} />
 				<Route path="*" element={<ErrorPage />} />
 			</Routes>
 			{isValidPath && <Footer />}
