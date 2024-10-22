@@ -16,6 +16,7 @@ import Signup from "./admin/Signup.jsx";
 import ForgetPassword from "./admin/ForgetPassword.jsx";
 import { ToastContainer } from "react-toastify"; // Import ToastContainer
 import "react-toastify/dist/ReactToastify.css"; // Import Toastify CSS
+import Admin from "./pages/Admin.jsx";
 
 const validPaths = [
   "/",
@@ -63,6 +64,7 @@ function App() {
         <Route path="/admin/login" element={<Login />} />
         <Route path="/admin/signUp" element={<Signup />} />
         <Route path="/admin/forgetpassword" element={<ForgetPassword />} />
+        <Route path="/admin/" element={<Admin />} />
 
         {/* Catch-all route for non-existent pages */}
         <Route path="*" element={<ErrorPage />} />
