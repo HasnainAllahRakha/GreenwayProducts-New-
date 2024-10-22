@@ -4,14 +4,16 @@ const bcryptjs = require("bcryptjs");
 
 exports.loginAdmin = async (req, res) => {
   try {
-    const { username, password } = req.body;
-    console.log(req.body);
+    const { password } = req.body;
+    let { username } = req.body;
 
     if (!username || !password) {
       return res
         .status(400)
         .json({ status: false, message: "All fields are required" });
     }
+
+    username = username.toLowerCase();
 
     const admin = await Admin.findOne({ username });
     if (!admin) {
@@ -33,14 +35,14 @@ exports.loginAdmin = async (req, res) => {
       { expiresIn: "3d" }
     );
 
-    res
-      .status(200)
-      .json({
-        status: true,
-        token,
-        message: "Login Successfull",
-        data: { username: admin.username, fullName: admin.fullName },
-      });
+    //remove password from the admin data
+    admin.password = undefined;
+    res.status(200).json({
+      status: true,
+      token,
+      message: "Login Successfull",
+      data: admin,
+    });
   } catch (error) {
     console.log(error);
     res.status(500).json({ status: false, message: "Internal server error" });
