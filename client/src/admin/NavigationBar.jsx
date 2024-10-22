@@ -1,161 +1,182 @@
 import React, { useState } from "react";
 import {
-  Menu,
-  Home,
-  Users,
-  Settings,
-  HelpCircle,
-  X,
-  Bell,
-  User,
+	Menu,
+	Home,
+	Users,
+	Settings,
+	HelpCircle,
+	X,
+	Bell,
+	User,
 } from "lucide-react";
 import logo from "../assets/Logo/Logo.svg";
+import { useSelector, useDispatch } from "react-redux";
+import { logout } from "../redux/reducers/authSlice";
+import { useNavigate } from "react-router-dom"; // Import useNavigate
 
 const NavigationBar = () => {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
+	const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+	const [isProfileOpen, setIsProfileOpen] = useState(false);
+	const dispatch = useDispatch();
+	const navigate = useNavigate(); // Initialize navigate
 
-  const menuItems = [
-    { title: "Home", icon: <Home className="w-5 h-5" /> },
-    { title: "Users", icon: <Users className="w-5 h-5" /> },
-    { title: "Settings", icon: <Settings className="w-5 h-5" /> },
-    { title: "Help", icon: <HelpCircle className="w-5 h-5" /> },
-  ];
+	// Fetch user data and authentication status from Redux
+	const { user, isAuthenticated } = useSelector((state) => state.auth);
 
-  const navMenuItems = [
-    { title: "Profile", icon: <User className="w-5 h-5" /> },
-    { title: "Logout", icon: <X className="w-5 h-5" /> },
-  ];
+	const menuItems = [
+		{ title: "Home", icon: <Home className="w-5 h-5" /> },
+		{ title: "Users", icon: <Users className="w-5 h-5" /> },
+		{ title: "Settings", icon: <Settings className="w-5 h-5" /> },
+		{ title: "Help", icon: <HelpCircle className="w-5 h-5" /> },
+	];
 
-  const handleMenuClick = () => {
-    setIsSidebarOpen((prevState) => !prevState);
-  };
+	const navMenuItems = [
+		{ title: "Profile", icon: <User className="w-5 h-5" /> },
+		{
+			title: "Logout",
+			icon: <X className="w-5 h-5" />,
+			onClick: () => {
+				dispatch(logout());
+				navigate("/admin/login"); // Navigate to login page after logout
+			},
+		},
+	];
 
-  const handleProfileClick = () => {
-    setIsProfileOpen((prevState) => !prevState);
-  };
+	const handleMenuClick = () => {
+		setIsSidebarOpen((prevState) => !prevState);
+	};
 
-  return (
-    <div className="flex min-h-screen bg-gray-100">
-      {/* Sidebar */}
-      {isSidebarOpen && (
-        <div className="lg:hidden fixed inset-0 bg-grey bg-opacity-50 z-50 ">
-          <div className="bg-grey w-64 min-h-screen mt-5">
-            <div className="flex justify-between items-center mb-6">
-              <span className="text-[20px] font-bold text-white">Menu</span>
-              <button
-                onClick={() => setIsSidebarOpen(false)}
-                className="p-2 rounded-lg hover:bg-grey"
-              >
-                <X className="w-6 h-6 text-white" />
-              </button>
-            </div>
-            <div className="flex flex-col gap-6">
-              {menuItems.map((item, index) => (
-                <button
-                  key={index}
-                  className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
-                >
-                  {/* Background bar */}
-                  <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
+	const handleProfileClick = () => {
+		setIsProfileOpen((prevState) => !prevState);
+	};
 
-                  {/* Icon and Text */}
-                  <div className="flex items-center gap-3 z-10 w-full">
-                    {item.icon}
-                    <span className="text-[20px]">{item.title}</span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+	return (
+		<div className="flex min-h-screen bg-gray-100">
+			{/* Sidebar */}
+			{isSidebarOpen && (
+				<div className="lg:hidden fixed inset-0 bg-grey bg-opacity-50 z-50">
+					<div className="bg-grey w-64 min-h-screen mt-5">
+						<div className="flex justify-between items-center mb-6">
+							<span className="text-[20px] font-bold text-white">Menu</span>
+							<button
+								onClick={() => setIsSidebarOpen(false)}
+								className="p-2 rounded-lg hover:bg-grey"
+							>
+								<X className="w-6 h-6 text-white" />
+							</button>
+						</div>
+						<div className="flex flex-col gap-6">
+							{menuItems.map((item, index) => (
+								<button
+									key={index}
+									className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
+								>
+									{/* Background bar */}
+									<div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
 
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col fixed left-0 top-0 h-screen w-64 bg-grey shadow-md">
-        <div className="p-4 flex flex-col items-center mb-6">
-          {/* Logo for Desktop */}
-          <img src={logo} alt="Logo" className="w-36 h-auto mb-2" />
-        </div>
-        <div className="flex flex-col gap-4">
-          {menuItems.map((item, index) => (
-            <button
-              key={index}
-              className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
-            >
-              {/* Background bar */}
-              <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
+									{/* Icon and Text */}
+									<div className="flex items-center gap-3 z-10 w-full">
+										{item.icon}
+										<span className="text-[20px]">{item.title}</span>
+									</div>
+								</button>
+							))}
+						</div>
+					</div>
+				</div>
+			)}
 
-              {/* Icon and Text */}
-              <div className="flex items-center gap-3 z-10 w-full">
-                {item.icon}
-                <span className="text-[20px]">{item.title}</span>
-              </div>
-            </button>
-          ))}
-        </div>
+			{/* Desktop Sidebar */}
+			<aside className="hidden lg:flex flex-col fixed left-0 top-0 h-screen w-64 bg-grey shadow-md">
+				<div className="p-4 flex flex-col items-center mb-6">
+					{/* Logo for Desktop */}
+					<img src={logo} alt="Logo" className="w-36 h-auto mb-2" />
+				</div>
+				<div className="flex flex-col gap-4">
+					{menuItems.map((item, index) => (
+						<button
+							key={index}
+							className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
+						>
+							{/* Background bar */}
+							<div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
 
-        <div className="flex-grow flex flex-col justify-end items-center pb-4">
-          <div className="text-center font-thin text-lg text-white">
-            GWP_AD_V1.0
-          </div>
-          <div className="text-center text-sm text-white font-thin">
-            Powered By Digital Stationz
-          </div>
-        </div>
-      </aside>
-      {/*Top NavBar code*/}
-      <div className="flex-1 flex flex-col">
-        <nav className="bg-white shadow-md fixed top-0 z-50 w-full lg:left-64 lg:w-[calc(100%-16rem)] p-4">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center gap-4">
-              <button
-                className="lg:hidden p-2 rounded-lg hover:bg-primary"
-                onClick={handleMenuClick}
-              >
-                <Menu className="w-6 h-6" />
-              </button>
-              <span className="text-xl font-bold">Welcome!</span>
-            </div>
+							{/* Icon and Text */}
+							<div className="flex items-center gap-3 z-10 w-full">
+								{item.icon}
+								<span className="text-[20px]">{item.title}</span>
+							</div>
+						</button>
+					))}
+				</div>
 
-            <div className="flex items-center gap-4">
-              <div className="relative">
-                <button
-                  className="flex items-center gap-2 p-2 rounded-lg hover:bg-primary"
-                  onClick={handleProfileClick}
-                >
-                  <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white">
-                    U
-                  </div>
-                  <span className="hidden md:inline pr-8">User Name</span>
-                </button>
+				<div className="flex-grow flex flex-col justify-end items-center pb-4">
+					<div className="text-center font-thin text-lg text-white">
+						GWP_AD_V1.0
+					</div>
+					<div className="text-center text-sm text-white font-thin">
+						Powered By Digital Stationz
+					</div>
+				</div>
+			</aside>
 
-                {isProfileOpen && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50">
-                    {navMenuItems.map((item, index) => (
-                      <button
-                        key={index}
-                        className="flex items-center gap-2 px-4 py-2 hover:bg-primary w-full"
-                      >
-                        {item.icon}
-                        <span>{item.title}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </nav>
+			{/* Top NavBar */}
+			<div className="flex-1 flex flex-col">
+				<nav className="bg-white shadow-md fixed top-0 z-50 w-full lg:left-64 lg:w-[calc(100%-16rem)] p-4">
+					<div className="flex justify-between items-center">
+						<div className="flex items-center gap-4">
+							<button
+								className="lg:hidden p-2 rounded-lg hover:bg-primary"
+								onClick={handleMenuClick}
+							>
+								<Menu className="w-6 h-6" />
+							</button>
+							<span className="text-xl font-bold">Welcome!</span>
+						</div>
 
-        <main className="flex-1 pt-16 p-4">
-          <div className="max-w-7xl mx-auto mt-3">
-            {/* Add your admin components here */}
-          </div>
-        </main>
-      </div>
-    </div>
-  );
+						<div className="flex items-center gap-4">
+							<div className="relative">
+								<button
+									className="flex items-center gap-2 p-2 rounded-lg hover:bg-primary"
+									onClick={handleProfileClick}
+								>
+									<div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white">
+										{user?.username?.charAt(0).toUpperCase() || "U"}{" "}
+										{/* Display the first letter of username */}
+									</div>
+									<span className="hidden md:inline pr-8">
+										{user?.username || "User Name"}{" "}
+										{/* Display the username from Redux */}
+									</span>
+								</button>
+
+								{isProfileOpen && (
+									<div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50">
+										{navMenuItems.map((item, index) => (
+											<button
+												key={index}
+												className="flex items-center gap-2 px-4 py-2 hover:bg-primary w-full"
+												onClick={item.onClick} // Handle logout navigation
+											>
+												{item.icon}
+												<span>{item.title}</span>
+											</button>
+										))}
+									</div>
+								)}
+							</div>
+						</div>
+					</div>
+				</nav>
+
+				<main className="flex-1 pt-16 p-4">
+					<div className="max-w-7xl mx-auto mt-3">
+						{/* Add your admin components here */}
+					</div>
+				</main>
+			</div>
+		</div>
+	);
 };
 
 export default NavigationBar;
