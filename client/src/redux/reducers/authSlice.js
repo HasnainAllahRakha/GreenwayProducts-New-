@@ -1,5 +1,4 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import Cookies from "js-cookie"; // Import js-cookie
 
 // Async thunk for login
 export const login = createAsyncThunk(
@@ -17,7 +16,7 @@ export const login = createAsyncThunk(
 			const data = await response.json(); // Parse JSON response
 
 			if (response.ok) {
-				// If the login is successful, return the token, message, and user data
+				// If login is successful, return the token and user data
 				return {
 					token: data.token,
 					message: data.message,
@@ -69,22 +68,38 @@ export const register = createAsyncThunk(
 	}
 );
 
+// Initial state, check for existing token and user data in localStorage
+const initialState = {
+	user: localStorage.getItem("user")
+		? JSON.parse(localStorage.getItem("user"))
+		: null,
+	token: localStorage.getItem("token") || null,
+	loading: false,
+	error: null,
+	isAuthenticated: !!localStorage.getItem("token"), // If token exists, set as authenticated
+};
+
 const authSlice = createSlice({
 	name: "auth",
-	initialState: {
-		user: null,
-		loading: false,
-		error: null,
-		isAuthenticated: false,
-	},
+	initialState,
 	reducers: {
 		logout: (state) => {
 			state.user = null;
 			state.isAuthenticated = false; // Set authentication status to false
 
 			localStorage.removeItem("token");
-			localStorage.removeItem("username");
-			localStorage.removeItem("email");
+			localStorage.removeItem("user"); // Remove the entire user object from localStorage
+		},
+		setUserDataFromLocalStorage: (state) => {
+			// This reducer updates the state with localStorage data on app load
+			const token = localStorage.getItem("token");
+			const user = localStorage.getItem("user");
+
+			if (token && user) {
+				state.user = JSON.parse(user); // Parse the stored user object
+				state.token = token;
+				state.isAuthenticated = true;
+			}
 		},
 	},
 	extraReducers: (builder) => {
@@ -97,12 +112,12 @@ const authSlice = createSlice({
 			.addCase(login.fulfilled, (state, action) => {
 				state.loading = false;
 				state.user = action.payload.user; // Store user data in the state
+				state.token = action.payload.token;
 				state.isAuthenticated = true; // Set authentication status to true
 
-				// Store token, username, and email in local storage
+				// Store token and the entire user object in local storage
 				localStorage.setItem("token", action.payload.token);
-				localStorage.setItem("username", action.payload.user.username); // Adjust based on your user data structure
-				localStorage.setItem("email", action.payload.user.email); // Adjust based on your user data structure
+				localStorage.setItem("user", JSON.stringify(action.payload.user)); // Store the entire user object as a JSON string
 			})
 			.addCase(login.rejected, (state, action) => {
 				state.loading = false;
@@ -116,12 +131,12 @@ const authSlice = createSlice({
 			.addCase(register.fulfilled, (state, action) => {
 				state.loading = false;
 				state.user = action.payload.user; // Store user data in the state
+				state.token = action.payload.token;
 				state.isAuthenticated = true; // Set authentication status to true
 
-				// Store token, username, and email in local storage
+				// Store token and the entire user object in local storage
 				localStorage.setItem("token", action.payload.token);
-				localStorage.setItem("username", action.payload.user.username); // Adjust based on your user data structure
-				localStorage.setItem("email", action.payload.user.email); // Adjust based on your user data structure
+				localStorage.setItem("user", JSON.stringify(action.payload.user)); // Store the entire user object as a JSON string
 			})
 			.addCase(register.rejected, (state, action) => {
 				state.loading = false;
@@ -130,6 +145,6 @@ const authSlice = createSlice({
 	},
 });
 
-export const { logout } = authSlice.actions;
+export const { logout, setUserDataFromLocalStorage } = authSlice.actions;
 
 export default authSlice.reducer;
