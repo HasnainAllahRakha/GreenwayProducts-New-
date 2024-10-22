@@ -40,7 +40,7 @@ const NavigationBar = () => {
       {/* Sidebar */}
       {isSidebarOpen && (
         <div className="lg:hidden fixed inset-0 bg-grey bg-opacity-50 z-50 ">
-          <div className="bg-grey w-64 min-h-screen p-4">
+          <div className="bg-grey w-64 min-h-screen mt-5">
             <div className="flex justify-between items-center mb-6">
               <span className="text-[20px] font-bold text-white">Menu</span>
               <button
@@ -54,13 +54,15 @@ const NavigationBar = () => {
               {menuItems.map((item, index) => (
                 <button
                   key={index}
-                  className="flex items-center gap-2 p-2 pl-10 rounded-lg text-white w-full relative group" // Adjusted padding
+                  className="flex items-center gap-2 p-2 pl-4 rounded-md text-white w-full relative group"
                 >
-                  <div className="absolute top-0 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-lg" />{" "}
-                  {/* Right rounded */}
-                  <div className="flex items-center gap-2 p-2 z-10">
+                  {/* Background bar */}
+                  <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-[80%] bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-md" />
+
+                  {/* Icon and Text */}
+                  <div className="flex items-center gap-2 z-10 w-full">
                     {item.icon}
-                    <span>{item.title}</span>
+                    <span className="text-[20px]">{item.title}</span>
                   </div>
                 </button>
               ))}
@@ -79,22 +81,25 @@ const NavigationBar = () => {
           {menuItems.map((item, index) => (
             <button
               key={index}
-              className="flex items-center gap-2 p-2 rounded-lg text-white w-full relative group"
+              className="flex items-center gap-2 p-2 pl-4 rounded-md text-white w-full relative group"
             >
-              <div className="absolute top-0 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-lg" />{" "}
-              {/* Right rounded */}
-              <div className="flex items-center gap-2 p-2 z-10">
+              {/* Background bar */}
+              <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-[80%] bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-md" />
+
+              {/* Icon and Text */}
+              <div className="flex items-center gap-2 z-10 w-full">
                 {item.icon}
                 <span className="text-[20px]">{item.title}</span>
               </div>
             </button>
           ))}
         </div>
+
         <div className="flex-grow flex flex-col justify-end items-center pb-4">
-          <div className="text-center font-medium text-lg text-white">
+          <div className="text-center font-thin text-lg text-white">
             GWP_AD_V1.0
           </div>
-          <div className="text-center text-sm text-white">
+          <div className="text-center text-sm text-white font-thin">
             Powered By Digital Stationz
           </div>
         </div>
@@ -105,7 +110,7 @@ const NavigationBar = () => {
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-4">
               <button
-                className="lg:hidden p-2 rounded-lg hover:bg-grey"
+                className="lg:hidden p-2 rounded-lg hover:bg-primary"
                 onClick={handleMenuClick}
               >
                 <Menu className="w-6 h-6" />
