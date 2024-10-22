@@ -50,23 +50,23 @@ const NavigationBar = () => {
                 <X className="w-6 h-6 text-white" />
               </button>
             </div>
-            <div className="flex flex-col gap-2">
-              {menuItems.map((item, index) => (
-                <button
-                  key={index}
-                  className="flex items-center gap-2 p-2 pl-4 rounded-md text-white w-full relative group"
-                >
-                  {/* Background bar */}
-                  <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-[80%] bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-md" />
+            <div className="flex flex-col gap-8">
+          {menuItems.map((item, index) => (
+            <button
+              key={index}
+              className="flex items-center gap-2 p-2 pl-4 rounded-md text-white w-full relative group"
+            >
+              {/* Background bar */}
+              <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-[95%] bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
 
-                  {/* Icon and Text */}
-                  <div className="flex items-center gap-2 z-10 w-full">
-                    {item.icon}
-                    <span className="text-[20px]">{item.title}</span>
-                  </div>
-                </button>
-              ))}
-            </div>
+              {/* Icon and Text */}
+              <div className="flex items-center gap-2 z-10 w-full">
+                {item.icon}
+                <span className="text-[20px]">{item.title}</span>
+              </div>
+            </button>
+          ))}
+        </div>
           </div>
         </div>
       )}
@@ -77,14 +77,14 @@ const NavigationBar = () => {
           {/* Logo for Desktop */}
           <img src={logo} alt="Logo" className="w-36 h-auto mb-2" />
         </div>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-8">
           {menuItems.map((item, index) => (
             <button
               key={index}
               className="flex items-center gap-2 p-2 pl-4 rounded-md text-white w-full relative group"
             >
               {/* Background bar */}
-              <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-[80%] bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-md" />
+              <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-[95%] bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
 
               {/* Icon and Text */}
               <div className="flex items-center gap-2 z-10 w-full">
