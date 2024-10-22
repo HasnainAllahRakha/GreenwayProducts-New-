@@ -6,6 +6,7 @@ exports.registerAdmin = async (req, res) => {
   try {
     const {
       fullName,
+      username,
       email,
       password,
       contactNumber,
@@ -25,6 +26,11 @@ exports.registerAdmin = async (req, res) => {
         .status(400)
         .json({ status: false, message: "Email is Required" });
     }
+    if (!username) {
+      return res
+        .status(400)
+        .json({ status: false, message: "username is Required" });
+    }
 
     if (!password) {
       return res
@@ -38,9 +44,7 @@ exports.registerAdmin = async (req, res) => {
         .json({ status: false, message: "Contact Number is Required " });
     }
 
-    const existingAdmin = await Admin.findOne({
-      $or: [{ email }, { contactNumber }],
-    });
+    const existingAdmin = await Admin.findOne({ username });
     if (existingAdmin) {
       return res.status(400).json({
         status: false,
@@ -55,6 +59,7 @@ exports.registerAdmin = async (req, res) => {
     const admin = new Admin({
       fullName,
       email,
+      username,
       password: hashedPassword,
       contactNumber,
       gender,
@@ -64,7 +69,7 @@ exports.registerAdmin = async (req, res) => {
 
     // Generate JWT token
     const token = jwt.sign(
-      { id: admin._id, email: admin.email },
+      { id: admin._id, username: admin.username },
       process.env.JWT_SECRET,
       { expiresIn: "3d" }
     );
