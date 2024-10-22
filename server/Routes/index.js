@@ -7,6 +7,7 @@ const adminRouter = require("./adminRoutes");
 const blogRouter = require("./blogRoutes");
 const quotationRouter = require("./quotationRoutes");
 const CatalogRouter = require("./sendCatalogRoutes");
+const authRouter = require("./authRoutes");
 
 router.use("/api/v1/product", productRouter);
 router.use("/api/v1/category", categoryRouter);
@@ -14,5 +15,6 @@ router.use("/api/v1/admin", adminRouter);
 router.use("/api/v1/blog", blogRouter);
 router.use("/api/v1/quotation", quotationRouter);
 router.use("/api/v1/catalog", CatalogRouter);
+router.use("/api/v1/auth", authRouter);
 
 module.exports = router;
