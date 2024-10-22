@@ -33,7 +33,14 @@ exports.loginAdmin = async (req, res) => {
       { expiresIn: "3d" }
     );
 
-    res.status(200).json({ status: true, token, message: "Login Successfull" });
+    res
+      .status(200)
+      .json({
+        status: true,
+        token,
+        message: "Login Successfull",
+        data: { username: admin.username, fullName: admin.fullName },
+      });
   } catch (error) {
     console.log(error);
     res.status(500).json({ status: false, message: "Internal server error" });
