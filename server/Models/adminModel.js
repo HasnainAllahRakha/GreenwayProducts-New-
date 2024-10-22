@@ -4,12 +4,18 @@ const adminSchema = new mongoose.Schema({
     type: String,
     required: true,
     maxLength: 28,
+    trim: true,
   },
   email: {
     type: String,
     required: true,
-    unique: true,
     match: /.+\@.+\..+/,
+  },
+  username: {
+    type: String,
+    required: true,
+    unique: true,
+    trim: true,
   },
   password: {
     type: String,
@@ -19,7 +25,6 @@ const adminSchema = new mongoose.Schema({
   contactNumber: {
     type: String,
     required: true,
-    unique: true,
   },
   gender: {
     type: String,
@@ -29,6 +34,7 @@ const adminSchema = new mongoose.Schema({
   },
   address: {
     type: String,
+    trim: true,
   },
   dateOfBirth: {
     type: Date,

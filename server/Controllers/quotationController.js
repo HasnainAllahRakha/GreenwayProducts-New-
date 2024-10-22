@@ -1,4 +1,5 @@
 const Quotation = require("../Models/quotationModel");
+const PotentialCustomer = require("../Models/potentialCustomerModel");
 
 // Create a new quotation
 exports.createQuotation = async (req, res) => {
@@ -9,6 +10,12 @@ exports.createQuotation = async (req, res) => {
       return res
         .status(400)
         .json({ success: false, message: "All fields are required" });
+    }
+
+    const isPotentialCustomer = await PotentialCustomer.findOne({ email });
+    if (!isPotentialCustomer) {
+      const potentialCustomer = new PotentialCustomer({ email });
+      await potentialCustomer.save();
     }
 
     const newQuotation = new Quotation(req.body);
