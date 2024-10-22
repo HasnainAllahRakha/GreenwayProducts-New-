@@ -59,7 +59,7 @@ exports.registerAdmin = async (req, res) => {
     const admin = new Admin({
       fullName,
       email,
-      username,
+      username: username.toLowerCase(),
       password: hashedPassword,
       contactNumber,
       gender,
