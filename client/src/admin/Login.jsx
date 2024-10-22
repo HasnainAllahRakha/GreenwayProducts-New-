@@ -2,14 +2,14 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { login } from "../redux/reducers/authSlice";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import BackgroundLogin from "../assets/pics/BackgroundLogin.png";
 import Logo from "../assets/Logo/Logo.svg";
-import ForgotPasswordModal from "../components/Modals/ForgotPasswordModal"; // Import the modal
+import ForgotPasswordModal from "../components/Modals/ForgotPasswordModal";
+import { toast } from "react-toastify"; // Import toast for notifications
 
 const Login = () => {
-	const [rememberMe, setRememberMe] = useState(false);
-	const [isModalOpen, setIsModalOpen] = useState(false); // State for modal
+	const [isModalOpen, setIsModalOpen] = useState(false);
 	const {
 		register,
 		handleSubmit,
@@ -17,18 +17,32 @@ const Login = () => {
 	} = useForm();
 
 	const dispatch = useDispatch();
-	const { loading, error } = useSelector((state) => state.auth);
+	const { loading, error, isAuthenticated } = useSelector(
+		(state) => state.auth
+	);
+	const navigate = useNavigate();
 
-	const onLogin = (data) => {
-		dispatch(login(data));
+	const onLogin = async (data) => {
+		try {
+			const resultAction = await dispatch(login(data));
+			if (login.fulfilled.match(resultAction)) {
+				// Successful login
+				navigate("/admin"); // Redirect to /admin on successful login
+			} else {
+				// Handle login error
+				toast.error(resultAction.payload); // Show error notification
+			}
+		} catch (error) {
+			toast.error("Login failed: " + error.message);
+		}
 	};
 
 	const handleForgotPassword = () => {
-		setIsModalOpen(true); // Open the modal when "Forget Password?" is clicked
+		setIsModalOpen(true);
 	};
 
 	const closeModal = () => {
-		setIsModalOpen(false); // Close the modal
+		setIsModalOpen(false);
 	};
 
 	return (
@@ -36,7 +50,7 @@ const Login = () => {
 			{/* Left Side - Gradient Background */}
 			<div
 				style={{ backgroundImage: `url(${BackgroundLogin})` }}
-				className="hidden lg:flex lg:w-1/2  items-center justify-center p-12"
+				className="hidden lg:flex lg:w-1/2 items-center justify-center p-12"
 			>
 				<div className="text-center">
 					<img
@@ -44,14 +58,13 @@ const Login = () => {
 						alt="Greenway Products"
 						className="w-64 h-auto mb-4"
 					/>
-
 					<p className="text-primary mt-2">V 1.0</p>
 				</div>
 			</div>
 
 			{/* Right Side - Sky Blue Background */}
 			<div className="w-full lg:w-1/2 bg-[#E6EEF1] flex items-center justify-center">
-				<div className="max-w-md w-full p-8  ">
+				<div className="max-w-md w-full p-8">
 					<h2 className="text-2xl font-bold text-center text-gray-700 mb-8">
 						LOGIN
 					</h2>
@@ -87,21 +100,6 @@ const Login = () => {
 							/>
 						</div>
 						<div className="flex items-center justify-between mb-2">
-							<div className="flex items-center">
-								<input
-									type="checkbox"
-									id="remember"
-									checked={rememberMe}
-									onChange={() => setRememberMe(!rememberMe)}
-									className="h-4 w-4 bg-[#E6EEF1] text-primary focus:ring-primary border-gray-300 rounded"
-								/>
-								<label
-									htmlFor="remember"
-									className="ml-2 block text-sm text-gray-700"
-								>
-									Remember Me
-								</label>
-							</div>
 							<button
 								type="button"
 								onClick={handleForgotPassword}

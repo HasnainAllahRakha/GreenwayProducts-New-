@@ -21,12 +21,13 @@ const Signup = () => {
 		dispatch(
 			register({
 				fullName: data.fullName,
+				username: data.username,
 				email: data.email,
 				password: data.password,
-				contactNumber: data.phoneNo,
+				contactNumber: data.contactNumber,
 				gender: data.gender,
 				address: data.address,
-				dateOfBirth: data.dob,
+				dateOfBirth: data.dateOfBirth,
 			})
 		);
 	};
@@ -53,6 +54,40 @@ const Signup = () => {
 				<div className="max-w-md w-full bg-[#E6EEF1] p-8 ">
 					<h2 className="text-2xl font-bold text-center text-text">SIGNUP</h2>
 					<form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+						<div>
+							<label
+								htmlFor="username"
+								className="block text-text text-sm font-bold mb-2"
+							>
+								Username
+							</label>
+							<input
+								id="username"
+								className={`text-sm w-full px-3 py-2 border border-solid font-regular ${
+									errors.username ? "border-red-500" : "border-gray-300"
+								} rounded-md focus:outline-none focus:ring-1 focus:ring-primary`}
+								type="text"
+								placeholder="Username"
+								{...formRegister("username", {
+									required: "Username is required", // Error message for required
+									validate: {
+										isLowercase: (value) => {
+											if (value === value.toLowerCase()) {
+												return true; // Validation passed
+											}
+											return "Username must be in lowercase"; // Error message for lowercase validation
+										},
+									},
+								})}
+							/>
+							{/* Display error message if validation fails */}
+							{errors.username && (
+								<span className="text-red-500 text-sm">
+									{errors.username.message}
+								</span>
+							)}
+						</div>
+
 						<div>
 							<label
 								htmlFor="fullName"
@@ -122,19 +157,19 @@ const Signup = () => {
 						<div className="flex flex-col md:flex-row md:space-x-4">
 							<div className="w-full md:w-1/2">
 								<label
-									htmlFor="phoneNo"
+									htmlFor="contactNumber"
 									className="block text-text text-sm font-bold mb-2"
 								>
 									Phone Number
 								</label>
 								<input
-									id="phoneNo"
+									id="contactNumber"
 									className={`text-sm w-full px-3 py-2 border border-solid font-regular ${
-										errors.phoneNo ? "border-red-500" : "border-gray-300"
+										errors.contactNumber ? "border-red-500" : "border-gray-300"
 									} rounded-md focus:outline-none focus:ring-1 focus:ring-primary`}
 									type="tel"
 									placeholder="Phone Number"
-									{...formRegister("phoneNo", { required: true })}
+									{...formRegister("contactNumber", { required: true })}
 								/>
 							</div>
 							<div className="w-full md:w-1/2 mt-4 md:mt-0">
@@ -180,16 +215,16 @@ const Signup = () => {
 							</div>
 							<div className="w-1/2">
 								<label
-									htmlFor="dob"
+									htmlFor="dateOfBirth"
 									className="block text-text text-sm font-bold mb-2"
 								>
 									Date of Birth
 								</label>
 								<input
-									id="dob"
+									id="dateOfBirth"
 									className="text-sm w-full px-3 py-2 border border-solid font-regular border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary"
 									type="date"
-									{...formRegister("dob", { required: true })}
+									{...formRegister("dateOfBirth", { required: true })}
 								/>
 							</div>
 						</div>
@@ -207,8 +242,9 @@ const Signup = () => {
 							{(errors.fullName?.type === "required" ||
 								errors.email?.type === "required" ||
 								errors.password?.type === "required" ||
-								errors.phoneNo?.type === "required" ||
+								errors.contactNumber?.type === "required" ||
 								errors.address?.type === "required" ||
+								errors.username?.type === "required" ||
 								errors.gender?.type === "required") && (
 								<span className="text-sm font-medium text-red-500">
 									All fields are required
