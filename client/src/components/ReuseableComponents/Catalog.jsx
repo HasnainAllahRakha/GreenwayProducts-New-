@@ -15,7 +15,7 @@ const Catalog = () => {
     }
 
     // Display the loading toast
-    const toastId = toast.loading("Sending..."); 
+    const toastId = toast.loading("Sending Please Wait..."); 
 
     try {
       const response = await fetch("http://localhost:5000/api/v1/catalog/send-catalog", {

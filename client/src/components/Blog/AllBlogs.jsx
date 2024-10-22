@@ -86,7 +86,7 @@ const AllBlogs = () => {
   };
 
   return (
-    <div className="container mx-auto py-10 px-4">
+    <div className="container mx-auto px-4">
       {/* Search Bar */}
       <div className="flex flex-row items-end justify-end mb-6">
         <SearchBarBlog

@@ -3,8 +3,8 @@ import React from "react";
 const Content = ({ items, image1, image2 }) => {
   return (
     <div className="container mx-auto px-12 py-12">
-      <div className="flex flex-col md:flex-row items-center mb-16 gap-8">
-        <div className="sm:w-3/5">
+      <div className="flex flex-col lg:flex-row items-center mb-16 gap-8">
+        <div className="lg:w-3/5">
           <img
             src={image1}
             alt="Factory interior"
@@ -15,7 +15,7 @@ const Content = ({ items, image1, image2 }) => {
             }}
           />
         </div>
-        <div className="md:w-1/2 flex flex-col justify-center h-full">
+        <div className="lg:w-1/2 flex flex-col justify-center h-full">
           <h2 className="text-4xl font-bold mb-4 text-center md:text-left font-bold md:text-[46px] leading-snug">
             {items[0].heading1}
             <span className="bg-sky-400 text-white px-2">
@@ -29,11 +29,11 @@ const Content = ({ items, image1, image2 }) => {
       </div>
       {items[1] && (
         <div
-          className={`flex flex-col md:flex-row items-center gap-8 ${
+          className={`flex flex-col lg:flex-row items-center mb-8 gap-8 ${
             items.display ? items.display : ""
           }`}
         >
-          <div className="md:w-1/2 flex flex-col justify-center h-full">
+          <div className="lg:w-1/2 flex flex-col justify-center h-full">
             <h2 className="text-4xl font-bold mb-4 text-center md:text-left font-bold md:text-[46px] leading-snug">
               {items[1].heading1}
               <span className="bg-sky-400 text-white px-2">
@@ -44,7 +44,7 @@ const Content = ({ items, image1, image2 }) => {
               {items[1].text}
             </p>
           </div>
-          <div className="sm:w-3/5">
+          <div className="w-auto h-auto">
             <img
               src={image2}
               alt="Cleaning in action"
