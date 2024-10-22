@@ -76,7 +76,7 @@ exports.registerAdmin = async (req, res) => {
     if (token) admin.save();
 
     // remove password from admin data
-    admin.password = undefined;
+    // if (token) admin.password = undefined;
 
     res.status(201).json({ status: true, token, data: admin });
   } catch (error) {
