@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, Home, Users, Settings, HelpCircle, X, Bell, Search, User } from 'lucide-react';
-import logo from "../assets/logo.png"
+import logo from "../assets/Logo/Logo.svg"
 
 const NavigationBar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -46,7 +46,7 @@ const NavigationBar = () => {
               {menuItems.map((item, index) => (
                 <button
                   key={index}
-                  className="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 w-full"
+                  className="flex items-center gap-2 p-8 rounded-lg hover:bg-gray-100 w-full"
                 >
                   {item.icon}
                   <span>{item.title}</span>
@@ -70,7 +70,7 @@ const NavigationBar = () => {
               className="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 w-full"
             >
               {item.icon}
-              <span>{item.title}</span>
+              <span className="text-xl">{item.title}</span>
             </button>
           ))}
         </div>
