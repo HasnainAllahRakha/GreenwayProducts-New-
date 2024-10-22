@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
-import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux"; // Import useSelector from react-redux
+import { Route, Routes, useLocation, Navigate } from "react-router-dom";
+import { useDispatch } from "react-redux"; // Import useSelector from react-redux
 import Navbar from "./components/ReuseableComponents/Navbar.jsx";
 import Footer from "./components/ReuseableComponents/Footer.jsx";
 import Home from "./pages/Home.jsx";
@@ -18,6 +18,7 @@ import ForgetPassword from "./admin/ForgetPassword.jsx";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Admin from "./pages/Admin.jsx";
+import { setUserDataFromLocalStorage } from "./redux/reducers/authSlice.js";
 
 const validPaths = [
 	"/",
@@ -29,14 +30,17 @@ const validPaths = [
 ];
 
 function App() {
+	const dispatch = useDispatch();
 	const location = useLocation();
-	const navigate = useNavigate(); // Initialize useNavigate
-	const isAuthenticated = useSelector((state) => state.auth.isAuthenticated); // Get authentication status from Redux
-
+	const user = localStorage.getItem("user");
 	const isValidPath =
 		validPaths.includes(location.pathname) ||
 		location.pathname.startsWith("/product/") ||
 		location.pathname.startsWith("/categoryShow/");
+	useEffect(() => {
+		// Check and update state with localStorage data on app load
+		dispatch(setUserDataFromLocalStorage());
+	}, [dispatch]);
 
 	return (
 		<>
@@ -66,7 +70,10 @@ function App() {
 				<Route path="/admin/signUp" element={<Signup />} />
 				<Route path="/admin/forgetpassword" element={<ForgetPassword />} />
 
-				<Route path="/admin/" element={<Admin />} />
+				<Route
+					path="/admin"
+					element={user ? <Admin /> : <Navigate to="/admin/login" />}
+				/>
 				<Route path="*" element={<ErrorPage />} />
 			</Routes>
 			{isValidPath && <Footer />}
