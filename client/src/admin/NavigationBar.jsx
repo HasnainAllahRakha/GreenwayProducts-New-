@@ -9,12 +9,14 @@ import {
   Bell,
   User,
   Rss,
-  ShoppingCart
+  ShoppingCart,
 } from "lucide-react";
 import logo from "../assets/Logo/Logo.svg";
+import logosmall from "../assets/logosmall.svg"
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../redux/reducers/authSlice";
 import { useNavigate } from "react-router-dom"; // Import useNavigate
+
 
 const NavigationBar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -30,10 +32,9 @@ const NavigationBar = () => {
     { title: "Products", icon: <ShoppingCart className="w-5 h-5" /> },
     { title: "Category", icon: <Settings className="w-5 h-5" /> },
     { title: "Blogs", icon: <Rss className="w-5 h-5" /> },
-	{ title: "Quotes", icon: <HelpCircle className="w-5 h-5" /> },
-	{ title: "User Management", icon: <Users className="w-5 h-5" /> },
+    { title: "Quotes", icon: <HelpCircle className="w-5 h-5" /> },
+    { title: "User Management", icon: <Users className="w-5 h-5" /> },
   ];
-
 
   const navMenuItems = [
     { title: "Profile", icon: <User className="w-5 h-5" /> },
@@ -60,38 +61,47 @@ const NavigationBar = () => {
       {/* Sidebar */}
       {isSidebarOpen && (
         <div className="lg:hidden fixed inset-0 bg-grey bg-opacity-50 z-50">
-          <div className="bg-grey w-64 mt-5 min-h-screen">
-            <div className="flex justify-between items-center mb-6">
-              <span className="text-[20px] font-bold text-white">Menu</span>
-              <button
-                onClick={() => setIsSidebarOpen(false)}
-                className="p-2 rounded-lg hover:bg-grey"
-              >
-                <X className="w-6 h-6 text-white" />
-              </button>
-            </div>
-            <div className="flex flex-col gap-6">
-              {menuItems.map((item, index) => (
+          <div className="bg-grey w-64 mt-5 h-full flex flex-col pb-6">
+            {/* Header with Menu and Close Button */}
+            <div>
+              <div className="flex justify-between items-center mb-6">
+                <span className="text-[20px] font-bold text-white">Menu</span>
                 <button
-                  key={index}
-                  className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
+                  onClick={() => setIsSidebarOpen(false)}
+                  className="p-2 rounded-lg hover:bg-grey"
                 >
-                  {/* Background bar */}
-                  <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
-
-                  {/* Icon and Text */}
-                  <div className="flex items-center gap-3 z-10 w-full">
-                    {item.icon}
-                    <span className="text-[15px]">{item.title}</span>
-                  </div>
+                  <X className="w-6 h-6 text-white" />
                 </button>
-              ))}
-            </div>
-            <div className="flex-grow flex flex-col justify-end items-center pb-4 mt-[170px]">
-              <div className="text-center font-thin text-lg text-white">
-                GWP_AD_V1.0
               </div>
-              <div className="text-center text-sm text-white font-thin">
+			  <div className="p-4 flex flex-col items-center mb-6">
+          {/* Logo for Desktop */}
+          <img src={logosmall} alt="Logo" className="w-20 h-auto mb-2" />
+        </div>
+              {/* Menu Items */}
+			  
+              <div className="flex flex-col gap-6">
+                {menuItems.map((item, index) => (
+                  <button
+                    key={index}
+                    className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
+                  >
+                    {/* Background bar */}
+                    <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
+
+                    {/* Icon and Text */}
+                    <div className="flex items-center gap-3 z-10 w-full">
+                      {item.icon}
+                      <span className="text-[15px]">{item.title}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Footer (GWP_AD_V1.0 and Powered By) */}
+            <div className="mt-auto text-center pb-4">
+              <div className="font-thin text-lg text-white">GWP_AD_V1.0</div>
+              <div className="text-sm text-white font-thin">
                 Powered By Digital Stationz
               </div>
             </div>
@@ -148,7 +158,7 @@ const NavigationBar = () => {
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="relative">
+              <div className="relative bg-white">
                 <button
                   className="flex items-center gap-2 p-2 rounded-lg hover:bg-primary"
                   onClick={handleProfileClick}
@@ -164,7 +174,7 @@ const NavigationBar = () => {
                 </button>
 
                 {isProfileOpen && (
-                  <div className="absolute right-0 mt-2 w-48 rounded-lg shadow-lg py-2 z-50">
+                  <div className="absolute right-0 mt-2 w-48 rounded-lg shadow-lg py-2 z-50 bg-white">
                     {navMenuItems.map((item, index) => (
                       <button
                         key={index}
