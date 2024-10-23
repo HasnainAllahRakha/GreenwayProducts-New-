@@ -75,7 +75,7 @@ const NavigationBar = () => {
               </div>
 			  <div className="p-4 flex flex-col items-center mb-6">
           {/* Logo for Desktop */}
-          <img src={logosmall} alt="Logo" className="w-20 h-auto mb-2" />
+          <img src={logosmall} alt="Logo" className="lg:w-20 w-16 h-auto mb-2" />
         </div>
               {/* Menu Items */}
 			  
@@ -91,7 +91,7 @@ const NavigationBar = () => {
                     {/* Icon and Text */}
                     <div className="flex items-center gap-3 z-10 w-full">
                       {item.icon}
-                      <span className="text-[15px]">{item.title}</span>
+                      <span className="text-[13px]">{item.title}</span>
                     </div>
                   </button>
                 ))}
@@ -99,9 +99,9 @@ const NavigationBar = () => {
             </div>
 
             {/* Footer (GWP_AD_V1.0 and Powered By) */}
-            <div className="mt-auto text-center pb-4">
-              <div className="font-thin text-lg text-white">GWP_AD_V1.0</div>
-              <div className="text-sm text-white font-thin">
+            <div className="mt-auto text-center pb-5">
+              <div className="font-thin text-[15px] text-white">GWP_AD_V1.0</div>
+              <div className="text-sm text-white font-thin text-[15px]">
                 Powered By Digital Stationz
               </div>
             </div>
