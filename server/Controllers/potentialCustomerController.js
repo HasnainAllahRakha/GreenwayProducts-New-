@@ -1,6 +1,7 @@
 const PotentialCustomer = require("../Models/potentialCustomerModel");
 const nodemailer = require("nodemailer");
 const path = require("path");
+const potentialCustomer = require("../Models/potentialCustomerModel");
 
 exports.sendCatalogUsingEmail = async (req, res) => {
   const { email } = req.body;
@@ -52,5 +53,20 @@ exports.sendCatalogUsingEmail = async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ status: false, message: "Internal Server Error" });
+  }
+};
+
+exports.getPotentailCustomers = async (req, res) => {
+  try {
+    const potentialCustomers = await potentialCustomer.find();
+    if (potentialCustomers) {
+      res.status(200).json({ status: true, data: potentialCustomers });
+    } else {
+      res
+        .status(404)
+        .json({ status: false, message: "Potential Customers not found" });
+    }
+  } catch (error) {
+    res.status(500).json({ status: false, message: "Internal server error" });
   }
 };
