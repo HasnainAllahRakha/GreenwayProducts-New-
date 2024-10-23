@@ -134,10 +134,10 @@ const NavigationBar = () => {
         </div>
 
         <div className="flex-grow flex flex-col justify-end items-center pb-4">
-          <div className="text-center font-thin text-lg text-white">
+          <div className="text-center font-thin text-[12px] text-white">
             GWP_AD_V1.0
           </div>
-          <div className="text-center text-sm text-white font-thin">
+          <div className="text-center text-[12px] text-white font-thin">
             Powered By Digital Stationz
           </div>
         </div>
