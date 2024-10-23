@@ -127,7 +127,7 @@ const NavigationBar = () => {
               {/* Icon and Text */}
               <div className="flex items-center gap-3 z-10 w-full">
                 {item.icon}
-                <span className="text-[15px]">{item.title}</span>
+                <span className="text-[13px]">{item.title}</span>
               </div>
             </button>
           ))}
