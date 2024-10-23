@@ -11,8 +11,9 @@ const ProductModal = ({ isOpen, onClose }) => {
 		reset,
 		formState: { errors },
 	} = useForm();
+
 	const [images, setImages] = useState([]);
-	const [selectedColor, setSelectedColor] = useState("");
+	const [selectedColors, setSelectedColors] = useState([]);
 	const [isSecondModalOpen, setIsSecondModalOpen] = useState(false); // State for second modal
 
 	if (!isOpen) return null;
@@ -45,7 +46,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 	const onSubmitSecondModal = async (data) => {
 		const productData = {
 			...data,
-			color: selectedColor,
+			color: selectedColors,
 			images: images.map((img) => img.file),
 		};
 		console.log(productData);
@@ -53,7 +54,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 
 		// Reset form fields, selected color, and images
 		reset(); // Reset the form fields
-		setSelectedColor(""); // Reset selected color
+		setSelectedColors(""); // Reset selected color
 		setImages([]); // Clear uploaded images
 		setIsSecondModalOpen(false);
 		onClose();
@@ -61,6 +62,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 
 	return (
 		<>
+			{/* First Modal */}
 			{/* First Modal */}
 			{!isSecondModalOpen && (
 				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
@@ -177,16 +179,14 @@ const ProductModal = ({ isOpen, onClose }) => {
 
 								{/* Product Color */}
 								<div className="mb-4">
-									<label htmlFor="color" className="block mb-2">
-										Product Color:
-									</label>
+									<label className="block mb-2">Product Color:</label>
 									<ColorPicker
-										selectedColor={selectedColor}
-										setSelectedColor={setSelectedColor}
+										selectedColors={selectedColors}
+										setSelectedColors={setSelectedColors}
 									/>
-									{selectedColor === "" && (
+									{selectedColors.length === 0 && (
 										<span className="text-red-500">
-											Product color is required.
+											At least one color must be selected.
 										</span>
 									)}
 								</div>
@@ -348,15 +348,15 @@ const ProductModal = ({ isOpen, onClose }) => {
 										className="border rounded w-full p-2 bg-gray-700 text-white border-gray-600"
 										autoComplete="off"
 									/>
-									{errors.recommendedSurface && (
+									{errors.productDimensions && (
 										<span className="text-red-500">
-											Recommended Surface is required.
+											Recommended Surface are required.
 										</span>
 									)}
 								</div>
 
 								<div className="w-full md:w-1/2 px-2">
-									<label htmlFor="recommendedUsage" className=" mb-2">
+									<label htmlFor="specialFeature" className=" mb-2">
 										Recommended Usage:
 									</label>
 									<input
@@ -366,9 +366,9 @@ const ProductModal = ({ isOpen, onClose }) => {
 										className="border rounded w-full p-2 bg-gray-700 text-white border-gray-600"
 										autoComplete="off"
 									/>
-									{errors.recommendedUsage && (
+									{errors.specialFeature && (
 										<span className="text-red-500">
-											Recommended Usage is required.
+											recommendedUsage is required.
 										</span>
 									)}
 								</div>
