@@ -13,7 +13,7 @@ export default {
 				secondry: "#A8D1EA",
 				text: "#323232",
 				grey: "#323232",
-				
+				admin: "#e6eef1"
 			},
 			backgroundImage: {
 				"header-image": "url('/assets/bgHeader.png')", // Custom background image

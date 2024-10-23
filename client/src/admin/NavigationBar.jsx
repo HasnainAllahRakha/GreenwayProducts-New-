@@ -24,10 +24,17 @@ const NavigationBar = () => {
 	const { user, isAuthenticated } = useSelector((state) => state.auth);
 
 	const menuItems = [
-		{ title: "Home", icon: <Home className="w-5 h-5" /> },
-		{ title: "Users", icon: <Users className="w-5 h-5" /> },
-		{ title: "Settings", icon: <Settings className="w-5 h-5" /> },
-		{ title: "Help", icon: <HelpCircle className="w-5 h-5" /> },
+		{ title: "Dashboard", icon: <Home className="w-5 h-5" /> },
+		{ title: "Products", icon: <Users className="w-5 h-5" /> },
+		{ title: "Category", icon: <Settings className="w-5 h-5" /> },
+		{ title: "Blogs", icon: <HelpCircle className="w-5 h-5" /> },
+	];
+
+	const menuItemsUser = [
+		{ title: "Profile", icon: <Home className="w-5 h-5" /> },
+		{ title: "Roles", icon: <Users className="w-5 h-5" /> },
+		{ title: "Logout", icon: <Settings className="w-5 h-5" /> },
+		
 	];
 
 	const navMenuItems = [
@@ -82,6 +89,24 @@ const NavigationBar = () => {
 								</button>
 							))}
 						</div>
+						<div className="flex flex-col gap-6">
+							<p className="text-white p-4 pt-8 pb-2">USER</p>
+							{menuItemsUser.map((item, index) => (
+								<button
+									key={index}
+									className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
+								>
+									{/* Background bar */}
+									<div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
+
+									{/* Icon and Text */}
+									<div className="flex items-center gap-3 z-10 w-full">
+										{item.icon}
+										<span className="text-[20px]">{item.title}</span>
+									</div>
+								</button>
+							))}
+						</div>
 					</div>
 				</div>
 			)}
@@ -109,6 +134,25 @@ const NavigationBar = () => {
 						</button>
 					))}
 				</div>
+				
+				<div className="flex flex-col gap-6">
+							<p className="text-white p-4 pt-8 pb-2">USER</p>
+							{menuItemsUser.map((item, index) => (
+								<button
+									key={index}
+									className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
+								>
+									{/* Background bar */}
+									<div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
+
+									{/* Icon and Text */}
+									<div className="flex items-center gap-3 z-10 w-full">
+										{item.icon}
+										<span className="text-[20px]">{item.title}</span>
+									</div>
+								</button>
+							))}
+						</div>
 
 				<div className="flex-grow flex flex-col justify-end items-center pb-4">
 					<div className="text-center font-thin text-lg text-white">
@@ -151,7 +195,7 @@ const NavigationBar = () => {
 								</button>
 
 								{isProfileOpen && (
-									<div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50">
+									<div className="absolute right-0 mt-2 w-48 rounded-lg shadow-lg py-2 z-50">
 										{navMenuItems.map((item, index) => (
 											<button
 												key={index}
