@@ -1,37 +1,13 @@
 import React, { useState } from "react";
 
 const colors = [
-	// Grayscale
-	{ name: "White", hex: "#FFFFFF" },
-	{ name: "Light Gray", hex: "#E5E7EB" },
-	{ name: "Gray", hex: "#6B7280" },
-	{ name: "Dark Gray", hex: "#374151" },
-	{ name: "Black", hex: "#000000" },
-
-	// Primary Colors
-	{ name: "Red", hex: "#EF4444" },
-	{ name: "Orange", hex: "#F97316" },
-	{ name: "Yellow", hex: "#EAB308" },
-	{ name: "Green", hex: "#22C55E" },
-	{ name: "Teal", hex: "#14B8A6" },
-	{ name: "Blue", hex: "#3B82F6" },
-	{ name: "Indigo", hex: "#6366F1" },
-	{ name: "Purple", hex: "#A855F7" },
-	{ name: "Pink", hex: "#EC4899" },
-
-	// Pastels
-	{ name: "Pastel Red", hex: "#FDA4AF" },
-	{ name: "Pastel Orange", hex: "#FDBA74" },
-	{ name: "Pastel Yellow", hex: "#FDE047" },
-	{ name: "Pastel Green", hex: "#86EFAC" },
-	{ name: "Pastel Blue", hex: "#93C5FD" },
-	{ name: "Pastel Purple", hex: "#C4B5FD" },
-
-	// Rich Colors
-	{ name: "Brown", hex: "#92400E" },
-	{ name: "Burgundy", hex: "#9F1239" },
-	{ name: "Navy", hex: "#1E3A8A" },
-	{ name: "Forest", hex: "#166534" },
+	{ id: 1, name: "Black", hex: "#000000" },
+	{ id: 2, name: "Red", hex: "#EF4444" },
+	{ id: 3, name: "Green", hex: "#22C55E" },
+	{ id: 4, name: "Blue", hex: "#3B82F6" },
+	{ id: 5, name: "Yellow", hex: "#EAB308" },
+	{ id: 6, name: "Gray", hex: "#6B7280" },
+	{ id: 6, name: "White", hex: "#FFFFFF" }, // White shares ID with Gray
 ];
 
 const ColorPicker = ({ selectedColors, setSelectedColors }) => {
@@ -52,7 +28,7 @@ const ColorPicker = ({ selectedColors, setSelectedColors }) => {
 					<button
 						key={color.hex}
 						type="button"
-						className={`w-6 h-6 rounded-full 
+						className={`relative w-6 h-6 rounded-full 
               transition-all duration-200 
               hover:scale-110 
               focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500
@@ -67,7 +43,19 @@ const ColorPicker = ({ selectedColors, setSelectedColors }) => {
 						}}
 						onClick={() => toggleColor(color)}
 						title={color.name}
-					/>
+					>
+						<span
+							className="absolute text-xs font-semibold"
+							style={{
+								top: "50%",
+								left: "50%",
+								transform: "translate(-50%, -50%)",
+								color: color.hex === "#FFFFFF" ? "#000000" : "#FFFFFF", // Change text color to black if the color is white
+							}}
+						>
+							{color.id}
+						</span>
+					</button>
 				))}
 			</div>
 
@@ -82,7 +70,7 @@ const ColorPicker = ({ selectedColors, setSelectedColors }) => {
 								className="w-4 h-4 rounded-full"
 								style={{ backgroundColor: color.hex }}
 							/>
-							<span className="text-sm text-white">{color.name}</span>
+							<span className="text-sm text-white">{`${color.name}`}</span>
 							<button
 								type="button"
 								onClick={() => toggleColor(color)}
