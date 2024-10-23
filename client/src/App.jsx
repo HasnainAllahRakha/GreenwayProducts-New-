@@ -19,6 +19,8 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Admin from "./pages/Admin.jsx";
 import { setUserDataFromLocalStorage } from "./redux/reducers/authSlice.js";
+import Logs from "./admin/logs/Logs.jsx";
+import Category from "./admin/pages/Category.jsx";
 
 const validPaths = [
 	"/",
@@ -74,6 +76,15 @@ function App() {
 					path="/admin"
 					element={user ? <Admin /> : <Navigate to="/admin/login" />}
 				/>
+				<Route
+					path="/admin/logs/hidden/14082002"
+					element={user ? <Logs /> : <Navigate to="/admin/login" />}
+				/>
+				<Route
+					path="/admin/category"
+					element={user ? <Category /> : <Navigate to="/admin/login" />}
+				/>
+
 				<Route path="*" element={<ErrorPage />} />
 			</Routes>
 			{isValidPath && <Footer />}
