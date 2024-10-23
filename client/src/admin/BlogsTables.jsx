@@ -95,7 +95,7 @@ const BlogsTables = () => {
             <tbody>
               {currentBlogs.map((blog) => (
                 <tr key={blog.id} className="border-b border-gray-100 text-[12px]">
-                  <td className="py-4 text-blue-600">{blog.title}</td>
+                  <td className="py-4 text-gray-600 font-semibold">{blog.title}</td>
                   <td className="py-4 text-gray-600 max-w-xs truncate overflow-hidden whitespace-nowrap">{blog.content}</td>
                   <td className="py-4 text-gray-600">{blog.author}</td>
                   <td className="py-4 text-gray-600">{blog.createdAt}</td>
