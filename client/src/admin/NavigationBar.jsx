@@ -8,6 +8,8 @@ import {
   X,
   Bell,
   User,
+  Rss,
+  ShoppingCart
 } from "lucide-react";
 import logo from "../assets/Logo/Logo.svg";
 import { useSelector, useDispatch } from "react-redux";
@@ -25,9 +27,9 @@ const NavigationBar = () => {
 
   const menuItems = [
     { title: "Dashboard", icon: <Home className="w-5 h-5" /> },
-    { title: "Products", icon: <Users className="w-5 h-5" /> },
+    { title: "Products", icon: <ShoppingCart className="w-5 h-5" /> },
     { title: "Category", icon: <Settings className="w-5 h-5" /> },
-    { title: "Blogs", icon: <HelpCircle className="w-5 h-5" /> },
+    { title: "Blogs", icon: <Rss className="w-5 h-5" /> },
 	{ title: "Quotes", icon: <HelpCircle className="w-5 h-5" /> },
 	{ title: "User Management", icon: <Users className="w-5 h-5" /> },
   ];
