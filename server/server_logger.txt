@@ -1,0 +1,1 @@
+PostmanRuntime/7.42.0 ::1 /api/v1/auth/login POST 200 Wed Oct 23 2024 12:19:20 GMT+0500 (Pakistan Standard Time) 
