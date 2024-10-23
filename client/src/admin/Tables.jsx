@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 const Tables = () => {
   const orders = [
@@ -11,7 +11,7 @@ const Tables = () => {
       phone: "(+1)-555-1564-261",
       address: "Burr Ridge/Illinois",
       paymentType: "Credit Card",
-      status: "Completed"
+      status: "Completed",
     },
     {
       id: "#RB9652",
@@ -22,7 +22,7 @@ const Tables = () => {
       phone: "(+57)-305-5579-759",
       address: "SULLIVAN/Kentucky",
       paymentType: "Credit Card",
-      status: "Completed"
+      status: "Completed",
     },
     {
       id: "#RB5984",
@@ -33,7 +33,7 @@ const Tables = () => {
       phone: "(+33)-655-5187-93",
       address: "Yreka/California",
       paymentType: "Pay Pal",
-      status: "Completed"
+      status: "Completed",
     },
     {
       id: "#RB3625",
@@ -44,7 +44,7 @@ const Tables = () => {
       phone: "(+30)-693-5553-637",
       address: "Atlanta/Georgia",
       paymentType: "Pay Pal",
-      status: "Processing"
+      status: "Processing",
     },
     {
       id: "#RB8652",
@@ -55,17 +55,21 @@ const Tables = () => {
       phone: "(+91)-855-5446-150",
       address: "Rosenberg/Texas",
       paymentType: "Credit Card",
-      status: "Processing"
-    }
+      status: "Processing",
+    },
   ];
 
   const ProductIcon = ({ type }) => {
     const iconClass = "w-8 h-8 bg-gray-100 p-1 rounded";
-    
+
     return (
       <div className={iconClass}>
         {type === "laptop" && (
-          <svg className="w-full h-full" viewBox="0 0 24 24" fill="currentColor">
+          <svg
+            className="w-full h-full"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
             <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12z" />
           </svg>
         )}
@@ -77,15 +81,19 @@ const Tables = () => {
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">Recent Orders</h2>
+        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
+          Recent Orders
+        </h2>
         <button className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors">
           + Create Order
         </button>
       </div>
 
       {/* Table container */}
-      <div className="overflow-x-scroll">
-        <table className="w-full text-sm sm:text-base">
+      <div className="w-full overflow-x-auto">
+        <table className="w-full min-w-[900px] text-sm sm:text-base">
+          {" "}
+          {/* Minimum width added */}
           <thead>
             <tr className="text-left text-gray-500 border-b text-[12px]">
               <th className="pb-4 font-medium">Order ID.</th>
@@ -101,7 +109,10 @@ const Tables = () => {
           </thead>
           <tbody>
             {orders.map((order) => (
-              <tr key={order.id} className="border-b border-gray-100 text-[12px]">
+              <tr
+                key={order.id}
+                className="border-b border-gray-100 text-[12px]"
+              >
                 <td className="py-4 text-blue-600">{order.id}</td>
                 <td className="py-4 text-gray-600">{order.date}</td>
                 <td className="py-4">
@@ -131,9 +142,7 @@ const Tables = () => {
 
       {/* Pagination */}
       <div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
-        <div className="text-gray-500">
-          Showing 5 of 90,521 orders
-        </div>
+        <div className="text-gray-500">Showing 5 of 90,521 orders</div>
         <div className="flex gap-2">
           <button className="w-8 h-8 flex items-center justify-center rounded border text-gray-500">
             ←

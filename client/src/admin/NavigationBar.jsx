@@ -12,15 +12,16 @@ import {
   ShoppingCart,
 } from "lucide-react";
 import logo from "../assets/Logo/Logo.svg";
-import logosmall from "../assets/logosmall.svg"
+import logosmall from "../assets/logosmall.svg";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../redux/reducers/authSlice";
 import { useNavigate } from "react-router-dom"; // Import useNavigate
 
-
-const NavigationBar = () => {
+const NavigationBar = ({ onMenuClick }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [activeMenuItem, setActiveMenuItem] = useState("dashboard");
+
   const dispatch = useDispatch();
   const navigate = useNavigate(); // Initialize navigate
 
@@ -28,12 +29,32 @@ const NavigationBar = () => {
   const { user, isAuthenticated } = useSelector((state) => state.auth);
 
   const menuItems = [
-    { title: "Dashboard", icon: <Home className="w-5 h-5" /> },
-    { title: "Products", icon: <ShoppingCart className="w-5 h-5" /> },
-    { title: "Category", icon: <Settings className="w-5 h-5" /> },
-    { title: "Blogs", icon: <Rss className="w-5 h-5" /> },
-    { title: "Quotes", icon: <HelpCircle className="w-5 h-5" /> },
-    { title: "User Management", icon: <Users className="w-5 h-5" /> },
+    {
+      title: "Dashboard",
+      icon: <Home className="w-5 h-5" />,
+      key: "dashboard",
+    },
+    {
+      title: "Products",
+      icon: <ShoppingCart className="w-5 h-5" />,
+      key: "products",
+    },
+    {
+      title: "Category",
+      icon: <Settings className="w-5 h-5" />,
+      key: "categories",
+    },
+    { title: "Blogs", icon: <Rss className="w-5 h-5" />, key: "blogs" },
+    {
+      title: "Quotes",
+      icon: <HelpCircle className="w-5 h-5" />,
+      key: "quotes",
+    },
+    {
+      title: "User Management",
+      icon: <Users className="w-5 h-5" />,
+      key: "user-management",
+    },
   ];
 
   const navMenuItems = [
@@ -48,7 +69,13 @@ const NavigationBar = () => {
     },
   ];
 
-  const handleMenuClick = () => {
+  const handleMenuClick = (key) => {
+    setActiveMenuItem(key); // Keep the active menu item
+    onMenuClick(key); // Notify the parent of the menu click
+    setIsSidebarOpen(false); // Close the sidebar for mobile view
+  };
+
+  const toggleSidebar = () => {
     setIsSidebarOpen((prevState) => !prevState);
   };
 
@@ -73,20 +100,29 @@ const NavigationBar = () => {
                   <X className="w-6 h-6 text-white" />
                 </button>
               </div>
-			  <div className="p-4 flex flex-col items-center mb-6">
-          {/* Logo for Desktop */}
-          <img src={logosmall} alt="Logo" className="lg:w-20 w-16 h-auto" />
-        </div>
+              <div className="p-4 flex flex-col items-center mb-6">
+                {/* Logo for Desktop */}
+                <img
+                  src={logosmall}
+                  alt="Logo"
+                  className="lg:w-20 w-16 h-auto"
+                />
+              </div>
               {/* Menu Items */}
-			  
+
               <div className="flex flex-col gap-4">
                 {menuItems.map((item, index) => (
                   <button
-                    key={index}
+                    key={item.key}
                     className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
+                    onClick={() => handleMenuClick(item.key)} // Pass the key to the handler
                   >
                     {/* Background bar */}
-                    <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
+                    <div
+                      className={`absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out ${
+                        activeMenuItem === item.key ? "w-[90%]" : "w-[5%]"
+                      } group-hover:w-[90%] rounded-r-sm`}
+                    />
 
                     {/* Icon and Text */}
                     <div className="flex items-center gap-3 z-10 w-full">
@@ -100,7 +136,9 @@ const NavigationBar = () => {
 
             {/* Footer (GWP_AD_V1.0 and Powered By) */}
             <div className="mt-auto text-center pb-1">
-              <div className="font-thin text-[10px] text-white">GWP_AD_V1.0</div>
+              <div className="font-thin text-[10px] text-white">
+                GWP_AD_V1.0
+              </div>
               <div className="text-sm text-white font-thin text-[10px]">
                 Powered By Digital Stationz
               </div>
@@ -118,11 +156,16 @@ const NavigationBar = () => {
         <div className="flex flex-col gap-4">
           {menuItems.map((item, index) => (
             <button
-              key={index}
+              key={item.key}
               className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
+              onClick={() => handleMenuClick(item.key)} // Pass the key to the handler
             >
               {/* Background bar */}
-              <div className="absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out w-[5%] group-hover:w-[90%] rounded-r-sm" />
+              <div
+                className={`absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out ${
+                  activeMenuItem === item.key ? "w-[90%]" : "w-[5%]"
+                } group-hover:w-[90%] rounded-r-sm`}
+              />
 
               {/* Icon and Text */}
               <div className="flex items-center gap-3 z-10 w-full">
@@ -150,7 +193,7 @@ const NavigationBar = () => {
             <div className="flex items-center gap-4">
               <button
                 className="lg:hidden p-2 rounded-lg hover:bg-primary"
-                onClick={handleMenuClick}
+                onClick={toggleSidebar} 
               >
                 <Menu className="w-6 h-6" />
               </button>

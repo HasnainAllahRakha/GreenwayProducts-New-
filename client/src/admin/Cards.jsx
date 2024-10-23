@@ -6,6 +6,7 @@ const MetricCard = ({ icon: Icon, title, value, trend, period, textColor = 'text
 
   return (
     <div className="bg-white rounded-xl p-4 shadow-sm w-full max-w-xs md:max-w-sm lg:max-w-md">
+      
       <div className="flex flex-col">
         {/* Header with icon and title */}
         <div className="flex items-center justify-between mb-3">
@@ -79,7 +80,7 @@ const Cards = () => {
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 pt-2">
       {metrics.map((metric, index) => (
         <MetricCard key={index} {...metric} />
       ))}
