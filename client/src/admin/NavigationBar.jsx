@@ -99,7 +99,7 @@ const NavigationBar = () => {
             </div>
 
             {/* Footer (GWP_AD_V1.0 and Powered By) */}
-            <div className="mt-auto text-center pb-3">
+            <div className="mt-auto text-center pb-1">
               <div className="font-thin text-[10px] text-white">GWP_AD_V1.0</div>
               <div className="text-sm text-white font-thin text-[10px]">
                 Powered By Digital Stationz
