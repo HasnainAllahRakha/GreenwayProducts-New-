@@ -163,7 +163,7 @@ const ContactForm = () => {
 				</div>
 			</div>
 
-			<div className="container mx-auto px-4 sm:py-12 flex flex-wrap items-center min-h-screen">
+			<div className="container mx-auto px-4 sm:py-12 flex flex-wrap items-center">
 				<div className="w-full lg:w-1/2 pr-0 lg:pr-8 mb-8 lg:mb-0 flex flex-col justify-center">
 					<h2 className="text-[48px] font-bold mb-4 mt-[100px] lg:mt-0 md:text-start text-center">
 						GET FREE QUOTE
@@ -177,7 +177,7 @@ const ContactForm = () => {
 					</p>
 				</div>
 
-				<div className="w-full lg:w-1/2 mb-2">
+				<div className="w-full lg:w-1/2 mb-2 mt-20">
 					<div className="bg-white p-6 rounded-lg shadow-lg">
 						<form onSubmit={handleSubmit(onSubmit)}>
 							<div className="mb-4 relative" ref={dropdownRef}>
