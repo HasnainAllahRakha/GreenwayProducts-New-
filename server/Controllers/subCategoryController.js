@@ -62,40 +62,40 @@ exports.getSubCategoryById = async (req, res) => {
   }
 };
 
-// // Update an existing category by ID
-// exports.updateCategory = async (req, res) => {
-//   try {
-//     const { name, description } = req.body;
+// Update an existing Sub category by ID
+exports.updateSubCategory = async (req, res) => {
+  try {
+    const { name, category, description } = req.body;
 
-//     const updateData = {};
-//     if (name) updateData.name = name;
+    const updateData = {};
+    if (name) updateData.name = name;
+    if (category) updateData.description = category;
+    if (description) updateData.description = description;
 
-//     if (description) updateData.description = description;
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "At least one field is required to update",
+      });
+    }
 
-//     if (Object.keys(updateData).length === 0) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "At least one field is required to update",
-//       });
-//     }
+    const updatedSubCategory = await SubCategory.findByIdAndUpdate(
+      req.params.id,
+      updateData,
+      { new: true, runValidators: true }
+    );
 
-//     const updatedCategory = await Category.findByIdAndUpdate(
-//       req.params.id,
-//       updateData,
-//       { new: true, runValidators: true }
-//     );
+    if (!updatedSubCategory) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Sub Category not found" });
+    }
 
-//     if (!updatedCategory) {
-//       return res
-//         .status(404)
-//         .json({ success: false, message: "Category not found" });
-//     }
-
-//     res.status(200).json({ success: true, data: updatedCategory });
-//   } catch (error) {
-//     res.status(400).json({ success: false, message: error.message });
-//   }
-// };
+    res.status(200).json({ success: true, data: updatedSubCategory });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Internal Server error" });
+  }
+};
 
 // // Delete a category by ID
 // exports.deleteCategory = async (req, res) => {

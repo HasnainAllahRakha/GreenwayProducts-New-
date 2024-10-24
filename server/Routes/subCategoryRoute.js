@@ -20,5 +20,10 @@ subCategoryRouter.get(
   loggerMiddleware,
   subCategoryController.getSubCategoryById
 );
+subCategoryRouter.patch(
+  "/:id",
+  loggerMiddleware,
+  subCategoryController.updateSubCategory
+);
 
 module.exports = subCategoryRouter;
