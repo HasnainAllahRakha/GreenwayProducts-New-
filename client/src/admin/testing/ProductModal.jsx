@@ -1,12 +1,16 @@
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useState, useCallback, useMemo, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import ColorPicker from "./ColorPicker";
+import { useDispatch, useSelector } from "react-redux"; // Import these hooks
+import { fetchCategories } from "../../redux/reducers/categorySlice"; // Adjust the path as needed
 import "react-toastify/dist/ReactToastify.css";
 
 const MAX_IMAGES = 3;
 
 const ProductModal = ({ isOpen, onClose }) => {
+	const dispatch = useDispatch();
+	const categories = useSelector((state) => state.category.categories); // Adjust according to your state structure
 	const [images, setImages] = useState([]);
 	const [selectedColors, setSelectedColors] = useState([]);
 	const [isSecondModalOpen, setIsSecondModalOpen] = useState(false);
@@ -20,7 +24,11 @@ const ProductModal = ({ isOpen, onClose }) => {
 	} = useForm();
 
 	const formValues = watch();
-
+	useEffect(() => {
+		if (isOpen) {
+			dispatch(fetchCategories());
+		}
+	}, [isOpen, dispatch]);
 	const handleImageChange = useCallback(
 		(e) => {
 			const file = e.target.files?.[0];
@@ -125,9 +133,9 @@ const ProductModal = ({ isOpen, onClose }) => {
 										/>
 										<button
 											onClick={() => removeImage(index)}
-											className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600"
+											className="absolute top-1 right-1 bg-white text-black rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600"
 										>
-											×
+											-
 										</button>
 									</div>
 								))}
@@ -165,10 +173,11 @@ const ProductModal = ({ isOpen, onClose }) => {
 										className="w-full p-2 bg-gray-700 rounded border border-gray-600"
 									>
 										<option value="">Select a category</option>
-										<option value="electronics">Electronics</option>
-										<option value="clothing">Clothing</option>
-										<option value="home">Home</option>
-										<option value="toys">Toys</option>
+										{categories.map((category) => (
+											<option key={category.id} value={category.id}>
+												{category.name}
+											</option>
+										))}
 									</select>
 									{errors.category && (
 										<span className="text-red-500">Required</span>
@@ -219,6 +228,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 								{/* Buttons */}
 								<div className="flex justify-end gap-2">
 									<button
+										s
 										type="button"
 										onClick={onClose}
 										className="px-4 py-2 bg-gray-300 text-black rounded hover:bg-gray-400"

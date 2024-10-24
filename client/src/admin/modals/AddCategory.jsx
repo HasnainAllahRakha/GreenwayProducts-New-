@@ -1,8 +1,14 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import Cookies from "js-cookie"; // Assuming you store token in cookies
+import { useDispatch } from "react-redux";
+import { addCategory } from "../../redux/reducers/categorySlice";
+import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 
 const AddCategory = ({ isOpen, onClose }) => {
+	const dispatch = useDispatch();
+	const [image, setImage] = useState(null); // State to store the uploaded image
+
 	const {
 		register,
 		handleSubmit,
@@ -10,34 +16,39 @@ const AddCategory = ({ isOpen, onClose }) => {
 		reset,
 	} = useForm();
 
-	// Get the JWT token from cookies
-	const token = localStorage.getItem("token"); // Assuming the token is stored with this name
+	const handleImageChange = (event) => {
+		const file = event.target.files[0];
+		if (file) {
+			const imageUrl = URL.createObjectURL(file);
+			setImage({ file, url: imageUrl }); // Store both the file and the preview URL
+		}
+	};
+
+	const removeImage = () => {
+		setImage(null); // Clear the image state
+	};
 
 	const onSubmit = async (data) => {
+		if (!image) {
+			console.error("Image is required");
+			return;
+		}
+
+		const categoryData = {
+			name: data.name,
+			description: data.description,
+			image: image.file,
+		};
+
 		try {
-			const response = await fetch(
-				"http://localhost:5000/api/v1/category/create",
-				{
-					method: "POST",
-					headers: {
-						"Content-Type": "application/json",
-						Authorization: `Bearer ${token}`, // Add Bearer token here
-					},
-					body: JSON.stringify(data),
-				}
-			);
-
-			if (!response.ok) {
-				throw new Error("Failed to add category");
-			}
-
-			const result = await response.json();
-			console.log("Category added:", result);
-
+			await dispatch(addCategory(categoryData)).unwrap();
+			toast.success("Category added successfully!"); // Display success message
 			reset(); // Reset form after successful submission
+			removeImage(); // Clear image preview
 			onClose(); // Close the modal
 		} catch (error) {
 			console.error("Error adding category:", error);
+			toast.error("Failed to add category."); // Display error message
 		}
 	};
 
@@ -45,65 +56,111 @@ const AddCategory = ({ isOpen, onClose }) => {
 
 	return (
 		<div className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 z-50">
-			<div className="bg-white rounded-lg shadow-lg w-96 p-6">
-				<h2 className="text-xl font-semibold mb-4">Add Category</h2>
+			<div className="bg-gray-800 text-white p-6 rounded shadow-md max-w-4xl w-full flex flex-col md:flex-row">
+				{/* Image Upload Section */}
+				<div className="flex-none w-full md:w-1/4 md:mr-4">
+					<h3 className="text-lg font-bold mb-4">Category Image</h3>
 
-				<form onSubmit={handleSubmit(onSubmit)}>
+					{/* Image Preview */}
 					<div className="mb-4">
-						<label htmlFor="name" className="block text-sm font-medium">
-							Name
-						</label>
-						<input
-							type="text"
-							id="name"
-							className="w-full p-2 border border-gray-300 rounded mt-1"
-							{...register("name", {
-								required: "Name is required",
-								maxLength: 28,
-							})}
-						/>
-						{errors.name && (
-							<span className="text-red-500 text-sm">
-								{errors.name.message}
-							</span>
+						{image && (
+							<div className="relative mb-4">
+								<img
+									src={image.url}
+									alt="Category"
+									className="w-full h-24 object-cover rounded-lg border-2 border-gray-600"
+								/>
+								<button
+									onClick={removeImage}
+									className="absolute top-1 right-1 bg-white text-black rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600"
+								>
+									-
+								</button>
+							</div>
 						)}
 					</div>
 
-					<div className="mb-4">
-						<label htmlFor="description" className="block text-sm font-medium">
-							Description
+					{/* Upload Button */}
+					{!image && (
+						<label className="cursor-pointer block">
+							<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex items-center justify-center hover:border-blue-500">
+								<span className="text-3xl text-blue-400">+</span>
+								<input
+									type="file"
+									accept="image/*"
+									onChange={handleImageChange}
+									className="hidden"
+								/>
+							</div>
 						</label>
-						<textarea
-							id="description"
-							className="w-full p-2 border border-gray-300 rounded mt-1"
-							{...register("description", {
-								required: "Description is required",
-								maxLength: 80,
-							})}
-						/>
-						{errors.description && (
-							<span className="text-red-500 text-sm">
-								{errors.description.message}
-							</span>
-						)}
-					</div>
+					)}
+					{!image && (
+						<p className="text-red-500 text-sm mt-2">An image is required</p>
+					)}
+				</div>
 
-					<div className="flex justify-end gap-2">
-						<button
-							type="button"
-							onClick={onClose}
-							className="px-4 py-2 bg-gray-500 text-white rounded"
-						>
-							Cancel
-						</button>
-						<button
-							type="submit"
-							className="px-4 py-2 bg-blue-500 text-white rounded"
-						>
-							Add
-						</button>
-					</div>
-				</form>
+				{/* Form Section */}
+				<div className="flex-grow">
+					<form onSubmit={handleSubmit(onSubmit)}>
+						{/* Category Name */}
+						<div className="mb-4">
+							<label htmlFor="name" className="block mb-2">
+								Name:
+							</label>
+							<input
+								type="text"
+								id="name"
+								className="w-full p-2 bg-gray-700 rounded border border-gray-600"
+								{...register("name", {
+									required: "Name is required",
+									maxLength: 28,
+								})}
+							/>
+							{errors.name && (
+								<span className="text-red-500 text-sm">
+									{errors.name.message}
+								</span>
+							)}
+						</div>
+
+						{/* Description */}
+						<div className="mb-4">
+							<label htmlFor="description" className="block mb-2">
+								Description:
+							</label>
+							<textarea
+								id="description"
+								className="w-full p-2 bg-gray-700 rounded border border-gray-600"
+								{...register("description", {
+									required: "Description is required",
+									maxLength: 80,
+								})}
+							/>
+							{errors.description && (
+								<span className="text-red-500 text-sm">
+									{errors.description.message}
+								</span>
+							)}
+						</div>
+
+						{/* Buttons */}
+						<div className="flex justify-end gap-2">
+							<button
+								type="button"
+								onClick={onClose}
+								className="px-4 py-2 bg-gray-500 text-white rounded"
+							>
+								Cancel
+							</button>
+							<button
+								type="submit"
+								className="px-4 py-2 bg-blue-500 text-white rounded"
+							>
+								Add
+							</button>
+						</div>
+					</form>
+				</div>
 			</div>
 		</div>
 	);
