@@ -16,11 +16,11 @@ exports.createCategory = async (req, res) => {
     if (existingCategory) {
       return res.status(400).json({
         succes: false,
-        message: "Product with this name already exists",
+        message: "Category with this name already exists",
       });
     }
 
-    const imageURL = `/uploads/blog_images/${req.file.filename}`;
+    const imageURL = `/uploads/product_images/${req.file.filename}`;
 
     const category = new Category({
       name,

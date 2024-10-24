@@ -10,6 +10,7 @@ const CatalogRouter = require("./sendCatalogRoutes");
 const authRouter = require("./authRoutes");
 const PotentialCustomerRouter = require("./potentialCustomerRoutes");
 const headingRouter = require("./headingRoutes");
+const subCategoryRouter = require("./subCategoryRoute");
 
 router.use("/api/v1/product", productRouter);
 router.use("/api/v1/category", categoryRouter);
@@ -20,5 +21,6 @@ router.use("/api/v1/catalog", CatalogRouter);
 router.use("/api/v1/auth", authRouter);
 router.use("/api/v1/potential-customer", PotentialCustomerRouter);
 router.use("/api/v1/heading", headingRouter);
+router.use("/api/v1/sub-category", subCategoryRouter);
 
 module.exports = router;
