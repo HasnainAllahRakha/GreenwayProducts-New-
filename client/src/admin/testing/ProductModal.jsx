@@ -9,11 +9,13 @@ import "react-toastify/dist/ReactToastify.css";
 const MAX_IMAGES = 3;
 
 const ProductModal = ({ isOpen, onClose }) => {
+	const [categoryId, setCategoryId] = useState(null);
 	const dispatch = useDispatch();
 	const categories = useSelector((state) => state.category.categories); // Adjust according to your state structure
 	const [images, setImages] = useState([]);
 	const [selectedColors, setSelectedColors] = useState([]);
 	const [isSecondModalOpen, setIsSecondModalOpen] = useState(false);
+	const [subCategories, setSubCategories] = useState([]);
 
 	const {
 		register,
@@ -61,7 +63,31 @@ const ProductModal = ({ isOpen, onClose }) => {
 			setIsSecondModalOpen(true);
 		}
 	}, [images.length]);
+	const handleCategoryChange = (event) => {
+		const selectedCategoryId = event.target.value;
+		setCategoryId(selectedCategoryId); // Update the category ID state
+		fetchSubCategories(); // Call the function to fetch subcategories
+	};
 
+	const fetchSubCategories = async () => {
+		try {
+			console.log(`Fetching subcategories for category ID: ${categoryId}`); // Log the category ID
+			const response = await fetch(
+				`http://localhost:5000/api/v1/sub-category/by-category-id/${categoryId}`
+			);
+			const data = await response.json();
+			console.log(data);
+			if (data.success) {
+				setSubCategories(data.data);
+			} else {
+				setError("Failed to fetch subcategories");
+			}
+		} catch (err) {
+			setError("An error occurred: " + err.message);
+		} finally {
+			setLoading(false);
+		}
+	};
 	const handleSecondModalSubmit = useCallback(
 		async (data) => {
 			console.log(data);
@@ -170,6 +196,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 									<label className="block mb-2">Category:</label>
 									<select
 										{...register("category", { required: true })}
+										onChange={handleCategoryChange} // Set onChange handler
 										className="w-full p-2 bg-gray-700 rounded border border-gray-600"
 									>
 										<option value="">Select a category</option>
@@ -183,7 +210,6 @@ const ProductModal = ({ isOpen, onClose }) => {
 										<span className="text-red-500">Required</span>
 									)}
 								</div>
-
 								{/* Product Name */}
 								<div className="mb-4">
 									<label className="block mb-2">Product Name:</label>
