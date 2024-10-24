@@ -1,6 +1,16 @@
 const Admin = require("../Models/adminModel");
 const jwt = require("jsonwebtoken");
 const bcryptjs = require("bcryptjs");
+const nodemailer = require("nodemailer");
+
+// Nodemailer configuration
+const transporter = nodemailer.createTransport({
+  service: "Gmail", // Use the appropriate email service
+  auth: {
+    user: process.env.NODE_MAILER_MAIL_ADDRESS,
+    pass: process.env.NODE_MAILER_MAIL_PASS_KEY,
+  },
+});
 
 exports.loginAdmin = async (req, res) => {
   try {
@@ -46,5 +56,42 @@ exports.loginAdmin = async (req, res) => {
   } catch (error) {
     console.log(error);
     res.status(500).json({ status: false, message: "Internal server error" });
+  }
+};
+
+exports.forgotPassword = async (req, res) => {
+  const { email } = req.body;
+  try {
+    // Check if user exists
+    const admin = await Admin.findOne({ email });
+    if (!admin) {
+      return res.status(404).json({ message: "Admin not found" });
+    }
+    // Generate JWT for password reset
+    const token = jwt.sign({ email: admin.email }, process.env.JWT_SECRET, {
+      expiresIn: "5m",
+    });
+    // Construct reset URL
+    const resetURL = `${req.protocol}://${req.get(
+      "host"
+    )}/reset-password/${token}`;
+
+    // Send email with reset link
+    const mailOptions = {
+      to: admin.email,
+      from: process.env.NODE_MAILER_MAIL_ADDRESS,
+      subject: "Password Reset",
+      html: `<p>You requested for a password reset</p>
+             <p>Click this <a href="${resetURL}">link</a> to reset your password</p>`,
+    };
+
+    await transporter.sendMail(mailOptions);
+    res.status(200).json({
+      status: true,
+      message: "Password reset link sent to your email",
+    });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ status: false, message: "Internal Server error" });
   }
 };
