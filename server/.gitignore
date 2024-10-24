@@ -1,6 +1,6 @@
-#upload dir
 
 # Logs
+server_logger.txt
 logs
 *.log
 npm-debug.log*
