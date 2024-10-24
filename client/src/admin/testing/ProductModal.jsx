@@ -147,7 +147,10 @@ const ProductModal = ({ isOpen, onClose }) => {
 		images.length,
 		selectedSubCategoryId,
 	]);
-
+	const handleCancel = () => {
+		resetForm();
+		onClose();
+	};
 	if (!isOpen) return null;
 
 	return (
@@ -169,7 +172,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 										/>
 										<button
 											onClick={() => removeImage(index)}
-											className="absolute top-1 right-1 bg-white text-black rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600"
+											className="absolute top-1 right-1 bg-black text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600"
 										>
 											-
 										</button>
@@ -179,7 +182,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 							{/* Upload Button */}
 							{images.length < MAX_IMAGES && (
 								<label className="cursor-pointer block">
-									<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex items-center justify-center hover:border-blue-500">
+									<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex items-center justify-center hover:border-blue-500 transition-colors duration-200">
 										<span className="text-3xl text-blue-400">+</span>
 										<input
 											type="file"
@@ -206,7 +209,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 									<select
 										{...register("category", { required: true })}
 										onChange={handleCategoryChange}
-										className="w-full p-2 bg-gray-700 rounded border border-gray-600"
+										className="w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200"
 									>
 										<option value="">Select a category</option>
 										{categories.map((category) => (
@@ -226,7 +229,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 									<select
 										value={selectedSubCategoryId}
 										onChange={(e) => setSelectedSubCategoryId(e.target.value)}
-										className="w-full p-2 bg-gray-700 rounded border border-gray-600"
+										className="w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200"
 										disabled={!subCategories.length}
 									>
 										<option value="">Select a subcategory</option>
@@ -246,7 +249,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 									<label className="block mb-2">Product Name:</label>
 									<input
 										{...register("name", { required: true })}
-										className="w-full p-2 bg-gray-700 rounded border border-gray-600"
+										className="w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200"
 									/>
 									{errors.name && (
 										<span className="text-red-500">Required</span>
@@ -258,7 +261,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 									<label className="block mb-2">Description:</label>
 									<textarea
 										{...register("description", { required: true })}
-										className="w-full p-2 bg-gray-700 rounded border border-gray-600"
+										className="w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200"
 									/>
 									{errors.description && (
 										<span className="text-red-500">Required</span>
@@ -271,16 +274,27 @@ const ProductModal = ({ isOpen, onClose }) => {
 									setSelectedColors={setSelectedColors}
 								/>
 
-								{/* Next Button */}
-								<button
-									type="submit"
-									disabled={isNextButtonDisabled}
-									className={`w-full p-2 text-white ${
-										isNextButtonDisabled ? "bg-gray-500" : "bg-blue-500"
-									} rounded hover:bg-blue-600`}
-								>
-									Next
-								</button>
+								{/* Buttons Container */}
+								<div className="flex gap-4 mt-6">
+									<button
+										type="button"
+										onClick={handleCancel}
+										className="flex-1 p-2 text-white bg-gray-600 rounded hover:bg-gray-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500"
+									>
+										Cancel
+									</button>
+									<button
+										type="submit"
+										disabled={isNextButtonDisabled}
+										className={`flex-1 p-2 text-white rounded transition-colors duration-200 focus:outline-none focus:ring-2 ${
+											isNextButtonDisabled
+												? "bg-gray-500 cursor-not-allowed"
+												: "bg-blue-500 hover:bg-blue-600 focus:ring-blue-500"
+										}`}
+									>
+										{isNextButtonDisabled ? "Please Fill All Fields" : "Next"}
+									</button>
+								</div>
 							</form>
 						</div>
 					</div>
