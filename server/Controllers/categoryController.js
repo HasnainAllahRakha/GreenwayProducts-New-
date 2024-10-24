@@ -48,6 +48,7 @@ exports.getAllCategories = async (req, res) => {
 // Get a single category by ID
 exports.getCategoryById = async (req, res) => {
   try {
+    
     const category = await Category.findById(req.params.id);
 
     if (!category) {
