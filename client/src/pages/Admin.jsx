@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import NavigationBar from "../admin/NavigationBar";
 import Cards from "../admin/Cards";
-import Tables from "../admin/Tables";
+import PotentialTables from "../admin/PotentialTables";
 import Products from "../admin/Products";
 import Categories from "../admin/Categories";
 import Blogs from "../admin/Blogs";
@@ -24,7 +24,7 @@ const Admin = () => {
            <Heading/>
             <Cards />
             <div className="pt-6">
-              <Tables />
+              <PotentialTables />
             </div>
             {/* Show development message only on the dashboard */}
            

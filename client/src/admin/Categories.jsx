@@ -1,8 +1,9 @@
 import React from 'react'
+import CategoryTables from './CategoryTables'
 
 const Categories = () => {
   return (
-    <div>Categories</div>
+    <CategoryTables/>
   )
 }
 
