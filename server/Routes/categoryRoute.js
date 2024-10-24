@@ -2,10 +2,12 @@ const express = require("express");
 const categoryRouter = express.Router();
 const categoryController = require("../Controllers/categoryController");
 const loggerMiddleware = require("../middlewares/logger.middleware");
+const upload = require("../middlewares/multer.middleware");
 
 categoryRouter.post(
   "/create",
   loggerMiddleware,
+  upload.single("image"),
   categoryController.createCategory
 );
 categoryRouter.get("/", categoryController.getAllCategories);
