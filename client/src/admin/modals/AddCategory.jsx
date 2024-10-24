@@ -5,7 +5,7 @@ import { addCategory } from "../../redux/reducers/categorySlice";
 import "react-toastify/dist/ReactToastify.css";
 import { toast } from "react-toastify";
 
-const AddCategory = ({ isOpen, onClose }) => {
+const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 	const dispatch = useDispatch();
 	const [image, setImage] = useState(null); // State to store the uploaded image
 
@@ -33,24 +33,26 @@ const AddCategory = ({ isOpen, onClose }) => {
 			console.error("Image is required");
 			return;
 		}
-
+	
 		const categoryData = {
 			name: data.name,
 			description: data.description,
 			image: image.file,
 		};
-
+	
 		try {
 			await dispatch(addCategory(categoryData)).unwrap();
 			toast.success("Category added successfully!"); // Display success message
 			reset(); // Reset form after successful submission
 			removeImage(); // Clear image preview
+			onAddCategory(); // Notify parent to refresh category list
 			onClose(); // Close the modal
 		} catch (error) {
 			console.error("Error adding category:", error);
 			toast.error("Failed to add category."); // Display error message
 		}
 	};
+	
 
 	if (!isOpen) return null;
 

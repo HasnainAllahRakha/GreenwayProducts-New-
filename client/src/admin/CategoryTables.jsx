@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import AddSubcategory from "../admin/modals/AddSubCategory";
+import AddCategory from "../admin/modals/AddCategory";
 
 const CategoriesTables = () => {
   const BaseURL = "http://localhost:5000";
@@ -15,6 +16,7 @@ const CategoriesTables = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [isSubCategoryModalOpen, setIsSubCategoryModalOpen] = useState(false);
+  const [isAddCategoryModalOpen, setIsAddCategoryModalOpen] = useState(false); //
 
   // Fetch categories from API
   const fetchCategories = async () => {
@@ -92,6 +94,15 @@ const CategoriesTables = () => {
     setSelectedCategory(null);
   };
 
+  // Close Add Category Modal
+  const closeAddCategoryModal = () => {
+    setIsAddCategoryModalOpen(false);
+  };
+
+  const openAddCategoryModal = () => {
+    setIsAddCategoryModalOpen(true);
+  };
+
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
       <div className="flex justify-between items-center mb-6">
@@ -103,7 +114,10 @@ const CategoriesTables = () => {
             placeholder="Search by categories name..."
             onSearch={handleSearch}
           />
-          <button className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors">
+          <button
+            onClick={openAddCategoryModal}
+            className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors"
+          >
             + Add Category
           </button>
         </div>
@@ -229,6 +243,19 @@ const CategoriesTables = () => {
           onClose={closeSubCategoryModal}
           categoryId={selectedCategory._id} // Pass the category ID
           categoryName={selectedCategory.name} // Pass the category name
+        />
+      )}
+
+      {/* Add Category Modal */}
+      {/* Modal for Add Category */}
+      {isAddCategoryModalOpen && (
+        <AddCategory
+          isOpen={isAddCategoryModalOpen}
+          onClose={closeAddCategoryModal}
+          onAddCategory={() => {
+            fetchCategories();
+            closeAddCategoryModal();
+          }}
         />
       )}
     </div>
