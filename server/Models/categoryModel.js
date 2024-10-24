@@ -13,6 +13,10 @@ const categorySchema = new mongoose.Schema(
       required: true,
       maxlength: 80,
     },
+    image: {
+      type: String,
+      required: true,
+    },
   },
   {
     timestamps: true,
