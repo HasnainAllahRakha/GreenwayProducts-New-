@@ -8,6 +8,6 @@ export const store = configureStore({
 	reducer: {
 		auth: authReducer, // Handles authentication
 		category: categoryReducer, // Handles categories
-		subcategory: subCategoryReducer,
+		subCategory: subCategoryReducer,
 	},
 });
