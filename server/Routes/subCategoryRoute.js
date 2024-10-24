@@ -20,6 +20,10 @@ subCategoryRouter.get(
   loggerMiddleware,
   subCategoryController.getSubCategoryById
 );
+subCategoryRouter.get(
+  "/by-category-id/:id",
+  subCategoryController.getSubCatByCatId
+);
 subCategoryRouter.patch(
   "/:id",
   loggerMiddleware,

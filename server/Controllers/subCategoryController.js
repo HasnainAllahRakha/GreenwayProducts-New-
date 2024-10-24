@@ -117,3 +117,20 @@ exports.deleteSubCategory = async (req, res) => {
     res.status(500).json({ success: false, message: "Internal Server error" });
   }
 };
+// Get all sub categories by cat_id
+exports.getSubCatByCatId = async (req, res) => {
+  try {
+    const subCatbyCatId = await SubCategory.find({ category: req.params.id });
+
+    if (!subCatbyCatId) {
+      return res.status(404).json({
+        success: false,
+        message: "Sub Category/Categories by Category not found",
+      });
+    }
+
+    res.status(200).json({ success: true, data: subCatbyCatId });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Internal Server error" });
+  }
+};
