@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
+import AddSubcategory from "../admin/modals/AddSubCategory";
 
-const categoriesTables = () => {
+const CategoriesTables = () => {
   const BaseURL = "http://localhost:5000";
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -10,24 +11,18 @@ const categoriesTables = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const categoriesPerPage = 10;
 
-  // Modal state
+  // Modal states
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedcategories, setSelectedcategories] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [isSubCategoryModalOpen, setIsSubCategoryModalOpen] = useState(false);
 
   // Fetch categories from API
   const fetchCategories = async () => {
     try {
-      const response = await fetch(`${BaseURL}/api/v1/category`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-
+      const response = await fetch(`${BaseURL}/api/v1/category`);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-
       const json = await response.json();
       setCategories(json.data);
       setLoading(false);
@@ -42,17 +37,17 @@ const categoriesTables = () => {
   }, []);
 
   // Pagination calculations
-  const indexOfLastcategories = currentPage * categoriesPerPage;
-  const indexOfFirstcategories = indexOfLastcategories - categoriesPerPage;
+  const indexOfLastCategories = currentPage * categoriesPerPage;
+  const indexOfFirstCategories = indexOfLastCategories - categoriesPerPage;
 
-  // Search by categories name
-  const filteredCategories = categories.filter((categories) =>
-    categories.name.toLowerCase().includes(searchTerm.toLowerCase())
+  // Search by category name
+  const filteredCategories = categories.filter((category) =>
+    category.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const currentCategories = filteredCategories.slice(
-    indexOfFirstcategories,
-    indexOfLastcategories
+    indexOfFirstCategories,
+    indexOfLastCategories
   );
   const totalPages = Math.ceil(filteredCategories.length / categoriesPerPage);
 
@@ -74,29 +69,42 @@ const categoriesTables = () => {
   };
 
   // Open modal
-  const openModal = (categories) => {
-    setSelectedcategories(categories);
+  const openModal = (category) => {
+    setSelectedCategory(category);
     setIsModalOpen(true);
   };
 
   // Close modal
   const closeModal = () => {
     setIsModalOpen(false);
-    setSelectedcategories(null);
+    setSelectedCategory(null);
+  };
+
+  // Open Add SubCategory Modal
+  const openSubCategoryModal = (category) => {
+    setSelectedCategory(category); // Set the selected category for the subcategory
+    setIsSubCategoryModalOpen(true);
+  };
+
+  // Close Add SubCategory Modal
+  const closeSubCategoryModal = () => {
+    setIsSubCategoryModalOpen(false);
+    setSelectedCategory(null);
   };
 
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">Categories</h2>
+        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
+          Categories
+        </h2>
         <div className="flex items-center gap-2">
-          {/* Search by categories Name */}
           <SearchBarBlog
             placeholder="Search by categories name..."
             onSearch={handleSearch}
           />
           <button className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors">
-            + Add Sub categories
+            + Add Category
           </button>
         </div>
       </div>
@@ -118,22 +126,32 @@ const categoriesTables = () => {
               </tr>
             </thead>
             <tbody>
-              {currentCategories.map((categories) => (
-                <tr key={categories.id} className="border-b border-gray-100 text-[12px]">
-                  <td className="py-4 text-gray-600 font-semibold">{categories._id}</td>
-                  <td className="py-4 text-gray-600">{categories.name}</td>
-                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">{categories.description}</td>
-                  <td className="py-4 text-gray-600">{categories.createdAt}</td>
-                  <td className="py-4 text-gray-600">{categories.updatedAt}</td>
+              {currentCategories.map((category) => (
+                <tr
+                  key={category.id}
+                  className="border-b border-gray-100 text-[12px]"
+                >
+                  <td className="py-4 text-gray-600 font-semibold">
+                    {category._id}
+                  </td>
+                  <td className="py-4 text-gray-600">{category.name}</td>
+                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">
+                    {category.description}
+                  </td>
+                  <td className="py-4 text-gray-600">{category.createdAt}</td>
+                  <td className="py-4 text-gray-600">{category.updatedAt}</td>
                   <td className="py-4">
                     <button
-                      onClick={() => openModal(categories)}
+                      onClick={() => openModal(category)}
                       className="px-3 py-1 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors"
                     >
                       View
                     </button>
-                    <button className="ml-2 px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors">
-                      + Sub categories
+                    <button
+                      onClick={() => openSubCategoryModal(category)}
+                      className="ml-2 px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
+                    >
+                      + Sub category
                     </button>
                   </td>
                 </tr>
@@ -146,11 +164,15 @@ const categoriesTables = () => {
       {/* Pagination */}
       <div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
         <div className="text-gray-500">
-          Showing {indexOfFirstcategories + 1} to {Math.min(indexOfLastcategories, filteredCategories.length)} of {filteredCategories.length} categories
+          Showing {indexOfFirstCategories + 1} to{" "}
+          {Math.min(indexOfLastCategories, filteredCategories.length)} of{" "}
+          {filteredCategories.length} categories
         </div>
         <div className="flex gap-2">
           <button
-            className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""}`}
+            className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${
+              currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
+            }`}
             onClick={handlePreviousPage}
             disabled={currentPage === 1}
           >
@@ -160,7 +182,9 @@ const categoriesTables = () => {
             {currentPage}
           </button>
           <button
-            className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""}`}
+            className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${
+              currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
+            }`}
             onClick={handleNextPage}
             disabled={currentPage === totalPages}
           >
@@ -169,16 +193,16 @@ const categoriesTables = () => {
         </div>
       </div>
 
-      {/* Modal for Viewing categories Details */}
-      {isModalOpen && selectedcategories && (
+      {/* Modal for Viewing Category Details */}
+      {isModalOpen && selectedCategory && (
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
           <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
-            <h2 className="text-xl font-semibold mb-4">categories Details</h2>
+            <h2 className="text-xl font-semibold mb-4">Category Details</h2>
             <div className="mb-4">
-              <strong>Name:</strong> {selectedcategories.name}
+              <strong>Name:</strong> {selectedCategory.name}
             </div>
             <div className="mb-4">
-              <strong>Description:</strong> {selectedcategories.description}
+              <strong>Description:</strong> {selectedCategory.description}
             </div>
             <div className="flex justify-end gap-2">
               <button
@@ -188,7 +212,7 @@ const categoriesTables = () => {
                 Close
               </button>
               <button
-                onClick={() => handleUpdate(selectedcategories.id)} // Call the update handler with the categories ID
+                onClick={() => handleUpdate(selectedCategory.id)} // Call the update handler with the category ID
                 className="px-4 py-2 bg-primary text-white rounded hover:bg-opacity-80 transition-colors"
               >
                 Update
@@ -197,8 +221,18 @@ const categoriesTables = () => {
           </div>
         </div>
       )}
+
+      {/* Add SubCategory Modal */}
+      {isSubCategoryModalOpen && selectedCategory && (
+        <AddSubcategory
+          isOpen={isSubCategoryModalOpen}
+          onClose={closeSubCategoryModal}
+          categoryId={selectedCategory._id} // Pass the category ID
+          categoryName={selectedCategory.name} // Pass the category name
+        />
+      )}
     </div>
   );
 };
 
-export default categoriesTables;
+export default CategoriesTables;

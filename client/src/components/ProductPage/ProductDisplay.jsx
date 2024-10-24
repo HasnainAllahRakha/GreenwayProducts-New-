@@ -1,18 +1,12 @@
 import React, { useEffect, useState } from "react";
-import TrolleyWringers from "../../assets/TrolleyWringers.png";
-import Chemicals from "../../assets/Chemicals.png";
-import CartsTrolleys from "../../assets/CartsTrolleys.png";
-import CleaningCloths from "../../assets/CleaningCloths.png";
-import Misc from "../../assets/Misc.png";
-import MopMicrofiber from "../../assets/MopMicrofiber.png";
-import WindowCleaning from "../../assets/WindowCleaning.png";
-import SpongesSpiral from "../../assets/SpongesSpiral.png";
 import { Link } from "react-router-dom";
+import Loader from "../ReuseableComponents/Loader";
 
-const BaseURL = "http://localhost:5000"
+const BaseURL = "http://localhost:5000";
+
 const ProductCard = ({ name, image }) => (
   <Link to={`/categoryShow/${name}`}>
-   <div className="w-64 h-64 bg-white rounded-lg shadow-md overflow-hidden flex flex-col justify-center items-center group transition-colors duration-300 relative cursor-pointer">
+    <div className="w-64 h-64 bg-white rounded-lg shadow-md overflow-hidden flex flex-col justify-center items-center group transition-colors duration-300 relative cursor-pointer">
       <div className="overflow-hidden flex justify-center items-center">
         {/* Change object-contain to object-cover */}
         <img src={image} alt={name} className="object-contain w-full h-full" />
@@ -31,6 +25,7 @@ const ProductCard = ({ name, image }) => (
 
 const ProductDisplay = () => {
   const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true); // Add loading state
 
   useEffect(() => {
     fetchProducts();
@@ -38,7 +33,7 @@ const ProductDisplay = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/v1/product", {
+      const response = await fetch(`${BaseURL}/api/v1/product`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -54,8 +49,15 @@ const ProductDisplay = () => {
       setProducts(json.data); // Assuming the response is an array of products
     } catch (error) {
       console.error("Failed to fetch products:", error); // Log the error
+    } finally {
+      setLoading(false); // Set loading to false after fetching
     }
   };
+
+  if (loading) {
+    return <Loader />; // Show loader while fetching
+  }
+
   return (
     <div className="bg-gray-100">
       <div className="container mx-auto px-4">
@@ -78,8 +80,10 @@ const ProductDisplay = () => {
           {products.map((product, index) => (
             <ProductCard
               key={index}
-              name={product.category.name}
-              image={`${BaseURL}${product.images}`}
+              name={
+                product.category ? product.category.name : "Under Review"
+              } // Check if category exists
+              image={`${BaseURL}${product.images[0]}`} // Ensure you're accessing the first image
             />
           ))}
         </div>
