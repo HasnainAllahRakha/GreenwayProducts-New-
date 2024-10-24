@@ -85,7 +85,7 @@ const Heading = () => {
       {loading ? (
         <Loader /> // Display loader while fetching data
       ) : (
-        <div className="bg-black text-white flex justify-between items-center p-4 rounded-lg mt-2">
+        <div className="bg-grey text-white flex justify-between items-center p-4 rounded-lg mt-2">
           {/* Display fetched heading */}
           <p className="text-[20px]">{heading.heading}</p>
 
