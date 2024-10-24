@@ -80,7 +80,7 @@ const Cards = () => {
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 pt-2">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 mt-5">
       {metrics.map((metric, index) => (
         <MetricCard key={index} {...metric} />
       ))}

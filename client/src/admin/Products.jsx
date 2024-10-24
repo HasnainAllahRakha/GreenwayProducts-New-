@@ -1,8 +1,9 @@
 import React from 'react'
+import ProductsTables from './ProductsTables'
 
 const Products = () => {
   return (
-    <div>Products</div>
+    <ProductsTables/>
   )
 }
 

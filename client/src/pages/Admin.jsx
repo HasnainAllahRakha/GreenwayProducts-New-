@@ -7,6 +7,7 @@ import Categories from "../admin/Categories";
 import Blogs from "../admin/Blogs";
 import Quotes from "../admin/Quotes";
 import UserManagement from "../admin/UserManagement";
+import Heading from "../admin/Heading";
 
 const Admin = () => {
   const [selectedOption, setSelectedOption] = useState("dashboard"); // Track the selected option
@@ -20,11 +21,7 @@ const Admin = () => {
       case "dashboard":
         return (
           <>
-           <div className="bg-black text-white flex p-4 rounded-lg mt-2">
-              <p className="text-[20px]">
-                We regret to inform you that the website is in development.....
-              </p>
-            </div>
+           <Heading/>
             <Cards />
             <div className="pt-6">
               <Tables />
