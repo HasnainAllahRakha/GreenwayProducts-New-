@@ -25,5 +25,10 @@ subCategoryRouter.patch(
   loggerMiddleware,
   subCategoryController.updateSubCategory
 );
+subCategoryRouter.delete(
+  "/:id",
+  loggerMiddleware,
+  subCategoryController.deleteSubCategory
+);
 
 module.exports = subCategoryRouter;
