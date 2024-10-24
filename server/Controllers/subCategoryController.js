@@ -1,6 +1,6 @@
 const SubCategory = require("../Models/subCategoryModel");
 
-// Create a new product
+// Create a new Sub Category
 exports.createSubCategory = async (req, res) => {
   try {
     const { name, category, description } = req.body;
@@ -35,15 +35,15 @@ exports.createSubCategory = async (req, res) => {
   }
 };
 
-// // Get all categories
-// exports.getAllCategories = async (req, res) => {
-//   try {
-//     const categories = await Category.find();
-//     res.status(200).json({ success: true, data: categories });
-//   } catch (error) {
-//     res.status(400).json({ success: false, message: error.message });
-//   }
-// };
+// Get all Sub categories
+exports.getAllSubCategories = async (req, res) => {
+  try {
+    const subCategory = await SubCategory.find();
+    res.status(200).json({ success: true, data: subCategory });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Internal Server error" });
+  }
+};
 
 // // Get a single category by ID
 // exports.getCategoryById = async (req, res) => {

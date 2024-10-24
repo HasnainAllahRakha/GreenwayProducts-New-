@@ -10,5 +10,10 @@ subCategoryRouter.post(
   upload.single("image"),
   subCategoryController.createSubCategory
 );
+subCategoryRouter.get(
+  "/",
+  loggerMiddleware,
+  subCategoryController.getAllSubCategories
+);
 
 module.exports = subCategoryRouter;
