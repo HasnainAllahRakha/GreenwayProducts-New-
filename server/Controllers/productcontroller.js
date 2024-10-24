@@ -1,23 +1,45 @@
 // controllers/productController.js
-const Product = require("../Models/productModel");
+const Product = require("../Models/productmodel");
 
 // Create a new product
 exports.createProduct = async (req, res) => {
   try {
-    const { name, description, category, images } = req.body;
+    const {
+      name,
+      description,
+      category,
+      subCategory,
+      colors,
+      productCode,
+      brand,
+      material,
+      packageQuantity,
+      dimension,
+      specialFeature,
+      recommendedSurface,
+      recommendedUsage,
+    } = req.body;
 
-    if (!name || !description || !category) {
-      return res.status(400).json({ message: "All fields are required" });
-    }
-
-    const existingProduct = await Product.findOne({ name });
-    if (existingProduct) {
+    // Check required fields
+    if (!name || !description || !category || !productCode || !brand) {
       return res.status(400).json({
-        success: false,
-        message: "Product with this name already exists",
+        status: false,
+        message: "All required fields must be provided",
       });
     }
 
+    // Check if product with the same name or productCode already exists
+    const existingProduct = await Product.findOne({
+      $or: [{ name }, { productCode }],
+    });
+    if (existingProduct) {
+      return res.status(400).json({
+        success: false,
+        message: "Product with this name or product code already exists",
+      });
+    }
+
+    // Check if images were uploaded
     if (!req.files || req.files.length === 0) {
       return res
         .status(400)
@@ -29,17 +51,29 @@ exports.createProduct = async (req, res) => {
       (file) => `/uploads/product_images/${file.filename}`
     );
 
+    // Create the new product
     const product = new Product({
       name,
       description,
       category,
+      subCategory,
+      colors,
+      productCode,
+      brand,
+      material,
+      packageQuantity,
+      dimension,
+      specialFeature,
+      recommendedSurface,
+      recommendedUsage,
       images: imageUrls,
     });
 
     await product.save();
+
     res.status(201).json({ success: true, data: product });
   } catch (error) {
-    res.status(400).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
 

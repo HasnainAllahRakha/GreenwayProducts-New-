@@ -20,9 +20,12 @@ exports.createCategory = async (req, res) => {
       });
     }
 
+    const imageURL = `/uploads/blog_images/${req.file.filename}`;
+
     const category = new Category({
       name,
       description,
+      image: imageURL,
     });
 
     await category.save();
