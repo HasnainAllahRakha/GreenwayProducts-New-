@@ -7,3 +7,7 @@ PostmanRuntime/7.42.0 ::1 /api/v1/sub-category/ GET 200 Thu Oct 24 2024 12:24:59
 PostmanRuntime/7.42.0 ::1 /api/v1/sub-category/6719f2b0497db2f82144af6b GET 200 Thu Oct 24 2024 12:39:34 GMT+0500 (Pakistan Standard Time) 
 PostmanRuntime/7.42.0 ::1 /api/v1/sub-category/6719f2b0497db2f82144af6b PATCH 200 Thu Oct 24 2024 12:50:11 GMT+0500 (Pakistan Standard Time) 
 PostmanRuntime/7.42.0 ::1 /api/v1/sub-category/6719f2b0497db2f82144af6b DELETE 200 Thu Oct 24 2024 12:54:11 GMT+0500 (Pakistan Standard Time) 
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ::1 /api/v1/auth/login POST 200 Thu Oct 24 2024 14:28:36 GMT+0500 (Pakistan Standard Time) 
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ::1 /api/v1/category/create POST 200 Thu Oct 24 2024 14:52:34 GMT+0500 (Pakistan Standard Time) 
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ::1 /api/v1/sub-category/create POST 200 Thu Oct 24 2024 14:56:07 GMT+0500 (Pakistan Standard Time) 
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ::1 /api/v1/sub-category/create POST 200 Thu Oct 24 2024 14:56:45 GMT+0500 (Pakistan Standard Time) 
