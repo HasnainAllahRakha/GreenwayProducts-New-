@@ -45,22 +45,22 @@ exports.getAllSubCategories = async (req, res) => {
   }
 };
 
-// // Get a single category by ID
-// exports.getCategoryById = async (req, res) => {
-//   try {
-//     const category = await Category.findById(req.params.id);
+// Get a single Sub category by ID
+exports.getSubCategoryById = async (req, res) => {
+  try {
+    const subCategory = await SubCategory.findById(req.params.id);
 
-//     if (!category) {
-//       return res
-//         .status(404)
-//         .json({ success: false, message: "Category not found" });
-//     }
+    if (!subCategory) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Sub Category not found" });
+    }
 
-//     res.status(200).json({ success: true, data: category });
-//   } catch (error) {
-//     res.status(400).json({ success: false, message: error.message });
-//   }
-// };
+    res.status(200).json({ success: true, data: subCategory });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Internal server error" });
+  }
+};
 
 // // Update an existing category by ID
 // exports.updateCategory = async (req, res) => {
