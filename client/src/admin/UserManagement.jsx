@@ -1,9 +1,8 @@
-import React from 'react'
+import React from "react";
+import UserTable from "./UserTable";
 
 const UserManegemnet = () => {
-  return (
-    <div>UserManegemnet</div>
-  )
-}
+	return <UserTable />;
+};
 
-export default UserManegemnet
+export default UserManegemnet;
