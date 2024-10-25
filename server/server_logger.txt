@@ -11,6 +11,7 @@ Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ::1 /api/v1/category/create POST 200 Thu Oct 24 2024 14:52:34 GMT+0500 (Pakistan Standard Time) 
 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ::1 /api/v1/sub-category/create POST 200 Thu Oct 24 2024 14:56:07 GMT+0500 (Pakistan Standard Time) 
 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ::1 /api/v1/sub-category/create POST 200 Thu Oct 24 2024 14:56:45 GMT+0500 (Pakistan Standard Time) 
+<<<<<<< HEAD
 PostmanRuntime/7.42.0 ::1 /api/v1/auth/forgot-password POST 200 Thu Oct 24 2024 17:16:12 GMT+0500 (Pakistan Standard Time) 
 PostmanRuntime/7.42.0 ::1 /api/v1/auth/forgot-password POST 200 Thu Oct 24 2024 17:17:27 GMT+0500 (Pakistan Standard Time) 
 PostmanRuntime/7.42.0 ::1 /api/v1/auth/forgot-password POST 200 Thu Oct 24 2024 17:41:10 GMT+0500 (Pakistan Standard Time) 
@@ -25,3 +26,6 @@ PostmanRuntime/7.42.0 ::1 /api/v1/auth/reset-password/eyJhbGciOiJIUzI1NiIsInR5cC
 PostmanRuntime/7.42.0 ::1 /api/v1/auth/reset-password/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvbnRhY3QubXNhcWliQGdtYWlsLmNvbSIsImlhdCI6MTcyOTgzNzE3NiwiZXhwIjoxNzI5ODM3NDc2fQ.vInWB6bHi692tka7zzY7doDz5jtU7NGgLwCsMhkRfZs POST 200 Fri Oct 25 2024 11:22:08 GMT+0500 (Pakistan Standard Time) 
 PostmanRuntime/7.42.0 ::1 /api/v1/auth/reset-password/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvbnRhY3QubXNhcWliQGdtYWlsLmNvbSIsImlhdCI6MTcyOTgzNzE3NiwiZXhwIjoxNzI5ODM3NDc2fQ.vInWB6bHi692tka7zzY7doDz5jtU7NGgLwCsMhkRfZs POST 200 Fri Oct 25 2024 11:22:35 GMT+0500 (Pakistan Standard Time) 
 PostmanRuntime/7.42.0 ::1 /api/v1/auth/reset-password/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvbnRhY3QubXNhcWliQGdtYWlsLmNvbSIsImlhdCI6MTcyOTgzNzE3NiwiZXhwIjoxNzI5ODM3NDc2fQ.vInWB6bHi692tka7zzY7doDz5jtU7NGgLwCsMhkRfZs POST 200 Fri Oct 25 2024 11:23:02 GMT+0500 (Pakistan Standard Time) 
+=======
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ::1 /api/v1/sub-category/create POST 200 Thu Oct 24 2024 05:01:36 GMT-0700 (Pacific Daylight Time) 
+>>>>>>> 771341bbdcae6a38d9fd6a2c4ce875bfde5877ac

@@ -9,11 +9,16 @@ import "react-toastify/dist/ReactToastify.css";
 const MAX_IMAGES = 3;
 
 const ProductModal = ({ isOpen, onClose }) => {
+	const [categoryId, setCategoryId] = useState(null);
+	const [selectedSubCategoryId, setSelectedSubCategoryId] = useState(null);
 	const dispatch = useDispatch();
-	const categories = useSelector((state) => state.category.categories); // Adjust according to your state structure
+	const categories = useSelector((state) => state.category.categories);
 	const [images, setImages] = useState([]);
 	const [selectedColors, setSelectedColors] = useState([]);
 	const [isSecondModalOpen, setIsSecondModalOpen] = useState(false);
+	const [subCategories, setSubCategories] = useState([]);
+	const [error, setError] = useState("");
+	const [loading, setLoading] = useState(false);
 
 	const {
 		register,
@@ -24,11 +29,13 @@ const ProductModal = ({ isOpen, onClose }) => {
 	} = useForm();
 
 	const formValues = watch();
+
 	useEffect(() => {
 		if (isOpen) {
 			dispatch(fetchCategories());
 		}
 	}, [isOpen, dispatch]);
+
 	const handleImageChange = useCallback(
 		(e) => {
 			const file = e.target.files?.[0];
@@ -54,6 +61,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 		setSelectedColors([]);
 		setImages([]);
 		setIsSecondModalOpen(false);
+		setSelectedSubCategoryId(null);
 	}, [reset]);
 
 	const handleFirstModalSubmit = useCallback(() => {
@@ -62,26 +70,54 @@ const ProductModal = ({ isOpen, onClose }) => {
 		}
 	}, [images.length]);
 
+	const handleCategoryChange = (e) => {
+		const selectedId = e.target.value;
+		if (!selectedId) {
+			console.error("Selected category ID is null or undefined.");
+			return;
+		}
+		setCategoryId(selectedId);
+		fetchSubCategories(selectedId);
+	};
+
+	const fetchSubCategories = async (id) => {
+		setLoading(true);
+		try {
+			const response = await fetch(
+				`http://localhost:5000/api/v1/sub-category/by-category-id/${id}`
+			);
+			const data = await response.json();
+			if (data.success) {
+				setSubCategories(data.data);
+			} else {
+				setError("Failed to fetch subcategories");
+			}
+		} catch (err) {
+			setError("An error occurred: " + err.message);
+		} finally {
+			setLoading(false);
+		}
+	};
+
 	const handleSecondModalSubmit = useCallback(
 		async (data) => {
-			console.log(data);
 			const formData = new FormData();
-
-			// Append form data
 			Object.entries(data).forEach(([key, value]) => {
 				formData.append(key, value);
 			});
-			formData.append("color", JSON.stringify(selectedColors));
+			formData.append("colors", JSON.stringify(selectedColors));
+			formData.append("subCategory", selectedSubCategoryId);
 
-			// Append images
 			images.forEach((img) => formData.append("images", img.file));
 
 			try {
-				const response = await fetch("http://localhost:5000/api/v1/products", {
-					method: "POST",
-					body: formData,
-				});
-
+				const response = await fetch(
+					"http://localhost:5000/api/v1/product/create",
+					{
+						method: "POST",
+						body: formData,
+					}
+				);
 				if (!response.ok) throw new Error("Network response was not ok");
 
 				toast.success("Product added successfully!");
@@ -89,28 +125,32 @@ const ProductModal = ({ isOpen, onClose }) => {
 				onClose();
 			} catch (error) {
 				toast.error("Failed to add product. Please try again.");
-				console.error("Error:", error);
 			}
 		},
-		[images, selectedColors, resetForm, onClose]
+		[images, selectedColors, selectedSubCategoryId, resetForm, onClose]
 	);
 
 	const isNextButtonDisabled = useMemo(() => {
 		return (
 			!formValues.category ||
-			!formValues.productName ||
+			!formValues.name ||
 			!formValues.description ||
 			selectedColors.length === 0 ||
-			images.length === 0
+			images.length === 0 ||
+			!selectedSubCategoryId
 		);
 	}, [
 		formValues.category,
-		formValues.productName,
+		formValues.name,
 		formValues.description,
 		selectedColors.length,
 		images.length,
+		selectedSubCategoryId,
 	]);
-
+	const handleCancel = () => {
+		resetForm();
+		onClose();
+	};
 	if (!isOpen) return null;
 
 	return (
@@ -121,7 +161,6 @@ const ProductModal = ({ isOpen, onClose }) => {
 						{/* Image Upload Section */}
 						<div className="flex-none w-full md:w-1/4 md:mr-4">
 							<h3 className="text-lg font-bold mb-4">Product Images</h3>
-
 							{/* Image Preview */}
 							<div className="flex flex-col gap-4 mb-4">
 								{images.map((image, index) => (
@@ -133,18 +172,17 @@ const ProductModal = ({ isOpen, onClose }) => {
 										/>
 										<button
 											onClick={() => removeImage(index)}
-											className="absolute top-1 right-1 bg-white text-black rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600"
+											className="absolute top-1 right-1 bg-black text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600"
 										>
 											-
 										</button>
 									</div>
 								))}
 							</div>
-
 							{/* Upload Button */}
 							{images.length < MAX_IMAGES && (
 								<label className="cursor-pointer block">
-									<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex items-center justify-center hover:border-blue-500">
+									<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex items-center justify-center hover:border-blue-500 transition-colors duration-200">
 										<span className="text-3xl text-blue-400">+</span>
 										<input
 											type="file"
@@ -170,11 +208,12 @@ const ProductModal = ({ isOpen, onClose }) => {
 									<label className="block mb-2">Category:</label>
 									<select
 										{...register("category", { required: true })}
-										className="w-full p-2 bg-gray-700 rounded border border-gray-600"
+										onChange={handleCategoryChange}
+										className="w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200"
 									>
 										<option value="">Select a category</option>
 										{categories.map((category) => (
-											<option key={category.id} value={category.id}>
+											<option key={category._id} value={category._id}>
 												{category.name}
 											</option>
 										))}
@@ -184,16 +223,35 @@ const ProductModal = ({ isOpen, onClose }) => {
 									)}
 								</div>
 
+								{/* Subcategory Select */}
+								<div className="mb-4">
+									<label className="block mb-2">Subcategory:</label>
+									<select
+										value={selectedSubCategoryId}
+										onChange={(e) => setSelectedSubCategoryId(e.target.value)}
+										className="w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200"
+										disabled={!subCategories.length}
+									>
+										<option value="">Select a subcategory</option>
+										{subCategories.map((sub) => (
+											<option key={sub._id} value={sub._id}>
+												{sub.name}
+											</option>
+										))}
+									</select>
+									{selectedSubCategoryId === "" && (
+										<span className="text-red-500">Required</span>
+									)}
+								</div>
+
 								{/* Product Name */}
 								<div className="mb-4">
 									<label className="block mb-2">Product Name:</label>
 									<input
-										type="text"
-										{...register("productName", { required: true })}
-										className="w-full p-2 bg-gray-700 rounded border border-gray-600"
-										autoComplete="off"
+										{...register("name", { required: true })}
+										className="w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200"
 									/>
-									{errors.productName && (
+									{errors.name && (
 										<span className="text-red-500">Required</span>
 									)}
 								</div>
@@ -203,8 +261,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 									<label className="block mb-2">Description:</label>
 									<textarea
 										{...register("description", { required: true })}
-										className="w-full p-2 bg-gray-700 rounded border border-gray-600"
-										autoComplete="off"
+										className="w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200"
 									/>
 									{errors.description && (
 										<span className="text-red-500">Required</span>
@@ -212,39 +269,30 @@ const ProductModal = ({ isOpen, onClose }) => {
 								</div>
 
 								{/* Color Picker */}
-								<div className="mb-4">
-									<label className="block mb-2">Colors:</label>
-									<ColorPicker
-										selectedColors={selectedColors}
-										setSelectedColors={setSelectedColors}
-									/>
-									{selectedColors.length === 0 && (
-										<span className="text-red-500">
-											Select at least one color
-										</span>
-									)}
-								</div>
+								<ColorPicker
+									selectedColors={selectedColors}
+									setSelectedColors={setSelectedColors}
+								/>
 
-								{/* Buttons */}
-								<div className="flex justify-end gap-2">
+								{/* Buttons Container */}
+								<div className="flex gap-4 mt-6">
 									<button
-										s
 										type="button"
-										onClick={onClose}
-										className="px-4 py-2 bg-gray-300 text-black rounded hover:bg-gray-400"
+										onClick={handleCancel}
+										className="flex-1 p-2 text-white bg-gray-600 rounded hover:bg-gray-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500"
 									>
 										Cancel
 									</button>
 									<button
 										type="submit"
 										disabled={isNextButtonDisabled}
-										className={`px-4 py-2 rounded ${
+										className={`flex-1 p-2 text-white rounded transition-colors duration-200 focus:outline-none focus:ring-2 ${
 											isNextButtonDisabled
-												? "bg-blue-300 cursor-not-allowed"
-												: "bg-blue-500 hover:bg-blue-600"
+												? "bg-gray-500 cursor-not-allowed"
+												: "bg-blue-500 hover:bg-blue-600 focus:ring-blue-500"
 										}`}
 									>
-										Next
+										{isNextButtonDisabled ? "Please Fill All Fields" : "Next"}
 									</button>
 								</div>
 							</form>
