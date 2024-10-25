@@ -2,6 +2,7 @@ const Admin = require("../Models/adminModel");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 
+// Get create Admins
 exports.registerAdmin = async (req, res) => {
   try {
     const {

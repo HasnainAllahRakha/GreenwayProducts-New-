@@ -12,6 +12,7 @@ const PotentialCustomerRouter = require("./potentialCustomerRoutes");
 const headingRouter = require("./headingRoutes");
 const subCategoryRouter = require("./subCategoryRoute");
 const countRouter = require("./counterRoutes");
+const serverLoggerRouter = require("./serverLoggerRoutes");
 
 router.use("/api/v1/product", productRouter);
 router.use("/api/v1/category", categoryRouter);
@@ -24,5 +25,6 @@ router.use("/api/v1/potential-customer", PotentialCustomerRouter);
 router.use("/api/v1/heading", headingRouter);
 router.use("/api/v1/sub-category", subCategoryRouter);
 router.use("/api/v1/count", countRouter);
+router.use("/api/v1/server-logger", serverLoggerRouter);
 
 module.exports = router;
