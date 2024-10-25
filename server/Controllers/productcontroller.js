@@ -113,14 +113,34 @@ exports.getProductById = async (req, res) => {
 // Update an existing product by ID
 exports.updateProduct = async (req, res) => {
   try {
-    const { name, description, category, images } = req.body;
+    const {
+      name,
+      description,
+      category,
+      subCategory,
+      productCode,
+      brand,
+      material,
+      packageQuantity,
+      specialFeature,
+      recommendedSurface,
+    } = req.body;
 
     // Create an object with only the fields that are not undefined
     const updateData = {};
     if (name) updateData.name = name;
     if (description) updateData.description = description;
     if (category) updateData.category = category;
-    if (images) updateData.images = images;
+    if (subCategory) updateData.subCategory = subCategory;
+    if (colors) updateData.colors = colors;
+    if (productCode) updateData.productCode = productCode;
+    if (brand) updateData.brand = brand;
+    if (material) updateData.material = material;
+    if (specialFeature) updateData.specialFeature = specialFeature;
+    if (packageQuantity) updateData.packageQuantity = packageQuantity;
+    if (recommendedSurface) updateData.recommendedSurface = recommendedSurface;
+    if (packageQuantity) updateData.packageQuantity = packageQuantity;
+    if (packageQuantity) updateData.packageQuantity = packageQuantity;
 
     const updatedProduct = await Product.findByIdAndUpdate(
       req.params.id,
