@@ -124,6 +124,8 @@ exports.updateProduct = async (req, res) => {
       packageQuantity,
       specialFeature,
       recommendedSurface,
+      recommendedUsage,
+      isActive,
     } = req.body;
 
     // Create an object with only the fields that are not undefined
@@ -139,8 +141,8 @@ exports.updateProduct = async (req, res) => {
     if (specialFeature) updateData.specialFeature = specialFeature;
     if (packageQuantity) updateData.packageQuantity = packageQuantity;
     if (recommendedSurface) updateData.recommendedSurface = recommendedSurface;
-    if (packageQuantity) updateData.packageQuantity = packageQuantity;
-    if (packageQuantity) updateData.packageQuantity = packageQuantity;
+    if (recommendedUsage) updateData.recommendedUsage = recommendedUsage;
+    if (isActive) updateData.isActive = isActive;
 
     const updatedProduct = await Product.findByIdAndUpdate(
       req.params.id,

@@ -159,5 +159,40 @@ exports.deleteAdmin = async (req, res) => {
 
 //Change Password
 exports.changeAdminPassword = async (req, res) => {
-  console.log(req.admin);
+  try {
+    const { currentPassword, newPassword } = req.body;
+    const adminId = req.admin._id;
+
+    // Find the user by ID
+    const admin = await Admin.findById(adminId);
+    if (!admin) {
+      return res
+        .status(404)
+        .json({ status: false, message: "Admin not found" });
+    }
+
+    // Check if current password is correct
+    const isMatch = await bcrypt.compare(currentPassword, admin.password);
+    if (!isMatch) {
+      return res
+        .status(400)
+        .json({ status: false, message: "Incorrect current password" });
+    }
+
+    // Hash the new password
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    admin.password = hashedPassword;
+
+    // Save the updated user
+    await admin.save();
+
+    return res
+      .status(200)
+      .json({ status: true, message: "Password updated successfully" });
+  } catch (error) {
+    console.error(error);
+    return res
+      .status(500)
+      .json({ status: false, message: "Internal Server error" });
+  }
 };
