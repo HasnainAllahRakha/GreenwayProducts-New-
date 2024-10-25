@@ -33,3 +33,6 @@ PostmanRuntime/7.42.0 ::1 /api/v1/admin/ GET 200 Fri Oct 25 2024 12:50:26 GMT+05
 PostmanRuntime/7.42.0 ::1 /api/v1/admin/ GET 200 Fri Oct 25 2024 12:51:44 GMT+0500 (Pakistan Standard Time) 
 PostmanRuntime/7.42.0 ::1 /api/v1/admin/671744c89fd34fa29fa97bbb PATCH 200 Fri Oct 25 2024 14:56:50 GMT+0500 (Pakistan Standard Time) 
 PostmanRuntime/7.42.0 ::1 /api/v1/admin/671744c89fd34fa29fa97bbb PATCH 200 Fri Oct 25 2024 14:58:16 GMT+0500 (Pakistan Standard Time) 
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ::1 /api/v1/auth/login POST 200 Fri Oct 25 2024 15:18:38 GMT+0500 (Pakistan Standard Time) 
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ::1 /api/v1/auth/login POST 200 Fri Oct 25 2024 15:19:52 GMT+0500 (Pakistan Standard Time) 
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ::1 /api/v1/product/create POST 200 Fri Oct 25 2024 15:37:03 GMT+0500 (Pakistan Standard Time) 
