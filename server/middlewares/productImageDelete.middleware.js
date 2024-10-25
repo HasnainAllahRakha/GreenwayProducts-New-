@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const Product = require("../Models/productModel");
+const Product = require("../Models/productmodel");
 
 exports.deleteImage = async (req, res, next) => {
   try {

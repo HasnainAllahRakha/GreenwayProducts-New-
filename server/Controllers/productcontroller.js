@@ -185,3 +185,45 @@ exports.deleteImagePath = async (req, res) => {
       .json({ success: false, message: "Internal server error" });
   }
 };
+
+exports.uploadImage = async (req, res) => {
+  const { id } = req.params;
+  try {
+    // Check if product with the same name or productCode already exists
+    const existingProduct = await Product.findById(id);
+    if (!existingProduct) {
+      return res.status(400).json({
+        success: false,
+        message: "Product Not found",
+      });
+    }
+
+    // Check if images were uploaded
+    if (!req.file) {
+      return res
+        .status(400)
+        .json({ status: false, message: "No images uploaded" });
+    }
+
+    // Collect image URL
+    const imageUrl = `/uploads/product_images/${req.file.filename}`;
+    if (existingProduct) {
+      if (existingProduct.images.length < 3) {
+        existingProduct.images = [...existingProduct.images, imageUrl];
+        await existingProduct.save();
+        res.status(201).json({
+          status: true,
+          message: "Image uploaded Success",
+          data: existingProduct,
+        });
+      } else {
+        res
+          .status(400)
+          .json({ status: false, message: "Only 3 Images are allowed" });
+      }
+    }
+  } catch (error) {
+    console.log(error.message);
+    res.status(500).json({ status: false, message: "Internal Server error" });
+  }
+};
