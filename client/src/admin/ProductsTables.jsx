@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
+import AddProduct from "../admin/testing/ProductModal";
 
 const ProductsTables = () => {
   const BaseURL = "http://localhost:5000";
@@ -8,20 +9,17 @@ const ProductsTables = () => {
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState(""); // Search by product name
+  const [isProductAddModalOpen, setIsProductAddModalOpen] = useState(false);
   const productsPerPage = 10;
 
-  // Modal state
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
-  // Fetch products from API
   const fetchProducts = async () => {
     try {
       const response = await fetch(`${BaseURL}/api/v1/product`, {
         method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
       });
 
       if (!response.ok) {
@@ -41,11 +39,9 @@ const ProductsTables = () => {
     fetchProducts();
   }, []);
 
-  // Pagination calculations
   const indexOfLastProduct = currentPage * productsPerPage;
   const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
 
-  // Search by product name
   const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
@@ -73,37 +69,43 @@ const ProductsTables = () => {
     setCurrentPage(1); // Reset to page 1 when searching
   };
 
-  // Open modal
   const openModal = (product) => {
     setSelectedProduct(product);
     setIsModalOpen(true);
   };
 
-  // Close modal
   const closeModal = () => {
     setIsModalOpen(false);
     setSelectedProduct(null);
   };
 
+  // Handle Add Product Modal
+  const openAddProductModal = () => {
+    setIsProductAddModalOpen(true);
+  };
+
+  const closeAddProductModal = () => {
+    setIsProductAddModalOpen(false);
+  };
+
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
-          Products
-        </h2>
+        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">Products</h2>
         <div className="flex items-center gap-2">
-          {/* Search by Product Name */}
           <SearchBarBlog
             placeholder="Search by product name..."
             onSearch={handleSearch}
           />
-          <button className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors">
+          <button
+            onClick={openAddProductModal}
+            className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors"
+          >
             + Add Product
           </button>
         </div>
       </div>
 
-      {/* Loading Spinner */}
       {loading ? (
         <Loader />
       ) : (
@@ -143,7 +145,6 @@ const ProductsTables = () => {
         </div>
       )}
 
-      {/* Pagination */}
       <div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
         <div className="text-gray-500">
           Showing {indexOfFirstProduct + 1} to{" "}
@@ -175,8 +176,6 @@ const ProductsTables = () => {
         </div>
       </div>
 
-      {/* Modal for Viewing Product Details */}
-      {/* Modal for Viewing Product Details */}
       {isModalOpen && (
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
           <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
@@ -187,7 +186,6 @@ const ProductsTables = () => {
             <div className="mb-4">
               <strong>Description:</strong> {selectedProduct.description}
             </div>
-            {/* Other product details can be added here */}
             <div className="flex justify-end gap-2">
               <button
                 onClick={closeModal}
@@ -196,7 +194,7 @@ const ProductsTables = () => {
                 Close
               </button>
               <button
-                onClick={() => handleUpdate(selectedProduct.id)} // Call the update handler with the product ID
+                onClick={() => handleUpdate(selectedProduct.id)}
                 className="px-4 py-2 bg-primary text-white rounded hover:bg-opacity-80 transition-colors"
               >
                 Update
@@ -204,6 +202,17 @@ const ProductsTables = () => {
             </div>
           </div>
         </div>
+      )}
+
+      {isProductAddModalOpen && (
+        <AddProduct
+          isOpen={isProductAddModalOpen}
+          onClose={closeAddProductModal}
+          onAddProduct={() => {
+            fetchProducts(); // Refresh product list
+            closeAddProductModal();
+          }}
+        />
       )}
     </div>
   );

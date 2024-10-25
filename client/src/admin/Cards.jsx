@@ -23,7 +23,7 @@ const MetricCard = ({ icon: Icon, title, value, trend, period, textColor = 'text
 
         {/* Footer with trend and link */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1">
+          {/* <div className="flex items-center gap-1">
             {isPositive ? (
               <ArrowUp className="w-3.5 h-3.5 text-green-500" />
             ) : (
@@ -35,10 +35,10 @@ const MetricCard = ({ icon: Icon, title, value, trend, period, textColor = 'text
             <span className="text-slate-600 text-sm">
               Last {period}
             </span>
-          </div>
-          <button className="text-slate-600 hover:text-slate-800 text-sm">
+          </div> */}
+          {/* <button className="text-slate-600 hover:text-slate-800 text-sm">
             View More
-          </button>
+          </button> */}
         </div>
       </div>
     </div>
