@@ -10,23 +10,36 @@ import {
   User,
   Rss,
   ShoppingCart,
+  Pencil
 } from "lucide-react";
 import logo from "../assets/Logo/Logo.svg";
 import logosmall from "../assets/logosmall.svg";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../redux/reducers/authSlice";
 import { useNavigate } from "react-router-dom"; // Import useNavigate
+import ProfileModal from "./modals/ProfileModal";
 
 const NavigationBar = ({ onMenuClick }) => {
+    // Fetch user data and authentication status from Redux
+    const { user, isAuthenticated } = useSelector((state) => state.auth);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [activeMenuItem, setActiveMenuItem] = useState("dashboard");
+  const [editableFields, setEditableFields] = useState({
+    email: user?.email || "",
+    contactNumber: user?.contactNumber || "",
+    address: user?.address || "",
+  });
+  const [isEditing, setIsEditing] = useState({
+    email: false,
+    contactNumber: false,
+    address: false,
+  });
 
   const dispatch = useDispatch();
   const navigate = useNavigate(); // Initialize navigate
 
-  // Fetch user data and authentication status from Redux
-  const { user, isAuthenticated } = useSelector((state) => state.auth);
 
   const menuItems = [
     {
@@ -58,13 +71,17 @@ const NavigationBar = ({ onMenuClick }) => {
   ];
 
   const navMenuItems = [
-    { title: "Profile", icon: <User className="w-5 h-5" /> },
+    {
+      title: "Profile",
+      icon: <User className="w-5 h-5" />,
+      onClick: () => setIsProfileModalOpen(true),
+    },
     {
       title: "Logout",
       icon: <X className="w-5 h-5" />,
       onClick: () => {
         dispatch(logout());
-        navigate("/admin/login"); // Navigate to login page after logout
+        navigate("/admin/login");
       },
     },
   ];
@@ -81,6 +98,15 @@ const NavigationBar = ({ onMenuClick }) => {
 
   const handleProfileClick = () => {
     setIsProfileOpen((prevState) => !prevState);
+  };
+
+  const handleFieldEdit = (field) => {
+    setIsEditing((prev) => ({ ...prev, [field]: !prev[field] }));
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setEditableFields((prev) => ({ ...prev, [name]: value }));
   };
 
   return (
@@ -193,7 +219,7 @@ const NavigationBar = ({ onMenuClick }) => {
             <div className="flex items-center gap-4">
               <button
                 className="lg:hidden p-2 rounded-lg hover:bg-primary"
-                onClick={toggleSidebar} 
+                onClick={toggleSidebar}
               >
                 <Menu className="w-6 h-6" />
               </button>
@@ -241,6 +267,11 @@ const NavigationBar = ({ onMenuClick }) => {
           </div>
         </main>
       </div>
+      <ProfileModal
+        user={user}
+        isProfileModalOpen={isProfileModalOpen}
+        setIsProfileModalOpen={setIsProfileModalOpen}
+      />
     </div>
   );
 };

@@ -21,6 +21,8 @@ import Admin from "./pages/Admin.jsx";
 import { setUserDataFromLocalStorage } from "./redux/reducers/authSlice.js";
 // import Logs from "./admin/logs/Logs.jsx";
 import Category from "./admin/pages/Category.jsx";
+import ScrollToTop from './ScrollToTop';
+
 
 const validPaths = [
 	"/",
@@ -59,6 +61,7 @@ function App() {
 			/>
 
 			{isValidPath && <Navbar />}
+			<ScrollToTop />
 			<Routes>
 				<Route path="/" element={<Home />} />
 				<Route path="/products" element={<Product />} />
