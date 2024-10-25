@@ -11,7 +11,13 @@ productRouter.post(
   upload.array("images", 3),
   productController.createProduct
 );
-productRouter.get("/", productController.getAllProducts);
+
+productRouter.patch(
+  "/change-image/:id",
+  upload.single("images"),
+  productController.uploadImage
+),
+  productRouter.get("/", productController.getAllProducts);
 productRouter.get("/:id", productController.getProductById);
 productRouter.patch(
   "/update/:id",
