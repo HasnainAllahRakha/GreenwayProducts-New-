@@ -88,7 +88,7 @@ exports.registerAdmin = async (req, res) => {
 exports.getAllAdmins = async (req, res) => {
   try {
     const admins = await Admin.find();
-    res.status(200).json(admins);
+    res.status(200).json({ status: true, data: admins });
   } catch (err) {
     res.status(500).json({ status: false, message: "Failed to fetch admins" });
   }

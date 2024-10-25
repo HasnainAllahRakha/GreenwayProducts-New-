@@ -29,3 +29,5 @@ PostmanRuntime/7.42.0 ::1 /api/v1/auth/reset-password/eyJhbGciOiJIUzI1NiIsInR5cC
 =======
 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 ::1 /api/v1/sub-category/create POST 200 Thu Oct 24 2024 05:01:36 GMT-0700 (Pacific Daylight Time) 
 >>>>>>> 771341bbdcae6a38d9fd6a2c4ce875bfde5877ac
+PostmanRuntime/7.42.0 ::1 /api/v1/admin/ GET 200 Fri Oct 25 2024 12:50:26 GMT+0500 (Pakistan Standard Time) 
+PostmanRuntime/7.42.0 ::1 /api/v1/admin/ GET 200 Fri Oct 25 2024 12:51:44 GMT+0500 (Pakistan Standard Time) 
