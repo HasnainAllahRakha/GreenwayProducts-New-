@@ -1,15 +1,17 @@
 import React, { useState } from "react";
 const colors = [
-	{ id: 1, name: "Black", hex: "#000000" },
+	{ id: 1, name: "White", hex: "#FFFFFF" },
+
 	{ id: 2, name: "Red", hex: "#EF4444" },
 	{ id: 3, name: "Green", hex: "#22C55E" },
 	{ id: 4, name: "Blue", hex: "#3B82F6" },
 	{ id: 5, name: "Yellow", hex: "#EAB308" },
 	{ id: 6, name: "Gray", hex: "#6B7280" },
-	{ id: 6, name: "White", hex: "#FFFFFF" }, // White shares ID with Gray
-	{ id: 7, name: "Orange", hex: "#F97316" },
+	{ id: 8, name: "Black", hex: "#000000" },
+	{ id: 7, name: "Pink", hex: "#EC4899" },
+
 	{ id: 8, name: "Purple", hex: "#A855F7" },
-	{ id: 9, name: "Pink", hex: "#EC4899" },
+	{ id: 8, name: "Orange", hex: "#F97316" },
 	{ id: 10, name: "Brown", hex: "#8B4513" },
 	{ id: 11, name: "Cyan", hex: "#06B6D4" },
 	{ id: 12, name: "Lime", hex: "#84CC16" },
