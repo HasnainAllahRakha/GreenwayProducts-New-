@@ -113,9 +113,12 @@ const ProductsTables = () => {
           <table className="w-full min-w-[900px] text-sm sm:text-base">
             <thead>
               <tr className="text-left text-gray-500 border-b text-[12px]">
-                <th className="pb-4 font-medium">Id</th>
+                <th className="pb-4 font-medium">Product Code</th>
                 <th className="pb-4 font-medium">Name</th>
                 <th className="pb-4 font-medium">Description</th>
+                <th className="pb-4 font-medium">Brand</th>
+                <th className="pb-4 font-medium">Material</th>
+                <th className="pb-4 font-medium">Package quantity</th>
                 <th className="pb-4 font-medium">Actions</th>
               </tr>
             </thead>
@@ -126,10 +129,13 @@ const ProductsTables = () => {
                   className="border-b border-gray-100 text-[12px]"
                 >
                   <td className="py-4 text-gray-600 font-semibold">
-                    {product._id}
+                    {product?.productCode}
                   </td>
-                  <td className="py-4 text-gray-600">{product.name}</td>
-                  <td className="py-4 text-gray-600">{product.description}</td>
+                  <td className="py-4 text-gray-600">{product?.name}</td>
+                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">{product?.description}</td>
+                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">{product?.brand}</td>
+                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">{product?.material}</td>
+                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">{product?.packageQuantity}</td>
                   <td className="py-4">
                     <button
                       onClick={() => openModal(product)}

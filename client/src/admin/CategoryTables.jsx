@@ -131,7 +131,6 @@ const CategoriesTables = () => {
           <table className="w-full min-w-[900px] text-sm sm:text-base">
             <thead>
               <tr className="text-left text-gray-500 border-b text-[12px]">
-                <th className="pb-4 font-medium">Id</th>
                 <th className="pb-4 font-medium">Name</th>
                 <th className="pb-4 font-medium">Description</th>
                 <th className="pb-4 font-medium">Created At</th>
@@ -145,9 +144,6 @@ const CategoriesTables = () => {
                   key={category.id}
                   className="border-b border-gray-100 text-[12px]"
                 >
-                  <td className="py-4 text-gray-600 font-semibold">
-                    {category._id}
-                  </td>
                   <td className="py-4 text-gray-600">{category.name}</td>
                   <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">
                     {category.description}

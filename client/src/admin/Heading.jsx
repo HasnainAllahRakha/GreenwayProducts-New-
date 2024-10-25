@@ -95,11 +95,13 @@ const Heading = () => {
       {loading ? (
         <Loader />
       ) : (
-        <div className="bg-grey text-white flex justify-between items-center p-4 rounded-lg mt-2 w-[1210px]">
-          {/* Container for scrolling text */}
-          <div className="marquee-container">
-            <p className="marquee">{heading.heading}</p>
+        <div className="bg-grey text-white flex justify-between items-center p-4 rounded-lg mt-2 w-full max-w-[1200px] mx-auto relative">
+        <div className="marquee-container overflow-hidden whitespace-nowrap flex-1 mr-4">
+          <div className="marquee inline-block w-full">
+            {heading.heading}
           </div>
+        </div>
+        <div className="flex-shrink-0">
           <div
             className="bg-gray-700 p-2 rounded-lg hover:bg-primary hover:scale-110 transition-all duration-200 cursor-pointer"
             onClick={() => setIsModalOpen(true)}
@@ -107,6 +109,7 @@ const Heading = () => {
             <Pencil className="text-white" />
           </div>
         </div>
+      </div>
       )}
 
       {isModalOpen && (
