@@ -95,3 +95,39 @@ exports.forgotPassword = async (req, res) => {
     res.status(500).json({ status: false, message: "Internal Server error" });
   }
 };
+
+exports.resetPassword = async (req, res) => {
+  const { token } = req.params;
+  const { password } = req.body;
+
+  try {
+    // Verify the token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    // Find the admin using the decoded email
+    const admin = await Admin.findOne({ email: decoded.email });
+    if (!admin) {
+      return res
+        .status(400)
+        .json({ status: false, message: "Invalid or expired token" });
+    }
+
+    // Reset password
+    const salt = await bcryptjs.genSalt(10);
+    admin.password = await bcryptjs.hash(password, salt);
+
+    await admin.save();
+
+    res.status(200).json({ status: true, message: "Password has been reset" });
+  } catch (error) {
+    if (error.name === "TokenExpiredError") {
+      return res
+        .status(400)
+        .json({ status: false, message: "Token has expired" });
+    }
+    console.log(error.message);
+    return res
+      .status(500)
+      .json({ status: false, message: "Internal Server error" });
+  }
+};

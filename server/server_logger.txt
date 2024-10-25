@@ -20,3 +20,8 @@ PostmanRuntime/7.42.0 ::1 /api/v1/auth/forgot-password POST 200 Thu Oct 24 2024 
 PostmanRuntime/7.42.0 ::1 /api/v1/auth/forgot-password POST 200 Thu Oct 24 2024 17:56:20 GMT+0500 (Pakistan Standard Time) 
 PostmanRuntime/7.42.0 ::1 /api/v1/auth/forgot-password POST 200 Thu Oct 24 2024 17:56:45 GMT+0500 (Pakistan Standard Time) 
 PostmanRuntime/7.42.0 ::1 /api/v1/auth/forgot-password POST 200 Thu Oct 24 2024 17:59:12 GMT+0500 (Pakistan Standard Time) 
+PostmanRuntime/7.42.0 ::1 /api/v1/auth/forgot-password POST 200 Fri Oct 25 2024 11:19:36 GMT+0500 (Pakistan Standard Time) 
+PostmanRuntime/7.42.0 ::1 /api/v1/auth/reset-password/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvbnRhY3QubXNhcWliQGdtYWlsLmNvbSIsImlhdCI6MTcyOTgzNzE3NiwiZXhwIjoxNzI5ODM3NDc2fQ.vInWB6bHi692tka7zzY7doDz5jtU7NGgLwCsMhkRfZs POST 200 Fri Oct 25 2024 11:21:03 GMT+0500 (Pakistan Standard Time) 
+PostmanRuntime/7.42.0 ::1 /api/v1/auth/reset-password/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvbnRhY3QubXNhcWliQGdtYWlsLmNvbSIsImlhdCI6MTcyOTgzNzE3NiwiZXhwIjoxNzI5ODM3NDc2fQ.vInWB6bHi692tka7zzY7doDz5jtU7NGgLwCsMhkRfZs POST 200 Fri Oct 25 2024 11:22:08 GMT+0500 (Pakistan Standard Time) 
+PostmanRuntime/7.42.0 ::1 /api/v1/auth/reset-password/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvbnRhY3QubXNhcWliQGdtYWlsLmNvbSIsImlhdCI6MTcyOTgzNzE3NiwiZXhwIjoxNzI5ODM3NDc2fQ.vInWB6bHi692tka7zzY7doDz5jtU7NGgLwCsMhkRfZs POST 200 Fri Oct 25 2024 11:22:35 GMT+0500 (Pakistan Standard Time) 
+PostmanRuntime/7.42.0 ::1 /api/v1/auth/reset-password/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNvbnRhY3QubXNhcWliQGdtYWlsLmNvbSIsImlhdCI6MTcyOTgzNzE3NiwiZXhwIjoxNzI5ODM3NDc2fQ.vInWB6bHi692tka7zzY7doDz5jtU7NGgLwCsMhkRfZs POST 200 Fri Oct 25 2024 11:23:02 GMT+0500 (Pakistan Standard Time) 
