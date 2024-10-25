@@ -1,0 +1,289 @@
+import React from "react";
+import Loader from "../components/ReuseableComponents/Loader";
+import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
+
+const UserTable = () => {
+	const BaseURL = "http://localhost:5000";
+	const [users, setUsers] = React.useState([]);
+	const [loading, setLoading] = React.useState(true);
+	const [currentPage, setCurrentPage] = React.useState(1);
+	const [searchTerm, setSearchTerm] = React.useState("");
+	const [isModalOpen, setIsModalOpen] = React.useState(false);
+	const [privilegeModalOpen, setPrivilegeModalOpen] = React.useState(false);
+	const [selectedUser, setSelectedUser] = React.useState(null);
+	const [selectedPrivilege, setSelectedPrivilege] = React.useState(""); // State for selected privilege
+	const usersPerPage = 10;
+
+	const fetchUsers = async () => {
+		try {
+			const response = await fetch(`${BaseURL}/api/v1/admin`, {
+				method: "GET",
+				headers: {
+					"Content-Type": "application/json",
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const json = await response.json();
+			setUsers(json.data); // Set users directly from the API response
+			setLoading(false);
+		} catch (error) {
+			console.error("Failed to fetch users:", error);
+			setUsers([]);
+			setLoading(false);
+		}
+	};
+
+	React.useEffect(() => {
+		fetchUsers();
+	}, []);
+
+	// Filter users based on search term
+	const filteredUsers = users.filter(
+		(user) =>
+			user?.username?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+			user?.fullName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+			user?.email?.toLowerCase().includes(searchTerm.toLowerCase())
+	);
+
+	// Pagination calculations
+	const indexOfLastUser = currentPage * usersPerPage;
+	const indexOfFirstUser = indexOfLastUser - usersPerPage;
+	const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
+	const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
+
+	const handleNextPage = () => {
+		if (currentPage < totalPages) {
+			setCurrentPage(currentPage + 1);
+		}
+	};
+
+	const handlePreviousPage = () => {
+		if (currentPage > 1) {
+			setCurrentPage(currentPage - 1);
+		}
+	};
+
+	const handleSearch = (term) => {
+		setSearchTerm(term);
+		setCurrentPage(1);
+	};
+
+	const openModal = (user) => {
+		setSelectedUser(user);
+		setIsModalOpen(true);
+	};
+
+	const closeModal = () => {
+		setIsModalOpen(false);
+		setSelectedUser(null);
+	};
+
+	const formatDate = (dateString) => {
+		return new Date(dateString).toLocaleDateString("en-US", {
+			year: "numeric",
+			month: "long",
+			day: "numeric",
+		});
+	};
+
+	const openPrivilegeModal = (user) => {
+		setSelectedUser(user);
+		setSelectedPrivilege(user.privilege || ""); // Initialize with user's current privilege
+		setPrivilegeModalOpen(true);
+	};
+
+	const closePrivilegeModal = () => {
+		setPrivilegeModalOpen(false);
+		setSelectedUser(null);
+		setSelectedPrivilege(""); // Reset selected privilege when closing modal
+	};
+
+	const handlePrivilegeChange = (privilege) => {
+		console.log(
+			`Updated privileges for user ${selectedUser.username}:`,
+			privilege
+		);
+		// Implement logic to update user privileges here
+	};
+
+	return (
+		<div className="p-6 bg-white rounded-xl shadow-sm">
+			<div className="flex justify-between items-center mb-6">
+				<h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
+					Users
+				</h2>
+				<div className="flex items-center gap-2">
+					<SearchBarBlog
+						placeholder="Search users..."
+						onSearch={handleSearch}
+					/>
+				</div>
+			</div>
+
+			{loading ? (
+				<Loader />
+			) : (
+				<div className="w-full overflow-x-auto">
+					<table className="w-full min-w-[900px] text-sm sm:text-base">
+						<thead>
+							<tr className="text-left text-gray-500 border-b text-[12px]">
+								<th className="pb-4 font-medium">Username</th>
+								<th className="pb-4 font-medium">Full Name</th>
+								<th className="pb-4 font-medium">Email</th>
+								<th className="pb-4 font-medium">Created At</th>
+								<th className="pb-4 font-medium">Actions</th>
+								<th className="pb-4 font-medium">Privilege</th>
+							</tr>
+						</thead>
+						<tbody>
+							{currentUsers.map((user) => (
+								<tr
+									key={user._id}
+									className="border-b border-gray-100 text-[12px]"
+								>
+									<td className="py-4 text-gray-600">{user.username}</td>
+									<td className="py-4 text-gray-600">{user.fullName}</td>
+									<td className="py-4 text-gray-600">{user.email}</td>
+									<td className="py-4 text-gray-600">
+										{formatDate(user.dateOfBirth)}
+									</td>
+									<td className="py-4">
+										<button
+											onClick={() => openModal(user)}
+											className="px-3 py-1 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors"
+										>
+											View
+										</button>
+									</td>
+									<td className="py-4">
+										<button
+											onClick={() => openPrivilegeModal(user)}
+											className="px-3 py-1 bg-primary text-white rounded hover:bg-blue-600 transition-colors"
+										>
+											Privilege
+										</button>
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			)}
+
+			<div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
+				<div className="text-gray-500">
+					Showing {indexOfFirstUser + 1} to{" "}
+					{Math.min(indexOfLastUser, filteredUsers.length)} of{" "}
+					{filteredUsers.length} users
+				</div>
+				<div className="flex gap-2">
+					<button
+						className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${
+							currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
+						}`}
+						onClick={handlePreviousPage}
+						disabled={currentPage === 1}
+					>
+						←
+					</button>
+					<button className="w-8 h-8 flex items-center justify-center rounded bg-orange-500 text-white">
+						{currentPage}
+					</button>
+					<button
+						className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${
+							currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
+						}`}
+						onClick={handleNextPage}
+						disabled={currentPage === totalPages}
+					>
+						→
+					</button>
+				</div>
+			</div>
+
+			{/* User Details Modal */}
+			{isModalOpen && (
+				<div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
+					<div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
+						<h2 className="text-xl font-semibold mb-4">User Details</h2>
+						<div className="mb-4">
+							<strong>Username</strong> {selectedUser.username}
+						</div>
+						<div className="mb-4">
+							<strong>Full Name</strong> {selectedUser.fullName}
+						</div>
+						<div className="mb-4">
+							<strong>Email</strong> {selectedUser.email}
+						</div>
+						<div className="mb-4">
+							<strong>Contact Number</strong> {selectedUser.contactNumber}
+						</div>
+						<div className="mb-4">
+							<strong>Gender</strong> {selectedUser.gender}
+						</div>
+						<div className="mb-4">
+							<strong>Address</strong> {selectedUser.address}
+						</div>
+						<div className="mb-4">
+							<strong>Date of Birth</strong>{" "}
+							{formatDate(selectedUser.dateOfBirth)}
+						</div>
+						<button
+							onClick={closeModal}
+							className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+						>
+							Close
+						</button>
+					</div>
+				</div>
+			)}
+
+			{/* Privilege Modal */}
+			{privilegeModalOpen && (
+				<div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
+					<div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full">
+						<h2 className="text-xl font-semibold mb-4">Update Privilege</h2>
+						<div className="mb-4">
+							<label htmlFor="privilege" className="block mb-1 font-medium">
+								Select Privilege:
+							</label>
+							<select
+								id="privilege"
+								value={selectedPrivilege}
+								onChange={(e) => setSelectedPrivilege(e.target.value)}
+								className="border border-gray-300 rounded p-2 w-full"
+							>
+								<option value="">Select privilege</option>
+								<option value="admin">Admin</option>
+								<option value="editor">Editor</option>
+								<option value="viewer">Viewer</option>
+								{/* Add more options as necessary */}
+							</select>
+						</div>
+						<button
+							onClick={() => {
+								handlePrivilegeChange(selectedPrivilege);
+								closePrivilegeModal();
+							}}
+							className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
+						>
+							Update Privilege
+						</button>
+						<button
+							onClick={closePrivilegeModal}
+							className="px-4 py-2 bg-gray-300 text-black rounded hover:bg-gray-400 ml-2"
+						>
+							Close
+						</button>
+					</div>
+				</div>
+			)}
+		</div>
+	);
+};
+
+export default UserTable;

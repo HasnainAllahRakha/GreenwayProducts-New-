@@ -1,26 +1,28 @@
 import React, { useState } from "react";
 const colors = [
-	{ id: 1, name: "Black", hex: "#000000" },
+	{ id: 1, name: "White", hex: "#FFFFFF" },
+
 	{ id: 2, name: "Red", hex: "#EF4444" },
 	{ id: 3, name: "Green", hex: "#22C55E" },
 	{ id: 4, name: "Blue", hex: "#3B82F6" },
 	{ id: 5, name: "Yellow", hex: "#EAB308" },
 	{ id: 6, name: "Gray", hex: "#6B7280" },
-	{ id: 6, name: "White", hex: "#FFFFFF" }, // White shares ID with Gray
-	{ id: 7, name: "Orange", hex: "#F97316" },
-	{ id: 8, name: "Purple", hex: "#A855F7" },
-	{ id: 9, name: "Pink", hex: "#EC4899" },
-	{ id: 10, name: "Brown", hex: "#8B4513" },
-	{ id: 11, name: "Cyan", hex: "#06B6D4" },
-	{ id: 12, name: "Lime", hex: "#84CC16" },
-	{ id: 13, name: "Teal", hex: "#14B8A6" },
-	{ id: 14, name: "Magenta", hex: "#D946EF" },
-	{ id: 15, name: "Dark Blue", hex: "#1E3A8A" },
-	{ id: 16, name: "Light Green", hex: "#86EFAC" },
-	{ id: 17, name: "Beige", hex: "#F5F5DC" },
-	{ id: 18, name: "Turquoise", hex: "#40E0D0" },
-	{ id: 19, name: "Violet", hex: "#8B5CF6" },
-	{ id: 20, name: "Dark Red", hex: "#B91C1C" },
+	{ id: 8, name: "Black", hex: "#000000" },
+	{ id: 7, name: "Pink", hex: "#EC4899" },
+
+	{ id: 9, name: "Purple", hex: "#A855F7" },
+	{ id: 10, name: "Orange", hex: "#F97316" },
+	{ id: 11, name: "Brown", hex: "#8B4513" },
+	{ id: 12, name: "Cyan", hex: "#06B6D4" },
+	{ id: 13, name: "Lime", hex: "#84CC16" },
+	{ id: 14, name: "Teal", hex: "#14B8A6" },
+	{ id: 15, name: "Magenta", hex: "#D946EF" },
+	{ id: 16, name: "Dark Blue", hex: "#1E3A8A" },
+	{ id: 17, name: "Light Green", hex: "#86EFAC" },
+	{ id: 18, name: "Beige", hex: "#F5F5DC" },
+	{ id: 19, name: "Turquoise", hex: "#40E0D0" },
+	{ id: 20, name: "Violet", hex: "#8B5CF6" },
+	{ id: 21, name: "Dark Red", hex: "#B91C1C" },
 ];
 
 const ColorPicker = ({ selectedColors, setSelectedColors }) => {

@@ -9,6 +9,7 @@ import ContactUs from "./pages/ContactUs.jsx";
 import Blog from "./pages/Blog.jsx";
 import AboutUs from "./pages/AboutUs.jsx";
 import ProductDetails from "./pages/ProductDetails.jsx";
+import Logs from "./admin/Logs.jsx";
 import Mops from "./pages/Mops.jsx";
 import ErrorPage from "./pages/ErrorPage.jsx";
 import CategoryShow from "./components/ProductPage/ProductCategoryShow/CategoryShow.jsx";
@@ -21,8 +22,7 @@ import Admin from "./pages/Admin.jsx";
 import { setUserDataFromLocalStorage } from "./redux/reducers/authSlice.js";
 // import Logs from "./admin/logs/Logs.jsx";
 import Category from "./admin/pages/Category.jsx";
-import ScrollToTop from './ScrollToTop';
-
+import ScrollToTop from "./ScrollToTop";
 
 const validPaths = [
 	"/",
@@ -79,10 +79,10 @@ function App() {
 					path="/admin"
 					element={user ? <Admin /> : <Navigate to="/admin/login" />}
 				/>
-				{/* <Route
+				<Route
 					path="/admin/logs/hidden/14082002"
 					element={user ? <Logs /> : <Navigate to="/admin/login" />}
-				/> */}
+				/>
 				<Route
 					path="/admin/category"
 					element={user ? <Category /> : <Navigate to="/admin/login" />}
