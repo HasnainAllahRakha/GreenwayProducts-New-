@@ -115,7 +115,13 @@ exports.getAdminById = async (req, res) => {
 // Update Admin by ID
 exports.updateAdmin = async (req, res) => {
   try {
-    const admin = await Admin.findByIdAndUpdate(req.params.id, req.body, {
+    const { email, address, contactNumber } = req.body;
+    const updatedData = {};
+    if (email) updatedData.email = email;
+    if (address) updatedData.address = address;
+    if (contactNumber) updatedData.contactNumber = contactNumber;
+
+    const admin = await Admin.findByIdAndUpdate(req.params.id, updatedData, {
       new: true,
       runValidators: true,
     });
@@ -130,7 +136,7 @@ exports.updateAdmin = async (req, res) => {
       data: admin,
     });
   } catch (err) {
-    res.status(400).json({ status: false, message: err.message });
+    res.status(400).json({ status: false, message: "Internal Server error" });
   }
 };
 

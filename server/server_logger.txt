@@ -31,3 +31,5 @@ Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
 >>>>>>> 771341bbdcae6a38d9fd6a2c4ce875bfde5877ac
 PostmanRuntime/7.42.0 ::1 /api/v1/admin/ GET 200 Fri Oct 25 2024 12:50:26 GMT+0500 (Pakistan Standard Time) 
 PostmanRuntime/7.42.0 ::1 /api/v1/admin/ GET 200 Fri Oct 25 2024 12:51:44 GMT+0500 (Pakistan Standard Time) 
+PostmanRuntime/7.42.0 ::1 /api/v1/admin/671744c89fd34fa29fa97bbb PATCH 200 Fri Oct 25 2024 14:56:50 GMT+0500 (Pakistan Standard Time) 
+PostmanRuntime/7.42.0 ::1 /api/v1/admin/671744c89fd34fa29fa97bbb PATCH 200 Fri Oct 25 2024 14:58:16 GMT+0500 (Pakistan Standard Time) 
