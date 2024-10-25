@@ -118,6 +118,7 @@ exports.updateProduct = async (req, res) => {
       description,
       category,
       subCategory,
+      colors,
       productCode,
       brand,
       material,
