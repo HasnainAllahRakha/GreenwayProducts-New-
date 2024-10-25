@@ -28,7 +28,7 @@ const UserTable = () => {
 			}
 
 			const json = await response.json();
-			setUsers(json); // Set users directly from the API response
+			setUsers(json.data); // Set users directly from the API response
 			setLoading(false);
 		} catch (error) {
 			console.error("Failed to fetch users:", error);
@@ -273,7 +273,7 @@ const UserTable = () => {
 								handlePrivilegeChange(selectedPrivilege);
 								closePrivilegeModal();
 							}}
-							className="px-4 py-2 bg-primary text-white rounded hover:bg-green-600"
+							className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
 						>
 							Update Privilege
 						</button>

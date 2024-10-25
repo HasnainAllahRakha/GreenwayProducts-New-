@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import Loader from "../components/ReuseableComponents/Loader"; // Assuming you have a Loader component
-import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog"; // Assuming this is your search component
 
 const LogTable = () => {
 	const [logs, setLogs] = useState([]);
@@ -69,12 +68,6 @@ const LogTable = () => {
 				<h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
 					Server Logs
 				</h2>
-				<div className="flex items-center gap-2">
-					<SearchBarBlog
-						placeholder="Search by user agent..."
-						onSearch={handleSearch}
-					/>
-				</div>
 			</div>
 
 			{/* Loading Spinner */}
@@ -85,7 +78,6 @@ const LogTable = () => {
 					<table className="w-full min-w-[900px] text-sm sm:text-base table-auto">
 						<thead>
 							<tr className="text-left text-gray-500 border-b text-[12px]">
-								<th className="pb-4 font-medium">ID</th>
 								<th className="pb-4 font-medium">Method</th>
 								<th className="pb-4 font-medium">Route</th>
 								<th className="pb-4 font-medium">User Agent</th>
@@ -101,9 +93,6 @@ const LogTable = () => {
 									key={log._id}
 									className="border-b border-gray-100 text-[12px]"
 								>
-									<td className="py-4 text-gray-600 font-semibold truncate border-r">
-										{log._id}
-									</td>
 									<td className="py-4 text-gray-600 truncate border-r">
 										{log.method}
 									</td>
