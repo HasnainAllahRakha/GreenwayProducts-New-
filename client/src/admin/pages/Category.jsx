@@ -2,15 +2,20 @@ import React, { useState } from "react";
 import AddCategory from "../modals/AddCategory";
 import ProductModal from "../testing/ProductModal";
 import AddSubCategory from "../modals/AddSubCategory"; // Import AddSubCategory
+import AddBlog from "../modals/AddBlog";
 
 const Category = () => {
 	const [isAddCategoryModalOpen, setIsAddCategoryModalOpen] = useState(false);
 	const [isProductModalOpen, setIsProductModalOpen] = useState(false);
+	const [isBlogModalOpen, setIsBlogModalOpen] = useState(false);
 	const [isAddSubCategoryModalOpen, setIsAddSubCategoryModalOpen] =
 		useState(false); // State for SubCategory Modal
 
 	const openAddCategoryModal = () => setIsAddCategoryModalOpen(true);
 	const closeAddCategoryModal = () => setIsAddCategoryModalOpen(false);
+
+	const openAddBlogModal = () => setIsBlogModalOpen(true);
+	const closeAddBlogModal = () => setIsBlogModalOpen(false);
 
 	const openProductModal = () => setIsProductModalOpen(true);
 	const closeProductModal = () => setIsProductModalOpen(false);
@@ -44,6 +49,13 @@ const Category = () => {
 				Add SubCategory
 			</button>
 
+			<button
+				onClick={openAddBlogModal} // Open SubCategory Modal
+				className="px-4 py-2 bg-blue-500 text-white rounded"
+			>
+				Add Blog
+			</button>
+
 			{/* AddCategory modal */}
 			<AddCategory
 				isOpen={isAddCategoryModalOpen}
@@ -60,6 +72,7 @@ const Category = () => {
 				categoryId={categoryId}
 				categoryName={categoryName}
 			/>
+			<AddBlog isOpen={isBlogModalOpen} onClose={closeAddBlogModal} />
 		</div>
 	);
 };

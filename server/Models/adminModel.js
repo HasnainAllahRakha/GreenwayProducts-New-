@@ -32,6 +32,12 @@ const adminSchema = new mongoose.Schema({
     enum: ["male", "female", "others"],
     default: "male",
   },
+  role: {
+    type: String,
+    required: true,
+    enum: ["superAdmin", "admin", "manager"],
+    default: "superAdmin",
+  },
   address: {
     type: String,
     trim: true,

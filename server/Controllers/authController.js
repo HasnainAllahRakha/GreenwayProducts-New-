@@ -1,6 +1,16 @@
 const Admin = require("../Models/adminModel");
 const jwt = require("jsonwebtoken");
 const bcryptjs = require("bcryptjs");
+const nodemailer = require("nodemailer");
+
+// Nodemailer configuration
+const transporter = nodemailer.createTransport({
+  service: "Gmail", // Use the appropriate email service
+  auth: {
+    user: process.env.NODE_MAILER_MAIL_ADDRESS,
+    pass: process.env.NODE_MAILER_MAIL_PASS_KEY,
+  },
+});
 
 exports.loginAdmin = async (req, res) => {
   try {
@@ -46,5 +56,78 @@ exports.loginAdmin = async (req, res) => {
   } catch (error) {
     console.log(error);
     res.status(500).json({ status: false, message: "Internal server error" });
+  }
+};
+
+exports.forgotPassword = async (req, res) => {
+  const { email } = req.body;
+  try {
+    // Check if user exists
+    const admin = await Admin.findOne({ email });
+    if (!admin) {
+      return res.status(404).json({ message: "Admin not found" });
+    }
+    // Generate JWT for password reset
+    const token = jwt.sign({ email: admin.email }, process.env.JWT_SECRET, {
+      expiresIn: "5m",
+    });
+    // Construct reset URL
+    const resetURL = `${req.protocol}://${req.get(
+      "host"
+    )}/reset-password/${token}`;
+
+    // Send email with reset link
+    const mailOptions = {
+      to: admin.email,
+      from: process.env.NODE_MAILER_MAIL_ADDRESS,
+      subject: "Password Reset",
+      html: `<p>You requested for a password reset</p>
+             <p>Click this <a href="${resetURL}">link</a> to reset your password</p>`,
+    };
+
+    await transporter.sendMail(mailOptions);
+    res.status(200).json({
+      status: true,
+      message: "Password reset link sent to your email",
+    });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ status: false, message: "Internal Server error" });
+  }
+};
+
+exports.resetPassword = async (req, res) => {
+  const { token } = req.params;
+  const { password } = req.body;
+
+  try {
+    // Verify the token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    // Find the admin using the decoded email
+    const admin = await Admin.findOne({ email: decoded.email });
+    if (!admin) {
+      return res
+        .status(400)
+        .json({ status: false, message: "Invalid or expired token" });
+    }
+
+    // Reset password
+    const salt = await bcryptjs.genSalt(10);
+    admin.password = await bcryptjs.hash(password, salt);
+
+    await admin.save();
+
+    res.status(200).json({ status: true, message: "Password has been reset" });
+  } catch (error) {
+    if (error.name === "TokenExpiredError") {
+      return res
+        .status(400)
+        .json({ status: false, message: "Token has expired" });
+    }
+    console.log(error.message);
+    return res
+      .status(500)
+      .json({ status: false, message: "Internal Server error" });
   }
 };
