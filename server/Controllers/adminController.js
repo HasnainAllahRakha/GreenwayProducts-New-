@@ -156,3 +156,8 @@ exports.deleteAdmin = async (req, res) => {
     res.status(500).json({ status: false, message: "Failed to delete admin" });
   }
 };
+
+//Change Password
+exports.changeAdminPassword = async (req, res) => {
+  console.log(req.admin);
+};
