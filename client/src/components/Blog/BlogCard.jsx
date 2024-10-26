@@ -10,7 +10,7 @@ const BlogCard = ({ image = "", heading = "", description = "" }) => {
 				<img
 					src={image}
 					alt="Blog"
-					className="w-full h-full object-cover rounded-t-sm lg:rounded-none lg:rounded-l-sm"
+					className="object-contain rounded-t-sm lg:rounded-none lg:rounded-l-sm"
 				/>
 			</figure>
 

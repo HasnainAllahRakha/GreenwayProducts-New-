@@ -91,10 +91,10 @@ const PotentialTables = () => {
 				<Loader />
 			) : (
 				<div className="w-full overflow-x-auto">
-					<table className="w-full min-w-[900px] text-sm sm:text-base">
+					<table className="w-full text-sm sm:text-base table-auto">
 						<thead>
 							<tr className="text-left text-gray-500 border-b text-[12px]">
-								<th className="pb-4 font-medium">Id</th>
+								
 								<th className="pb-4 font-medium">Email</th>
 								<th className="pb-4 font-medium">Engaged At</th>
 							</tr>
@@ -105,9 +105,6 @@ const PotentialTables = () => {
 									key={customer._id}
 									className="border-b border-gray-100 text-[12px]"
 								>
-									<td className="py-4 text-gray-600 font-semibold">
-										{customer._id}
-									</td>
 									<td className="py-4 text-gray-600">{customer.email}</td>
 									<td className="py-4 text-gray-600">{customer.createdAt}</td>
 								</tr>

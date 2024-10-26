@@ -10,7 +10,7 @@ import {
   User,
   Rss,
   ShoppingCart,
-  Pencil
+  Pencil,
 } from "lucide-react";
 import logo from "../assets/Logo/Logo.svg";
 import logosmall from "../assets/logosmall.svg";
@@ -20,26 +20,15 @@ import { useNavigate } from "react-router-dom"; // Import useNavigate
 import ProfileModal from "./modals/ProfileModal";
 
 const NavigationBar = ({ onMenuClick }) => {
-    // Fetch user data and authentication status from Redux
-    const { user, isAuthenticated } = useSelector((state) => state.auth);
+  // Fetch user data and authentication status from Redux
+  const { user, isAuthenticated } = useSelector((state) => state.auth);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [activeMenuItem, setActiveMenuItem] = useState("dashboard");
-  const [editableFields, setEditableFields] = useState({
-    email: user?.email || "",
-    contactNumber: user?.contactNumber || "",
-    address: user?.address || "",
-  });
-  const [isEditing, setIsEditing] = useState({
-    email: false,
-    contactNumber: false,
-    address: false,
-  });
 
   const dispatch = useDispatch();
   const navigate = useNavigate(); // Initialize navigate
-
 
   const menuItems = [
     {
@@ -98,15 +87,6 @@ const NavigationBar = ({ onMenuClick }) => {
 
   const handleProfileClick = () => {
     setIsProfileOpen((prevState) => !prevState);
-  };
-
-  const handleFieldEdit = (field) => {
-    setIsEditing((prev) => ({ ...prev, [field]: !prev[field] }));
-  };
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setEditableFields((prev) => ({ ...prev, [name]: value }));
   };
 
   return (

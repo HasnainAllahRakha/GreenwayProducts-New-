@@ -8,7 +8,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 const MAX_IMAGES = 3;
 
-const ProductModal = ({ isOpen, onClose }) => {
+const ProductModal = ({ isOpen, onClose,onAddProduct }) => {
 	const [categoryId, setCategoryId] = useState(null);
 	const [selectedSubCategoryId, setSelectedSubCategoryId] = useState(null);
 	const dispatch = useDispatch();
@@ -121,6 +121,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 				if (!response.ok) throw new Error("Network response was not ok");
 
 				toast.success("Product added successfully!");
+				onAddProduct();
 				resetForm();
 				onClose();
 			} catch (error) {
@@ -156,7 +157,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 	return (
 		<>
 			{!isSecondModalOpen ? (
-				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
 					<div className="bg-gray-800 text-white p-6 rounded shadow-md max-w-4xl w-full flex flex-col md:flex-row">
 						{/* Image Upload Section */}
 						<div className="flex-none w-full md:w-1/4 md:mr-4">

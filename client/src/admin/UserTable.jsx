@@ -134,7 +134,7 @@ const UserTable = () => {
 								<th className="pb-4 font-medium">Username</th>
 								<th className="pb-4 font-medium">Full Name</th>
 								<th className="pb-4 font-medium">Email</th>
-								<th className="pb-4 font-medium">Created At</th>
+								<th className="pb-4 font-medium">Date of Birth</th>
 								<th className="pb-4 font-medium">Actions</th>
 								<th className="pb-4 font-medium">Privilege</th>
 							</tr>

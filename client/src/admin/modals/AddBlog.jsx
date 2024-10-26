@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-const AddBlog = ({ isOpen, onClose }) => {
+const AddBlog = ({ isOpen, onClose,onAddBlog }) => {
 	const [image, setImage] = useState(null);
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState(null);
@@ -89,6 +89,7 @@ const AddBlog = ({ isOpen, onClose }) => {
 				reset();
 				removeImage();
 				handleClose();
+				onAddBlog();
 			} else {
 				throw new Error(responseData.message || "Failed to create blog post");
 			}
