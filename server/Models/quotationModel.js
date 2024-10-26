@@ -30,6 +30,10 @@ const quotationSchema = new mongoose.Schema(
     message: {
       type: String,
     },
+    isDeleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

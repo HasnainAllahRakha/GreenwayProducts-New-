@@ -89,7 +89,11 @@ exports.updateQuotation = async (req, res) => {
 // Delete a quotation by ID
 exports.deleteQuotation = async (req, res) => {
   try {
-    const deletedQuotation = await Quotation.findByIdAndDelete(req.params.id);
+    const deletedQuotation = await Quotation.findByIdAndUpdate(
+      req.params.id,
+      { isDeleted: true },
+      { new: true }
+    );
 
     if (!deletedQuotation) {
       return res
