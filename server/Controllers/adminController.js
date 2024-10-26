@@ -143,12 +143,18 @@ exports.updateAdmin = async (req, res) => {
 // Delete Admin by ID
 exports.deleteAdmin = async (req, res) => {
   try {
-    const admin = await Admin.findByIdAndDelete(req.params.id);
+    const admin = await Admin.findByIdAndUpdate(
+      req.params.id,
+      { isDeleted: true },
+      { new: true }
+    );
+
     if (!admin) {
       return res
         .status(404)
-        .json({ status: false, messages: "Admin not found" });
+        .json({ status: false, message: "Admin not found" });
     }
+
     res
       .status(200)
       .json({ status: true, message: "Admin deleted successfully" });
