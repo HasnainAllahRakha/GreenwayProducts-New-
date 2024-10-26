@@ -95,7 +95,7 @@ const Heading = () => {
       {loading ? (
         <Loader />
       ) : (
-        <div className="bg-grey text-white flex justify-between items-center p-4 rounded-lg mt-2 w-full max-w-[1200px] mx-auto relative">
+        <div className="bg-grey text-white flex justify-between items-center p-4 rounded-lg mt-2 w-full  lg:max-w-[800px] mx-auto">
         <div className="marquee-container overflow-hidden whitespace-nowrap flex-1 mr-4">
           <div className="marquee inline-block w-full">
             {heading.heading}

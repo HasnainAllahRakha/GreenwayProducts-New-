@@ -63,6 +63,8 @@ export function Category({ shouldDisplay }) {
     });
   };
 
+  
+
   const visibleCategories = useMemo(() => {
     const startIndex = currentIndex % categories.length;
     return categories

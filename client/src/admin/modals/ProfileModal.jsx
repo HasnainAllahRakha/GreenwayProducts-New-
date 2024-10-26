@@ -1,34 +1,157 @@
 import React, { useState, useEffect } from "react";
-import { Pencil } from "lucide-react"; // Adjust import based on your icon library
+import { Pencil } from "lucide-react";
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css'; // Import the CSS for styling
+
 
 const ProfileModal = ({ user, isProfileModalOpen, setIsProfileModalOpen }) => {
   const [tempUser, setTempUser] = useState(user);
   const [editableField, setEditableField] = useState(null);
+  const [errors, setErrors] = useState({});
+  const [changedFields, setChangedFields] = useState({});
+  const [isUpdating, setIsUpdating] = useState(false);
 
   useEffect(() => {
-    // Reset tempUser to user data when modal opens or user changes
     if (isProfileModalOpen) {
       setTempUser(user);
-      setEditableField(null); // Reset editable state
+      setEditableField(null);
+      setErrors({});
+      setChangedFields({});
     }
   }, [isProfileModalOpen, user]);
 
+  const validateField = (field, value) => {
+    // First check if field is empty
+    if (!value.trim()) {
+      return "This field cannot be empty";
+    }
+  
+    // Special validation for phone number
+    if (field === 'contactNumber') {
+      if (value.length !== 11) {
+        return "Phone number must be exactly 11 digits";
+      }
+      // Optional: Check if it contains only numbers
+      if (!/^\d+$/.test(value)) {
+        return "Phone number must contain only digits";
+      }
+    } 
+    // For other fields, check max length
+    else if (value.length > 20) {
+      return "Field cannot be more than 20 characters";
+    }
+  
+    return null;
+  };
+
   const handleFieldChange = (field, value) => {
+    // Update the tempUser
     setTempUser((prev) => ({
       ...prev,
       [field]: value,
     }));
+
+    // Track changed fields
+    if (value !== user[field]) {
+      setChangedFields((prev) => ({
+        ...prev,
+        [field]: true,
+      }));
+    } else {
+      setChangedFields((prev) => {
+        const newChangedFields = { ...prev };
+        delete newChangedFields[field];
+        return newChangedFields;
+      });
+    }
+
+    // Validate and set errors
+    const error = validateField(field, value);
+    setErrors((prev) => ({
+      ...prev,
+      [field]: error,
+    }));
   };
 
-  const handleUpdate = () => {
-    // Here you would normally update the main user state with tempUser data
-    console.log("Updated data:", tempUser);
-    setIsProfileModalOpen(false);
+  const isUpdateDisabled = () => {
+    // Check if there are any changes
+    const hasChanges = Object.keys(changedFields).length > 0;
+    // Check if there are any errors
+    const hasErrors = Object.values(errors).some((error) => error);
+    // Check if any changed field is empty
+    const hasEmptyFields = Object.keys(changedFields).some(
+      (field) => !tempUser[field]?.trim()
+    );
+
+    return !hasChanges || hasErrors || hasEmptyFields || isUpdating;
+  };
+
+  const handleUpdate = async () => {
+    try {
+      setIsUpdating(true);
+
+      // Create update payload only with changed fields
+      const updateData = {};
+      Object.keys(changedFields).forEach((field) => {
+        updateData[field] = tempUser[field];
+      });
+
+      // Log the request details
+      console.log(
+        "Request URL:",
+        `http://localhost:5000/api/v1/admin/${user._id}`
+      );
+      console.log("Changed fields:", changedFields);
+      console.log("Request body:", updateData);
+      console.log("Request body (stringified):", JSON.stringify(updateData));
+
+      const response = await fetch(
+        `http://localhost:5000/api/v1/admin/update/${user._id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(updateData),
+        }
+      );
+
+      // Log the response details
+      console.log("Response status:", response.status);
+
+      if (!response.ok) {
+        throw new Error("Failed to update profile");
+      }
+
+      const data = await response.json();
+      console.log("Update successful - Response data:", data);
+      setIsProfileModalOpen(false);
+      toast.info('🔔 Re-login for changes to take effect!', {
+        className: 'text-black', // Customize the styles
+        bodyClassName: 'flex items-center',
+    });
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      setErrors((prev) => ({
+        ...prev,
+        submit: "Failed to update profile. Please try again.",
+      }));
+    } finally {
+      setIsUpdating(false);
+    }
   };
 
   const handleCancel = () => {
-    setTempUser(user); // Discard changes
+    setTempUser(user);
     setIsProfileModalOpen(false);
+  };
+
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
   };
 
   return (
@@ -50,14 +173,26 @@ const ProfileModal = ({ user, isProfileModalOpen, setIsProfileModalOpen }) => {
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
-                    className="border rounded-md p-2 w-full"
-                    value={tempUser[field] || ""}
-                    readOnly={editableField !== field}
-                    onChange={(e) =>
-                      handleFieldChange(field, e.target.value)
+                    className={`border rounded-md p-2 w-full ${
+                      !["email", "contactNumber", "address"].includes(field)
+                        ? "bg-gray-100 text-gray-600 cursor-default"
+                        : errors[field]
+                        ? "border-red-500"
+                        : changedFields[field]
+                        ? "border-green-500"
+                        : ""
+                    }`}
+                    value={
+                      field === "dateOfBirth"
+                        ? formatDate(tempUser[field])
+                        : tempUser[field] || ""
                     }
+                    readOnly={editableField !== field}
+                    disabled={
+                      !["email", "contactNumber", "address"].includes(field)
+                    }
+                    onChange={(e) => handleFieldChange(field, e.target.value)}
                   />
-                  {/* Show pencil icon only for Email, Contact, and Address fields */}
                   {["email", "contactNumber", "address"].includes(field) && (
                     <div
                       className="bg-gray-700 p-2 rounded-lg hover:bg-primary hover:scale-110 transition-all duration-200 cursor-pointer"
@@ -67,15 +202,20 @@ const ProfileModal = ({ user, isProfileModalOpen, setIsProfileModalOpen }) => {
                     </div>
                   )}
                 </div>
-                {/* Show edit message only when field is editable */}
                 {editableField === field && (
-                  <small className="text-green-600">
+                  <small className="text-green-600 block">
                     Now you can edit this field.
                   </small>
+                )}
+                {errors[field] && (
+                  <small className="text-red-500">{errors[field]}</small>
                 )}
               </div>
             ))}
           </div>
+          {errors.submit && (
+            <div className="text-red-500 mt-2">{errors.submit}</div>
+          )}
           <div className="flex justify-end gap-2 mt-4">
             <button
               onClick={handleCancel}
@@ -85,9 +225,14 @@ const ProfileModal = ({ user, isProfileModalOpen, setIsProfileModalOpen }) => {
             </button>
             <button
               onClick={handleUpdate}
-              className="px-4 py-2 bg-primary text-white rounded-lg"
+              disabled={isUpdateDisabled()}
+              className={`px-4 py-2 ${
+                isUpdateDisabled()
+                  ? "bg-gray-300 cursor-not-allowed"
+                  : "bg-primary hover:bg-primary/90"
+              } text-white rounded-lg`}
             >
-              Update
+              {isUpdating ? "Updating..." : "Update"}
             </button>
           </div>
         </div>

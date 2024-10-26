@@ -111,7 +111,7 @@ const CategoriesTables = () => {
         </h2>
         <div className="flex items-center gap-2">
           <SearchBarBlog
-            placeholder="Search by categories name..."
+            placeholder="Search by name"
             onSearch={handleSearch}
           />
           <button

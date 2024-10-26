@@ -46,11 +46,6 @@
 	}
 }
 
-/* .block{
-	animation: appear 5s linear;
-	animation-timeline: view();
-	animation-range:entry 0% cover 40%;
-} */
 .marquee-container {
 	mask-image: linear-gradient(
 	  to right,
@@ -59,17 +54,12 @@
 	  black 90%,
 	  transparent 100%
 	);
-	overflow: hidden;
-	white-space: nowrap;
-	flex: 1;
-	position: relative; /* Changed from fixed/absolute if it was set */
   }
-  
+
   .marquee {
-	display: inline-block;
 	animation: scroll 20s linear infinite;
   }
-  
+
   @keyframes scroll {
 	0% {
 	  transform: translateX(100%);
@@ -78,7 +68,7 @@
 	  transform: translateX(-100%);
 	}
   }
-  
+
   @media (max-width: 640px) {
 	.marquee {
 	  animation-duration: 15s;
