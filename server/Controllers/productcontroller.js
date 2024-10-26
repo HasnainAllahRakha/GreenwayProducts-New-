@@ -80,13 +80,19 @@ exports.createProduct = async (req, res) => {
 // Get all products
 exports.getAllProducts = async (req, res) => {
   try {
-    const products = await Product.find().populate({
-      path: "category",
-      select: "name -_id",
-    });
+    const products = await Product.find()
+      .populate({
+        path: "category",
+        select: "name -_id",
+      })
+      .populate({
+        path: "subCategory",
+        select: "name -_id",
+      });
+
     res.status(200).json({ success: true, data: products });
   } catch (error) {
-    res.status(400).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: "Internal Server Error" });
   }
 };
 
@@ -106,7 +112,7 @@ exports.getProductById = async (req, res) => {
 
     res.status(200).json({ success: true, data: product });
   } catch (error) {
-    res.status(400).json({ success: false, message: error.message });
+    res.status(400).json({ success: false, message: "Internal Server error" });
   }
 };
 
@@ -159,14 +165,18 @@ exports.updateProduct = async (req, res) => {
 
     res.status(200).json({ success: true, data: updatedProduct });
   } catch (error) {
-    res.status(400).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: "Internal Server error" });
   }
 };
 
 // Delete a product by ID
 exports.deleteProduct = async (req, res) => {
   try {
-    const deletedProduct = await Product.findByIdAndDelete(req.params.id);
+    const deletedProduct = await Product.findByIdAndUpdate(
+      req.params.id,
+      { isDeleted: true },
+      { new: true }
+    );
 
     if (!deletedProduct) {
       return res
@@ -178,7 +188,7 @@ exports.deleteProduct = async (req, res) => {
       .status(200)
       .json({ success: true, message: "Product deleted successfully" });
   } catch (error) {
-    res.status(400).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: "Internal Server error" });
   }
 };
 
