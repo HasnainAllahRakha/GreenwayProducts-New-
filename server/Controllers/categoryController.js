@@ -65,12 +65,12 @@ exports.getCategoryById = async (req, res) => {
 // Update an existing category by ID
 exports.updateCategory = async (req, res) => {
   try {
-    const { name, description } = req.body;
+    const { name, description, isActive } = req.body;
 
     const updateData = {};
     if (name) updateData.name = name;
-
     if (description) updateData.description = description;
+    if (isActive) updateData.isActive = isActive;
 
     if (Object.keys(updateData).length === 0) {
       return res.status(400).json({
