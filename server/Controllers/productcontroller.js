@@ -83,11 +83,11 @@ exports.getAllProducts = async (req, res) => {
     const products = await Product.find()
       .populate({
         path: "category",
-        select: "name -_id",
+        select: "name",
       })
       .populate({
         path: "subCategory",
-        select: "name -_id",
+        select: "name",
       });
 
     res.status(200).json({ success: true, data: products });
