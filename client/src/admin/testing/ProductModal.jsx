@@ -156,7 +156,7 @@ const ProductModal = ({ isOpen, onClose }) => {
 	return (
 		<>
 			{!isSecondModalOpen ? (
-				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
 					<div className="bg-gray-800 text-white p-6 rounded shadow-md max-w-4xl w-full flex flex-col md:flex-row">
 						{/* Image Upload Section */}
 						<div className="flex-none w-full md:w-1/4 md:mr-4">

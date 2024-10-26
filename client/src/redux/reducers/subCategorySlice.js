@@ -1,34 +1,22 @@
-// subCategorySlice.js
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { toast } from "react-toastify";
 
+// Fetch all subcategories
 export const fetchSubCategories = createAsyncThunk(
 	"subCategory/fetchSubCategories",
-	async (categoryId, { rejectWithValue }) => {
+	async (_, { rejectWithValue }) => {
 		try {
-			// Log the categoryId to debug
-			console.log("Fetching subcategories for category ID:", categoryId);
-
-			// Validate that categoryId is present and a number
-			if (!categoryId || isNaN(categoryId)) {
-				throw new Error("Invalid category ID");
-			}
-
 			const response = await fetch(
-				`http://localhost:5000/api/v1/sub-category/by-category/${categoryId}`
+				"http://localhost:5000/api/v1/sub-category/"
 			);
-
-			// Log the response status
-			console.log("Response status:", response.status);
-
 			const data = await response.json();
-			console.log("Response data:", data);
+			console.log("Fetched Subcategories:", data.data);
 
 			if (!response.ok) {
 				return rejectWithValue(data.message || "Failed to fetch subcategories");
 			}
 
-			return data.data || []; // Ensure we always return an array
+			return data.data || [];
 		} catch (error) {
 			console.error("Error fetching subcategories:", error);
 			return rejectWithValue(error.message || "Failed to fetch subcategories");
@@ -36,25 +24,85 @@ export const fetchSubCategories = createAsyncThunk(
 	}
 );
 
+// Fetch subcategories by category ID
+export const fetchSubCategoriesByCategoryId = createAsyncThunk(
+	"subCategory/fetchSubCategoriesByCategoryId",
+	async (categoryId, { rejectWithValue }) => {
+		try {
+			if (!categoryId) {
+				throw new Error("Category ID is required.");
+			}
+
+			const response = await fetch(
+				`http://localhost:5000/api/v1/sub-category/by-category-id/${categoryId}`
+			);
+
+			const data = await response.json();
+			console.log("Fetched Subcategories by Category ID:", data.data);
+
+			if (!response.ok) {
+				return rejectWithValue(
+					data.message || "Failed to fetch subcategories by category ID"
+				);
+			}
+
+			return data.data || [];
+		} catch (error) {
+			console.error("Error fetching subcategories by category ID:", error);
+			return rejectWithValue(
+				error.message || "Failed to fetch subcategories by category ID"
+			);
+		}
+	}
+);
+
+// Fetch subcategory by ID
+export const fetchSubCategoryById = createAsyncThunk(
+	"subCategory/fetchSubCategoryById",
+	async (subCategoryId, { rejectWithValue }) => {
+		try {
+			if (!subCategoryId) {
+				throw new Error("Subcategory ID is required.");
+			}
+
+			const response = await fetch(
+				`http://localhost:5000/api/v1/sub-category/${subCategoryId}`
+			);
+
+			const data = await response.json();
+			console.log("Fetched Subcategory by ID:", data.data);
+
+			if (!response.ok) {
+				return rejectWithValue(
+					data.message || "Failed to fetch subcategory by ID"
+				);
+			}
+
+			return data.data;
+		} catch (error) {
+			console.error("Error fetching subcategory by ID:", error);
+			return rejectWithValue(
+				error.message || "Failed to fetch subcategory by ID"
+			);
+		}
+	}
+);
+
+// Add a new subcategory
 export const addSubCategory = createAsyncThunk(
 	"subCategory/addSubCategory",
 	async (subCategoryData, { rejectWithValue }) => {
 		try {
-			console.log("Sending subcategory data:", {
-				entries: Array.from(subCategoryData.entries()),
-			});
-
 			const response = await fetch(
 				"http://localhost:5000/api/v1/sub-category/create",
 				{
 					method: "POST",
-					body: subCategoryData,
+					body: subCategoryData, // FormData for file upload
 				}
 			);
 
-			console.log("Response status:", response.status);
 			const data = await response.json();
-			console.log("Response data:", data);
+			console.log("Added Subcategory Response:", data);
 
 			if (!response.ok) {
 				throw new Error(data.message || "Failed to add subcategory");
@@ -68,24 +116,29 @@ export const addSubCategory = createAsyncThunk(
 	}
 );
 
+// Initial state
+const initialState = {
+	subCategories: [],
+	subCategory: null, // For single subcategory
+	loading: false,
+	error: null,
+};
+
 const subCategorySlice = createSlice({
-	name: "subCategory", // Changed to match the state selector
-	initialState: {
-		subCategories: [], // Make sure this matches the property name used in selectors
-		loading: false,
-		error: null,
-	},
+	name: "subCategory",
+	initialState,
 	reducers: {
 		clearError: (state) => {
 			state.error = null;
 		},
 		clearSubCategories: (state) => {
 			state.subCategories = [];
+			state.subCategory = null; // Clear single subcategory as well
 		},
 	},
 	extraReducers: (builder) => {
 		builder
-			// Fetch SubCategories
+			// Fetch all subcategories
 			.addCase(fetchSubCategories.pending, (state) => {
 				state.loading = true;
 				state.error = null;
@@ -100,7 +153,40 @@ const subCategorySlice = createSlice({
 				state.error = action.payload;
 				state.subCategories = [];
 			})
-			// Add SubCategory
+
+			// Fetch subcategories by category ID
+			.addCase(fetchSubCategoriesByCategoryId.pending, (state) => {
+				state.loading = true;
+				state.error = null;
+			})
+			.addCase(fetchSubCategoriesByCategoryId.fulfilled, (state, action) => {
+				state.loading = false;
+				state.subCategories = action.payload;
+				state.error = null;
+			})
+			.addCase(fetchSubCategoriesByCategoryId.rejected, (state, action) => {
+				state.loading = false;
+				state.error = action.payload;
+				state.subCategories = [];
+			})
+
+			// Fetch subcategory by ID
+			.addCase(fetchSubCategoryById.pending, (state) => {
+				state.loading = true;
+				state.error = null;
+			})
+			.addCase(fetchSubCategoryById.fulfilled, (state, action) => {
+				state.loading = false;
+				state.subCategory = action.payload;
+				state.error = null;
+			})
+			.addCase(fetchSubCategoryById.rejected, (state, action) => {
+				state.loading = false;
+				state.error = action.payload;
+				state.subCategory = null;
+			})
+
+			// Add new subcategory
 			.addCase(addSubCategory.pending, (state) => {
 				state.loading = true;
 				state.error = null;

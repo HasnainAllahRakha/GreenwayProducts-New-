@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
-// Async thunk for fetching categories
+// Async thunk for fetching all categories
 export const fetchCategories = createAsyncThunk(
 	"category/fetchCategories",
 	async (_, { rejectWithValue }) => {
@@ -17,6 +17,32 @@ export const fetchCategories = createAsyncThunk(
 			return data.data; // Assuming the categories are in the `data.data` field
 		} catch (error) {
 			console.error("Error fetching categories:", error); // Log any errors
+			return rejectWithValue("Network error: " + error.message);
+		}
+	}
+);
+
+// Async thunk for fetching a category by ID
+export const fetchCategoryById = createAsyncThunk(
+	"category/fetchCategoryById",
+	async (categoryId, { rejectWithValue }) => {
+		try {
+			const response = await fetch(
+				`http://localhost:5000/api/v1/category/${categoryId}`
+			); // Fetch category by ID
+
+			const data = await response.json();
+			console.log("Fetched Category by ID:", data.data); // Log the fetched data
+
+			if (!response.ok) {
+				return rejectWithValue(
+					data.message || "Failed to fetch category by ID"
+				);
+			}
+
+			return data.data; // Assuming the category is in the `data.data` field
+		} catch (error) {
+			console.error("Error fetching category by ID:", error); // Log any errors
 			return rejectWithValue("Network error: " + error.message);
 		}
 	}
@@ -65,6 +91,7 @@ export const addCategory = createAsyncThunk(
 // Initial state
 const initialState = {
 	categories: [], // Store all categories
+	category: null, // Store a single fetched category
 	loading: false,
 	error: null,
 };
@@ -77,7 +104,7 @@ const categorySlice = createSlice({
 	},
 	extraReducers: (builder) => {
 		builder
-			// Handle fetch categories
+			// Handle fetch all categories
 			.addCase(fetchCategories.pending, (state) => {
 				state.loading = true;
 				state.error = null;
@@ -87,6 +114,20 @@ const categorySlice = createSlice({
 				state.categories = action.payload; // Store fetched categories
 			})
 			.addCase(fetchCategories.rejected, (state, action) => {
+				state.loading = false;
+				state.error = action.payload; // Set error message on failure
+			})
+
+			// Handle fetch category by ID
+			.addCase(fetchCategoryById.pending, (state) => {
+				state.loading = true;
+				state.error = null;
+			})
+			.addCase(fetchCategoryById.fulfilled, (state, action) => {
+				state.loading = false;
+				state.category = action.payload; // Store fetched category
+			})
+			.addCase(fetchCategoryById.rejected, (state, action) => {
 				state.loading = false;
 				state.error = action.payload; // Set error message on failure
 			})
