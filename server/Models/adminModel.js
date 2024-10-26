@@ -38,6 +38,14 @@ const adminSchema = new mongoose.Schema({
     enum: ["superAdmin", "admin", "manager"],
     default: "superAdmin",
   },
+  isActive: {
+    type: Boolean,
+    default: true,
+  },
+  isDelete: {
+    type: Boolean,
+    default: false,
+  },
   address: {
     type: String,
     trim: true,
