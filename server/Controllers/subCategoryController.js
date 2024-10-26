@@ -125,7 +125,7 @@ exports.getSubCatByCatId = async (req, res) => {
     if (!subCatbyCatId) {
       return res.status(404).json({
         success: false,
-        message: "Sub Category/Categories by Category not found",
+        message: "Sub-Category/Categories by Category not found",
       });
     }
 
