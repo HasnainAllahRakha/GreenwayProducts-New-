@@ -15,9 +15,9 @@ const BlogCard = ({ image = "", heading = "", description = "" }) => {
 			</figure>
 
 			{/* Content Section */}
-			<div className="card-body w-full lg:w-1/2 flex flex-col justify-center p-4 text-text font-regular py-4">
-				<h2 className="font-medium text-lg lg:text-xl mb-2">{heading}</h2>
-				<p className="text-sm">{description}</p>
+			<div className="card-body w-full lg:w-1/2 flex flex-col justify-center p-4 text-text font-regular py-4 text-wrap break-words">
+				<h2 className="font-medium text-lg lg:text-xl mb-2 break-words">{heading}</h2>
+				<p className="text-sm text-wrap break-words">{description}</p>
 			</div>
 		</div>
 	);

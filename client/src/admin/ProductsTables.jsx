@@ -208,7 +208,7 @@ const ProductsTables = () => {
         <Loader />
       ) : (
         <div className="w-full overflow-x-auto">
-          <table className="w-full min-w-[900px] text-sm sm:text-base">
+          <table className="w-full text-sm sm:text-base table-auto">
             <thead>
               <tr className="text-left text-gray-500 border-b text-[12px]">
                 <th className="pb-4 font-medium">Product Code</th>
@@ -216,7 +216,7 @@ const ProductsTables = () => {
                 <th className="pb-4 font-medium">Description</th>
                 <th className="pb-4 font-medium">Brand</th>
                 <th className="pb-4 font-medium">Material</th>
-                <th className="pb-4 font-medium">Package Quantity</th>
+                <th className="pb-4 font-medium">Quantity</th>
                 <th className="pb-4 font-medium">Status</th>{" "}
                 {/* New Column for Status */}
                 <th className="pb-4 font-medium">Actions</th>
@@ -241,7 +241,7 @@ const ProductsTables = () => {
                   <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">
                     {product?.material}
                   </td>
-                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">
+                  <td className="py-4 text-gray-600">
                     {product?.packageQuantity}
                   </td>
                   <td className="py-4 flex items-center">
