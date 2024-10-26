@@ -48,7 +48,6 @@ exports.getAllCategories = async (req, res) => {
 // Get a single category by ID
 exports.getCategoryById = async (req, res) => {
   try {
-    
     const category = await Category.findById(req.params.id);
 
     if (!category) {
@@ -101,7 +100,11 @@ exports.updateCategory = async (req, res) => {
 // Delete a category by ID
 exports.deleteCategory = async (req, res) => {
   try {
-    const deletedCategory = await Category.findByIdAndDelete(req.params.id);
+    const deletedCategory = await Category.findByIdAndUpdate(
+      req.params.id,
+      { isDeleted: true },
+      { new: true }
+    );
 
     if (!deletedCategory) {
       return res
