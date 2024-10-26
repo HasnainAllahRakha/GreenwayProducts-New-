@@ -65,8 +65,8 @@ const UpdateProductModal = ({
 			setValue("material", productData.material || "");
 			setValue("packageQuantity", productData.packageQuantity || 0);
 			setValue("brand", productData.brand || "");
-			setValue("category", productData.category?._id || "");
-			setValue("subCategory", productData.subCategory?._id || "");
+			setValue("category", productData.category?._id || ""); // Set the default category
+			setValue("subCategory", productData.subCategory?._id || ""); // Set the default subcategory
 			setValue("productDimensions", productData.productDimensions || "");
 			setValue("specialFeature", productData.specialFeature || "");
 			setValue("recommendedSurface", productData.recommendedSurface || "");
@@ -92,37 +92,15 @@ const UpdateProductModal = ({
 							console.error("Error fetching category:", categoryResponse.error);
 						} else {
 							console.log("Fetched Category Data:", categoryResponse);
+							// Fetch subcategories based on the fetched category
+							await fetchSubCategories(productData.category._id); // Fetch subcategories here
 						}
 					} catch (error) {
 						console.error("Error while dispatching fetchCategoryById:", error);
 					}
 				};
 
-				const fetchSubCategoryData = async () => {
-					try {
-						const subCategoryResponse = await dispatch(
-							fetchSubCategoryById(productData.subCategory._id)
-						);
-						// Check if the response is successful
-						if (subCategoryResponse.error) {
-							console.error(
-								"Error fetching subcategory:",
-								subCategoryResponse.error
-							);
-						} else {
-							console.log("Fetched Subcategory Data:", subCategoryResponse);
-							setSubCategories(subCategoryResponse.data || []);
-						}
-					} catch (error) {
-						console.error(
-							"Error while dispatching fetchSubCategoryById:",
-							error
-						);
-					}
-				};
-
 				fetchCategoryData();
-				fetchSubCategoryData();
 			}
 		}
 	}, [isOpen, productData, setValue, dispatch]);
@@ -284,6 +262,13 @@ const UpdateProductModal = ({
 			const data = await response.json();
 			if (data.success) {
 				setSubCategories(data.data);
+				// Set the subcategory value if it matches one of the fetched subcategories
+				const subCategoryExists = data.data.find(
+					(sub) => sub._id === productData.subCategory?._id
+				);
+				if (subCategoryExists) {
+					setValue("subCategory", subCategoryExists._id);
+				}
 			} else {
 				setError("Failed to fetch subcategories");
 			}
@@ -293,6 +278,7 @@ const UpdateProductModal = ({
 			setIsLoading(false);
 		}
 	};
+
 	const handleSecondModalSubmit = async (data) => {
 		try {
 			setIsLoading(true);
@@ -317,7 +303,6 @@ const UpdateProductModal = ({
 			if (!response.ok) throw new Error("Failed to update product");
 
 			const result = await response.json();
-			toast.success("Product updated successfully!");
 
 			// Call onUpdate callback if provided
 			if (onUpdate) {
@@ -345,7 +330,7 @@ const UpdateProductModal = ({
 	return (
 		<>
 			{!isSecondModalOpen ? (
-				<div className="fixed inset-0 flex items-center justify-center  bg-black bg-opacity-50 z-50">
+				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
 					<div className="bg-gray-800 text-white p-6 rounded shadow-md max-w-4xl w-full flex flex-col md:flex-row">
 						{/* Image Upload Section */}
 						<div className="w-full md:w-1/3 mb-4 mr-5">
@@ -386,7 +371,7 @@ const UpdateProductModal = ({
 						</div>
 
 						{/* Form Section */}
-						<div className="flex-grow mt-4 ">
+						<div className="flex-grow mt-4 max-h-96 overflow-y-auto">
 							<form onSubmit={handleSubmit(handleFirstModalSubmit)}>
 								{/* Category Select */}
 								<div className="mb-4">
@@ -394,7 +379,7 @@ const UpdateProductModal = ({
 									<select
 										{...register("category", { required: true })}
 										onChange={handleCategoryChange}
-										className={`w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200"${
+										className={`w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200 ${
 											errors.category ? "border-red-500" : ""
 										}`}
 									>

@@ -8,7 +8,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 const MAX_IMAGES = 3;
 
-const ProductModal = ({ isOpen, onClose,onAddProduct }) => {
+const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 	const [categoryId, setCategoryId] = useState(null);
 	const [selectedSubCategoryId, setSelectedSubCategoryId] = useState(null);
 	const dispatch = useDispatch();
@@ -157,7 +157,7 @@ const ProductModal = ({ isOpen, onClose,onAddProduct }) => {
 	return (
 		<>
 			{!isSecondModalOpen ? (
-				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 ">
 					<div className="bg-gray-800 text-white p-6 rounded shadow-md max-w-4xl w-full flex flex-col md:flex-row">
 						{/* Image Upload Section */}
 						<div className="flex-none w-full md:w-1/4 md:mr-4">
@@ -301,7 +301,7 @@ const ProductModal = ({ isOpen, onClose,onAddProduct }) => {
 					</div>
 				</div>
 			) : (
-				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 max-h-96">
 					<div className="bg-gray-800 text-white p-6 rounded shadow-md max-w-4xl w-full">
 						<form onSubmit={handleSubmit(handleSecondModalSubmit)}>
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
