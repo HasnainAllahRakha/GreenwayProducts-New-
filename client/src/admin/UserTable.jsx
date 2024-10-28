@@ -136,7 +136,7 @@ const UserTable = () => {
 								<th className="pb-4 font-medium">Email</th>
 								<th className="pb-4 font-medium">Date of Birth</th>
 								<th className="pb-4 font-medium">Actions</th>
-								<th className="pb-4 font-medium">Privilege</th>
+								<th className="pb-4 font-medium">Role</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -164,7 +164,7 @@ const UserTable = () => {
 											onClick={() => openPrivilegeModal(user)}
 											className="px-3 py-1 bg-primary text-white rounded hover:bg-blue-600 transition-colors"
 										>
-											Privilege
+											Role
 										</button>
 									</td>
 								</tr>
@@ -242,14 +242,14 @@ const UserTable = () => {
 				</div>
 			)}
 
-			{/* Privilege Modal */}
+			{/* Role Modal */}
 			{privilegeModalOpen && (
 				<div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
 					<div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full">
-						<h2 className="text-xl font-semibold mb-4">Update Privilege</h2>
+						<h2 className="text-xl font-semibold mb-4">Update Role</h2>
 						<div className="mb-4">
 							<label htmlFor="privilege" className="block mb-1 font-medium">
-								Select Privilege:
+								Select Role:
 							</label>
 							<select
 								id="privilege"
@@ -257,7 +257,7 @@ const UserTable = () => {
 								onChange={(e) => setSelectedPrivilege(e.target.value)}
 								className="border border-gray-300 rounded p-2 w-full"
 							>
-								<option value="">Select privilege</option>
+								<option value="">Select Role</option>
 								<option value="admin">Admin</option>
 								<option value="editor">Editor</option>
 								<option value="viewer">Viewer</option>
@@ -271,7 +271,7 @@ const UserTable = () => {
 							}}
 							className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
 						>
-							Update Privilege
+							Update Role
 						</button>
 						<button
 							onClick={closePrivilegeModal}
