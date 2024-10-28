@@ -27,6 +27,8 @@ const UpdateProductModal = ({
 	const categories = useSelector((state) => state.category.categories);
 	const [subCategories, setSubCategories] = useState([]);
 	const [selectedColors, setSelectedColors] = useState([]);
+	const [currentCategoryId, setCurrentCategoryId] = useState(null);
+	const [currentSubCategoryId, setCurrentSubCategoryId] = useState(null);
 	const [isLoading, setIsLoading] = useState(false);
 	const [productData, setProductData] = useState(initialProductData);
 	const [error, setError] = useState(null);
@@ -46,6 +48,7 @@ const UpdateProductModal = ({
 		formState: { errors },
 		setValue,
 		watch,
+		getValues,
 	} = useForm();
 
 	const formValues = watch();
@@ -56,54 +59,67 @@ const UpdateProductModal = ({
 		}
 	}, [isOpen, dispatch]);
 
+	// Initialize form data and fetch subcategories when productData changes
 	useEffect(() => {
-		if (productData) {
-			setExistingImages(productData.images || []);
-			setValue("name", productData.name || "");
-			setValue("productCode", productData.productCode || "");
-			setValue("description", productData.description || "");
-			setValue("material", productData.material || "");
-			setValue("packageQuantity", productData.packageQuantity || 0);
-			setValue("brand", productData.brand || "");
-			setValue("category", productData.category?._id || ""); // Set the default category
-			setValue("subCategory", productData.subCategory?._id || ""); // Set the default subcategory
-			setValue("productDimensions", productData.productDimensions || "");
-			setValue("specialFeature", productData.specialFeature || "");
-			setValue("recommendedSurface", productData.recommendedSurface || "");
-			setValue("recommendedUsage", productData.recommendedUsage || "");
+		const initializeFormData = async () => {
+			if (productData) {
+				// Set basic form fields
+				setExistingImages(productData.images || []);
+				Object.entries({
+					name: productData.name || "",
+					productCode: productData.productCode || "",
+					description: productData.description || "",
+					material: productData.material || "",
+					packageQuantity: productData.packageQuantity || 0,
+					brand: productData.brand || "",
+					dimension: productData.dimension || "",
+					specialFeature: productData.specialFeature || "",
+					recommendedSurface: productData.recommendedSurface || "",
+					recommendedUsage: productData.recommendedUsage || "",
+				}).forEach(([key, value]) => setValue(key, value));
 
-			try {
-				const parsedColors = JSON.parse(productData.colors[0]) || [];
-				setSelectedColors(parsedColors);
-			} catch (error) {
-				console.error("Error parsing colors:", error);
-				setSelectedColors([]);
-			}
+				// Set colors
+				try {
+					const parsedColors = JSON.parse(productData.colors[0]) || [];
+					setSelectedColors(parsedColors);
+				} catch (error) {
+					console.error("Error parsing colors:", error);
+					setSelectedColors([]);
+				}
 
-			// Fetch the category details and corresponding subcategories
-			if (productData.category?._id) {
-				const fetchCategoryData = async () => {
+				// Handle category and subcategory
+				if (productData.category?._id) {
+					const categoryId = productData.category._id;
+					setCurrentCategoryId(categoryId);
+					setValue("category", categoryId);
+
 					try {
-						const categoryResponse = await dispatch(
-							fetchCategoryById(productData.category._id)
+						// Fetch subcategories for the category
+						const response = await fetch(
+							`${baseUrl}/api/v1/sub-category/by-category-id/${categoryId}`
 						);
-						// Check if the response is successful
-						if (categoryResponse.error) {
-							console.error("Error fetching category:", categoryResponse.error);
-						} else {
-							console.log("Fetched Category Data:", categoryResponse);
-							// Fetch subcategories based on the fetched category
-							await fetchSubCategories(productData.category._id); // Fetch subcategories here
+						const data = await response.json();
+
+						if (data.success) {
+							setSubCategories(data.data);
+
+							// Set subcategory if it exists
+							if (productData.subCategory?._id) {
+								const subCategoryId = productData.subCategory._id;
+								setCurrentSubCategoryId(subCategoryId);
+								setValue("subCategory", subCategoryId);
+							}
 						}
 					} catch (error) {
-						console.error("Error while dispatching fetchCategoryById:", error);
+						console.error("Error fetching subcategories:", error);
+						toast.error("Failed to fetch subcategories");
 					}
-				};
-
-				fetchCategoryData();
+				}
 			}
-		}
-	}, [isOpen, productData, setValue, dispatch]);
+		};
+
+		initializeFormData();
+	}, [productData, setValue]);
 
 	const fetchProductData = useCallback(async () => {
 		try {
@@ -115,26 +131,14 @@ const UpdateProductModal = ({
 			if (response.ok && data.success) {
 				const product = data.data;
 
-				setProductData({
-					_id: product._id,
-					name: product.name || "",
-					description: product.description || "",
-					category: product.category?.name || "", // category name
-					images: product.images || [], // array of images
-					subCategory: product.subCategory || "",
-					colors: JSON.parse(product.colors[0] || "[]"), // parse colors array
-					productCode: product.productCode || "",
-					brand: product.brand || "",
-					material: product.material || "",
-					packageQuantity: product.packageQuantity || 0,
-					specialFeature: product.specialFeature || "",
-					recommendedSurface: product.recommendedSurface || "",
-					recommendedUsage: product.recommendedUsage || "",
-					isActive: product.isActive || false,
-					isDeleted: product.isDeleted || false,
-					createdAt: product.createdAt,
-					updatedAt: product.updatedAt,
-				});
+				// Update only the images while preserving other form state
+				setExistingImages(product.images || []);
+
+				// Update productData but preserve category and subcategory
+				setProductData((prevData) => ({
+					...prevData,
+					images: product.images || [],
+				}));
 			} else {
 				toast.error("Failed to fetch updated product data");
 			}
@@ -166,6 +170,9 @@ const UpdateProductModal = ({
 				return;
 			}
 
+			// Store current form values before upload
+			const currentFormValues = getValues();
+
 			for (const file of files) {
 				const error = validateImage(file);
 				if (error) {
@@ -173,10 +180,6 @@ const UpdateProductModal = ({
 					continue;
 				}
 
-				// Create temporary URL for preview
-				const previewUrl = URL.createObjectURL(file);
-
-				// Upload the image
 				const formData = new FormData();
 				formData.append("images", file);
 
@@ -192,20 +195,20 @@ const UpdateProductModal = ({
 					if (!response.ok) throw new Error("Failed to upload image");
 
 					const result = await response.json();
-					console.log(result);
 
-					// Add to existing images
-					setExistingImages((prev) => [...prev, result.image]);
+					// Update images while preserving form state
+					await fetchProductData();
 
-					// Clean up preview URL
-					fetchProductData();
-					URL.revokeObjectURL(previewUrl);
+					// Restore form values after upload
+					Object.entries(currentFormValues).forEach(([key, value]) => {
+						setValue(key, value);
+					});
 				} catch (error) {
 					toast.error(error.message || "Failed to upload image");
 				}
 			}
 		},
-		[existingImages.length, productData._id]
+		[existingImages.length, productData._id, getValues, setValue]
 	);
 
 	const removeImage = async (imagePath) => {
@@ -236,13 +239,34 @@ const UpdateProductModal = ({
 		}
 	};
 
-	const handleCategoryChange = (e) => {
+	const handleCategoryChange = async (e) => {
 		const selectedId = e.target.value;
+		setCurrentCategoryId(selectedId);
+		setValue("category", selectedId);
+		setCurrentSubCategoryId(null);
+		setValue("subCategory", "");
+
 		if (selectedId) {
-			fetchSubCategories(selectedId);
-			setValue("category", selectedId);
+			setIsLoading(true);
+			try {
+				const response = await fetch(
+					`${baseUrl}/api/v1/sub-category/by-category-id/${selectedId}`
+				);
+				const data = await response.json();
+
+				if (data.success) {
+					setSubCategories(data.data);
+				} else {
+					toast.error("Failed to fetch subcategories");
+				}
+			} catch (error) {
+				console.error("Error fetching subcategories:", error);
+				toast.error("Failed to fetch subcategories");
+			} finally {
+				setIsLoading(false);
+			}
 		} else {
-			setSubCategories([]); // Clear subcategories if no category is selected
+			setSubCategories([]);
 		}
 	};
 
@@ -278,7 +302,11 @@ const UpdateProductModal = ({
 			setIsLoading(false);
 		}
 	};
-
+	const handleSubCategoryChange = (e) => {
+		const selectedId = e.target.value;
+		setCurrentSubCategoryId(selectedId);
+		setValue("subCategory", selectedId);
+	};
 	const handleSecondModalSubmit = async (data) => {
 		try {
 			setIsLoading(true);
@@ -373,12 +401,12 @@ const UpdateProductModal = ({
 						{/* Form Section */}
 						<div className="flex-grow mt-4 max-h-96 overflow-y-auto">
 							<form onSubmit={handleSubmit(handleFirstModalSubmit)}>
-								{/* Category Select */}
 								<div className="mb-4">
 									<label className="block text-sm mb-2">Category</label>
 									<select
 										{...register("category", { required: true })}
 										onChange={handleCategoryChange}
+										value={currentCategoryId || ""}
 										className={`w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200 ${
 											errors.category ? "border-red-500" : ""
 										}`}
@@ -392,10 +420,13 @@ const UpdateProductModal = ({
 									</select>
 								</div>
 
+								{/* Subcategory Select */}
 								<div className="mb-4">
 									<label className="block text-sm mb-2">Subcategory</label>
 									<select
 										{...register("subCategory", { required: true })}
+										onChange={handleSubCategoryChange}
+										value={currentSubCategoryId || ""}
 										className={`w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200 ${
 											errors.subCategory ? "border-red-500" : ""
 										}`}
@@ -407,6 +438,12 @@ const UpdateProductModal = ({
 											</option>
 										))}
 									</select>
+									{isLoading && (
+										<div className="mt-2 flex items-center text-sm text-gray-400">
+											<Loader className="animate-spin mr-2" size={16} />
+											Loading subcategories...
+										</div>
+									)}
 								</div>
 
 								{/* Product Name */}
@@ -479,7 +516,7 @@ const UpdateProductModal = ({
 										label: "Package Quantity",
 										type: "number",
 									},
-									{ name: "productDimensions", label: "Product Dimensions" },
+									{ name: "dimension", label: "Product Dimensions" },
 									{ name: "specialFeature", label: "Special Feature" },
 									{ name: "recommendedSurface", label: "Recommended Surface" },
 									{ name: "recommendedUsage", label: "Recommended Usage" },

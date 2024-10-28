@@ -5,7 +5,6 @@ import { ImageIcon, Trash2Icon } from "lucide-react";
 const ProductImage = ({ src, onRemove, path }) => {
 	const [isLoading, setIsLoading] = useState(true);
 	const [hasError, setHasError] = useState(false);
-	console.log(src);
 
 	return (
 		<div className="relative w-full h-24">
