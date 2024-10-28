@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { Route, Routes, useLocation, Navigate } from "react-router-dom";
-import { useDispatch } from "react-redux"; // Import useSelector from react-redux
+import { useDispatch } from "react-redux";
 import Navbar from "./components/ReuseableComponents/Navbar.jsx";
 import Footer from "./components/ReuseableComponents/Footer.jsx";
 import Home from "./pages/Home.jsx";
@@ -20,9 +20,9 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Admin from "./pages/Admin.jsx";
 import { setUserDataFromLocalStorage } from "./redux/reducers/authSlice.js";
-// import Logs from "./admin/logs/Logs.jsx";
 import Category from "./admin/pages/Category.jsx";
 import ScrollToTop from "./ScrollToTop";
+import SingleBlog from "./components/Blog/SingleBlog.jsx";
 
 const validPaths = [
 	"/",
@@ -31,6 +31,7 @@ const validPaths = [
 	"/blog",
 	"/contactus",
 	"/mops",
+	"/single-blog", // Add this line
 ];
 
 function App() {
@@ -40,9 +41,10 @@ function App() {
 	const isValidPath =
 		validPaths.includes(location.pathname) ||
 		location.pathname.startsWith("/product/") ||
-		location.pathname.startsWith("/categoryShow/");
+		location.pathname.startsWith("/categoryShow/") ||
+		location.pathname.startsWith("/single-blog/"); // Update this line to include single-blog
+
 	useEffect(() => {
-		// Check and update state with localStorage data on app load
 		dispatch(setUserDataFromLocalStorage());
 	}, [dispatch]);
 
@@ -63,6 +65,7 @@ function App() {
 			{isValidPath && <Navbar />}
 			<ScrollToTop />
 			<Routes>
+				<Route path="/single-blog/:blogId" element={<SingleBlog />} />
 				<Route path="/" element={<Home />} />
 				<Route path="/products" element={<Product />} />
 				<Route path="/aboutus" element={<AboutUs />} />
