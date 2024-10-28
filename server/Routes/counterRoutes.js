@@ -7,5 +7,13 @@ countRouter.get(
   "/sub-category-count-by-category-id",
   countController.subCategoryCountByCategory
 );
+countRouter.get(
+  "/products-count-by-sub-category-id",
+  countController.productCountBySubCategory
+);
+// countRouter.get(
+//   "/products-count-by-category-id",
+//   countController.productCountByCategory
+// );
 
 module.exports = countRouter;

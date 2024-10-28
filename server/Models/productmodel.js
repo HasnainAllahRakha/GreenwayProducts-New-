@@ -30,7 +30,6 @@ const productSchema = new mongoose.Schema(
     productCode: {
       type: String,
       required: true,
-      unique: true,
       maxlength: 15,
     },
     brand: {
