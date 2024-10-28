@@ -2,10 +2,12 @@ const Category = require("../Models/categoryModel");
 const Product = require("../Models/productmodel");
 const Quotation = require("../Models/quotationModel");
 const SubCategory = require("../Models/subCategoryModel");
+const PotentialCustomer = require("../Models/potentialCustomerModel");
 
 exports.getAllCounts = async (req, res) => {
   try {
     const activeProductCount = await Product.countDocuments({ isActive: true });
+    const potentialCustomerCount = await PotentialCustomer.countDocuments();
     const inActiveProductCount = await Product.countDocuments({
       isActive: false,
     });
@@ -21,6 +23,7 @@ exports.getAllCounts = async (req, res) => {
       activeProductCount,
       inActiveProductCount,
       categoryCount,
+      potentialCustomerCount,
       pendingStatusQuotationCount,
       completedStatusQuotationCount,
     };
