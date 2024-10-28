@@ -1,6 +1,7 @@
 const Category = require("../Models/categoryModel");
 const Product = require("../Models/productmodel");
 const Quotation = require("../Models/quotationModel");
+const SubCategory = require("../Models/subCategoryModel");
 
 exports.getAllCounts = async (req, res) => {
   try {
@@ -31,5 +32,49 @@ exports.getAllCounts = async (req, res) => {
       message: "Internal Server error",
       error: error.message,
     });
+  }
+};
+
+exports.subCategoryCountByCategory = async (req, res) => {
+  const { categoryId } = req.body;
+  try {
+    if (!categoryId)
+      return res
+        .status(400)
+        .json({ status: false, message: "category id is required" });
+    const subCategoryCountUsingCategoryID = await SubCategory.countDocuments({
+      category: categoryId,
+    });
+    if (!subCategoryCountUsingCategoryID)
+      return res
+        .status(404)
+        .json({ status: false, message: "This category is no sub category" });
+    res
+      .status(200)
+      .json({ status: true, count: subCategoryCountUsingCategoryID });
+  } catch (error) {
+    res.stauts(500).json({ status: false, message: "Internal Server error" });
+  }
+};
+
+exports.productCountBySubCategory = async (req, res) => {
+  const { categoryId } = req.body;
+  try {
+    if (!categoryId)
+      return res
+        .status(400)
+        .json({ status: false, message: "category id is required" });
+    const subCategoryCountUsingCategoryID = await SubCategory.countDocuments({
+      category: categoryId,
+    });
+    if (!subCategoryCountUsingCategoryID)
+      return res
+        .status(404)
+        .json({ status: false, message: "This category is no sub category" });
+    res
+      .status(200)
+      .json({ status: true, count: subCategoryCountUsingCategoryID });
+  } catch (error) {
+    res.stauts(500).json({ status: false, message: "Internal Server error" });
   }
 };
