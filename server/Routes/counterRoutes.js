@@ -11,9 +11,9 @@ countRouter.get(
   "/products-count-by-sub-category-id",
   countController.productCountBySubCategory
 );
-// countRouter.get(
-//   "/products-count-by-category-id",
-//   countController.productCountByCategory
-// );
+countRouter.get(
+  "/products-count-by-category-id",
+  countController.productCountByCategory
+);
 
 module.exports = countRouter;

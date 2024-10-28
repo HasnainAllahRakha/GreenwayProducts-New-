@@ -77,23 +77,23 @@ exports.productCountBySubCategory = async (req, res) => {
     res.stauts(500).json({ status: false, message: "Internal Server error" });
   }
 };
-// exports.productCountByCategory = async (req, res) => {
-//   const { categoryId } = req.body;
-//   try {
-//     if (!categoryId)
-//       return res
-//         .status(400)
-//         .json({ status: false, message: "category id is required" });
-//     const productCounts = await Product.countDocuments({
-//       category: categoryId,
-//     });
-//     if (!productCounts)
-//       return res.status(404).json({
-//         status: false,
-//         message: "No Products available in this category",
-//       });
-//     res.status(200).json({ status: true, productCounts });
-//   } catch (error) {
-//     res.stauts(500).json({ status: false, message: "Internal Server error" });
-//   }
-// };
+exports.productCountByCategory = async (req, res) => {
+  const { categoryId } = req.body;
+  try {
+    if (!categoryId)
+      return res
+        .status(400)
+        .json({ status: false, message: "category id is required" });
+    const productCounts = await Product.countDocuments({
+      category: categoryId,
+    });
+    if (!productCounts)
+      return res.status(404).json({
+        status: false,
+        message: "No Products available in this category",
+      });
+    res.status(200).json({ status: true, productCounts });
+  } catch (error) {
+    res.stauts(500).json({ status: false, message: "Internal Server error" });
+  }
+};
