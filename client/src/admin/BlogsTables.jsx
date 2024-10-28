@@ -102,6 +102,14 @@ const BlogsTables = () => {
     setIsBlogAddModalOpen(false);
   };
 
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
+
   
 
   return (
@@ -158,7 +166,7 @@ const BlogsTables = () => {
                     {blog.content}
                   </td>
                   <td className="py-4 text-gray-600">{blog.author?.fullName}</td>
-                  <td className="py-4 text-gray-600">{blog.createdAt}</td>
+                  <td className="py-4 text-gray-600">{formatDate(blog.createdAt)}</td>
                 </tr>
               ))}
             </tbody>

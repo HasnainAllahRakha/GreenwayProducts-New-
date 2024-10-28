@@ -37,7 +37,7 @@ const ProfileModal = ({ user, isProfileModalOpen, setIsProfileModalOpen }) => {
       }
     } 
     // For other fields, check max length
-    else if (value.length > 20) {
+    else if (value.length > 30) {
       return "Field cannot be more than 20 characters";
     }
   

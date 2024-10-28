@@ -71,6 +71,15 @@ const PotentialTables = () => {
 		setCurrentPage(1); // Reset to page 1 when searching
 	};
 
+	const formatDate = (dateString) => {
+		return new Date(dateString).toLocaleDateString("en-US", {
+		  year: "numeric",
+		  month: "long",
+		  day: "numeric",
+		});
+	  };
+	
+
 	return (
 		<div className="p-6 bg-white rounded-xl shadow-sm">
 			<div className="flex justify-between items-center mb-6">
@@ -106,7 +115,7 @@ const PotentialTables = () => {
 									className="border-b border-gray-100 text-[12px]"
 								>
 									<td className="py-4 text-gray-600">{customer.email}</td>
-									<td className="py-4 text-gray-600">{customer.createdAt}</td>
+									<td className="py-4 text-gray-600">{formatDate(customer.createdAt)}</td>
 								</tr>
 							))}
 						</tbody>
