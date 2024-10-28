@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Pencil } from "lucide-react";
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css'; // Import the CSS for styling
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css"; // Import the CSS for styling
 
-
-const ProfileModal = ({ user, isProfileModalOpen, setIsProfileModalOpen }) => {
+const ProfileModal = ({
+  user,
+  isProfileModalOpen,
+  setIsProfileModalOpen,
+  onUpdate,
+}) => {
   const [tempUser, setTempUser] = useState(user);
   const [editableField, setEditableField] = useState(null);
   const [errors, setErrors] = useState({});
@@ -21,27 +25,39 @@ const ProfileModal = ({ user, isProfileModalOpen, setIsProfileModalOpen }) => {
   }, [isProfileModalOpen, user]);
 
   const validateField = (field, value) => {
-    // First check if field is empty
+    // First, check if the field is empty
     if (!value.trim()) {
       return "This field cannot be empty";
-    }
-  
-    // Special validation for phone number
-    if (field === 'contactNumber') {
+    } // Check for forbidden special characters in all fields // Now includes angle brackets and checks for any HTML-like tags
+
+    const forbiddenChars = /[!<>=`&%$;'[\]{}<>]/;
+    if (forbiddenChars.test(value)) {
+      return "Special characters like !, <, >, =, `, &, %, $, etc., are not allowed";
+    } // Special validation for phone number
+
+    if (field === "contactNumber") {
       if (value.length !== 11) {
         return "Phone number must be exactly 11 digits";
-      }
-      // Optional: Check if it contains only numbers
+      } // Check if it contains only numbers
       if (!/^\d+$/.test(value)) {
         return "Phone number must contain only digits";
       }
-    } 
-    // For other fields, check max length
+    } // Email validation
+    else if (field === "email") {
+      // Check for basic email format and require @provider.com
+      const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailRegex.test(value)) {
+        return "Please enter a valid email address";
+      } // Check specifically for @provider.com format
+      if (!value.includes("@") || !value.endsWith(".com")) {
+        return "Email must be in the format user@provider.com";
+      }
+    } // For other fields, check max length
     else if (value.length > 30) {
-      return "Field cannot be more than 20 characters";
+      return "Field cannot be more than 30 characters";
     }
-  
-    return null;
+
+    return null; // No validation errors
   };
 
   const handleFieldChange = (field, value) => {
@@ -126,10 +142,11 @@ const ProfileModal = ({ user, isProfileModalOpen, setIsProfileModalOpen }) => {
       const data = await response.json();
       console.log("Update successful - Response data:", data);
       setIsProfileModalOpen(false);
-      toast.info('🔔 Re-login for changes to take effect!', {
-        className: 'text-black', // Customize the styles
-        bodyClassName: 'flex items-center',
-    });
+      toast.info("🔔 Re-login for changes to take effect!", {
+        className: "text-black", // Customize the styles
+        bodyClassName: "flex items-center",
+      });
+      onUpdate();
     } catch (error) {
       console.error("Error updating profile:", error);
       setErrors((prev) => ({
