@@ -33,16 +33,16 @@ const MetricCard = ({ icon: Icon, title, value, pending, completed, active, inac
                   Inactive: {inactive}
                 </div>
               )}
-              {pending !== undefined && (
+              {completed !== undefined && (
+                <div className="flex items-center gap-1 text-green-500 text-sm">
+                  <div className="w-2 h-2 rounded-full bg-green-500" />
+                  Completed: {completed}
+                </div>
+              )}
+               {pending !== undefined && (
                 <div className="flex items-center gap-1 text-yellow-500 text-sm">
                   <div className="w-2 h-2 rounded-full bg-yellow-500" />
                   Pending: {pending}
-                </div>
-              )}
-              {completed !== undefined && (
-                <div className="flex items-center gap-1 text-blue-500 text-sm">
-                  <div className="w-2 h-2 rounded-full bg-blue-500" />
-                  Completed: {completed}
                 </div>
               )}
             </div>
@@ -53,7 +53,7 @@ const MetricCard = ({ icon: Icon, title, value, pending, completed, active, inac
   );
 };
 
-const Cards = ({totalPotentialCustomers = "Null"}) => {
+const Cards = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -112,7 +112,7 @@ const Cards = ({totalPotentialCustomers = "Null"}) => {
       <MetricCard
         icon={User}
         title="Potential Customers"
-        value={totalPotentialCustomers ?? "null"}
+        value={data ? data.potentialCustomerCount : "null"}
         bgColor="bg-primary"
         error={error}
       />

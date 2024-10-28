@@ -5,6 +5,7 @@ import AddProduct from "../admin/testing/ProductModal";
 import UpdateProductModal from "./modals/UpdateProductModal";
 import { toast } from "react-toastify";
 import { baseUrl } from "../Urls";
+import { ChevronDown } from "lucide-react";
 
 const ProductsTables = () => {
   const BaseURL = "http://localhost:5000";
@@ -15,6 +16,19 @@ const ProductsTables = () => {
   const [isProductAddModalOpen, setIsProductAddModalOpen] = useState(false);
   const [isUpdateProductModalOpen, setIsUpdateProductModalOpen] =
     useState(false);
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [showStatusDropdown, setShowStatusDropdown] = useState(false);
+
+  // Filter quotes based on status first
+  const filteredProductStatus = products.filter((product) => {
+    if (statusFilter === "all") return true; // Show all if filter is 'all'
+    return product.isActive == statusFilter; // Otherwise, filter by status
+  });
+
+  // Then filter by name search term
+  const filteredProducts = filteredProductStatus.filter(
+    (product) => product.name.toLowerCase().includes(searchTerm.toLowerCase()) // Filter by email
+  );
   const productsPerPage = 10;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -74,15 +88,9 @@ const ProductsTables = () => {
   const indexOfLastProduct = currentPage * productsPerPage;
   const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
 
-  const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
-  const currentProducts = filteredProducts.slice(
-    indexOfFirstProduct,
-    indexOfLastProduct
-  );
   const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+  const currentProducts = filteredProducts.slice(indexOfFirstProduct, indexOfLastProduct);
 
   const handleNextPage = () => {
     if (currentPage < totalPages) {
@@ -208,6 +216,48 @@ const ProductsTables = () => {
         <Loader />
       ) : (
         <div className="w-full overflow-x-auto">
+           <div className="mb-4 relative inline-block">
+            <button
+              onClick={() => setShowStatusDropdown(!showStatusDropdown)}
+              className="flex items-center space-x-2 px-4 py-2 bg-white border rounded-md shadow-sm hover:bg-gray-50"
+            >
+              <span>Filter by Status</span>
+              <ChevronDown className="w-4 h-4" />
+            </button>
+
+            {showStatusDropdown && (
+              <div className="absolute z-10 mt-2 w-48 bg-white border rounded-md shadow-lg">
+                <div
+                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                  onClick={() => {
+                    setStatusFilter("all");
+                    setShowStatusDropdown(false);
+                  }}
+                >
+                  Show All
+                </div>
+              
+                <div
+                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                  onClick={() => {
+                    setStatusFilter(true);
+                    setShowStatusDropdown(false);
+                  }}
+                >
+                  Active
+                </div>
+                <div
+                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                  onClick={() => {
+                    setStatusFilter(false);
+                    setShowStatusDropdown(false);
+                  }}
+                >
+                  Inactive
+                </div>
+              </div>
+            )}
+          </div>
           <table className="w-full text-sm sm:text-base table-auto">
             <thead>
               <tr className="text-left text-gray-500 border-b text-[12px]">
@@ -223,7 +273,7 @@ const ProductsTables = () => {
               </tr>
             </thead>
             <tbody>
-			{currentProducts.map((product) => (
+              {currentProducts.map((product) => (
                 <tr
                   key={product.id}
                   className="border-b border-gray-100 text-[12px]"
@@ -326,7 +376,7 @@ const ProductsTables = () => {
         </div>
       </div>
 
-	  {isModalOpen && (
+      {isModalOpen && (
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
           <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
             <h2 className="text-xl font-semibold mb-4">Product Details</h2>
@@ -459,7 +509,7 @@ const ProductsTables = () => {
 
             {/* Buttons */}
             <div className="flex justify-end gap-2">
-			<button
+              <button
                 onClick={closeModal}
                 className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition-colors"
               >

@@ -107,7 +107,7 @@ const Heading = () => {
             <div className="marquee inline-block w-full">
               {serverError ? (
                 <div className="bg-black text-red-500 font-bold">
-                  Server issue / Network issue
+                  "Network issue / error 505"
                 </div>
               ) : (
                 heading?.heading || "No data available"

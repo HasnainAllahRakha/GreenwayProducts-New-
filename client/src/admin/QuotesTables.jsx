@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
+import { ChevronDown } from "lucide-react";
 
 const QuotesTables = () => {
   const BaseURL = "http://localhost:5000";
@@ -8,6 +9,21 @@ const QuotesTables = () => {
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState(""); // Search by email
+
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [showStatusDropdown, setShowStatusDropdown] = useState(false);
+
+  // Filter quotes based on status first
+  const filteredQuotesStatus = quotes.filter((quote) => {
+    if (statusFilter === "all") return true; // Show all if filter is 'all'
+    return quote.status === statusFilter; // Otherwise, filter by status
+  });
+
+  // Then filter by email search term
+  const filteredQuotes = filteredQuotesStatus.filter(
+    (quote) => quote.email.toLowerCase().includes(searchTerm.toLowerCase()) // Filter by email
+  );
+
   const quotesPerPage = 10;
 
   // Modal state
@@ -48,16 +64,10 @@ const QuotesTables = () => {
   const indexOfLastQuote = currentPage * quotesPerPage;
   const indexOfFirstQuote = indexOfLastQuote - quotesPerPage;
 
-  // Search by email
-  const filteredQuotes = quotes.filter((quote) =>
-    quote.email.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
-  const currentQuotes = filteredQuotes.slice(
-    indexOfFirstQuote,
-    indexOfLastQuote
-  );
   const totalPages = Math.ceil(filteredQuotes.length / quotesPerPage);
+  const currentQuotes = filteredQuotes.slice(indexOfFirstQuote, indexOfLastQuote);
+  
 
   const handleNextPage = () => {
     if (currentPage < totalPages) {
@@ -82,11 +92,13 @@ const QuotesTables = () => {
     setIsModalOpen(true);
     setIsLoading(true);
     setError(null);
-  
+
     try {
-      const response = await fetch(`http://localhost:5000/api/v1/product/${quote.product}`);
+      const response = await fetch(
+        `http://localhost:5000/api/v1/product/${quote.product}`
+      );
       if (!response.ok) throw new Error("Failed to fetch product data");
-  
+
       const data = await response.json();
       console.log("Fetched product data:", data); // Log product data to the console
       setProductData(data); // Assuming `data` has product details
@@ -97,7 +109,7 @@ const QuotesTables = () => {
       setIsLoading(false);
     }
   };
-  
+
   // Close modal
   const closeModal = () => {
     setIsModalOpen(false);
@@ -162,9 +174,9 @@ const QuotesTables = () => {
             placeholder="Search by email..."
             onSearch={handleSearch}
           />
-          <button className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors">
+          {/* <button className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors">
             + Create Quote
-          </button>
+          </button> */}
         </div>
       </div>
 
@@ -173,10 +185,52 @@ const QuotesTables = () => {
         <Loader />
       ) : (
         <div className="w-full overflow-x-auto">
+          <div className="mb-4 relative inline-block">
+            <button
+              onClick={() => setShowStatusDropdown(!showStatusDropdown)}
+              className="flex items-center space-x-2 px-4 py-2 bg-white border rounded-md shadow-sm hover:bg-gray-50"
+            >
+              <span>Filter by Status</span>
+              <ChevronDown className="w-4 h-4" />
+            </button>
+
+            {showStatusDropdown && (
+              <div className="absolute z-10 mt-2 w-48 bg-white border rounded-md shadow-lg">
+                <div
+                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                  onClick={() => {
+                    setStatusFilter("all");
+                    setShowStatusDropdown(false);
+                  }}
+                >
+                  Show All
+                </div>
+              
+                <div
+                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                  onClick={() => {
+                    setStatusFilter("completed");
+                    setShowStatusDropdown(false);
+                  }}
+                >
+                  Completed
+                </div>
+                <div
+                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                  onClick={() => {
+                    setStatusFilter("pending");
+                    setShowStatusDropdown(false);
+                  }}
+                >
+                  Pending
+                </div>
+              </div>
+            )}
+          </div>
+
           <table className="w-full text-sm sm:text-base table-auto">
             <thead>
               <tr className="text-left text-gray-500 border-b text-[12px]">
-                {/* <th className="pb-4 font-medium">Product</th> */}
                 <th className="pb-4 font-medium">FullName</th>
                 <th className="pb-4 font-medium">PhoneNumber</th>
                 <th className="pb-4 font-medium">Email</th>
@@ -220,7 +274,6 @@ const QuotesTables = () => {
                       value={quote.status}
                       onChange={(e) => {
                         const newStatus = e.target.value;
-                        console.log("Selected status:", newStatus);
                         updateQuoteStatus(quote._id, newStatus);
                       }}
                       className="bg-white border border-gray-300 rounded p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -239,7 +292,6 @@ const QuotesTables = () => {
                       )}
                     </select>
                   </td>
-
                   <td className="py-4">
                     <button
                       onClick={() => openModal(quote)}
@@ -329,10 +381,12 @@ const QuotesTables = () => {
                       }`}
                     ></div>
                     <span>
-                      { productData?.data?.isActive ? "Active" : "Inactive"}
+                      {productData?.data?.isActive ? "Active" : "Inactive"}
                     </span>
                   </div>
-                  <div>Category: {productData?.data?.category?.name || "N/A"}</div>
+                  <div>
+                    Category: {productData?.data?.category?.name || "N/A"}
+                  </div>
                 </div>
               </>
             )}
