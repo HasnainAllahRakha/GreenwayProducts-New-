@@ -216,7 +216,17 @@ const ProductsTables = () => {
         <Loader />
       ) : (
         <div className="w-full overflow-x-auto">
-           <div className="mb-4 relative inline-block">
+          <table className="w-full text-sm sm:text-base table-auto">
+            <thead>
+              <tr className="text-left text-gray-500 border-b text-[12px]">
+                <th className="pb-4 font-medium">Product Code</th>
+                <th className="pb-4 font-medium">Name</th>
+                <th className="pb-4 font-medium">Description</th>
+                <th className="pb-4 font-medium">Brand</th>
+                <th className="pb-4 font-medium">Material</th>
+                <th className="pb-4 font-medium">Quantity</th>
+                <th className="pb-4 font-medium">
+                <div className="mb-4 relative inline-block">
             <button
               onClick={() => setShowStatusDropdown(!showStatusDropdown)}
               className="flex items-center space-x-2 px-4 py-2 bg-white border rounded-md shadow-sm hover:bg-gray-50"
@@ -261,17 +271,7 @@ const ProductsTables = () => {
               </div>
             )}
           </div>
-          <table className="w-full text-sm sm:text-base table-auto">
-            <thead>
-              <tr className="text-left text-gray-500 border-b text-[12px]">
-                <th className="pb-4 font-medium">Product Code</th>
-                <th className="pb-4 font-medium">Name</th>
-                <th className="pb-4 font-medium">Description</th>
-                <th className="pb-4 font-medium">Brand</th>
-                <th className="pb-4 font-medium">Material</th>
-                <th className="pb-4 font-medium">Quantity</th>
-                <th className="pb-4 font-medium">Status</th>{" "}
-                {/* New Column for Status */}
+                </th>
                 <th className="pb-4 font-medium">Actions</th>
               </tr>
             </thead>

@@ -64,10 +64,11 @@ const QuotesTables = () => {
   const indexOfLastQuote = currentPage * quotesPerPage;
   const indexOfFirstQuote = indexOfLastQuote - quotesPerPage;
 
-
   const totalPages = Math.ceil(filteredQuotes.length / quotesPerPage);
-  const currentQuotes = filteredQuotes.slice(indexOfFirstQuote, indexOfLastQuote);
-  
+  const currentQuotes = filteredQuotes.slice(
+    indexOfFirstQuote,
+    indexOfLastQuote
+  );
 
   const handleNextPage = () => {
     if (currentPage < totalPages) {
@@ -185,52 +186,6 @@ const QuotesTables = () => {
         <Loader />
       ) : (
         <div className="w-full overflow-x-auto">
-          <div className="mb-4 relative inline-block">
-            <button
-              onClick={() => setShowStatusDropdown(!showStatusDropdown)}
-              className="flex items-center space-x-2 px-4 py-2 bg-white border rounded-md shadow-sm hover:bg-gray-50"
-            >
-              <span>Filter by Status</span>
-              <ChevronDown className="w-4 h-4" />
-            </button>
-
-            {showStatusDropdown && (
-              <div className="absolute z-10 mt-2 w-48 bg-white border rounded-md shadow-lg">
-                <div
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                  onClick={() => {
-                    setStatusFilter("all");
-                    setShowStatusDropdown(false);
-                    setCurrentPage(1);
-                  }}
-                >
-                  Show All
-                </div>
-              
-                <div
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                  onClick={() => {
-                    setStatusFilter("completed");
-                    setShowStatusDropdown(false);
-                    setCurrentPage(1);
-                  }}
-                >
-                  Completed
-                </div>
-                <div
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                  onClick={() => {
-                    setStatusFilter("pending");
-                    setShowStatusDropdown(false);
-                    setCurrentPage(1);
-                  }}
-                >
-                  Pending
-                </div>
-              </div>
-            )}
-          </div>
-
           <table className="w-full text-sm sm:text-base table-auto">
             <thead>
               <tr className="text-left text-gray-500 border-b text-[12px]">
@@ -239,7 +194,53 @@ const QuotesTables = () => {
                 <th className="pb-4 font-medium">Email</th>
                 <th className="pb-4 font-medium">Message</th>
                 <th className="pb-4 font-medium">SentAt</th>
-                <th className="pb-4 font-medium">Status</th>
+                <th className="pb-4 font-medium">
+                  <div className="relative inline-block">
+                    <button
+                      onClick={() => setShowStatusDropdown(!showStatusDropdown)}
+                      className="flex items-center space-x-2 px-4 py-2 bg-white border rounded-md shadow-sm hover:bg-gray-50"
+                    >
+                      <span>Filter by Status</span>
+                      <ChevronDown className="w-4 h-4" />
+                    </button>
+
+                    {showStatusDropdown && (
+                      <div className="absolute z-10 mt-2 w-48 bg-white border rounded-md shadow-lg">
+                        <div
+                          className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                          onClick={() => {
+                            setStatusFilter("all");
+                            setShowStatusDropdown(false);
+                            setCurrentPage(1);
+                          }}
+                        >
+                          Show All
+                        </div>
+
+                        <div
+                          className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                          onClick={() => {
+                            setStatusFilter("completed");
+                            setShowStatusDropdown(false);
+                            setCurrentPage(1);
+                          }}
+                        >
+                          Completed
+                        </div>
+                        <div
+                          className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                          onClick={() => {
+                            setStatusFilter("pending");
+                            setShowStatusDropdown(false);
+                            setCurrentPage(1);
+                          }}
+                        >
+                          Pending
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </th>
               </tr>
             </thead>
             <tbody>
