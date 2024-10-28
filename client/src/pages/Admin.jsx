@@ -8,6 +8,7 @@ import Blogs from "../admin/Blogs";
 import Quotes from "../admin/Quotes";
 import UserManagement from "../admin/UserManagement";
 import Heading from "../admin/Heading";
+import Privilege from "../admin/privilege";
 
 const Admin = () => {
   const [selectedOption, setSelectedOption] = useState("dashboard"); // Track the selected option
@@ -39,6 +40,8 @@ const Admin = () => {
         return <Quotes />; // Render the Quotes component
       case "user-management":
         return <UserManagement />; // Render the User Management component
+        case "privilege":
+        return <Privilege />; // Render the Previlige component
       default:
         return null; // Return nothing for undefined options
     }

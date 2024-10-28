@@ -13,6 +13,7 @@ const Heading = () => {
   const [isUpdating, setIsUpdating] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [serverError, setServerError] = useState(false);
+  const [isInvalid, setIsInvalid] = useState(false);
 
   const fetchHeading = async () => {
     try {
@@ -85,10 +86,20 @@ const Heading = () => {
     const value = e.target.value;
     setNewHeading(value);
 
-    if (value.length > 255) {
+    if (!value.trim()) {
+      setErrorMessage("This field cannot be empty.");
+      setIsInvalid(true);
+    } else if (/[<>=`&%$;'[\]{}<>]/.test(value)) {
+      setErrorMessage(
+        "Special characters like <, >, =, `, &, %, $, etc., are not allowed."
+      );
+      setIsInvalid(true);
+    } else if (value.length > 255) {
       setErrorMessage("Please don't enter more than 255 characters.");
+      setIsInvalid(true);
     } else {
       setErrorMessage("");
+      setIsInvalid(false);
     }
   };
 
@@ -149,12 +160,20 @@ const Heading = () => {
               </button>
               <button
                 className={`px-4 py-2 rounded-lg ${
-                  !newHeading || newHeading.length > 255 || isUpdating
+                  !newHeading ||
+                  newHeading.length > 255 ||
+                  isInvalid ||
+                  isUpdating
                     ? "bg-gray-300 text-gray-600 cursor-not-allowed"
                     : "bg-primary text-white"
                 }`}
                 onClick={updateHeading}
-                disabled={!newHeading || newHeading.length > 255 || isUpdating}
+                disabled={
+                  !newHeading ||
+                  newHeading.length > 255 ||
+                  isInvalid ||
+                  isUpdating
+                }
               >
                 {isUpdating ? <span>Updating...</span> : <span>Update</span>}
               </button>

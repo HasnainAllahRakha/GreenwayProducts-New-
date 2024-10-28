@@ -232,6 +232,7 @@ const ProductsTables = () => {
                   onClick={() => {
                     setStatusFilter("all");
                     setShowStatusDropdown(false);
+                    setCurrentPage(1);
                   }}
                 >
                   Show All
@@ -242,6 +243,7 @@ const ProductsTables = () => {
                   onClick={() => {
                     setStatusFilter(true);
                     setShowStatusDropdown(false);
+                    setCurrentPage(1);
                   }}
                 >
                   Active
@@ -251,6 +253,7 @@ const ProductsTables = () => {
                   onClick={() => {
                     setStatusFilter(false);
                     setShowStatusDropdown(false);
+                    setCurrentPage(1);
                   }}
                 >
                   Inactive

@@ -201,6 +201,7 @@ const QuotesTables = () => {
                   onClick={() => {
                     setStatusFilter("all");
                     setShowStatusDropdown(false);
+                    setCurrentPage(1);
                   }}
                 >
                   Show All
@@ -211,6 +212,7 @@ const QuotesTables = () => {
                   onClick={() => {
                     setStatusFilter("completed");
                     setShowStatusDropdown(false);
+                    setCurrentPage(1);
                   }}
                 >
                   Completed
@@ -220,6 +222,7 @@ const QuotesTables = () => {
                   onClick={() => {
                     setStatusFilter("pending");
                     setShowStatusDropdown(false);
+                    setCurrentPage(1);
                   }}
                 >
                   Pending

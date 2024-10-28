@@ -11,6 +11,7 @@ import {
   Rss,
   ShoppingCart,
   Pencil,
+  LockKeyhole,
 } from "lucide-react";
 import logo from "../assets/Logo/Logo.svg";
 import logosmall from "../assets/logosmall.svg";
@@ -56,6 +57,12 @@ const NavigationBar = ({ onMenuClick }) => {
       title: "User Management",
       icon: <Users className="w-5 h-5" />,
       key: "user-management",
+    },
+ 
+    {
+      title: "Privilege",
+      icon: <LockKeyhole className="w-5 h-5" />,
+      key: "privilege",
     },
   ];
 
@@ -251,6 +258,10 @@ const NavigationBar = ({ onMenuClick }) => {
         user={user}
         isProfileModalOpen={isProfileModalOpen}
         setIsProfileModalOpen={setIsProfileModalOpen}
+        onUpdate={() => {
+          dispatch(logout());
+          navigate("/admin/login");
+        }}
       />
     </div>
   );
