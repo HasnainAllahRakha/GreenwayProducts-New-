@@ -129,6 +129,7 @@ exports.updateProduct = async (req, res) => {
       brand,
       material,
       packageQuantity,
+      dimension,
       specialFeature,
       recommendedSurface,
       recommendedUsage,
@@ -144,6 +145,7 @@ exports.updateProduct = async (req, res) => {
     if (colors) updateData.colors = colors;
     if (productCode) updateData.productCode = productCode;
     if (brand) updateData.brand = brand;
+    if (dimension) updateData.dimension = dimension;
     if (material) updateData.material = material;
     if (specialFeature) updateData.specialFeature = specialFeature;
     if (packageQuantity) updateData.packageQuantity = packageQuantity;
