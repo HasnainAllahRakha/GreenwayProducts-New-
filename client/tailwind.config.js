@@ -18,6 +18,16 @@ export default {
 			backgroundImage: {
 				"header-image": "url('/assets/bgHeader.png')", // Custom background image
 			},
+			maxWidth: {
+				lgHeading: "1200px", // Custom max width for lgHeading
+			},
+			screens: {
+				extremeSmall:"300px",
+				verySmall:"638px",
+				small: "660px", // Custom screen size for sm
+				medium: "1080px", // Custom screen size for md
+				large: "1430px", // Custom screen size for lg
+			},
 		},
 	},
 	plugins: [require("daisyui")],

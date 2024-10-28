@@ -22,11 +22,10 @@ const Admin = () => {
         return (
           <>
            <Heading/>
-            <Cards />
+           <Cards/>
             <div className="pt-6">
               <PotentialTables />
             </div>
-            {/* Show development message only on the dashboard */}
            
           </>
         );

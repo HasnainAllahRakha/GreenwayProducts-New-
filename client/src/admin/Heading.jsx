@@ -6,12 +6,13 @@ import "react-toastify/dist/ReactToastify.css";
 
 const Heading = () => {
   const BaseURL = "http://localhost:5000";
-  const [heading, setHeading] = useState([]);
+  const [heading, setHeading] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newHeading, setNewHeading] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [serverError, setServerError] = useState(false);
 
   const fetchHeading = async () => {
     try {
@@ -32,6 +33,7 @@ const Heading = () => {
     } catch (error) {
       console.error("Failed to fetch heading:", error);
       setLoading(false);
+      setServerError(true);
     }
   };
 
@@ -95,21 +97,33 @@ const Heading = () => {
       {loading ? (
         <Loader />
       ) : (
-        <div className="bg-grey text-white flex justify-between items-center p-4 rounded-lg mt-2 w-full  lg:max-w-[800px] mx-auto">
-        <div className="marquee-container overflow-hidden whitespace-nowrap flex-1 mr-4">
-          <div className="marquee inline-block w-full">
-            {heading.heading}
+        <div className="bg-grey text-white flex justify-between items-center p-4 rounded-lg mt-2 large:w-[1200px] medium:w-[800px] small:w-[600px] verySmall:w-[500px] extremeSmall:w-[300px] mx-auto">
+          {/* ALERT Label */}
+          <div className="flex-shrink-0 bg-gray-700 p-2 rounded-lg font-bold mr-4">
+            ALERT
+          </div>
+
+          <div className="marquee-container overflow-hidden whitespace-nowrap flex-1 mr-4">
+            <div className="marquee inline-block w-full">
+              {serverError ? (
+                <div className="bg-black text-red-500 font-bold">
+                  Server issue / Network issue
+                </div>
+              ) : (
+                heading?.heading || "No data available"
+              )}
+            </div>
+          </div>
+
+          <div className="flex-shrink-0">
+            <div
+              className="bg-gray-700 p-2 rounded-lg hover:bg-primary hover:scale-110 transition-all duration-200 cursor-pointer"
+              onClick={() => setIsModalOpen(true)}
+            >
+              <Pencil className="text-white" />
+            </div>
           </div>
         </div>
-        <div className="flex-shrink-0">
-          <div
-            className="bg-gray-700 p-2 rounded-lg hover:bg-primary hover:scale-110 transition-all duration-200 cursor-pointer"
-            onClick={() => setIsModalOpen(true)}
-          >
-            <Pencil className="text-white" />
-          </div>
-        </div>
-      </div>
       )}
 
       {isModalOpen && (
