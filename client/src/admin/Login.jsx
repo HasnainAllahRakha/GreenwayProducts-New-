@@ -102,7 +102,7 @@ const Login = () => {
 						<div className="flex items-center justify-between mb-2">
 							<button
 								type="button"
-								onClick={handleForgotPassword}
+								onClick={() => setIsModalOpen(true)}
 								className="text-sm text-text font-regular hover:underline"
 							>
 								Forget Password?
@@ -132,7 +132,10 @@ const Login = () => {
 			</div>
 
 			{/* Forgot Password Modal */}
-			<ForgotPasswordModal isOpen={isModalOpen} onClose={closeModal} />
+			<ForgotPasswordModal
+				isOpen={isModalOpen}
+				onClose={() => setIsModalOpen(false)}
+			/>
 		</div>
 	);
 };
