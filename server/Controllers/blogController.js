@@ -1,4 +1,6 @@
 const Blog = require("../Models/blogModel");
+const fs = require("fs");
+const path = require("path");
 
 exports.createBlog = async (req, res) => {
   try {
@@ -79,18 +81,31 @@ exports.updateBlogbyId = async (req, res) => {
   }
 };
 
+// Delete a blog by ID
 exports.deleteBlogById = async (req, res) => {
   try {
-    const deletedBlog = await Blog.findByIdAndDelete(req.params.id);
+    // Find the blog to access its image before deletion
+    const blog = await Blog.findById(req.params.id);
 
-    if (!deletedBlog) {
+    if (!blog) {
       return res.status(404).json({ status: false, message: "Blog not found" });
     }
 
+    // Check if the blog has an image and delete the image file
+    if (blog.image) {
+      const fullPath = path.join(__dirname, "..", blog.image); // Adjust the path as needed
+      fs.unlink(fullPath, (err) => {
+        if (err) console.error("Error deleting image:", err);
+      });
+    }
+
+    // Delete the blog document
+    await Blog.findByIdAndDelete(req.params.id);
+
     res
       .status(200)
-      .json({ status: true, message: "Blog deleted successfully" });
+      .json({ status: true, message: "Blog with image deleted successfully" });
   } catch (error) {
-    res.status(500).json({ status: false, message: error.message });
+    res.status(500).json({ status: false, message: "Internal Server error" });
   }
 };
