@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
-
+import { toast } from "react-toastify";
 const QuotesTables = () => {
 	const BaseURL = "http://localhost:5000";
 	const [quotes, setQuotes] = useState([]);
@@ -12,7 +12,7 @@ const QuotesTables = () => {
 
 	const [statusFilter, setStatusFilter] = useState("all");
 	const [showStatusDropdown, setShowStatusDropdown] = useState(false);
-
+	const token = localStorage.getItem("token");
 	// Filter quotes based on status first
 	const filteredQuotesStatus = quotes.filter((quote) => {
 		if (statusFilter === "all") return true; // Show all if filter is 'all'
