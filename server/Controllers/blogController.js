@@ -2,7 +2,7 @@ const Blog = require("../Models/blogModel");
 
 exports.createBlog = async (req, res) => {
   try {
-    const { title, content, author, image } = req.body;
+    const { title, content, author } = req.body;
 
     if (!title) {
       return res
