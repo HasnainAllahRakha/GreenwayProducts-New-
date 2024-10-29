@@ -5,6 +5,7 @@ import AddSubcategory from "../admin/modals/AddSubCategory";
 import AddCategory from "../admin/modals/AddCategory";
 import UpdateCatergory from "../admin/modals/UpdateCatergory";
 import { toast } from "react-toastify"; // For displaying messages
+import defaultImage from "../assets/noimage.png"
 import {
   ChevronDown,
   ChevronLeft,
@@ -144,7 +145,7 @@ const CategoriesTable = () => {
   const handleDeleteCategory = async (categoryId) => {
     try {
       const response = await fetch(
-        `${BaseURL}/api/v1/sub-category?category=${categoryId}`,
+        `${BaseURL}/api/v1/category/delete/${categoryId}`,
         {
           method: "DELETE",
           headers: {
@@ -257,7 +258,7 @@ const CategoriesTable = () => {
                   <tr className="border-b border-gray-100 text-[12px]">
                     <td className="py-4 text-gray-600 w-16 px-2">
                       <img
-                        src={`${BaseURL}${category?.image}`}
+                       src={category?.image ? `${BaseURL}${category.image}` : defaultImage}
                         alt={category.title}
                         className="w-16 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity"
                         onClick={() => handleImageClick(category?.image)}
