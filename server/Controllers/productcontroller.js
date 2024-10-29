@@ -1,6 +1,7 @@
 // controllers/productController.js
 const Product = require("../Models/productmodel");
-
+const fs = require("fs");
+const path = require("path");
 // Create a new product
 exports.createProduct = async (req, res) => {
   try {
@@ -174,19 +175,34 @@ exports.updateProduct = async (req, res) => {
 // Delete a product by ID
 exports.deleteProduct = async (req, res) => {
   try {
-    const deletedProduct = await Product.findByIdAndDelete(req.params.id);
+    // Find the product to access its images before deletion
+    const product = await Product.findById(req.params.id);
 
-    if (!deletedProduct) {
+    if (!product) {
       return res
         .status(404)
         .json({ success: false, message: "Product not found" });
     }
 
-    res
-      .status(200)
-      .json({ success: true, message: "Product deleted successfully" });
+    // Check if images exist and delete each file
+    if (product.images && product.images.length > 0) {
+      product.images.forEach((imagePath) => {
+        const fullPath = path.join(__dirname, "..", imagePath); // Adjust the path as needed
+        fs.unlink(fullPath, (err) => {
+          if (err) console.error("Error deleting image:", err);
+        });
+      });
+    }
+
+    // Delete the product document
+    await Product.findByIdAndDelete(req.params.id);
+
+    res.status(200).json({
+      success: true,
+      message: "Product with images deleted successfully",
+    });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Internal Server error" });
+    res.status(500).json({ success: false, message: "Internal Server Error" });
   }
 };
 
