@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import ProductModal from "../Modals/ProductModal";
 import { useNavigate } from "react-router-dom";
+import noimage from "../../assets/noimage.png";
 
 const PremiumCollection = () => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
@@ -8,17 +9,15 @@ const PremiumCollection = () => {
 	const [products, setProducts] = useState([]);
 	const navigate = useNavigate();
 
-	// Base URL for your backend API
-	const BASE_URL = "http://localhost:5000"; // Update this if your backend runs on a different port or domain
+	const BASE_URL = "http://localhost:5000";
 
-	// Fetch products from the API
 	useEffect(() => {
 		const fetchProducts = async () => {
 			try {
-				const response = await fetch("http://localhost:5000/api/v1/product");
+				const response = await fetch(`${BASE_URL}/api/v1/product`);
 				const data = await response.json();
 				if (data.success) {
-					setProducts(data.data); // Assuming data.data is an array of products
+					setProducts(data.data);
 				} else {
 					console.error("Failed to fetch products:", data.message);
 				}
@@ -63,7 +62,7 @@ const PremiumCollection = () => {
 								product={product}
 								handleOpenModal={handleOpenModal}
 								navigate={navigate}
-								baseUrl={BASE_URL} // Pass the base URL as a prop
+								baseUrl={BASE_URL}
 							/>
 						))}
 					</div>
@@ -87,6 +86,20 @@ const PremiumCollection = () => {
 
 const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
 	const [isHovered, setIsHovered] = useState(false);
+	const [imageError, setImageError] = useState(false);
+
+	// Function to get the image source with proper fallback handling
+	const getImageSource = () => {
+		if (imageError || !product.images || product.images.length === 0) {
+			return noimage;
+		}
+		return `${baseUrl}${product.images[0]}`;
+	};
+
+	// Reset image error state when product changes
+	useEffect(() => {
+		setImageError(false);
+	}, [product]);
 
 	return (
 		<div
@@ -98,8 +111,11 @@ const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
 		>
 			<div className="flex items-center justify-center h-[300px] relative overflow-hidden">
 				<img
-					src={`${baseUrl}${product.images[0]}`} // Concatenate base URL with the image path
-					alt={product.name}
+					src={getImageSource()}
+					alt={product.name || "Product Image"}
+					onError={(e) => {
+						setImageError(true);
+					}}
 					className={`transition-transform duration-300 ${
 						isHovered ? "scale-95" : "scale-100"
 					} w-full h-full object-contain`}
@@ -124,15 +140,13 @@ const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
 
 			<div className="p-4">
 				<h3 className="text-sm font-medium text-text text-center">
-					{product.name}
+					{product.name || "Untitled Product"}
 				</h3>
 				<div className="text-center mt-2">
-					{product.capacity ? (
+					{product.capacity && (
 						<span className="text-sm font-regular text-text block">
 							{product.capacity}
 						</span>
-					) : (
-						<span className="text-sm font-regular text-text block"></span>
 					)}
 				</div>
 			</div>
