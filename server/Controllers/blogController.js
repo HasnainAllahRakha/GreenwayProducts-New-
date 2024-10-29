@@ -43,10 +43,12 @@ exports.createBlog = async (req, res) => {
 
 exports.getAllBlogs = async (req, res) => {
   try {
-    const blogs = await Blog.find().populate({
-      path: "author",
-      select: "fullName -_id",
-    });
+    const blogs = await Blog.find()
+      .populate({
+        path: "author",
+        select: "fullName -_id",
+      })
+      .sort({ createdAt: -1 });
     res.status(200).json({ status: true, data: blogs });
   } catch (error) {
     res.status(500).json({ status: false, message: error.message });

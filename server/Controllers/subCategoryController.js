@@ -41,7 +41,7 @@ exports.createSubCategory = async (req, res) => {
 // Get all Sub categories
 exports.getAllSubCategories = async (req, res) => {
   try {
-    const subCategory = await SubCategory.find();
+    const subCategory = await SubCategory.find().sort({ createdAt: -1 });
     res.status(200).json({ success: true, data: subCategory });
   } catch (error) {
     res.status(500).json({ success: false, message: "Internal Server error" });

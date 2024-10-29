@@ -89,7 +89,8 @@ exports.getAllProducts = async (req, res) => {
       .populate({
         path: "subCategory",
         select: "name",
-      });
+      })
+      .sort({ createdAt: -1 });
 
     res.status(200).json({ success: true, data: products });
   } catch (error) {

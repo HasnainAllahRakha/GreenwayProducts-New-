@@ -42,7 +42,7 @@ exports.createCategory = async (req, res) => {
 // Get all categories
 exports.getAllCategories = async (req, res) => {
   try {
-    const categories = await Category.find();
+    const categories = await Category.find().sort({ createdAt: -1 });
     res.status(200).json({ success: true, data: categories });
   } catch (error) {
     res.status(400).json({ success: false, message: error.message });

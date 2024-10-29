@@ -29,7 +29,7 @@ exports.createQuotation = async (req, res) => {
 // Get all quotations
 exports.getAllQuotations = async (req, res) => {
   try {
-    const quotations = await Quotation.find();
+    const quotations = await Quotation.find().sort({ createdAt: -1 });
     res.status(200).json({ status: true, data: quotations });
   } catch (error) {
     res.status(400).json({ status: false, message: error.message });
