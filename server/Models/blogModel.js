@@ -17,6 +17,10 @@ const blogSchema = new mongoose.Schema(
     image: {
       type: String,
     },
+    isActive: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );
