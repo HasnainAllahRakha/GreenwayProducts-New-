@@ -17,7 +17,7 @@ const MetricCard = ({ icon: Icon, title, value, pending, completed, active, inac
           <p className="text-red-500 text-base">{error}</p>
         ) : (
           <>
-            <div className="mb-2">
+            <div className="mb-2 flex justify-end">
               <p className="text-2xl font-bold text-slate-800">{value ?? "null"}</p>
             </div>
             <div className="flex items-center justify-between">
