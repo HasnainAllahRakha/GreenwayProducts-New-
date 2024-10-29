@@ -1,8 +1,9 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import noimage from "../../assets/noimage.png";
 
 const BlogCard = ({
-	image = "",
+	image = noimage,
 	heading = "",
 	description = "",
 	blogId = "",
@@ -11,6 +12,10 @@ const BlogCard = ({
 
 	const handleNavigate = () => {
 		navigate(`/single-blog/${blogId}`);
+	};
+
+	const handleImageError = (e) => {
+		e.target.src = noimage;
 	};
 
 	return (
@@ -24,15 +29,20 @@ const BlogCard = ({
 
 			{/* Image container */}
 			<div className="w-full sm:w-36 md:w-44 lg:w-56 h-32 sm:h-full flex-shrink-0">
-				<img src={image} alt={heading} className="w-full h-full object-cover" />
+				<img
+					src={image}
+					alt={heading || "Blog post image"}
+					onError={handleImageError}
+					className="w-full h-full object-cover"
+				/>
 			</div>
 
-			{/* Content container */}
-			<div className="flex-1 flex flex-col justify-start p-3 text-text">
-				<h2 className="font-medium text-sm sm:text-base mb-1 line-clamp-1 break-words">
+			{/* Content container with improved text wrapping */}
+			<div className="flex-1 flex flex-col justify-start p-3 text-text min-w-0">
+				<h2 className="font-medium text-sm sm:text-base mb-1 line-clamp-1 break-words overflow-wrap-anywhere">
 					{heading}
 				</h2>
-				<p className="text-xs line-clamp-2 sm:line-clamp-3 md:line-clamp-4 text-text break-words">
+				<p className="text-xs line-clamp-2 sm:line-clamp-3 md:line-clamp-4 break-words overflow-wrap-anywhere">
 					{description}
 				</p>
 			</div>

@@ -18,7 +18,7 @@ const QuotesTables = () => {
 
 	const [statusFilter, setStatusFilter] = useState("all");
 	const [showStatusDropdown, setShowStatusDropdown] = useState(false);
-
+	const token = localStorage.getItem("token");
 	// Filter quotes based on status first
 	const filteredQuotesStatus = quotes.filter((quote) => {
 		if (statusFilter === "all") return true; // Show all if filter is 'all'
@@ -124,7 +124,32 @@ const QuotesTables = () => {
 		setProductData(null);
 		setError(null);
 	};
+	const handleDeleteQuote = async (quoteId) => {
+		try {
+			const response = await fetch(`${BaseURL}/api/v1/quotation/${quoteId}`, {
+				method: "DELETE",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${token}`, // Pass Bearer token
+				},
+			});
 
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				toast.success(result.message); // Success notification
+				fetchQuotes(); // Refresh the quotes list
+			} else {
+				toast.error("Failed to delete the quotation.");
+			}
+		} catch (error) {
+			console.error("Error deleting quote:", error);
+			toast.error("Failed to delete the quotation.");
+		}
+	};
 	const updateQuoteStatus = async (quoteId, status) => {
 		console.log("Updating quotation status with:", {
 			quoteId,

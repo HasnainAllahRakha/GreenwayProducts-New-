@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { baseUrl } from "../../Urls";
+import noimage from "../../assets/noimage.png"; // Import default image
 
 const SingleBlog = () => {
 	const { blogId } = useParams();
@@ -35,6 +36,11 @@ const SingleBlog = () => {
 		return Math.ceil(words / 200);
 	};
 
+	const handleImageError = (e) => {
+		e.target.src = noimage;
+		setImageLoaded(true);
+	};
+
 	if (loading) {
 		return (
 			<div className="max-w-4xl mx-auto p-6 space-y-4">
@@ -61,33 +67,42 @@ const SingleBlog = () => {
 	if (!blogData) return null;
 
 	return (
-		<div className="max-w-4xl mx-auto p-6">
-			<h1 className="text-4xl font-bold mb-6">{blogData.title}</h1>
+		<div className="max-w-4xl mx-auto p-6 overflow-hidden">
+			<h1 className="text-4xl font-bold mb-6 break-words overflow-wrap-anywhere">
+				{blogData.title}
+			</h1>
 
-			<div className="flex items-center gap-6 mb-8">
-				<div className="flex items-center gap-2">
-					<div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+			<div className="flex flex-wrap items-center gap-6 mb-8">
+				<div className="flex items-center gap-2 min-w-0">
+					<div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden flex-shrink-0">
 						{blogData.author?.avatar ? (
 							<img
 								src={blogData.author.avatar}
 								alt={blogData.author.name}
 								className="w-full h-full object-cover"
+								onError={handleImageError}
 							/>
 						) : (
 							<div className="w-full h-full flex items-center justify-center bg-blue-500 text-white">
-								{blogData.author?.name?.charAt(0)}
+								{blogData.author?.name?.charAt(0) || "?"}
 							</div>
 						)}
 					</div>
-					<div>
-						<p className="font-medium">{blogData.author?.name}</p>
+					<div className="min-w-0">
+						<p className="font-medium break-words overflow-wrap-anywhere">
+							{blogData.author?.name}
+						</p>
 						<div className="flex items-center gap-2 text-sm text-gray-500">
-							<span>{new Date(blogData.createdAt).toLocaleDateString()}</span>
+							<span className="whitespace-nowrap">
+								{new Date(blogData.createdAt).toLocaleDateString()}
+							</span>
 						</div>
 					</div>
 				</div>
 				<div className="flex items-center gap-2 text-sm text-gray-500">
-					<span>{calculateReadingTime(blogData.content)} min read</span>
+					<span className="whitespace-nowrap">
+						{calculateReadingTime(blogData.content)} min read
+					</span>
 				</div>
 			</div>
 
@@ -100,19 +115,23 @@ const SingleBlog = () => {
 						</div>
 					)}
 					<img
-						src={`${baseUrl}${blogData.image}`}
+						src={blogData.image ? `${baseUrl}${blogData.image}` : noimage}
 						alt={blogData.title}
 						className={`w-full h-full object-contain ${
 							imageLoaded ? "opacity-100" : "opacity-0"
 						} transition-opacity duration-300`}
 						onLoad={() => setImageLoaded(true)}
+						onError={handleImageError}
 					/>
 				</div>
 			</div>
 
 			<div className="mb-8">
 				{blogData.content.split("\n").map((paragraph, index) => (
-					<p key={index} className="mb-4 leading-relaxed text-gray-700 text-lg">
+					<p
+						key={index}
+						className="mb-4 leading-relaxed text-gray-700 text-lg break-words overflow-wrap-anywhere"
+					>
 						{paragraph}
 					</p>
 				))}
