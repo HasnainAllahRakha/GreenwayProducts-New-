@@ -38,14 +38,14 @@ const NavigationBar = ({ onMenuClick }) => {
       key: "dashboard",
     },
     {
-      title: "Products",
-      icon: <ShoppingCart className="w-5 h-5" />,
-      key: "products",
-    },
-    {
       title: "Category",
       icon: <Settings className="w-5 h-5" />,
       key: "categories",
+    },
+    {
+      title: "Products",
+      icon: <ShoppingCart className="w-5 h-5" />,
+      key: "products",
     },
     { title: "Blogs", icon: <Rss className="w-5 h-5" />, key: "blogs" },
     {
