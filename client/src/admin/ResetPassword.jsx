@@ -78,7 +78,6 @@ const ResetPassword = () => {
 					Reset Password
 				</h1>
 				<form onSubmit={handleSubmit(onReset)}>
-					{/* New Password */}
 					<input
 						className={`text-sm w-full px-4 py-2 border border-solid ${
 							errors.newPassword ? "border-red-500" : "border-gray-300"
@@ -91,13 +90,13 @@ const ResetPassword = () => {
 								value: 8,
 								message: "Password must be at least 8 characters long",
 							},
+							pattern: {
+								value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/, // Regex for password validation
+								message:
+									"Password must contain at least one uppercase letter, one lowercase letter, and one number",
+							},
 						})}
 					/>
-					{errors.newPassword && (
-						<p className="text-red-500 text-xs mt-1">
-							{errors.newPassword.message}
-						</p>
-					)}
 
 					{/* Confirm Password */}
 					<input
