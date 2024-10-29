@@ -192,7 +192,6 @@ const QuotesTables = () => {
                 <th className="pb-4 font-medium">FullName</th>
                 <th className="pb-4 font-medium">PhoneNumber</th>
                 <th className="pb-4 font-medium">Email</th>
-                <th className="pb-4 font-medium">Message</th>
                 <th className="pb-4 font-medium">SentAt</th>
                 <th className="pb-4 font-medium">
                   <div className="flex items-center space-x-2">
@@ -208,7 +207,7 @@ const QuotesTables = () => {
                       </button>
 
                       {showStatusDropdown && (
-                        <div className="absolute z-10 mt-2 w-48 bg-white border rounded-md shadow-lg">
+                        <div className="absolute z-10 mt-2 w-28 bg-white border rounded-md shadow-lg">
                           <div
                             className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
                             onClick={() => {
@@ -245,6 +244,7 @@ const QuotesTables = () => {
                     </div>
                   </div>
                 </th>
+                <th className="pb-4 font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -261,9 +261,6 @@ const QuotesTables = () => {
                   </td>
                   <td className="py-4 text-gray-600 w-16 px-2">
                     {quote.email || "null"}
-                  </td>
-                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">
-                    {quote.message || "null"}
                   </td>
                   <td className="py-4 text-gray-600">
                     {formatDate(quote.createdAt) || "null"}
