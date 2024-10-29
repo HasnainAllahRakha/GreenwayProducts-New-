@@ -23,16 +23,16 @@ const BlogCard = ({
 			</button>
 
 			{/* Image container */}
-			<div className="w-full sm:w-48 md:w-56 lg:w-72 h-48 sm:h-full flex-shrink-0">
+			<div className="w-full sm:w-36 md:w-44 lg:w-56 h-32 sm:h-full flex-shrink-0">
 				<img src={image} alt={heading} className="w-full h-full object-cover" />
 			</div>
 
 			{/* Content container */}
-			<div className="flex-1 flex flex-col justify-start p-4 text-text">
-				<h2 className="font-medium text-base sm:text-lg mb-2 line-clamp-2 break-words">
+			<div className="flex-1 flex flex-col justify-start p-3 text-text">
+				<h2 className="font-medium text-sm sm:text-base mb-1 line-clamp-1 break-words">
 					{heading}
 				</h2>
-				<p className="text-sm line-clamp-3 sm:line-clamp-4 md:line-clamp-5 text-text break-words">
+				<p className="text-xs line-clamp-2 sm:line-clamp-3 md:line-clamp-4 text-text break-words">
 					{description}
 				</p>
 			</div>
