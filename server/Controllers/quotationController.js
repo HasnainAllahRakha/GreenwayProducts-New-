@@ -9,7 +9,7 @@ exports.createQuotation = async (req, res) => {
     if (!fullName || !product || !phoneNumber || !email) {
       return res
         .status(400)
-        .json({ success: false, message: "All fields are required" });
+        .json({ status: false, message: "All fields are required" });
     }
 
     const isPotentialCustomer = await PotentialCustomer.findOne({ email });
@@ -20,9 +20,9 @@ exports.createQuotation = async (req, res) => {
 
     const newQuotation = new Quotation(req.body);
     await newQuotation.save();
-    res.status(201).json({ success: true, data: newQuotation });
+    res.status(201).json({ status: true, data: newQuotation });
   } catch (error) {
-    res.status(400).json({ success: false, message: error.message });
+    res.status(400).json({ status: false, message: error.message });
   }
 };
 
@@ -30,9 +30,9 @@ exports.createQuotation = async (req, res) => {
 exports.getAllQuotations = async (req, res) => {
   try {
     const quotations = await Quotation.find();
-    res.status(200).json({ success: true, data: quotations });
+    res.status(200).json({ status: true, data: quotations });
   } catch (error) {
-    res.status(400).json({ success: false, message: error.message });
+    res.status(400).json({ status: false, message: error.message });
   }
 };
 
@@ -44,12 +44,12 @@ exports.getQuotationById = async (req, res) => {
     if (!quotation) {
       return res
         .status(404)
-        .json({ success: false, message: "Quotation not found" });
+        .json({ status: false, message: "Quotation not found" });
     }
 
-    res.status(200).json({ success: true, data: quotation });
+    res.status(200).json({ status: true, data: quotation });
   } catch (error) {
-    res.status(400).json({ success: false, message: error.message });
+    res.status(400).json({ status: false, message: error.message });
   }
 };
 
@@ -63,7 +63,7 @@ exports.updateQuotation = async (req, res) => {
 
     if (Object.keys(updateData).length === 0) {
       return res.status(400).json({
-        success: false,
+        status: false,
         message: "At least one field is required to update",
       });
     }
@@ -77,12 +77,12 @@ exports.updateQuotation = async (req, res) => {
     if (!updatedQuotation) {
       return res
         .status(404)
-        .json({ success: false, message: "Quotation not found" });
+        .json({ status: false, message: "Quotation not found" });
     }
 
-    res.status(200).json({ success: true, data: updatedQuotation });
+    res.status(200).json({ status: true, data: updatedQuotation });
   } catch (error) {
-    res.status(400).json({ success: false, message: error.message });
+    res.status(400).json({ status: false, message: error.message });
   }
 };
 
@@ -94,13 +94,13 @@ exports.deleteQuotation = async (req, res) => {
     if (!deletedQuotation) {
       return res
         .status(404)
-        .json({ success: false, message: "Quotation not found" });
+        .json({ status: false, message: "Quotation not found" });
     }
 
     res
       .status(200)
-      .json({ success: true, message: "Quotation deleted successfully" });
+      .json({ status: true, message: "Quotation deleted successfully" });
   } catch (error) {
-    res.status(400).json({ success: false, message: error.message });
+    res.status(400).json({ status: false, message: error.message });
   }
 };
