@@ -1,5 +1,7 @@
 const SubCategory = require("../Models/subCategoryModel");
 const Product = require("../Models/productmodel");
+const fs = require("fs");
+const path = require("path");
 
 // Create a new Sub Category
 exports.createSubCategory = async (req, res) => {
@@ -39,7 +41,7 @@ exports.createSubCategory = async (req, res) => {
 // Get all Sub categories
 exports.getAllSubCategories = async (req, res) => {
   try {
-    const subCategory = await SubCategory.find();
+    const subCategory = await SubCategory.find().sort({ createdAt: -1 });
     res.status(200).json({ success: true, data: subCategory });
   } catch (error) {
     res.status(500).json({ success: false, message: "Internal Server error" });
@@ -98,34 +100,46 @@ exports.updateSubCategory = async (req, res) => {
   }
 };
 
-// Delete a sub category by ID
+// Delete a subcategory by ID
 exports.deleteSubCategory = async (req, res) => {
   try {
-    if (!deletedSubCategory) {
-      return res
-        .status(404)
-        .json({ success: false, message: "Sub Category not found" });
-    }
-
+    // Check if the subcategory has any associated products
     const products = await Product.find({ subCategory: req.params.id });
     if (products.length > 0) {
       return res.status(400).json({
         status: false,
-        message: "Can't delete!!! This sub category has already in use.",
+        message: "Can't delete!!! This subcategory is already in use.",
       });
     }
 
-    const deletedSubCategory = await SubCategory.findByIdAndDelete(
-      req.params.id
-    );
+    // Find the subcategory to access its image before deletion
+    const subCategory = await SubCategory.findById(req.params.id);
+    if (!subCategory) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Subcategory not found" });
+    }
 
-    res
-      .status(200)
-      .json({ success: true, message: "Category deleted successfully" });
+    // Delete the subcategory's image if it exists
+    if (subCategory.image) {
+      const fullPath = path.join(__dirname, "..", subCategory.image); // Adjust the path as necessary
+      fs.unlink(fullPath, (err) => {
+        if (err) console.error("Error deleting image:", err);
+      });
+    }
+
+    // Delete the subcategory document
+    await SubCategory.findByIdAndDelete(req.params.id);
+
+    res.status(200).json({
+      success: true,
+      message: "Subcategory and image deleted successfully",
+    });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Internal Server error" });
+    res.status(500).json({ success: false, message: "Internal Server Error" });
   }
 };
+
 // Get all sub categories by cat_id
 exports.getSubCatByCatId = async (req, res) => {
   try {

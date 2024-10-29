@@ -1,17 +1,62 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useParams } from "react-router-dom"; // Import useParams
 import Logo from "../assets/Logo/Logo.svg";
+import { baseUrl } from "../Urls";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
-const ForgetPassword = () => {
+const ResetPassword = () => {
+	const { token } = useParams(); // Extract token from URL parameters
 	const {
 		register,
 		handleSubmit,
 		formState: { errors },
+		reset,
 	} = useForm();
+	const [message, setMessage] = useState(null); // To display success/error message
+	const [loading, setLoading] = useState(false); // Loading state for button
+	const navigate = useNavigate();
 
-	const onForget = (data) => {
-		// API call or further logic can go here
-		console.log("Password reset data:", data);
+	const onReset = async (data) => {
+		const { newPassword } = data; // Extract the new password from the form data
+		setLoading(true);
+		setMessage(null);
+
+		try {
+			const response = await fetch(
+				`${baseUrl}/api/v1/auth/reset-password/${token}`,
+				{
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify({ password: newPassword }), // Sending password as per your request structure
+				}
+			);
+
+			const result = await response.json();
+			console.log(result);
+			if (result.status) {
+				toast.success(result.message);
+				setMessage({ type: "success", text: result.message });
+				reset(); // Reset form on success
+				navigate("/admin/login");
+			} else {
+				toast.error(result.message);
+				setMessage({ type: "error", text: result.message });
+			}
+		} catch (error) {
+			toast.error(error);
+			console.error("Error resetting password:", error);
+			console.log(result);
+			setMessage({
+				type: "error",
+				text: error.message || "Network or server error",
+			});
+		} finally {
+			setLoading(false);
+		}
 	};
 
 	return (
@@ -27,13 +72,12 @@ const ForgetPassword = () => {
 			{/* Vertical divider for medium and larger screens */}
 			<div className="hidden md:block h-2/3 border-l border-gray-300"></div>
 
-			{/* Forget Password form */}
+			{/* Reset Password form */}
 			<div className="md:w-1/3 max-w-sm w-full md:ml-8 md:mb-0 mb-48">
 				<h1 className="text-3xl font-medium mb-5 text-primary w-full text-center">
 					Reset Password
 				</h1>
-				<form onSubmit={handleSubmit(onForget)}>
-					{/* New Password */}
+				<form onSubmit={handleSubmit(onReset)}>
 					<input
 						className={`text-sm w-full px-4 py-2 border border-solid ${
 							errors.newPassword ? "border-red-500" : "border-gray-300"
@@ -46,13 +90,13 @@ const ForgetPassword = () => {
 								value: 8,
 								message: "Password must be at least 8 characters long",
 							},
+							pattern: {
+								value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/, // Regex for password validation
+								message:
+									"Password must contain at least one uppercase letter, one lowercase letter, and one number",
+							},
 						})}
 					/>
-					{errors.newPassword && (
-						<p className="text-red-500 text-xs mt-1">
-							{errors.newPassword.message}
-						</p>
-					)}
 
 					{/* Confirm Password */}
 					<input
@@ -78,14 +122,26 @@ const ForgetPassword = () => {
 						<button
 							className="mt-4 bg-primary hover:bg-text px-4 py-2 w-[100px] text-white uppercase rounded text-xs tracking-wider"
 							type="submit"
+							disabled={loading}
 						>
-							Reset
+							{loading ? "Sending..." : "Reset"}
 						</button>
 					</div>
+
+					{/* Message Display */}
+					{message && (
+						<p
+							className={`mt-4 text-xs ${
+								message.type === "success" ? "text-green-500" : "text-red-500"
+							}`}
+						>
+							{message.text}
+						</p>
+					)}
 				</form>
 			</div>
 		</div>
 	);
 };
 
-export default ForgetPassword;
+export default ResetPassword;

@@ -58,7 +58,9 @@ exports.sendCatalogUsingEmail = async (req, res) => {
 
 exports.getPotentailCustomers = async (req, res) => {
   try {
-    const potentialCustomers = await potentialCustomer.find();
+    const potentialCustomers = await potentialCustomer
+      .find()
+      .sort({ createdAt: -1 });
     if (potentialCustomers) {
       res.status(200).json({ status: true, data: potentialCustomers });
     } else {
