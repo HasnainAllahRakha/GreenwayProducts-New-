@@ -1,8 +1,14 @@
 import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
-import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
-import { toast } from "react-toastify";
+import {
+  ChevronDown,
+  ChevronLeft,
+  Trash2Icon,
+  Eye,
+  CornerLeftDown,
+} from "lucide-react";
+
 const QuotesTables = () => {
 	const BaseURL = "http://localhost:5000";
 	const [quotes, setQuotes] = useState([]);
@@ -325,15 +331,9 @@ const QuotesTables = () => {
 									<td className="py-4">
 										<button
 											onClick={() => openModal(quote)}
-											className="px-3 py-1 mx-1 text-orange-500  hover:text-white rounded hover:bg-orange-600 transition-colors"
+											className="px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2" // Add a right margin here
 										>
-											<Eye className="w-5 h-5" />
-										</button>
-										<button
-											onClick={() => handleDeleteQuote(quote._id)}
-											className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
-										>
-											<Trash2Icon className="w-5 h-5" />
+												<Eye className="w-5 h-5" />
 										</button>
 									</td>
 								</tr>
