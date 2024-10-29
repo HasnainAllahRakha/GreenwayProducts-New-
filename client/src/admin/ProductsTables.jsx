@@ -27,7 +27,7 @@ const ProductsTables = () => {
 
   // Then filter by name search term
   const filteredProducts = filteredProductStatus.filter(
-    (product) => product.name.toLowerCase().includes(searchTerm.toLowerCase()) // Filter by email
+    (product) => product.name.toLowerCase().includes(searchTerm.toLowerCase()) || product.productCode.toLowerCase().includes(searchTerm.toLowerCase()) // Filter by name
   );
   const productsPerPage = 10;
 
@@ -88,9 +88,11 @@ const ProductsTables = () => {
   const indexOfLastProduct = currentPage * productsPerPage;
   const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
 
-
   const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
-  const currentProducts = filteredProducts.slice(indexOfFirstProduct, indexOfLastProduct);
+  const currentProducts = filteredProducts.slice(
+    indexOfFirstProduct,
+    indexOfLastProduct
+  );
 
   const handleNextPage = () => {
     if (currentPage < totalPages) {
@@ -202,7 +204,7 @@ const ProductsTables = () => {
           Products
         </h2>
         <div className="flex items-center gap-2">
-          <SearchBarBlog placeholder="Search by name" onSearch={handleSearch} />
+          <SearchBarBlog placeholder="Search by name/code" onSearch={handleSearch} />
           <button
             onClick={openAddProductModal}
             className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors"
@@ -226,52 +228,57 @@ const ProductsTables = () => {
                 <th className="pb-4 font-medium">Material</th>
                 <th className="pb-4 font-medium">Quantity</th>
                 <th className="pb-4 font-medium">
-                <div className="mb-4 relative inline-block">
-            <button
-              onClick={() => setShowStatusDropdown(!showStatusDropdown)}
-              className="flex items-center space-x-2 px-4 py-2 bg-white border rounded-md shadow-sm hover:bg-gray-50"
-            >
-              <span>Filter by Status</span>
-              <ChevronDown className="w-4 h-4" />
-            </button>
+                  <div className="flex items-center space-x-2">
+                    Status
+                    <div className="relative inline-block px-1">
+                      <button
+                        onClick={() =>
+                          setShowStatusDropdown(!showStatusDropdown)
+                        }
+                        className="flex items-center space-x-2 px-2 py-1 bg-white border rounded-md shadow-sm hover:bg-gray-50"
+                      >
+                        <ChevronDown className="w-4 h-4" />
+                      </button>
 
-            {showStatusDropdown && (
-              <div className="absolute z-10 mt-2 w-48 bg-white border rounded-md shadow-lg">
-                <div
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                  onClick={() => {
-                    setStatusFilter("all");
-                    setShowStatusDropdown(false);
-                    setCurrentPage(1);
-                  }}
-                >
-                  Show All
-                </div>
-              
-                <div
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                  onClick={() => {
-                    setStatusFilter(true);
-                    setShowStatusDropdown(false);
-                    setCurrentPage(1);
-                  }}
-                >
-                  Active
-                </div>
-                <div
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                  onClick={() => {
-                    setStatusFilter(false);
-                    setShowStatusDropdown(false);
-                    setCurrentPage(1);
-                  }}
-                >
-                  Inactive
-                </div>
-              </div>
-            )}
-          </div>
+                      {showStatusDropdown && (
+                        <div className="absolute z-10 mt-2 w-48 bg-white border rounded-md shadow-lg">
+                          <div
+                            className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                            onClick={() => {
+                              setStatusFilter("all");
+                              setShowStatusDropdown(false);
+                              setCurrentPage(1);
+                            }}
+                          >
+                            Show All
+                          </div>
+
+                          <div
+                            className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                            onClick={() => {
+                              setStatusFilter(true);
+                              setShowStatusDropdown(false);
+                              setCurrentPage(1);
+                            }}
+                          >
+                            Active
+                          </div>
+                          <div
+                            className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                            onClick={() => {
+                              setStatusFilter(false);
+                              setShowStatusDropdown(false);
+                              setCurrentPage(1);
+                            }}
+                          >
+                            Inactive
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </th>
+
                 <th className="pb-4 font-medium">Actions</th>
               </tr>
             </thead>
