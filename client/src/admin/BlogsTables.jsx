@@ -27,7 +27,7 @@ const ImageModal = ({ imageUrl, onClose }) => {
 };
 
 const BlogsTables = () => {
-  const BaseURL = "http://localhost:5000";
+  const baseURL = "http://localhost:5000";
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
@@ -36,11 +36,14 @@ const BlogsTables = () => {
   const [isBlogAddModalOpen, setIsBlogAddModalOpen] = useState(false);
   const [statusFilter, setStatusFilter] = useState("all");
   const [showStatusDropdown, setShowStatusDropdown] = useState(false);
+  const [selectedBlog, setSelectedBlog] = useState(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
   const blogsPerPage = 10;
 
   const fetchBlog = async () => {
     try {
-      const response = await fetch(`${BaseURL}/api/v1/blog`, {
+      const response = await fetch(`${baseURL}/api/v1/blog`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -66,16 +69,6 @@ const BlogsTables = () => {
     fetchBlog();
   }, []);
 
-  const indexOfLastBlog = currentPage * blogsPerPage;
-  const indexOfFirstBlog = indexOfLastBlog - blogsPerPage;
-
-  const filteredBlogs = blogs.filter((blog) =>
-    blog.title.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  const currentBlogs = filteredBlogs.slice(indexOfFirstBlog, indexOfLastBlog);
-  const totalPages = Math.ceil(filteredBlogs.length / blogsPerPage);
-
   const handleNextPage = () => {
     if (currentPage < totalPages) {
       setCurrentPage(currentPage + 1);
@@ -95,7 +88,7 @@ const BlogsTables = () => {
 
   // Function to handle image click
   const handleImageClick = (imageUrl) => {
-    setSelectedImage(`${BaseURL}${imageUrl}`);
+    setSelectedImage(`${baseURL}${imageUrl}`);
   };
 
   const openAddBlogModal = () => {
@@ -114,48 +107,86 @@ const BlogsTables = () => {
   };
 
   //For updating blog status
-	const updateProductStatus = async (blogId, isActive) => {
-		// Convert boolean to string to match Postman format
-		const isActiveString = String(isActive);
+  const updateProductStatus = async (blogId, isActive) => {
+    // Convert boolean to string to match Postman format
+    const isActiveString = String(isActive);
 
-		console.log("Updating product status with:", {
-			blogId,
-			isActive: isActiveString, // Now sending "true" or "false" as string
-		});
+    console.log("Updating product status with:", {
+      blogId,
+      isActive: isActiveString, // Now sending "true" or "false" as string
+    });
 
-		try {
-			const response = await fetch(
-				`http://localhost:5000/api/v1/blog/${blogId}`,
-				{
-					method: "PATCH",
-					headers: {
-						"Content-Type": "application/json",
-					},
-					body: JSON.stringify({
-						isActive: isActiveString, // Send as string instead of boolean
-					}),
-				}
-			);
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/v1/blog/${blogId}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            isActive: isActiveString, // Send as string instead of boolean
+          }),
+        }
+      );
 
-			console.log(
-				"Request body:",
-				JSON.stringify({ isActive: isActiveString })
-			);
+      console.log(
+        "Request body:",
+        JSON.stringify({ isActive: isActiveString })
+      );
 
-			if (!response.ok) {
-				throw new Error("Failed to update blog status");
-			}
+      if (!response.ok) {
+        throw new Error("Failed to update blog status");
+      }
 
-			const data = await response.json();
-			console.log("Response data:", data);
+      const data = await response.json();
+      console.log("Response data:", data);
 
-			// Call the callback to update the UI
-			fetchBlog();
-		} catch (error) {
-			console.error("Error updating blog status:", error);
-		}
-	};
-  
+      // Call the callback to update the UI
+      fetchBlog();
+    } catch (error) {
+      console.error("Error updating blog status:", error);
+    }
+  };
+
+  // Filter blogs based on status first
+  const filteredBlogsStatus = blogs.filter((blog) => {
+    if (statusFilter === "all") return true; // Show all if filter is 'all'
+    return blog.isActive == statusFilter; // Otherwise, filter by status
+  });
+
+  // Then filter by name search term
+  const filteredBlogs = filteredBlogsStatus.filter((blog) =>
+    blog.title.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const indexOfLastBlog = currentPage * blogsPerPage;
+  const indexOfFirstBlog = indexOfLastBlog - blogsPerPage;
+
+  const totalPages = Math.ceil(filteredBlogs.length / blogsPerPage);
+  const currentBlogs = filteredBlogs.slice(indexOfFirstBlog, indexOfLastBlog);
+
+  const openModal = (blog) => {
+    setSelectedBlog(blog);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedBlog(null);
+  };
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleNext = () => {
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % selectedBlog.image.length);
+  };
+
+  const handlePrev = () => {
+    setCurrentIndex(
+      (prevIndex) =>
+        (prevIndex - 1 + selectedBlog.image.length) % selectedBlog.image.length
+    );
+  };
 
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
@@ -168,9 +199,10 @@ const BlogsTables = () => {
             placeholder="Search by title..."
             onSearch={handleSearch}
           />
-          <button 
-          onClick={openAddBlogModal}
-          className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors">
+          <button
+            onClick={openAddBlogModal}
+            className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors"
+          >
             + Create Blog
           </button>
         </div>
@@ -239,6 +271,7 @@ const BlogsTables = () => {
                     </div>
                   </div>
                 </th>
+                <th className="pb-4 font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -249,7 +282,7 @@ const BlogsTables = () => {
                 >
                   <td className="py-4 text-gray-600 w-16 px-2">
                     <img
-                      src={`${BaseURL}${blog?.image}`}
+                      src={`${baseURL}${blog?.image}`}
                       alt={blog.title}
                       className="w-16 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity"
                       onClick={() => handleImageClick(blog?.image)}
@@ -258,11 +291,15 @@ const BlogsTables = () => {
                   <td className="py-4 text-gray-600 font-semibold">
                     {blog.title}
                   </td>
-                  <td className="py-4 text-gray-600 max-w-xs truncate overflow-hidden whitespace-nowrap">
+                  <td className="py-4 px-2 text-gray-600 max-w-px truncate overflow-hidden whitespace-nowrap">
                     {blog.content}
                   </td>
-                  <td className="py-4 text-gray-600">{blog.author?.fullName}</td>
-                  <td className="py-4 text-gray-600">{formatDate(blog.createdAt)}</td>
+                  <td className="py-4 text-gray-600">
+                    {blog.author?.fullName}
+                  </td>
+                  <td className="py-4 text-gray-600">
+                    {formatDate(blog.createdAt)}
+                  </td>
                   <td className="py-8 flex items-center">
                     <div
                       className={`w-2.5 h-2.5 rounded-full mr-2 ${
@@ -274,10 +311,7 @@ const BlogsTables = () => {
                       onChange={(e) => {
                         const newStatus = e.target.value;
                         console.log("Selected status:", newStatus);
-                        updateProductStatus(
-                          blog._id,
-                          newStatus === "Active"
-                        );
+                        updateProductStatus(blog._id, newStatus === "Active");
                       }}
                       className="bg-white border border-gray-300 rounded p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
@@ -297,6 +331,20 @@ const BlogsTables = () => {
                         </option>
                       )}
                     </select>
+                  </td>
+                  <td className="py-4">
+                    <button
+                      onClick={() => openModal(blog)}
+                      className="px-3 py-1 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors mr-2" // Add a right margin here
+                    >
+                      View
+                    </button>
+                    <button
+                      // onClick={() => openModal(blog)}
+                      className="px-3 py-1 bg-primary text-white rounded transition-colors"
+                    >
+                      Update
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -337,6 +385,80 @@ const BlogsTables = () => {
         </div>
       </div>
 
+      {isModalOpen && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
+          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
+            <h2 className="text-xl font-semibold mb-4">Blog Details</h2>
+
+            {/* Display Product Images Carousel */}
+            <div className="mb-4 relative">
+              {selectedBlog?.image?.length ? (
+                <>
+                  <img
+                    src={`${baseURL}${selectedBlog.image}`}
+                    // alt={`Product Image ${currentIndex + 1}`}
+                    alt="blog image"
+                    className="w-full h-40 object-contain rounded"
+                  />
+                  {/* <button
+										onClick={handlePrev}
+										className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-primary text-white p-2 rounded-full"
+									>
+										❮
+									</button>
+									<button
+										onClick={handleNext}
+										className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-primary text-white p-2 rounded-full"
+									>
+										❯
+									</button> */}
+                  {/* <div className="flex justify-center mt-2">
+										{selectedBlog.image.map((_, index) => (
+											<div
+												key={index}
+												className={`h-2 w-2 rounded-full mx-1 cursor-pointer ${
+													currentIndex === index ? "bg-primary" : "bg-gray-300"
+												}`}
+												onClick={() => setCurrentIndex(index)}
+											/>
+										))}
+									</div> */}
+                </>
+              ) : (
+                <span>No image available</span>
+              )}
+            </div>
+
+            {/* Display Product Name */}
+            <div className="mb-4">
+              <strong>Title:</strong> {selectedBlog?.title || "No data"}
+            </div>
+
+            {/* Display Product Description */}
+            <div className="mb-4 break-words">
+              <strong>Content:</strong>
+              {selectedBlog?.content || "No data"}
+            </div>
+
+            {/* Display Product Category */}
+            <div className="mb-4">
+              <strong>Author:</strong>{" "}
+              {selectedBlog?.author?.fullName || "No data"}
+            </div>
+
+            {/* Buttons */}
+            <div className="flex justify-end gap-2">
+              <button
+                onClick={closeModal}
+                className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Image Modal */}
       {selectedImage && (
         <ImageModal
@@ -344,7 +466,7 @@ const BlogsTables = () => {
           onClose={() => setSelectedImage(null)}
         />
       )}
- 
+
       {isBlogAddModalOpen && (
         <AddBlog
           isOpen={isBlogAddModalOpen}
@@ -352,7 +474,6 @@ const BlogsTables = () => {
           onAddBlog={() => {
             fetchBlog(); // Refresh blog list
             closeAddBlogModal();
-        
           }}
         />
       )}
