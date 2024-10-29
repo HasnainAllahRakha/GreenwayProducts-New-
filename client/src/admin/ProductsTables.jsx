@@ -5,7 +5,7 @@ import AddProduct from "../admin/testing/ProductModal";
 import UpdateProductModal from "./modals/UpdateProductModal";
 import { toast } from "react-toastify";
 import { baseUrl } from "../Urls";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
 
 const ProductsTables = () => {
 	const BaseURL = "http://localhost:5000";
@@ -380,15 +380,15 @@ const ProductsTables = () => {
 									<td className="py-4">
 										<button
 											onClick={() => openModal(product)}
-											className="px-3 py-1 mx-1 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors"
+											className="px-3 py-1 mx-1 text-orange-500  hover:text-white rounded hover:bg-orange-600 transition-colors"
 										>
-											View
+											<Eye className="w-5 h-5" />
 										</button>
 										<button
 											onClick={() => handleDeleteProduct(product._id)}
-											className="px-3 py-1 mx-1 bg-red-500 text-white rounded hover:bg-red-600 transition-colors"
+											className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
 										>
-											Delete
+											<Trash2Icon className="w-5 h-5" />
 										</button>
 									</td>
 								</tr>
