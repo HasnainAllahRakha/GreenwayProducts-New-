@@ -4,6 +4,7 @@ import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import AddBlog from "./modals/AddBlog";
 import { ChevronDown, Trash2Icon, EyeIcon, Pen } from "lucide-react";
+import noimage from "../assets/noimage.png";
 
 // ImageModal Component
 const ImageModal = ({ imageUrl, onClose }) => {
@@ -38,7 +39,7 @@ const BlogsTables = () => {
 	const [showStatusDropdown, setShowStatusDropdown] = useState(false);
 	const [selectedBlog, setSelectedBlog] = useState(null);
 	const [currentIndex, setCurrentIndex] = useState(0);
-
+	const [imgError, setImgError] = useState(false);
 	const blogsPerPage = 10;
 
 	const fetchBlog = async () => {
@@ -282,10 +283,14 @@ const BlogsTables = () => {
 								>
 									<td className="py-4 text-gray-600 w-16 px-2">
 										<img
-											src={`${baseURL}${blog?.image}`}
-											alt={blog.title}
+											src={imgError ? noimage : `${baseURL}${blog?.image}`}
+											alt={blog.title || "No image"}
 											className="w-16 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity"
 											onClick={() => handleImageClick(blog?.image)}
+											onError={(e) => {
+												e.target.src = noimage; // Use default image on error
+												setImgError(true); // Mark the error
+											}}
 										/>
 									</td>
 									<td className="py-4 text-gray-600 font-semibold">
