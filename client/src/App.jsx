@@ -22,6 +22,7 @@ import { setUserDataFromLocalStorage } from "./redux/reducers/authSlice.js";
 import Category from "./admin/pages/Category.jsx";
 import ScrollToTop from "./ScrollToTop";
 import SingleBlog from "./components/Blog/SingleBlog.jsx";
+import ResetPassword from "./admin/ResetPassword.jsx";
 
 const validPaths = [
 	"/",
@@ -75,6 +76,7 @@ function App() {
 				<Route path="/categoryShow/:name" element={<CategoryShow />} />
 				<Route path="/admin/login" element={<Login />} />
 				<Route path="/admin/signUp" element={<Signup />} />
+				<Route path="/reset-password/:token" element={<ResetPassword />} />
 
 				<Route
 					path="/admin"
