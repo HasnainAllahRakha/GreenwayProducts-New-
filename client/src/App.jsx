@@ -15,7 +15,6 @@ import ErrorPage from "./pages/ErrorPage.jsx";
 import CategoryShow from "./components/ProductPage/ProductCategoryShow/CategoryShow.jsx";
 import Login from "./admin/Login.jsx";
 import Signup from "./admin/Signup.jsx";
-import ForgetPassword from "./admin/ForgetPassword.jsx";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Admin from "./pages/Admin.jsx";
@@ -76,7 +75,6 @@ function App() {
 				<Route path="/categoryShow/:name" element={<CategoryShow />} />
 				<Route path="/admin/login" element={<Login />} />
 				<Route path="/admin/signUp" element={<Signup />} />
-				<Route path="/admin/forgetpassword" element={<ForgetPassword />} />
 
 				<Route
 					path="/admin"
