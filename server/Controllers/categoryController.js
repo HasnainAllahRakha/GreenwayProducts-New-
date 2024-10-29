@@ -2,6 +2,8 @@
 const Category = require("../Models/categoryModel");
 const SubCategory = require("../Models/subCategoryModel");
 const Product = require("../Models/productmodel");
+const fs = require("fs");
+const path = require("path");
 
 // Create a new product
 exports.createCategory = async (req, res) => {
@@ -102,6 +104,7 @@ exports.updateCategory = async (req, res) => {
 // Delete a category by ID
 exports.deleteCategory = async (req, res) => {
   try {
+    // Check if the category has any subcategories
     const subCategory = await SubCategory.find({ category: req.params.id });
     if (subCategory.length > 0) {
       return res.status(400).json({
@@ -110,6 +113,7 @@ exports.deleteCategory = async (req, res) => {
       });
     }
 
+    // Check if the category has any associated products
     const products = await Product.find({ category: req.params.id });
     if (products.length > 0) {
       return res.status(400).json({
@@ -117,18 +121,31 @@ exports.deleteCategory = async (req, res) => {
         message: "Can't Delete!!! This Category is already in use.",
       });
     }
-    const deletedCategory = await Category.findByIdAndDelete(req.params.id);
 
-    if (!deletedCategory) {
+    // Find the category to access its image before deletion
+    const category = await Category.findById(req.params.id);
+    if (!category) {
       return res
         .status(404)
         .json({ success: false, message: "Category not found" });
     }
 
-    res
-      .status(200)
-      .json({ success: true, message: "Category deleted successfully" });
+    // Delete the category's image if it exists
+    if (category.image) {
+      const fullPath = path.join(__dirname, "..", category.image); // Adjust the path as necessary
+      fs.unlink(fullPath, (err) => {
+        if (err) console.error("Error deleting image:", err);
+      });
+    }
+
+    // Delete the category document
+    await Category.findByIdAndDelete(req.params.id);
+
+    res.status(200).json({
+      success: true,
+      message: "Category and image deleted successfully",
+    });
   } catch (error) {
-    res.status(400).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
