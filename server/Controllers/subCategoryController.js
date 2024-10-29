@@ -108,7 +108,7 @@ exports.deleteSubCategory = async (req, res) => {
     }
 
     const products = await Product.find({ subCategory: req.params.id });
-    if (products) {
+    if (products.length > 0) {
       return res.status(400).json({
         status: false,
         message: "Can't delete!!! This sub category has already in use.",
