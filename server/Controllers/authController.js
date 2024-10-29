@@ -72,9 +72,13 @@ exports.forgotPassword = async (req, res) => {
       expiresIn: "5m",
     });
     // Construct reset URL
-    const resetURL = `${req.protocol}://${req.get(
-      "host"
-    )}/reset-password/${token}`;
+    // Get front-end URL from the request headers
+    const frontendURL = req.headers.origin;
+    const resetURL = `${frontendURL}/reset-password/${token}`;
+
+    // const resetURL = `${req.protocol}://${req.get(
+    //   "host"
+    // )}/reset-password/${token}`;
 
     // Send email with reset link
     const mailOptions = {
