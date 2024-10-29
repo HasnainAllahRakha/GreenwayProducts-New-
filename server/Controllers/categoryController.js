@@ -103,7 +103,7 @@ exports.updateCategory = async (req, res) => {
 exports.deleteCategory = async (req, res) => {
   try {
     const subCategory = await SubCategory.find({ category: req.params.id });
-    if (subCategory) {
+    if (subCategory.length > 0) {
       return res.status(400).json({
         status: false,
         message: "Can't Delete!!! This category is already in use.",
@@ -111,13 +111,11 @@ exports.deleteCategory = async (req, res) => {
     }
 
     const products = await Product.find({ category: req.params.id });
-    if (products) {
-      return res
-        .status(400)
-        .json({
-          status: false,
-          message: "Can't Delete!!! This Category is already in use.",
-        });
+    if (products.length > 0) {
+      return res.status(400).json({
+        status: false,
+        message: "Can't Delete!!! This Category is already in use.",
+      });
     }
     const deletedCategory = await Category.findByIdAndDelete(req.params.id);
 
