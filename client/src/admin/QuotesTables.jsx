@@ -118,7 +118,32 @@ const QuotesTables = () => {
 		setProductData(null);
 		setError(null);
 	};
+	const handleDeleteQuote = async (quoteId) => {
+		try {
+			const response = await fetch(`${BaseURL}/api/v1/quotation/${quoteId}`, {
+				method: "DELETE",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${token}`, // Pass Bearer token
+				},
+			});
 
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				toast.success(result.message); // Success notification
+				fetchQuotes(); // Refresh the quotes list
+			} else {
+				toast.error("Failed to delete the quotation.");
+			}
+		} catch (error) {
+			console.error("Error deleting quote:", error);
+			toast.error("Failed to delete the quotation.");
+		}
+	};
 	const updateQuoteStatus = async (quoteId, status) => {
 		console.log("Updating quotation status with:", {
 			quoteId,
@@ -300,9 +325,15 @@ const QuotesTables = () => {
 									<td className="py-4">
 										<button
 											onClick={() => openModal(quote)}
-											className="px-3 py-1 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors"
+											className="px-3 py-1 mx-1 text-orange-500  hover:text-white rounded hover:bg-orange-600 transition-colors"
 										>
-											View
+											<Eye className="w-5 h-5" />
+										</button>
+										<button
+											onClick={() => handleDeleteQuote(quote._id)}
+											className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
+										>
+											<Trash2Icon className="w-5 h-5" />
 										</button>
 									</td>
 								</tr>
