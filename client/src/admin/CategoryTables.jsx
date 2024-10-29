@@ -21,7 +21,7 @@ const CategoriesTable = () => {
 	const [isAddCategoryModalOpen, setIsAddCategoryModalOpen] = useState(false);
 	const [isUpdateCategoryModalOpen, setIsUpdateCategoryModalOpen] =
 		useState(false);
-
+	const token = localStorage.getItem("token");
 	// Fetch categories from API
 	const fetchCategories = async () => {
 		try {
@@ -133,7 +133,10 @@ const CategoriesTable = () => {
 				`${BaseURL}/api/v1/category/delete/${categoryId}`,
 				{
 					method: "DELETE",
-					headers: { "Content-Type": "application/json" },
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`, // Pass Bearer token
+					},
 				}
 			);
 

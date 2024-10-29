@@ -18,6 +18,7 @@ const ProductsTables = () => {
 		useState(false);
 	const [statusFilter, setStatusFilter] = useState("all");
 	const [showStatusDropdown, setShowStatusDropdown] = useState(false);
+	const token = localStorage.getItem("token");
 
 	// Filter quotes based on status first
 	const filteredProductStatus = products.filter((product) => {
@@ -147,7 +148,10 @@ const ProductsTables = () => {
 				`${BaseURL}/api/v1/product/delete/${productId}`,
 				{
 					method: "DELETE",
-					headers: { "Content-Type": "application/json" },
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`, // Pass Bearer token
+					},
 				}
 			);
 
