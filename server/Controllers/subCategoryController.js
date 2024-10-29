@@ -1,4 +1,5 @@
 const SubCategory = require("../Models/subCategoryModel");
+const Product = require("../Models/productmodel");
 
 // Create a new Sub Category
 exports.createSubCategory = async (req, res) => {
@@ -110,8 +111,7 @@ exports.deleteSubCategory = async (req, res) => {
     if (products) {
       return res.status(400).json({
         status: false,
-        message:
-          "Can't delete !!! This sub category has alread used in products",
+        message: "Can't delete!!! This sub category has already in use.",
       });
     }
 
