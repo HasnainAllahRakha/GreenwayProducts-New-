@@ -4,6 +4,7 @@ import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import AddSubcategory from "../admin/modals/AddSubCategory";
 import AddCategory from "../admin/modals/AddCategory";
 import UpdateCatergory from "../admin/modals/UpdateCatergory";
+import { toast } from "react-toastify"; // For displaying messages
 
 const CategoriesTable = () => {
 	const BaseURL = "http://localhost:5000";
@@ -125,6 +126,36 @@ const CategoriesTable = () => {
 		});
 	};
 
+	// Handle Delete Category
+	const handleDeleteCategory = async (categoryId) => {
+		try {
+			const response = await fetch(
+				`${BaseURL}/api/v1/category/delete/${categoryId}`,
+				{
+					method: "DELETE",
+					headers: { "Content-Type": "application/json" },
+				}
+			);
+
+			const result = await response.json();
+
+			if (!response.ok) {
+				throw new Error(result.message);
+			}
+
+			// If successful, remove the category from the state
+			setCategories((prevCategories) =>
+				prevCategories.filter((category) => category._id !== categoryId)
+			);
+
+			// Show success message
+			toast.success("Category deleted successfully");
+		} catch (error) {
+			// Handle error when category is in use
+			toast.error(error.message || "Failed to delete category");
+		}
+	};
+
 	return (
 		<div className="p-6 bg-white rounded-xl shadow-sm">
 			<div className="flex justify-between items-center mb-6">
@@ -172,7 +203,7 @@ const CategoriesTable = () => {
 									<td className="py-4 text-gray-600">
 										{formatDate(category.updatedAt)}
 									</td>
-									<td className="py-4">
+									<td className="py-4 flex items-center">
 										<button
 											onClick={() => openViewModal(category)}
 											className="px-3 py-1 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors"
@@ -183,7 +214,13 @@ const CategoriesTable = () => {
 											onClick={() => openSubCategoryModal(category)}
 											className="ml-2 px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
 										>
-											+ Sub category
+											+ Subcategory
+										</button>
+										<button
+											onClick={() => handleDeleteCategory(category._id)}
+											className="ml-2 px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition-colors"
+										>
+											Delete
 										</button>
 									</td>
 								</tr>

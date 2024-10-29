@@ -3,6 +3,7 @@ import { X } from "lucide-react"; // Using lucide-react for the close icon
 import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import AddBlog from "./modals/AddBlog";
+import { ChevronDown } from "lucide-react";
 
 // ImageModal Component
 const ImageModal = ({ imageUrl, onClose }) => {
@@ -33,6 +34,8 @@ const BlogsTables = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedImage, setSelectedImage] = useState(null); // New state for modal
   const [isBlogAddModalOpen, setIsBlogAddModalOpen] = useState(false);
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [showStatusDropdown, setShowStatusDropdown] = useState(false);
   const blogsPerPage = 10;
 
   const fetchBlog = async () => {
@@ -110,6 +113,48 @@ const BlogsTables = () => {
     });
   };
 
+  //For updating blog status
+	const updateProductStatus = async (blogId, isActive) => {
+		// Convert boolean to string to match Postman format
+		const isActiveString = String(isActive);
+
+		console.log("Updating product status with:", {
+			blogId,
+			isActive: isActiveString, // Now sending "true" or "false" as string
+		});
+
+		try {
+			const response = await fetch(
+				`http://localhost:5000/api/v1/blog/${blogId}`,
+				{
+					method: "PATCH",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify({
+						isActive: isActiveString, // Send as string instead of boolean
+					}),
+				}
+			);
+
+			console.log(
+				"Request body:",
+				JSON.stringify({ isActive: isActiveString })
+			);
+
+			if (!response.ok) {
+				throw new Error("Failed to update blog status");
+			}
+
+			const data = await response.json();
+			console.log("Response data:", data);
+
+			// Call the callback to update the UI
+			fetchBlog();
+		} catch (error) {
+			console.error("Error updating blog status:", error);
+		}
+	};
   
 
   return (
@@ -143,6 +188,57 @@ const BlogsTables = () => {
                 <th className="pb-4 font-medium">Content</th>
                 <th className="pb-4 font-medium">Author</th>
                 <th className="pb-4 font-medium">Created At</th>
+                <th className="pb-4 font-medium">
+                  <div className="flex items-center space-x-2">
+                    Status
+                    <div className="relative inline-block px-1">
+                      <button
+                        onClick={() =>
+                          setShowStatusDropdown(!showStatusDropdown)
+                        }
+                        className="flex items-center space-x-2 px-2 py-1 bg-white border rounded-md shadow-sm hover:bg-gray-50"
+                      >
+                        <ChevronDown className="w-4 h-4" />
+                      </button>
+
+                      {showStatusDropdown && (
+                        <div className="absolute z-10 mt-2 w-28 bg-white border rounded-md shadow-lg">
+                          <div
+                            className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                            onClick={() => {
+                              setStatusFilter("all");
+                              setShowStatusDropdown(false);
+                              setCurrentPage(1);
+                            }}
+                          >
+                            Show All
+                          </div>
+
+                          <div
+                            className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                            onClick={() => {
+                              setStatusFilter(true);
+                              setShowStatusDropdown(false);
+                              setCurrentPage(1);
+                            }}
+                          >
+                            Active
+                          </div>
+                          <div
+                            className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                            onClick={() => {
+                              setStatusFilter(false);
+                              setShowStatusDropdown(false);
+                              setCurrentPage(1);
+                            }}
+                          >
+                            Inactive
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -167,6 +263,41 @@ const BlogsTables = () => {
                   </td>
                   <td className="py-4 text-gray-600">{blog.author?.fullName}</td>
                   <td className="py-4 text-gray-600">{formatDate(blog.createdAt)}</td>
+                  <td className="py-8 flex items-center">
+                    <div
+                      className={`w-2.5 h-2.5 rounded-full mr-2 ${
+                        blog.isActive ? "bg-green-500" : "bg-red-500"
+                      }`}
+                    ></div>
+                    <select
+                      value={blog.isActive ? "Active" : "Inactive"}
+                      onChange={(e) => {
+                        const newStatus = e.target.value;
+                        console.log("Selected status:", newStatus);
+                        updateProductStatus(
+                          blog._id,
+                          newStatus === "Active"
+                        );
+                      }}
+                      className="bg-white border border-gray-300 rounded p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option
+                        value={blog.isActive ? "Active" : "Inactive"}
+                        disabled
+                      >
+                        {blog.isActive ? "Active" : "Inactive"}
+                      </option>
+                      {blog.isActive ? (
+                        <option value="Inactive" className="font-bold">
+                          Inactive
+                        </option>
+                      ) : (
+                        <option value="Active" className="font-bold">
+                          Active
+                        </option>
+                      )}
+                    </select>
+                  </td>
                 </tr>
               ))}
             </tbody>

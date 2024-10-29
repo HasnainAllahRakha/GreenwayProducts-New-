@@ -274,7 +274,7 @@ const ProductsTables = () => {
 											</button>
 
 											{showStatusDropdown && (
-												<div className="absolute z-10 mt-2 w-48 bg-white border rounded-md shadow-lg">
+												<div className="absolute z-10 mt-2 w-28 bg-white border rounded-md shadow-lg">
 													<div
 														className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
 														onClick={() => {
