@@ -30,9 +30,14 @@ subCategoryRouter.patch(
   subCategoryController.updateSubCategory
 );
 subCategoryRouter.delete(
-  "/:id",
+  "/delete/:id",
   loggerMiddleware,
   subCategoryController.deleteSubCategory
 );
+// subCategoryRouter.delete(
+//   "/delete-image:id",
+//   loggerMiddleware,
+//   subCategoryController.deleteSubCategoryImage
+// );
 
 module.exports = subCategoryRouter;

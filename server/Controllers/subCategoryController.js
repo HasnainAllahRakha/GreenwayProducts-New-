@@ -100,15 +100,24 @@ exports.updateSubCategory = async (req, res) => {
 // Delete a sub category by ID
 exports.deleteSubCategory = async (req, res) => {
   try {
-    const deletedSubCategory = await SubCategory.findByIdAndDelete(
-      req.params.id
-    );
-
     if (!deletedSubCategory) {
       return res
         .status(404)
         .json({ success: false, message: "Sub Category not found" });
     }
+
+    const products = await Product.find({ subCategory: req.params.id });
+    if (products) {
+      return res.status(400).json({
+        status: false,
+        message:
+          "Can't delete !!! This sub category has alread used in products",
+      });
+    }
+
+    const deletedSubCategory = await SubCategory.findByIdAndDelete(
+      req.params.id
+    );
 
     res
       .status(200)
