@@ -1,5 +1,7 @@
 // controllers/productController.js
 const Category = require("../Models/categoryModel");
+const SubCategory = require("../Models/subCategoryModel");
+const Product = require("../Models/productmodel");
 
 // Create a new product
 exports.createCategory = async (req, res) => {
@@ -100,11 +102,24 @@ exports.updateCategory = async (req, res) => {
 // Delete a category by ID
 exports.deleteCategory = async (req, res) => {
   try {
-    const deletedCategory = await Category.findByIdAndUpdate(
-      req.params.id,
-      { isDeleted: true },
-      { new: true }
-    );
+    const subCategory = await SubCategory.find({ category: req.params.id });
+    if (subCategory) {
+      return res.status(400).json({
+        status: false,
+        message: "Can't Delete!!! This category is already in use.",
+      });
+    }
+
+    const products = await Product.find({ category: req.params.id });
+    if (products) {
+      return res
+        .status(400)
+        .json({
+          status: false,
+          message: "Can't Delete!!! This Category is already in use.",
+        });
+    }
+    const deletedCategory = await Category.findByIdAndDelete(req.params.id);
 
     if (!deletedCategory) {
       return res
