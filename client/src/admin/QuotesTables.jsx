@@ -1,7 +1,13 @@
 import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
-import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  Trash2Icon,
+  Eye,
+  CornerLeftDown,
+} from "lucide-react";
 
 const QuotesTables = () => {
 	const BaseURL = "http://localhost:5000";
@@ -300,9 +306,9 @@ const QuotesTables = () => {
 									<td className="py-4">
 										<button
 											onClick={() => openModal(quote)}
-											className="px-3 py-1 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors"
+											className="px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2" // Add a right margin here
 										>
-											View
+												<Eye className="w-5 h-5" />
 										</button>
 									</td>
 								</tr>

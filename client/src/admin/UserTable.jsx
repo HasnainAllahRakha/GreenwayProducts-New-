@@ -1,6 +1,8 @@
 import React from "react";
 import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
+import { ChevronDown, Trash2Icon, Eye,UserPen } from "lucide-react";
+
 
 const UserTable = () => {
 	const BaseURL = "http://localhost:5000";
@@ -154,17 +156,18 @@ const UserTable = () => {
 									<td className="py-4">
 										<button
 											onClick={() => openModal(user)}
-											className="px-3 py-1 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors"
+											className="px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2"
 										>
-											View
+											<Eye className="w-5 h-5" />
 										</button>
 									</td>
 									<td className="py-4">
 										<button
 											onClick={() => openPrivilegeModal(user)}
-											className="px-3 py-1 bg-primary text-white rounded hover:bg-blue-600 transition-colors"
+											className="px-3 py-1 text-blue-500 rounded hover:bg-blue-600 hover:text-white transition-colors mr-2"
 										>
-											Role
+
+											<UserPen className="w-5 h-5" />
 										</button>
 									</td>
 								</tr>

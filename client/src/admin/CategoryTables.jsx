@@ -5,7 +5,13 @@ import AddSubcategory from "../admin/modals/AddSubCategory";
 import AddCategory from "../admin/modals/AddCategory";
 import UpdateCatergory from "../admin/modals/UpdateCatergory";
 import { toast } from "react-toastify"; // For displaying messages
-import { ChevronDown, ChevronLeft } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  Trash2Icon,
+  Eye,
+  CornerLeftDown,
+} from "lucide-react";
 
 const CategoriesTable = () => {
   const BaseURL = "http://localhost:5000";
@@ -22,6 +28,7 @@ const CategoriesTable = () => {
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [isSubCategoryModalOpen, setIsSubCategoryModalOpen] = useState(false);
   const [isAddCategoryModalOpen, setIsAddCategoryModalOpen] = useState(false);
+  const [showSubCategoryButton, setShowSubCategoryButton] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [selectedSubCategory, setSelectedSubCategory] = useState(null);
   const [errorMessage, setErrorMessage] = useState(""); // Error message state
@@ -170,10 +177,12 @@ const CategoriesTable = () => {
     // Toggle dropdown for the specific category
     if (activeDropdown === id) {
       setActiveDropdown(null);
+      setShowSubCategoryButton(false);
     } else {
       setActiveDropdown(id);
       setLoading(true);
       setErrorMessage("");
+      setShowSubCategoryButton(true);
 
       try {
         // Fetch sub-categories for the selected category
@@ -239,6 +248,7 @@ const CategoriesTable = () => {
                 <th className="pb-4 font-medium">Created At</th>
                 <th className="pb-4 font-medium">Updated At</th>
                 <th className="pb-4 font-medium">Actions</th>
+                <th className="pb-4 font-medium">SubCategory</th>
               </tr>
             </thead>
             <tbody>
@@ -263,171 +273,153 @@ const CategoriesTable = () => {
                     <td className="py-4 text-gray-600">
                       {formatDate(category.updatedAt)}
                     </td>
-                    <td className="py-4 flex items-center">
+                    <td className="py-4 flex items-center mt-4">
                       <button
                         onClick={() => openViewModal(category)}
-                        className="px-3 py-1 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors"
+                        className="px-3 py-1 mx-1 text-orange-500  hover:text-white rounded hover:bg-orange-600 transition-colors"
                       >
-                        Update
+                        <Eye className="w-5 h-5" />
                       </button>
                       <button
                         onClick={() => handleDeleteCategory(category._id)}
-                        className="ml-2 px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition-colors"
+                        className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
                       >
-                        Delete
+                        <Trash2Icon className="w-5 h-5" />
                       </button>
-                      <button
-                        onClick={() => openSubCategoryModal(category)}
-                        className="ml-2 px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
-                      >
-                        + Subcategory
-                      </button>
-
-                      <button
-                        onClick={() => handleDropdownClick(category._id)}
-                        className="flex items-center space-x-2 px-2 py-1 ml-2 bg-primary border rounded-md shadow-sm text-white"
-                      >
-                        {activeDropdown === category._id ? (
-                          <ChevronDown className="w-4 h-4" />
-                        ) : (
-                          <ChevronLeft className="w-4 h-4" />
+                    </td>
+                    <td className="py-4">
+                      <div className="flex space-x-1">
+                        {/* Show subcategory button ONLY when this specific category is active */}
+                        {activeDropdown === category._id && (
+                          <button
+                            onClick={() => openSubCategoryModal(category)}
+                            className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors flex items-center space-x-1"
+                          >
+                            <CornerLeftDown className="w-4 h-4 mt-2" />
+                            <span>+</span>
+                          </button>
                         )}
-                      </button>
+                        <button
+                          onClick={() => handleDropdownClick(category._id)}
+                          className="flex items-center px-2 py-1 bg-primary border rounded-md shadow-sm text-white"
+                        >
+                          {activeDropdown === category._id ? (
+                            <ChevronDown className="w-4 h-4" />
+                          ) : (
+                            <ChevronLeft className="w-4 h-4" />
+                          )}
+                        </button>
+                      </div>
                     </td>
                   </tr>
                   {/* Expandable Subcategories Section */}
+                  {/* Expandable Subcategories Section */}
                   {activeDropdown === category._id && (
                     <tr>
-                      <td colSpan="6" className="bg-gray-100 px-4">
-                        {loading ? (
-                          <div className="py-4 text-center">
-                            <Loader />
-                          </div>
-                        ) : errorMessage ? (
-                          <div className="py-4 text-center text-gray-600">
-                            {errorMessage}
-                          </div>
-                        ) : (
-                          <div className="py-4">
-                            <h3 className="font-medium mb-2 text-gray-700">
-                              Subcategories
-                            </h3>
-                            <table className="w-full text-sm sm:text-base">
-                              <thead>
-                                <tr className="text-left text-gray-500 border-b">
-                                  <th className="py-2">Image</th>
-                                  <th className="py-2">Name</th>
-                                  <th className="py-2">Description</th>
-                                  <th className="py-2">Created At</th>
-                                  <th className="py-2">Actions</th>
+                      <td colSpan="7" className="bg-gray-50">
+                        <div className="py-2 px-8 border-l-4 border-primary">
+                          {" "}
+                          {/* Added left border and padding */}
+                          <h3 className="text-[13px] font-medium mb-2 text-primary flex items-center">
+                            <span className="mr-2">Subcategories</span>
+                            {/* Optional: Add count */}
+                            <span className="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-[11px]">
+                              {subCategories.length}
+                            </span>
+                          </h3>
+                          <table className="w-full text-[11px]">
+                            {" "}
+                            {/* Reduced font size */}
+                            <thead>
+                              <tr className="text-left text-gray-500 border-b">
+                                <th className="py-1.5">Image</th>{" "}
+                                {/* Reduced padding */}
+                                <th className="py-1.5">Name</th>
+                                <th className="py-1.5">Description</th>
+                                <th className="py-1.5">Created At</th>
+                                <th className="py-1.5">Actions</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {subCategories.map((subCategory) => (
+                                <tr
+                                  key={subCategory._id}
+                                  className="border-b border-gray-100 hover:bg-gray-50/50" // Added hover effect
+                                >
+                                  <td className="py-1.5">
+                                    {" "}
+                                    {/* Reduced padding */}
+                                    {subCategory.image && (
+                                      <img
+                                        src={`${BaseURL}${subCategory.image}`}
+                                        alt={subCategory.name}
+                                        className="w-10 h-10 object-cover rounded" // Slightly smaller images
+                                      />
+                                    )}
+                                  </td>
+                                  <td className="py-1.5 text-gray-600">
+                                    {subCategory.name}
+                                  </td>
+                                  <td className="py-1.5 px-2 text-gray-600 max-w-px truncate overflow-hidden whitespace-nowrap">
+                                    {subCategory.description}
+                                  </td>
+                                  <td className="py-1.5 text-gray-600">
+                                    {formatDate(subCategory.createdAt)}
+                                  </td>
+                                  <td className="py-1.5 text-gray-600">
+                                    <button
+                                      onClick={() => openModal(subCategory)}
+                                      className="px-3 py-1 mx-1 text-orange-500  hover:text-white rounded hover:bg-orange-600 transition-colors"
+                                    >
+                                      <Eye className="w-5 h-5" />
+                                    </button>
+                                    <button className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors">
+                                      <Trash2Icon className="w-5 h-5" />
+                                    </button>
+                                  </td>
                                 </tr>
-                              </thead>
-                              <tbody>
-                                {subCategories.map((subCategory) => (
-                                  <tr
-                                    key={subCategory._id}
-                                    className="border-b border-gray-100"
+                              ))}
+                            </tbody>
+                          </table>
+                          {/* Modal remains the same */}
+                          {isModalOpen && (
+                            <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
+                              <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
+                                <h2 className="text-xl font-semibold mb-4">
+                                  Subcategory Details
+                                </h2>
+                                <div className="mb-4 relative">
+                                  {selectedSubCategory?.image?.length ? (
+                                    <img
+                                      src={`${BaseURL}${selectedSubCategory.image}`}
+                                      alt="blog image"
+                                      className="w-full h-40 object-contain rounded"
+                                    />
+                                  ) : (
+                                    <span>No image available</span>
+                                  )}
+                                </div>
+                                <div className="mb-4">
+                                  <strong>Title:</strong>{" "}
+                                  {selectedSubCategory?.name || "No data"}
+                                </div>
+                                <div className="mb-4 break-words">
+                                  <strong>Description:</strong>
+                                  {selectedSubCategory?.description ||
+                                    "No data"}
+                                </div>
+                                <div className="flex justify-end gap-2">
+                                  <button
+                                    onClick={closeModal}
+                                    className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition-colors"
                                   >
-                                    <td className="py-2">
-                                      {subCategory.image && (
-                                        <img
-                                          src={`${BaseURL}${subCategory.image}`}
-                                          alt={subCategory.name}
-                                          className="w-12 h-12 object-cover rounded"
-                                        />
-                                      )}
-                                    </td>
-                                    <td className="py-2 text-gray-600">
-                                      {subCategory.name}
-                                    </td>
-                                    <td className="py-2 px-2 text-gray-600 max-w-px truncate overflow-hidden whitespace-nowrap">
-                                      {subCategory.description}
-                                    </td>
-                                    <td className="py-2 text-gray-600">
-                                      {formatDate(subCategory.createdAt)}
-                                    </td>
-
-                                    <td className="py-2 text-gray-600">
-                                      <button
-                                        onClick={() => openModal(subCategory)}
-                                        className="px-3 py-1 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors"
-                                      >
-                                        View
-                                      </button>
-
-                                      {isModalOpen && (
-                                        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-                                          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
-                                            <h2 className="text-xl font-semibold mb-4">
-                                              Subcategory Details
-                                            </h2>
-
-                                            {/* Display Product Images Carousel */}
-                                            <div className="mb-4 relative">
-                                              {selectedSubCategory?.image
-                                                ?.length ? (
-                                                <>
-                                                  <img
-                                                    src={`${BaseURL}${selectedSubCategory.image}`}
-                                                    // alt={`Product Image ${currentIndex + 1}`}
-                                                    alt="blog image"
-                                                    className="w-full h-40 object-contain rounded"
-                                                  />
-                                                </>
-                                              ) : (
-                                                <span>No image available</span>
-                                              )}
-                                            </div>
-
-                                            {/* Display Product Name */}
-                                            <div className="mb-4">
-                                              <strong>Title:</strong>{" "}
-                                              {selectedSubCategory?.name ||
-                                                "No data"}
-                                            </div>
-
-                                            {/* Display Product Description */}
-                                            <div className="mb-4 break-words">
-                                              <strong>Description:</strong>
-                                              {selectedSubCategory?.description ||
-                                                "No data"}
-                                            </div>
-
-                                            {/* Buttons */}
-                                            <div className="flex justify-end gap-2">
-                                              <button
-                                                onClick={closeModal}
-                                                className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition-colors"
-                                              >
-                                                Close
-                                              </button>
-                                            </div>
-                                          </div>
-                                        </div>
-                                      )}
-                                      <button
-                                        // onClick={() =>
-                                        //   openSubCategoryModal(category)
-                                        // }
-                                        className="ml-2 px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
-                                      >
-                                        Update
-                                      </button>
-                                      <button
-                                        // onClick={() =>
-                                        //   handleDeleteCategory(category._id)
-                                        // }
-                                        className="ml-2 px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition-colors"
-                                      >
-                                        Delete
-                                      </button>
-                                    </td>
-                                  </tr>
-                                ))}
-                              </tbody>
-                            </table>
-                          </div>
-                        )}
+                                    Close
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   )}
@@ -475,6 +467,12 @@ const CategoriesTable = () => {
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
           <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
             <h2 className="text-xl font-semibold mb-4">Category Details</h2>
+            <img
+              src={`${BaseURL}${selectedCategory.image}`}
+              // alt={`Product Image ${currentIndex + 1}`}
+              alt="blog image"
+              className="w-full h-40 object-contain rounded"
+            />
             <div className="mb-4">
               <strong>Name:</strong> {selectedCategory.name}
             </div>
@@ -488,12 +486,12 @@ const CategoriesTable = () => {
               >
                 Close
               </button>
-              <button
+              {/* <button
                 onClick={openUpdateModal}
                 className="px-4 py-2 bg-orange-500 text-white rounded hover:bg-orange-600 transition-colors"
               >
                 Update
-              </button>
+              </button> */}
             </div>
           </div>
         </div>
