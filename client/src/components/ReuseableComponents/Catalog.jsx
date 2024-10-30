@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { toast } from "react-toastify"; // Import toastify
 import "react-toastify/dist/ReactToastify.css"; // Import toastify styles
+import {catalogUrl} from "../../Urls"
 
 const Catalog = () => {
   const [email, setEmail] = useState(""); // State to hold the email input
@@ -18,7 +19,7 @@ const Catalog = () => {
     const toastId = toast.loading("Sending Please Wait..."); 
 
     try {
-      const response = await fetch("http://localhost:5000/api/v1/catalog/send-catalog", {
+      const response = await fetch(catalogUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

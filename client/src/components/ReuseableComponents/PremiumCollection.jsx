@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import ProductModal from "../Modals/ProductModal";
 import { useNavigate } from "react-router-dom";
 import noimage from "../../assets/noimage.png";
-import {productsUrl} from "../../Urls"
+import { productsUrl, baseUrl } from "../../Urls";
 
 const PremiumCollection = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -55,13 +55,13 @@ const PremiumCollection = () => {
 
         <div className="flex justify-center">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mx-auto">
-            {products.map((product, index) => (
+            {products.slice(0, 6).map((product, index) => (
               <ProductCard
                 key={index}
                 product={product}
                 handleOpenModal={handleOpenModal}
                 navigate={navigate}
-                baseUrl={BASE_URL}
+                baseUrl={baseUrl}
               />
             ))}
           </div>

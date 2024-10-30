@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import BlogCard from "./BlogCard";
 import Loader from "../ReuseableComponents/Loader";
 import SearchBarBlog from "../ReuseableComponents/SearchBarBlog";
+import {blogsUrl,baseUrl} from "../../Urls"
 
 const AllBlogs = () => {
 	const [blogs, setBlogs] = useState([]);
@@ -10,11 +11,10 @@ const AllBlogs = () => {
 	const [currentPage, setCurrentPage] = useState(1);
 	const blogsPerPage = 6; // Changed to 6 for better grid display (3 rows of 2)
 
-	const BaseURL = "http://localhost:5000";
 
 	const fetchBlog = async () => {
 		try {
-			const response = await fetch(`${BaseURL}/api/v1/blog`, {
+			const response = await fetch(blogsUrl, {
 				method: "GET",
 				headers: {
 					"Content-Type": "application/json",
@@ -97,7 +97,7 @@ const AllBlogs = () => {
 								currentBlogs.map((blog) => (
 									<BlogCard
 										key={blog._id}
-										image={`${BaseURL}${blog?.image}`}
+										image={`${baseUrl}${blog?.image}`}
 										heading={blog.title}
 										description={blog.content}
 										blogId={blog._id}
