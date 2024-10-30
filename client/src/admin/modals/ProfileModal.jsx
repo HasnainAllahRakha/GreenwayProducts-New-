@@ -14,6 +14,7 @@ const ProfileModal = ({
   const [errors, setErrors] = useState({});
   const [changedFields, setChangedFields] = useState({});
   const [isUpdating, setIsUpdating] = useState(false);
+  const token = localStorage.getItem('token');
 
   useEffect(() => {
     if (isProfileModalOpen) {
@@ -115,7 +116,7 @@ const ProfileModal = ({
       // Log the request details
       console.log(
         "Request URL:",
-        `http://localhost:5000/api/v1/admin/${user._id}`
+        `http://localhost:5000/api/v1/admin/update${user._id}`
       );
       console.log("Changed fields:", changedFields);
       console.log("Request body:", updateData);
@@ -127,6 +128,7 @@ const ProfileModal = ({
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(updateData),
         }

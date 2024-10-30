@@ -4,6 +4,7 @@ import Loader from "../components/ReuseableComponents/Loader";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+
 const Heading = () => {
   const BaseURL = "http://localhost:5000";
   const [heading, setHeading] = useState(null);
@@ -14,6 +15,7 @@ const Heading = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [serverError, setServerError] = useState(false);
   const [isInvalid, setIsInvalid] = useState(false);
+  const token = localStorage.getItem('token');
 
   const fetchHeading = async () => {
     try {
@@ -21,6 +23,7 @@ const Heading = () => {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
+
         },
       });
 
@@ -47,6 +50,7 @@ const Heading = () => {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ heading: newHeading }),
       });
