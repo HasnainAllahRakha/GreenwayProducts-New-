@@ -7,6 +7,7 @@ const AddBlog = ({ isOpen, onClose,onAddBlog }) => {
 	const [image, setImage] = useState(null);
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState(null);
+	
 
 	const {
 		register,
