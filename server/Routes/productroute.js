@@ -1,6 +1,6 @@
 const express = require("express");
 const productRouter = express.Router();
-const productController = require("../Controllers/productController");
+const productController = require("../Controllers/productcontroller");
 const { deleteImage } = require("../middlewares/productImageDelete.middleware");
 const upload = require("../middlewares/multer.middleware");
 const loggerMiddleware = require("../middlewares/logger.middleware");
