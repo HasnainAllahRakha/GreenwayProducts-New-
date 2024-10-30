@@ -3,10 +3,12 @@ const subCategoryRouter = express.Router();
 const subCategoryController = require("../Controllers/subCategoryController");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const upload = require("../middlewares/multer.middleware");
+const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 
 subCategoryRouter.post(
   "/create",
   loggerMiddleware,
+  verifyJwt,
   upload.single("image"),
   subCategoryController.createSubCategory
 );
@@ -27,11 +29,13 @@ subCategoryRouter.get(
 subCategoryRouter.patch(
   "/:id",
   loggerMiddleware,
+  verifyJwt,
   subCategoryController.updateSubCategory
 );
 subCategoryRouter.delete(
   "/delete/:id",
   loggerMiddleware,
+  verifyJwt,
   subCategoryController.deleteSubCategory
 );
 // subCategoryRouter.delete(
