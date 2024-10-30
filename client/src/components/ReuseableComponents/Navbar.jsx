@@ -119,11 +119,6 @@ const Navbar = () => {
 								Contact
 							</Link>
 						</li>
-
-						{/* Search bar inside dropdown on mobile */}
-						<li className="mt-2">
-							<SearchBarNew placeholder="Search" onSearch={handleSearch} />
-						</li>
 					</ul>
 				</div>
 
@@ -196,11 +191,6 @@ const Navbar = () => {
 							</Link>
 						</li>
 					</ul>
-				</div>
-
-				{/* Search bar for larger screens */}
-				<div className="navbar-end hidden lg:flex pr-4">
-					<SearchBarNew placeholder="Search" onSearch={handleSearch} />
 				</div>
 			</div>
 		</>
