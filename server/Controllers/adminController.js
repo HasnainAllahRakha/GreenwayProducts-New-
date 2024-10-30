@@ -2,7 +2,7 @@ const Admin = require("../Models/adminModel");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 
-// Get create Admins
+// Create Admins
 exports.registerAdmin = async (req, res) => {
   try {
     const {
@@ -43,6 +43,16 @@ exports.registerAdmin = async (req, res) => {
       return res
         .status(400)
         .json({ status: false, message: "Contact Number is Required " });
+    }
+
+    if (dateOfBirth) {
+      const dob = new Date(dateOfBirth);
+      if (dob >= Date.now()) {
+        return res.status(400).json({
+          status: false,
+          message: "Date of birth must be in the past.",
+        });
+      }
     }
 
     const existingAdmin = await Admin.findOne({ username });
@@ -140,7 +150,6 @@ exports.updateAdmin = async (req, res) => {
     res.status(400).json({
       status: false,
       message: "Internal Server error",
-      errorMessage: err.message,
     });
   }
 };
