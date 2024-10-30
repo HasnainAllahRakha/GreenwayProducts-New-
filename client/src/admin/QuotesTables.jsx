@@ -2,15 +2,16 @@ import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import {
-  ChevronDown,
-  ChevronLeft,
-  Trash2Icon,
-  Eye,
-  CornerLeftDown,
+	ChevronDown,
+	ChevronLeft,
+	Trash2Icon,
+	Eye,
+	CornerLeftDown,
 } from "lucide-react";
 
 const QuotesTables = () => {
 	const BaseURL = "http://localhost:5000";
+
 	const [quotes, setQuotes] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [currentPage, setCurrentPage] = useState(1);
@@ -46,6 +47,7 @@ const QuotesTables = () => {
 				method: "GET",
 				headers: {
 					"Content-Type": "application/json",
+					Authorization: `Bearer ${token}`,
 				},
 			});
 
@@ -334,7 +336,7 @@ const QuotesTables = () => {
 											onClick={() => openModal(quote)}
 											className="px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2" // Add a right margin here
 										>
-												<Eye className="w-5 h-5" />
+											<Eye className="w-5 h-5" />
 										</button>
 									</td>
 								</tr>
