@@ -10,7 +10,23 @@ productRouter.post(
   "/create",
   loggerMiddleware,
   verifyJwt,
-  upload.array("images", 3),
+  (req, res, next) => {
+    upload.array("images", 3)(req, res, (err) => {
+      if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
+        return res.status(400).json({
+          success: false,
+          message:
+            "File size is too large. Maximum allowed size is 10MB per file.",
+        });
+      } else if (err) {
+        return res.status(500).json({
+          success: false,
+          message: "An error occurred during file upload.",
+        });
+      }
+      next();
+    });
+  },
   productController.createProduct
 );
 
