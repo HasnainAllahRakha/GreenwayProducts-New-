@@ -68,12 +68,6 @@ const PremiumCollection = () => {
 					</div>
 				</div>
 
-				<div className="text-center mt-8">
-					<button className="bg-sky-400 w-[320px] h-[60px] text-white font-medium rounded-md hover:bg-sky-500 transition duration-300">
-						SEE ALL PRODUCTS
-					</button>
-				</div>
-
 				<ProductModal
 					isOpen={isModalOpen}
 					onClose={handleCloseModal}
