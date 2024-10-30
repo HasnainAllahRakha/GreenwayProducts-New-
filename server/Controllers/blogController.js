@@ -4,7 +4,8 @@ const path = require("path");
 
 exports.createBlog = async (req, res) => {
   try {
-    const { title, content, author } = req.body;
+    const { title, content } = req.body;
+    const author = req.admin.id;
 
     if (!title) {
       return res
@@ -15,11 +16,6 @@ exports.createBlog = async (req, res) => {
       return res
         .status(400)
         .json({ status: false, messsage: "Content is required" });
-    }
-    if (!author) {
-      return res
-        .status(400)
-        .json({ status: false, messsage: "author is required" });
     }
 
     const imageURL = `/uploads/blog_images/${req.file.filename}`;
