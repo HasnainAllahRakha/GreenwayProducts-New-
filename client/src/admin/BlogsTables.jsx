@@ -217,7 +217,7 @@ const BlogsTables = () => {
 				<div className="w-full overflow-x-auto">
 					<table className="w-full text-sm sm:text-base table-auto">
 						<thead>
-							<tr className="text-left text-gray-500 border-b text-[12px]">
+							<tr className="text-center text-gray-500 border-b text-[12px]">
 								<th className="pb-4 font-medium">Image</th>
 								<th className="pb-4 font-medium">Title</th>
 								<th className="pb-4 font-medium">Content</th>
@@ -281,7 +281,7 @@ const BlogsTables = () => {
 							{currentBlogs.map((blog) => (
 								<tr
 									key={blog.id}
-									className="border-b border-gray-100 text-[12px]"
+									className="border-b text-center border-gray-100 text-[12px]"
 								>
 									<td className="py-4 text-gray-600 w-16 px-2">
 										<img

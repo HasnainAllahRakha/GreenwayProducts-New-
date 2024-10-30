@@ -133,7 +133,7 @@ const UserTable = () => {
 				<div className="w-full overflow-x-auto">
 					<table className="w-full min-w-[900px] text-sm sm:text-base">
 						<thead>
-							<tr className="text-left text-gray-500 border-b text-[12px]">
+							<tr className="text-center text-gray-500 border-b text-[12px]">
 								<th className="pb-4 font-medium">Username</th>
 								<th className="pb-4 font-medium">Full Name</th>
 								<th className="pb-4 font-medium">Email</th>
@@ -146,7 +146,7 @@ const UserTable = () => {
 							{currentUsers.map((user) => (
 								<tr
 									key={user._id}
-									className="border-b border-gray-100 text-[12px]"
+									className="border-b text-center border-gray-100 text-[12px]"
 								>
 									<td className="py-4 text-gray-600">{user.username}</td>
 									<td className="py-4 text-gray-600">{user.fullName}</td>

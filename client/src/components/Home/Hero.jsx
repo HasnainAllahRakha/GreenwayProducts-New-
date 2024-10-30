@@ -19,7 +19,7 @@ const Hero = () => {
 				</>
 			),
 			description:
-				"Streamline Your Cleaning Routine With Our Organizational Products. From Bins To Baskets, Greenway Products Helps You Keep Your Cleaning Tools In Order.",
+				"Streamline your cleaning routine with our orgnizational products. From bins to baskets, greenway products helps you keep your cleaning yools in order.",
 			buttonText: "FREE QUOTE",
 		},
 		{
@@ -68,14 +68,14 @@ you to all our visitors for your support!`,
 				{/* Left side content */}
 				<div className="lg:w-1/2 space-y-6 text-center lg:text-left">
 					<h1
-						className={`text-4xl md:text-5xl font-bold capitalize  text-text leading-tight transition-opacity duration-500 ease-in-out ${
+						className={`text-4xl md:text-5xl font-medium uppercase  text-text leading-tight transition-opacity duration-500 ease-in-out ${
 							isContentVisible ? "opacity-100" : "opacity-0"
 						}`}
 					>
 						{heading}
 					</h1>
 					<p
-						className={`text-text font-medium text-lg transition-opacity duration-500 ease-in-out ${
+						className={`text-text font-regular normal-case text-lg transition-opacity duration-500 ease-in-out ${
 							isContentVisible ? "opacity-100" : "opacity-0"
 						}`}
 					>
