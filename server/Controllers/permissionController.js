@@ -4,11 +4,16 @@ const Permission = require("../models/permission"); // Import the Permission mod
 exports.createPermission = async (req, res) => {
   try {
     const { role, permissions } = req.body;
-    const newPermission = new Permission({ role, permissions });
-    await newPermission.save();
-    res
-      .status(201)
-      .json({ message: "Permission created successfully", newPermission });
+    const existingRole = await Admin.findOne({
+      role: { $regex: /^super\s*admin$/i },
+    });
+    if (existingRole) {
+      const newPermission = new Permission({ role, permissions });
+      await newPermission.save();
+      res
+        .status(201)
+        .json({ message: "Permission created successfully", newPermission });
+    }
   } catch (error) {
     res.status(500).json({ message: "Error creating permission", error });
   }
