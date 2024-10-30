@@ -40,7 +40,7 @@ const BlogsTables = () => {
 	const [selectedBlog, setSelectedBlog] = useState(null);
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [imgError, setImgError] = useState(false);
-	const token = localStorage.getItem('token');
+	const token = localStorage.getItem("token");
 	const blogsPerPage = 10;
 
 	const fetchBlog = async () => {
