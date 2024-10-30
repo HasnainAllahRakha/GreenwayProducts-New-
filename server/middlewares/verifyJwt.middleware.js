@@ -29,9 +29,7 @@ exports.verifyJwt = async (req, res, next) => {
     try {
       // verify Token
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
-      console.log(decoded);
       req.admin = await Admin.findById(decoded.id).select("+password");
-      console.log(req.admin);
       next();
     } catch (err) {
       res
