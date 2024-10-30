@@ -97,6 +97,10 @@ export const addSubCategory = createAsyncThunk(
 				"http://localhost:5000/api/v1/sub-category/create",
 				{
 					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`, // Pass Bearer token
+					},
 					body: subCategoryData, // FormData for file upload
 				}
 			);
