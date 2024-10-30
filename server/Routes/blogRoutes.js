@@ -4,6 +4,7 @@ const blogController = require("../Controllers/blogController");
 const upload = require("../middlewares/blogMulter.middleware");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
+const multer = require("multer");
 
 blogRouter.post(
   "/create",
@@ -13,10 +14,12 @@ blogRouter.post(
     upload.single("image")(req, res, (err) => {
       if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
         return res.status(400).json({
+          success: false,
           message: "File size is too large. Maximum allowed size is 10MB.",
         });
       } else if (err) {
         return res.status(500).json({
+          success: false,
           message: "An error occurred during file upload.",
         });
       }

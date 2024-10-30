@@ -137,7 +137,13 @@ exports.updateAdmin = async (req, res) => {
       data: admin,
     });
   } catch (err) {
-    res.status(400).json({ status: false, message: "Internal Server error" });
+    res
+      .status(400)
+      .json({
+        status: false,
+        message: "Internal Server error",
+        errorMessage: err.message,
+      });
   }
 };
 
