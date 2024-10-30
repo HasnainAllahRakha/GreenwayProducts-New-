@@ -25,12 +25,12 @@ const Home = () => {
         // Start slide-up animation
         const slideTimer = setTimeout(() => {
             setSplashClass('splash-hidden');
-        }, 2000);
+        }, 1000);
 
         // Remove splash screen completely
         const removeTimer = setTimeout(() => {
             setShowSplash(false);
-        }, 2800); // 2000ms + 800ms animation duration
+        }, 1800); // 2000ms + 800ms animation duration
 
         return () => {
             clearTimeout(slideTimer);
