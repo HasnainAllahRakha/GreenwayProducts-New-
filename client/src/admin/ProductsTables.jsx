@@ -324,7 +324,7 @@ const ProductsTables = () => {
 							{currentProducts.map((product) => (
 								<tr
 									key={product.id}
-									className="border-b border-gray-100 text-[12px]"
+									className="border-b text-center border-gray-100 text-[12px]"
 								>
 									<td className="py-4 text-gray-600 font-semibold">
 										{product?.productCode}

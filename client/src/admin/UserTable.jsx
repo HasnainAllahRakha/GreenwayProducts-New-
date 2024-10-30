@@ -146,7 +146,7 @@ const UserTable = () => {
 							{currentUsers.map((user) => (
 								<tr
 									key={user._id}
-									className="border-b border-gray-100 text-[12px]"
+									className="border-b text-center border-gray-100 text-[12px]"
 								>
 									<td className="py-4 text-gray-600">{user.username}</td>
 									<td className="py-4 text-gray-600">{user.fullName}</td>

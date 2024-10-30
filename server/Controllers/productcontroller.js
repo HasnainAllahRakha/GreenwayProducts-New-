@@ -174,6 +174,13 @@ exports.updateProduct = async (req, res) => {
     if (recommendedUsage) updateData.recommendedUsage = recommendedUsage;
     if (isActive) updateData.isActive = isActive;
 
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "At least one field is required to update the product",
+      });
+    }
+
     const updatedProduct = await Product.findByIdAndUpdate(
       req.params.id,
       updateData,

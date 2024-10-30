@@ -285,7 +285,7 @@ const QuotesTables = () => {
 							{currentQuotes.map((quote) => (
 								<tr
 									key={quote.id}
-									className="border-b border-gray-100 text-[12px]"
+									className="border-b text-center border-gray-100 text-[12px]"
 								>
 									<td className="py-4 text-gray-600">
 										{quote.fullName || "null"}

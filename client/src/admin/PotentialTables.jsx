@@ -73,12 +73,11 @@ const PotentialTables = () => {
 
 	const formatDate = (dateString) => {
 		return new Date(dateString).toLocaleDateString("en-US", {
-		  year: "numeric",
-		  month: "long",
-		  day: "numeric",
+			year: "numeric",
+			month: "long",
+			day: "numeric",
 		});
-	  };
-	
+	};
 
 	return (
 		<div className="p-6 bg-white rounded-xl shadow-sm">
@@ -103,7 +102,6 @@ const PotentialTables = () => {
 					<table className="w-full text-sm sm:text-base table-auto">
 						<thead>
 							<tr className="text-center text-gray-500 border-b text-[12px]">
-								
 								<th className="pb-4 font-medium">Email</th>
 								<th className="pb-4 font-medium">Engaged At</th>
 							</tr>
@@ -112,10 +110,12 @@ const PotentialTables = () => {
 							{currentPotentialCustomers.map((customer) => (
 								<tr
 									key={customer._id}
-									className="border-b border-gray-100 text-[12px]"
+									className="border-b text-center border-gray-100 text-[12px]"
 								>
 									<td className="py-4 text-gray-600">{customer.email}</td>
-									<td className="py-4 text-gray-600">{formatDate(customer.createdAt)}</td>
+									<td className="py-4 text-gray-600">
+										{formatDate(customer.createdAt)}
+									</td>
 								</tr>
 							))}
 						</tbody>
