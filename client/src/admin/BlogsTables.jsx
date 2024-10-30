@@ -108,11 +108,11 @@ const BlogsTables = () => {
 	};
 
 	//For updating blog status
-	const updateProductStatus = async (blogId, isActive) => {
+	const updateBlogStatus = async (blogId, isActive) => {
 		// Convert boolean to string to match Postman format
 		const isActiveString = String(isActive);
 
-		console.log("Updating product status with:", {
+		console.log("Updating blog status with:", {
 			blogId,
 			isActive: isActiveString, // Now sending "true" or "false" as string
 		});
@@ -315,7 +315,7 @@ const BlogsTables = () => {
 											onChange={(e) => {
 												const newStatus = e.target.value;
 												console.log("Selected status:", newStatus);
-												updateProductStatus(blog._id, newStatus === "Active");
+												updateBlogStatus(blog._id, newStatus === "Active");
 											}}
 											className="bg-white border border-gray-300 rounded p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
 										>
