@@ -9,7 +9,20 @@ blogRouter.post(
   "/create",
   loggerMiddleware,
   verifyJwt,
-  upload.single("image"),
+  (req, res, next) => {
+    upload.single("image")(req, res, (err) => {
+      if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
+        return res.status(400).json({
+          message: "File size is too large. Maximum allowed size is 10MB.",
+        });
+      } else if (err) {
+        return res.status(500).json({
+          message: "An error occurred during file upload.",
+        });
+      }
+      next();
+    });
+  },
   blogController.createBlog
 );
 blogRouter.get("/", blogController.getAllBlogs);
