@@ -115,7 +115,7 @@ exports.getAdminById = async (req, res) => {
 // Update Admin by ID
 exports.updateAdmin = async (req, res) => {
   try {
-    const { email, address, contactNumber } = req.body;
+    const { email, address, contactNumber, role } = req.body;
     const updatedData = {};
     if (email) updatedData.email = email;
     if (address) updatedData.address = address;
@@ -137,13 +137,11 @@ exports.updateAdmin = async (req, res) => {
       data: admin,
     });
   } catch (err) {
-    res
-      .status(400)
-      .json({
-        status: false,
-        message: "Internal Server error",
-        errorMessage: err.message,
-      });
+    res.status(400).json({
+      status: false,
+      message: "Internal Server error",
+      errorMessage: err.message,
+    });
   }
 };
 
