@@ -37,6 +37,7 @@ const UpdateProductModal = ({
 	const [isSecondModalOpen, setIsSecondModalOpen] = useState(false);
 	const [pendingUploads, setPendingUploads] = useState(new Map());
 	const [subCategory, setSubCategory] = useState(null);
+	const token = localStorage.getItem("token");
 
 	// Redux state: You may want to use Redux for subCategory data (or use local state)
 	const { subCategoryData, loading } = useSelector(
@@ -189,6 +190,9 @@ const UpdateProductModal = ({
 						{
 							method: "PATCH",
 							body: formData,
+							headers:{
+								Authorization: `Bearer ${token}`,
+							}
 						}
 					);
 
@@ -321,10 +325,11 @@ const UpdateProductModal = ({
 				`${baseUrl}/api/v1/product/update/${productData._id}`,
 				{
 					method: "PATCH",
-					headers: {
-						"Content-Type": "application/json",
-					},
 					body: JSON.stringify(updatedData),
+					headers: {
+						Authorization: `Bearer ${token}`,
+					},
+					
 				}
 			);
 
