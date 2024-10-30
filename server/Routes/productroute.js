@@ -5,6 +5,7 @@ const { deleteImage } = require("../middlewares/productImageDelete.middleware");
 const upload = require("../middlewares/multer.middleware");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
+const multer = require("multer");
 
 productRouter.post(
   "/create",
