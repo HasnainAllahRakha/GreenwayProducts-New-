@@ -18,6 +18,7 @@ productRouter.patch(
   productController.uploadImage
 ),
   productRouter.get("/", productController.getAllProducts);
+productRouter.get("/active-products", productController.getActiveProducts);
 productRouter.get("/:id", productController.getProductById);
 productRouter.patch(
   "/update/:id",
