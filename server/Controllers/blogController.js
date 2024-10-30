@@ -5,7 +5,7 @@ const path = require("path");
 exports.createBlog = async (req, res) => {
   try {
     const { title, content } = req.body;
-    const author = req.admin._id;
+    const author = req.admin.id;
 
     if (!title) {
       return res
