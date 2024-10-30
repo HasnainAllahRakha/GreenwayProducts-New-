@@ -25,11 +25,11 @@ const Admin = () => {
             // Start slide-up animation
             setTimeout(() => {
                 setSplashClass('splash-hidden');
-            }, 1000);
+            }, 2000);
             // Remove splash screen completely
             setTimeout(() => {
                 setShowSplash(false);
-            }, 1800);
+            }, 2800);
         }
     };
 

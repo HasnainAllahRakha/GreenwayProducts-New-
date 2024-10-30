@@ -36,7 +36,7 @@ const adminSchema = new mongoose.Schema(
     role: {
       type: String,
       required: true,
-      default: "member",
+      default: "Member",
     },
     isActive: {
       type: Boolean,

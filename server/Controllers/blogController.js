@@ -80,8 +80,6 @@ exports.getBlogById = async (req, res) => {
 
 exports.updateBlogbyId = async (req, res) => {
   try {
-    console.log(req.params.id);
-    console.log(req.body);
     const updatedBlog = await Blog.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
       runValidators: true,

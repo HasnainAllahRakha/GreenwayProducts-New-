@@ -47,10 +47,21 @@ exports.registerAdmin = async (req, res) => {
 
     if (dateOfBirth) {
       const dob = new Date(dateOfBirth);
+      const minDate = new Date("1900-01-01");
+
+      // Check if the date of birth is in the past
       if (dob >= Date.now()) {
         return res.status(400).json({
           status: false,
           message: "Date of birth must be in the past.",
+        });
+      }
+
+      // Check if the date of birth is before the minimum date
+      if (dob < minDate) {
+        return res.status(400).json({
+          status: false,
+          message: "Date of birth must be after January 1, 1900.",
         });
       }
     }
