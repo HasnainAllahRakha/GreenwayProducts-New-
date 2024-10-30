@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import NavigationBar from "../admin/NavigationBar";
 import Cards from "../admin/Cards";
 import PotentialTables from "../admin/PotentialTables";
@@ -9,55 +9,88 @@ import Quotes from "../admin/Quotes";
 import UserManagement from "../admin/UserManagement";
 import Heading from "../admin/Heading";
 import Privilege from "../admin/privilege";
+import splashScreen from "../assets/Splash/splashblack.png";
 
 const Admin = () => {
-  const [selectedOption, setSelectedOption] = useState("dashboard"); // Track the selected option
+    const [selectedOption, setSelectedOption] = useState("dashboard");
+    const [showSplash, setShowSplash] = useState(false);
+    const [splashClass, setSplashClass] = useState('splash-visible');
 
-  const handleMenuClick = (option) => {
-    setSelectedOption(option); // Set the selected option when a menu item is clicked
-  };
+    const handleMenuClick = (option) => {
+        setSelectedOption(option);
+        // Show splash screen only when switching to dashboard
+        if (option === "dashboard") {
+            setShowSplash(true);
+            setSplashClass('splash-visible');
+            // Start slide-up animation
+            setTimeout(() => {
+                setSplashClass('splash-hidden');
+            }, 2000);
+            // Remove splash screen completely
+            setTimeout(() => {
+                setShowSplash(false);
+            }, 2800);
+        }
+    };
 
-  const renderContent = () => {
-    switch (selectedOption) {
-      case "dashboard":
-        return (
-          <>
-           <Heading/>
-           <Cards/>
-            <div className="pt-6">
-              <PotentialTables />
+    // Initial dashboard load splash screen
+    useEffect(() => {
+        if (selectedOption === "dashboard") {
+            setShowSplash(true);
+            setTimeout(() => {
+                setSplashClass('splash-hidden');
+            }, 2000);
+            setTimeout(() => {
+                setShowSplash(false);
+            }, 2800);
+        }
+    }, []);
+
+    const renderContent = () => {
+        switch (selectedOption) {
+            case "dashboard":
+                return (
+                    <>
+                        <Heading />
+                        <Cards />
+                        <div className="pt-6">
+                            <PotentialTables />
+                        </div>
+                    </>
+                );
+            case "products":
+                return <Products />;
+            case "categories":
+                return <Categories />;
+            case "blogs":
+                return <Blogs />;
+            case "quotes":
+                return <Quotes />;
+            case "user-management":
+                return <UserManagement />;
+            case "privilege":
+                return <Privilege />;
+            default:
+                return null;
+        }
+    };
+
+    return (
+        <div className="flex relative">
+            <NavigationBar onMenuClick={handleMenuClick} />
+            
+            <div className="flex-1 lg:ml-[224px] pt-24 p-4 bg-admin">
+                {renderContent()}
             </div>
-           
-          </>
-        );
-      case "products":
-        return <Products />; // Render the Products component
-      case "categories":
-        return <Categories />; // Render the Categories component
-      case "blogs":
-        return <Blogs />; // Render the Blogs component
-      case "quotes":
-        return <Quotes />; // Render the Quotes component
-      case "user-management":
-        return <UserManagement />; // Render the User Management component
-        case "privilege":
-        return <Privilege />; // Render the Previlige component
-      default:
-        return null; // Return nothing for undefined options
-    }
-  };
 
-  return (
-    <div className="flex">
-      {/* Sidebar and Navbar */}
-      <NavigationBar onMenuClick={handleMenuClick} /> {/* Pass the handler to the sidebar */}
-
-      {/* Main content area */}
-      <div className="flex-1 lg:ml-[224px] pt-24 p-4 bg-admin">
-        {renderContent()} {/* Render content based on the selected option */}
-      </div>
-    </div>
-  );
+            {/* Splash Screen */}
+            {showSplash && (
+                <div className={`splash-container ${splashClass}`}>
+                    <img src={splashScreen} alt="Admin Dashboard" className="splash-image" />
+                </div>
+            )}
+        </div>
+    );
 };
 
 export default Admin;
