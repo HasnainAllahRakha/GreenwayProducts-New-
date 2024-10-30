@@ -283,13 +283,12 @@ const BlogsTables = () => {
 								>
 									<td className="py-4 text-gray-600 w-16 px-2">
 										<img
-											src={imgError ? noimage : `${baseURL}${blog?.image}`}
+											src={blog?.image ? `${baseURL}${blog.image}` : noimage}
 											alt={blog.title || "No image"}
 											className="w-16 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity"
 											onClick={() => handleImageClick(blog?.image)}
 											onError={(e) => {
-												e.target.src = noimage; // Use default image on error
-												setImgError(true); // Mark the error
+												e.target.src = noimage;
 											}}
 										/>
 									</td>

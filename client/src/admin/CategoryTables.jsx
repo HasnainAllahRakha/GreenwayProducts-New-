@@ -88,6 +88,7 @@ const CategoriesTable = () => {
 	const handleSearch = (term) => {
 		setSearchTerm(term);
 		setCurrentPage(1);
+		1;
 	};
 
 	// Modal handlers
@@ -260,7 +261,9 @@ const CategoriesTable = () => {
 										<td className="py-4 text-gray-600 w-16 px-2">
 											<img
 												src={
-													!imgError ? `${BaseURL}${category.image}` : noimage
+													category?.image
+														? `${BaseURL}${category.image}`
+														: noimage
 												}
 												alt={category.title}
 												className="w-16 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity"
