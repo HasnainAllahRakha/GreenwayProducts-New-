@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 // Async thunk for login
+
 export const login = createAsyncThunk(
 	"auth/login",
 	async ({ username, password }, { rejectWithValue }) => {

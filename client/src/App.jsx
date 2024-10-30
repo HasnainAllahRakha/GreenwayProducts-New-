@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
-import { Route, Routes, useLocation, Navigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
+import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 import Navbar from "./components/ReuseableComponents/Navbar.jsx";
 import Footer from "./components/ReuseableComponents/Footer.jsx";
 import Home from "./pages/Home.jsx";
@@ -38,11 +39,13 @@ function App() {
 	const dispatch = useDispatch();
 	const location = useLocation();
 	const user = localStorage.getItem("user");
+	const { isAuthenticated } = useSelector((state) => state.auth); // Get authentication status from Redux
+
 	const isValidPath =
 		validPaths.includes(location.pathname) ||
 		location.pathname.startsWith("/product/") ||
 		location.pathname.startsWith("/categoryShow/") ||
-		location.pathname.startsWith("/single-blog/"); // Update this line to include single-blog
+		location.pathname.startsWith("/single-blog/");
 
 	useEffect(() => {
 		dispatch(setUserDataFromLocalStorage());
@@ -74,21 +77,37 @@ function App() {
 				<Route path="/product/:id" element={<ProductDetails />} />
 				<Route path="/mops" element={<Mops />} />
 				<Route path="/categoryShow/:name" element={<CategoryShow />} />
-				<Route path="/admin/login" element={<Login />} />
-				<Route path="/admin/signUp" element={<Signup />} />
-				<Route path="/reset-password/:token" element={<ResetPassword />} />
 
+				{/* Protected auth routes - redirect to admin if already logged in */}
+				<Route
+					path="/admin/login"
+					element={isAuthenticated ? <Navigate to="/admin" /> : <Login />}
+				/>
+				<Route
+					path="/admin/signUp"
+					element={isAuthenticated ? <Navigate to="/admin" /> : <Signup />}
+				/>
+				<Route
+					path="/reset-password/:token"
+					element={
+						isAuthenticated ? <Navigate to="/admin" /> : <ResetPassword />
+					}
+				/>
+
+				{/* Protected admin routes - redirect to login if not authenticated */}
 				<Route
 					path="/admin"
-					element={user ? <Admin /> : <Navigate to="/admin/login" />}
+					element={isAuthenticated ? <Admin /> : <Navigate to="/admin/login" />}
 				/>
 				<Route
 					path="/admin/logs/hidden/14082002"
-					element={user ? <Logs /> : <Navigate to="/admin/login" />}
+					element={isAuthenticated ? <Logs /> : <Navigate to="/admin/login" />}
 				/>
 				<Route
 					path="/admin/category"
-					element={user ? <Category /> : <Navigate to="/admin/login" />}
+					element={
+						isAuthenticated ? <Category /> : <Navigate to="/admin/login" />
+					}
 				/>
 
 				<Route path="*" element={<ErrorPage />} />
