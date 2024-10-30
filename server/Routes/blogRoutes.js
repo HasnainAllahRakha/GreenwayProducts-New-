@@ -11,6 +11,7 @@ blogRouter.post(
   blogController.createBlog
 );
 blogRouter.get("/", blogController.getAllBlogs);
+blogRouter.get("/active-blogs", blogController.getActiveBlogs);
 blogRouter.get("/:id", blogController.getBlogById);
 blogRouter.patch("/:id", loggerMiddleware, blogController.updateBlogbyId);
 blogRouter.delete("/:id", loggerMiddleware, blogController.deleteBlogById);
