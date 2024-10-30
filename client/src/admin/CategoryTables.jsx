@@ -280,7 +280,7 @@ const CategoriesTable = () => {
         <div className="w-full overflow-x-auto">
           <table className="w-full text-sm sm:text-base table-auto">
             <thead>
-              <tr className="text-left text-gray-500 border-b text-[12px]">
+              <tr className="text-center text-gray-500 border-b text-[12px]">
                 <th className="pb-4 font-medium">Image</th>
                 <th className="pb-4 font-medium">Name</th>
                 <th className="pb-4 font-medium">Description</th>
