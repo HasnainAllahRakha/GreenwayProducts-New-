@@ -182,8 +182,27 @@ const Signup = () => {
 									} rounded-md focus:outline-none focus:ring-1 focus:ring-primary`}
 									type="tel"
 									placeholder="Phone Number"
-									{...formRegister("contactNumber", { required: true })}
+									{...formRegister("contactNumber", {
+										required: "Phone number is required",
+										pattern: {
+											value: /^[0-9]{11}$/,
+											message: "Phone number must be exactly 11 digits",
+										},
+										minLength: {
+											value: 11,
+											message: "Phone number must be 11 digits long",
+										},
+										maxLength: {
+											value: 11,
+											message: "Phone number must be 11 digits long",
+										},
+									})}
 								/>
+								{errors.contactNumber && (
+									<p className="text-red-500 text-sm mt-1">
+										{errors.contactNumber.message}
+									</p>
+								)}
 							</div>
 							<div className="w-full md:w-1/2 mt-4 md:mt-0">
 								<label
@@ -222,8 +241,8 @@ const Signup = () => {
 									<option value="" disabled selected>
 										Select Gender
 									</option>
-									<option value="male">Male</option>
-									<option value="female">Female</option>
+									<option value="Male">Male</option>
+									<option value="Female">Female</option>
 								</select>
 							</div>
 							<div className="w-1/2">
