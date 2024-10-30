@@ -307,7 +307,7 @@ const CategoriesTable = () => {
 														className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors flex items-center space-x-1"
 													>
 														<CornerLeftDown className="w-4 h-4 mt-2" />
-														<span>+</span>
+														<span>Add</span>
 													</button>
 												)}
 												<button
