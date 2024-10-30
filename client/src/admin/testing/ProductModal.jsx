@@ -21,6 +21,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 	const [subCategories, setSubCategories] = useState([]);
 	const [error, setError] = useState("");
 	const [loading, setLoading] = useState(false);
+	const token = localStorage.getItem('token');
 
 	const {
 		register,
@@ -118,6 +119,11 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 					{
 						method: "POST",
 						body: formData,
+						headers: {
+							"Content-Type": "application/json",
+							Authorization: `Bearer ${token}`, // Pass Bearer token
+						  },
+
 					}
 				);
 				if (!response.ok) throw new Error("Network response was not ok");
