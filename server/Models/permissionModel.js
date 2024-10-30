@@ -1,28 +1,31 @@
 const mongoose = require("mongoose");
 
-const permissionSchema = new mongoose.Schema({
-  role: {
-    type: String,
-    required: true,
+const permissionSchema = new mongoose.Schema(
+  {
+    role: {
+      type: String,
+      required: true,
+    },
+    permissions: {
+      product: {
+        create: { type: Boolean, default: false },
+        update: { type: Boolean, default: false },
+        statusChange: { type: Boolean, default: false },
+      },
+      category: {
+        create: { type: Boolean, default: false },
+        update: { type: Boolean, default: false },
+      },
+      blog: {
+        create: { type: Boolean, default: false },
+        update: { type: Boolean, default: false },
+      },
+      quotations: {
+        update: { type: Boolean, default: false },
+      },
+    },
   },
-  permissions: {
-    product: {
-      create: { type: Boolean, default: false },
-      update: { type: Boolean, default: false },
-      statusChange: { type: Boolean, default: false },
-    },
-    category: {
-      create: { type: Boolean, default: false },
-      update: { type: Boolean, default: false },
-    },
-    blog: {
-      create: { type: Boolean, default: false },
-      update: { type: Boolean, default: false },
-    },
-    quotations: {
-      update: { type: Boolean, default: false },
-    },
-  },
-});
+  { timestamps: true }
+);
 
 module.exports = mongoose.model("Permission", permissionSchema);

@@ -1,11 +1,11 @@
 import React from "react";
 import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
-import { ChevronDown, Trash2Icon, Eye,UserPen } from "lucide-react";
-
+import { ChevronDown, Trash2Icon, Eye, UserPen } from "lucide-react";
 
 const UserTable = () => {
 	const BaseURL = "http://localhost:5000";
+	const token = localStorage.getItem("token");
 	const [users, setUsers] = React.useState([]);
 	const [loading, setLoading] = React.useState(true);
 	const [currentPage, setCurrentPage] = React.useState(1);
@@ -22,6 +22,7 @@ const UserTable = () => {
 				method: "GET",
 				headers: {
 					"Content-Type": "application/json",
+					Authorization: `Bearer ${token}`,
 				},
 			});
 
@@ -166,7 +167,6 @@ const UserTable = () => {
 											onClick={() => openPrivilegeModal(user)}
 											className="px-3 py-1 text-blue-500 rounded hover:bg-blue-600 hover:text-white transition-colors mr-2"
 										>
-
 											<UserPen className="w-5 h-5" />
 										</button>
 									</td>

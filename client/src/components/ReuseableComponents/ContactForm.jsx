@@ -224,6 +224,11 @@ const ContactForm = () => {
 									})}
 									className="w-1/2 p-2 border rounded border-1 border-black placeholder-black"
 								/>
+								{errors.fullName && (
+									<p className="text-red-500 text-xs mt-1">
+										{errors.fullName.message}
+									</p>
+								)}
 								<input
 									type="tel"
 									placeholder="Phone No"
@@ -236,18 +241,12 @@ const ContactForm = () => {
 									})}
 									className="w-1/2 p-2 border border-1 border-black rounded placeholder-black"
 								/>
+								{errors.phoneNumber && (
+									<p className="text-red-500 text-xs mt-1">
+										{errors.phoneNumber.message}
+									</p>
+								)}
 							</div>
-
-							{errors.fullName && (
-								<p className="text-red-500 text-xs mt-1">
-									{errors.fullName.message}
-								</p>
-							)}
-							{errors.phoneNumber && (
-								<p className="text-red-500 text-xs mt-1">
-									{errors.phoneNumber.message}
-								</p>
-							)}
 
 							<div className="mb-4">
 								<input

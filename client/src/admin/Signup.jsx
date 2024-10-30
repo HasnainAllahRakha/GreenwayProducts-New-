@@ -1,23 +1,31 @@
 import React from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import Logo from "../assets/Logo/Logo.svg";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { register } from "../redux/reducers/authSlice";
 import BackgroundLogin from "../assets/pics/BackgroundLogin.png";
+import { useNavigate } from "react-router-dom";
 
 const Signup = () => {
 	const dispatch = useDispatch();
-	const { loading, error, user } = useSelector((state) => state.auth);
+	const { loading, error, user, isAuthenticated } = useSelector(
+		(state) => state.auth
+	);
+	const navigate = useNavigate();
 
 	const {
 		register: formRegister,
 		handleSubmit,
 		formState: { errors },
 	} = useForm();
-
+	useEffect(() => {
+		if (isAuthenticated) {
+			navigate("/admin");
+		}
+	}, [isAuthenticated, navigate]);
 	const onSubmit = (data) => {
-		// Dispatch the register async thunk, passing the full user data
 		dispatch(
 			register({
 				fullName: data.fullName,
@@ -29,7 +37,12 @@ const Signup = () => {
 				address: data.address,
 				dateOfBirth: data.dateOfBirth,
 			})
-		);
+		)
+			.unwrap()
+			.catch((error) => {
+				// Handle registration error if needed
+				console.error("Registration failed:", error);
+			});
 	};
 
 	return (
@@ -169,8 +182,27 @@ const Signup = () => {
 									} rounded-md focus:outline-none focus:ring-1 focus:ring-primary`}
 									type="tel"
 									placeholder="Phone Number"
-									{...formRegister("contactNumber", { required: true })}
+									{...formRegister("contactNumber", {
+										required: "Phone number is required",
+										pattern: {
+											value: /^[0-9]{11}$/,
+											message: "Phone number must be exactly 11 digits",
+										},
+										minLength: {
+											value: 11,
+											message: "Phone number must be 11 digits long",
+										},
+										maxLength: {
+											value: 11,
+											message: "Phone number must be 11 digits long",
+										},
+									})}
 								/>
+								{errors.contactNumber && (
+									<p className="text-red-500 text-sm mt-1">
+										{errors.contactNumber.message}
+									</p>
+								)}
 							</div>
 							<div className="w-full md:w-1/2 mt-4 md:mt-0">
 								<label
@@ -209,8 +241,8 @@ const Signup = () => {
 									<option value="" disabled selected>
 										Select Gender
 									</option>
-									<option value="male">Male</option>
-									<option value="female">Female</option>
+									<option value="Male">Male</option>
+									<option value="Female">Female</option>
 								</select>
 							</div>
 							<div className="w-1/2">
@@ -224,8 +256,30 @@ const Signup = () => {
 									id="dateOfBirth"
 									className="text-sm w-full px-3 py-2 border border-solid font-regular border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary"
 									type="date"
-									{...formRegister("dateOfBirth", { required: true })}
+									{...formRegister("dateOfBirth", {
+										required: "Date of birth is required",
+										validate: (value) => {
+											const dob = new Date(value);
+											const today = new Date();
+											const age = today.getFullYear() - dob.getFullYear();
+											const monthDiff = today.getMonth() - dob.getMonth();
+
+											if (
+												monthDiff < 0 ||
+												(monthDiff === 0 && today.getDate() < dob.getDate())
+											) {
+												age--;
+											}
+
+											return age >= 18 || "You must be at least 18 years old";
+										},
+									})}
 								/>
+								{errors.dateOfBirth && (
+									<p className="text-red-500 text-sm mt-1">
+										{errors.dateOfBirth.message}
+									</p>
+								)}
 							</div>
 						</div>
 
@@ -262,7 +316,7 @@ const Signup = () => {
 									{error}
 								</span>
 							)}
-
+							{loading && <p>Registering...</p>}
 							{user && (
 								<span className="text-sm font-medium text-green-500">
 									Registered successfully! Welcome, {user.email}
