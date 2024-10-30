@@ -143,9 +143,8 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 			!formValues.name ||
 			!formValues.description ||
 			selectedColors.length === 0 ||
-			images.length === 0
-			// ||
-			// !selectedSubCategoryId
+			images.length === 0 ||
+			!selectedSubCategoryId
 		);
 	}, [
 		formValues.category,
@@ -153,7 +152,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 		formValues.description,
 		selectedColors.length,
 		images.length,
-		selectedSubCategoryId || "",
+		selectedSubCategoryId,
 	]);
 	const handleCancel = () => {
 		resetForm();
@@ -255,9 +254,9 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 											</option>
 										))}
 									</select>
-									{/* {selectedSubCategoryId === "" && (
+									{selectedSubCategoryId === "" && (
 										<span className="text-red-500 text-sm">Required</span>
-									)} */}
+									)}
 								</div>
 
 								{/* Product Name */}
@@ -330,13 +329,6 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 										name: "packageQuantity",
 										label: "Package Quantity",
 										type: "number",
-										validation: {
-											required: "Package quantity is required",
-											min: {
-												value: 1,
-												message: "Package quantity must be greater than 0",
-											},
-										},
 									},
 									{ name: "dimension", label: "Product Dimensions" },
 									{ name: "specialFeature", label: "Special Feature" },
