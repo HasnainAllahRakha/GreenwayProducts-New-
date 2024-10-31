@@ -16,12 +16,18 @@ const permissionSchema = new mongoose.Schema(
         create: { type: Boolean, default: false },
         update: { type: Boolean, default: false },
       },
-      blog: {
+      subCategory: {
         create: { type: Boolean, default: false },
         update: { type: Boolean, default: false },
       },
+      blog: {
+        create: { type: Boolean, default: false },
+        update: { type: Boolean, default: false },
+        statusChange: { type: Boolean, default: false },
+      },
       quotations: {
         update: { type: Boolean, default: false },
+        statusChange: { type: Boolean, default: false },
       },
     },
   },

@@ -4,18 +4,26 @@ const Permission = require("../models/permission"); // Import the Permission mod
 exports.createPermission = async (req, res) => {
   try {
     const { role, permissions } = req.body;
-    const existingRole = await Admin.findOne({
-      role: { $regex: /^super\s*admin$/i },
-    });
-    if (existingRole) {
-      const newPermission = new Permission({ role, permissions });
-      await newPermission.save();
-      res
-        .status(201)
-        .json({ message: "Permission created successfully", newPermission });
+    const isSuperAdmin = role === "Super Admin";
+    if (isSuperAdmin) {
+      return res
+        .status(400)
+        .json({ success: false, message: "You can't create Super Admin role" });
     }
+    // const existingRole = await Admin.findOne({
+    //   role: { $regex: /^super\s*admin$/i },
+    // });
+    const newPermission = new Permission({ role, permissions });
+    await newPermission.save();
+    res.status(201).json({
+      success: true,
+      message: "Permission created successfully",
+      newPermission,
+    });
   } catch (error) {
-    res.status(500).json({ message: "Error creating permission", error });
+    res
+      .status(500)
+      .json({ success: false, message: "Internal Server error", error });
   }
 };
 
@@ -25,12 +33,15 @@ exports.getPermissionsByRole = async (req, res) => {
     const { role } = req.params;
     const permission = await Permission.findOne({ role });
     if (!permission)
-      return res
-        .status(404)
-        .json({ message: "Permissions not found for this role" });
-    res.status(200).json(permission);
+      return res.status(404).json({
+        success: false,
+        message: "Permissions not found for this role",
+      });
+    res.status(200).json({ success: true, permission });
   } catch (error) {
-    res.status(500).json({ message: "Error fetching permissions", error });
+    res
+      .status(500)
+      .json({ success: false, message: "Internal Server error", error });
   }
 };
 
@@ -45,13 +56,18 @@ exports.updatePermission = async (req, res) => {
       { new: true }
     );
     if (!permission)
-      return res
-        .status(404)
-        .json({ message: "Permissions not found for this role" });
-    res
-      .status(200)
-      .json({ message: "Permissions updated successfully", permission });
+      return res.status(404).json({
+        success: false,
+        message: "Permissions not found for this role",
+      });
+    res.status(200).json({
+      success: true,
+      message: "Permissions updated successfully",
+      permission,
+    });
   } catch (error) {
-    res.status(500).json({ message: "Error updating permissions", error });
+    res
+      .status(500)
+      .json({ success: false, message: "Error updating permissions", error });
   }
 };

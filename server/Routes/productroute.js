@@ -38,6 +38,10 @@ productRouter.patch(
   productController.uploadImage
 ),
   productRouter.get("/", productController.getAllProducts);
+productRouter.get(
+  "/products-by-category-id/:id",
+  productController.getProductByCategoryId
+);
 productRouter.get("/active-products", productController.getActiveProducts);
 productRouter.get("/:id", productController.getProductById);
 productRouter.patch(
