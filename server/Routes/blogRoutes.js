@@ -32,11 +32,17 @@ blogRouter.get("/", blogController.getAllBlogs);
 blogRouter.get("/active-blogs", blogController.getActiveBlogs);
 blogRouter.get("/:id", blogController.getBlogById);
 blogRouter.patch(
-  "/:id",
-  loggerMiddleware,
+  "/change-image/:id",
   verifyJwt,
-  blogController.updateBlogbyId
-);
+  upload.single("image"),
+  blogController.uploadImage
+),
+  blogRouter.patch(
+    "/:id",
+    loggerMiddleware,
+    verifyJwt,
+    blogController.updateBlogbyId
+  );
 blogRouter.delete(
   "/:id",
   loggerMiddleware,
