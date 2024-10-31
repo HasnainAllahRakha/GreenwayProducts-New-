@@ -61,7 +61,7 @@ exports.subCategoryCountByCategory = async (req, res) => {
 };
 
 exports.productCountBySubCategory = async (req, res) => {
-  const { subCategoryId } = req.body;
+  const subCategoryId = req.params.id;
   try {
     if (!subCategoryId)
       return res

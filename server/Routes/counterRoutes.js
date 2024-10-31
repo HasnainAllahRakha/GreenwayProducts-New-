@@ -12,7 +12,7 @@ countRouter.get(
   countController.productCountBySubCategory
 );
 countRouter.get(
-  "/products-count-by-category-id",
+  "/products-count-by-category-id/:id",
   countController.productCountByCategory
 );
 
