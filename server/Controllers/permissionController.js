@@ -64,11 +64,11 @@ exports.getPermissionsByRole = async (req, res) => {
 // Update permissions for a specific role
 exports.updatePermission = async (req, res) => {
   try {
-    const { role } = req.params;
-    const updatedPermissions = req.body.permissions;
-    const permission = await Permission.findOneAndUpdate(
-      { role },
-      { permissions: updatedPermissions },
+    const { id } = req.params;
+    const updatedPermissions = req.body;
+    const permission = await Permission.findByIdAndUpdate(
+      { id },
+      { updatedPermissions },
       { new: true }
     );
     if (!permission)

@@ -5,6 +5,7 @@ const permissionSchema = new mongoose.Schema(
     role: {
       type: String,
       required: true,
+      // unique: true,
     },
     permissions: {
       product: {

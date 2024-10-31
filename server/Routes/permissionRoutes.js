@@ -20,5 +20,10 @@ permissionRouter.get(
   loggerMiddleware,
   permissionController.getPermissionsByRole
 );
+permissionRouter.patch(
+  "/:id",
+  loggerMiddleware,
+  permissionController.updatePermission
+);
 
 module.exports = permissionRouter;
