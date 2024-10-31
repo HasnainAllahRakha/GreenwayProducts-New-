@@ -4,8 +4,9 @@ const PartnerLogo = require("../Models/partnerLogoModel");
 exports.createPartnerLogo = async (req, res) => {
   try {
     const { name } = req.body;
-    const image = req.file ? req.file.path : null;
-
+    // const image = req.file ? req.file.path : null;
+    // console.log(req.file);
+    const image = `${req.file.destination}/${req.file.filename}`;
     if (!image) {
       return res.status(400).json({
         success: false,
