@@ -146,7 +146,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 
       // Send title and content as JSON data
       const contentResponse = await fetch(
-        `http://localhost:5000/api/v1/blog/${blogData._id}`,
+        `https://greenway-backend.onrender.com/api/v1/blog/${blogData._id}`,
         {
           method: "PATCH",
           headers: {
@@ -167,7 +167,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
         formData.append("image", image.file);
 
         const imageResponse = await fetch(
-          `http://localhost:5000/api/v1/blog/change-image/${blogData._id}`,
+          `https://greenway-backend.onrender.com/api/v1/blog/change-image/${blogData._id}`,
           {
             method: "PATCH",
             body: formData,

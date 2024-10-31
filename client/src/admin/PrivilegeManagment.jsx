@@ -21,7 +21,7 @@ const PrivilegeManagement = () => {
 			try {
 				const token = localStorage.getItem("token"); // Assuming token is stored in localStorage
 				const response = await fetch(
-					"http://localhost:5000/api/v1/permission/",
+					"https://greenway-backend.onrender.com/api/v1/permission/",
 					{
 						headers: {
 							Authorization: `Bearer ${token}`,

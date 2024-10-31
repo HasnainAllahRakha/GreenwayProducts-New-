@@ -50,7 +50,7 @@ export function Category({ shouldDisplay }) {
   const fetchSubCategoryCount = async (categoryId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/v1/count/sub-category-count-by-category-id/${categoryId}`
+        `https://greenway-backend.onrender.com/api/v1/count/sub-category-count-by-category-id/${categoryId}`
       );
 
       if (!response.ok) throw new Error("Failed to fetch subcategory count");

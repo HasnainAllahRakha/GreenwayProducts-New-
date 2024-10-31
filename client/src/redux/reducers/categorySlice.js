@@ -5,7 +5,7 @@ export const fetchCategories = createAsyncThunk(
 	"category/fetchCategories",
 	async (_, { rejectWithValue }) => {
 		try {
-			const response = await fetch("http://localhost:5000/api/v1/category"); // API endpoint to fetch categories
+			const response = await fetch("https://greenway-backend.onrender.com/api/v1/category"); // API endpoint to fetch categories
 
 			const data = await response.json();
 			console.log("Fetched Categories:", data.data); // Log the fetched data
@@ -28,7 +28,7 @@ export const fetchCategoryById = createAsyncThunk(
 	async (categoryId, { rejectWithValue }) => {
 		try {
 			const response = await fetch(
-				`http://localhost:5000/api/v1/category/${categoryId}`
+				`https://greenway-backend.onrender.com/api/v1/category/${categoryId}`
 			); // Fetch category by ID
 
 			const data = await response.json();
@@ -62,7 +62,7 @@ export const addCategory = createAsyncThunk(
 
 		try {
 			const response = await fetch(
-				"http://localhost:5000/api/v1/category/create",
+				"https://greenway-backend.onrender.com/api/v1/category/create",
 				{
 					method: "POST",
 					headers: {

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 const CategoriesTable = () => {
-	const BaseURL = "http://localhost:5000";
+	const BaseURL = "https://greenway-backend.onrender.com";
 	const [categories, setCategories] = useState([]);
 	const [subCategories, setSubCategories] = useState([]);
 	const [loading, setLoading] = useState(true);
@@ -226,7 +226,7 @@ const CategoriesTable = () => {
 			try {
 				// Fetch sub-categories for the selected category
 				const response = await fetch(
-					`http://localhost:5000/api/v1/sub-category/by-category-id/${id}`
+					`https://greenway-backend.onrender.com/api/v1/sub-category/by-category-id/${id}`
 				);
 				const data = await response.json();
 				console.log(data);

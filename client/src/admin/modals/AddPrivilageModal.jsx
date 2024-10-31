@@ -62,7 +62,7 @@ const AddPrivilegeModal = ({ isOpen, onClose, token }) => {
 		// Send the POST request to the API
 		try {
 			const response = await fetch(
-				"http://localhost:5000/api/v1/permission/create",
+				"https://greenway-backend.onrender.com/api/v1/permission/create",
 				{
 					method: "POST",
 					headers: {

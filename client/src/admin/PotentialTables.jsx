@@ -3,7 +3,7 @@ import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 
 const PotentialTables = () => {
-	const BaseURL = "http://localhost:5000";
+	const BaseURL = "https://greenway-backend.onrender.com";
 	const [potentialCustomers, setPotentialCustomers] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [currentPage, setCurrentPage] = useState(1);

@@ -35,7 +35,7 @@ const ContactForm = () => {
 	useEffect(() => {
 		const fetchProducts = async () => {
 			try {
-				const response = await fetch("http://localhost:5000/api/v1/product");
+				const response = await fetch("https://greenway-backend.onrender.com/api/v1/product");
 				if (!response.ok) {
 					throw new Error("Failed to fetch products");
 				}
@@ -90,7 +90,7 @@ const ContactForm = () => {
 		console.log("Submitting data:", data);
 		try {
 			const response = await fetch(
-				"http://localhost:5000/api/v1/quotation/create",
+				"https://greenway-backend.onrender.com/api/v1/quotation/create",
 				{
 					method: "POST",
 					headers: {

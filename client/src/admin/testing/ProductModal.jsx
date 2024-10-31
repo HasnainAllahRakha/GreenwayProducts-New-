@@ -87,7 +87,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 		setLoading(true);
 		try {
 			const response = await fetch(
-				`http://localhost:5000/api/v1/sub-category/by-category-id/${id}`
+				`https://greenway-backend.onrender.com/api/v1/sub-category/by-category-id/${id}`
 			);
 			const data = await response.json();
 			if (data.success) {
@@ -124,7 +124,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 
 			try {
 				const response = await fetch(
-					"http://localhost:5000/api/v1/product/create",
+					"https://greenway-backend.onrender.com/api/v1/product/create",
 					{
 						method: "POST",
 						body: formData,

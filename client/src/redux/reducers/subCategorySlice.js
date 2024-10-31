@@ -8,7 +8,7 @@ export const fetchSubCategories = createAsyncThunk(
 	async (_, { rejectWithValue }) => {
 		try {
 			const response = await fetch(
-				"http://localhost:5000/api/v1/sub-category/"
+				"https://greenway-backend.onrender.com/api/v1/sub-category/"
 			);
 			const data = await response.json();
 			console.log("Fetched Subcategories:", data.data);
@@ -35,7 +35,7 @@ export const fetchSubCategoriesByCategoryId = createAsyncThunk(
 			}
 
 			const response = await fetch(
-				`http://localhost:5000/api/v1/sub-category/by-category-id/${categoryId}`
+				`https://greenway-backend.onrender.com/api/v1/sub-category/by-category-id/${categoryId}`
 			);
 
 			const data = await response.json();
@@ -67,7 +67,7 @@ export const fetchSubCategoryById = createAsyncThunk(
 			}
 
 			const response = await fetch(
-				`http://localhost:5000/api/v1/sub-category/${subCategoryId}`
+				`https://greenway-backend.onrender.com/api/v1/sub-category/${subCategoryId}`
 			);
 
 			const data = await response.json();
@@ -95,7 +95,7 @@ export const addSubCategory = createAsyncThunk(
 	async (subCategoryData, { rejectWithValue }) => {
 		try {
 			const response = await fetch(
-				"http://localhost:5000/api/v1/sub-category/create",
+				"https://greenway-backend.onrender.com/api/v1/sub-category/create",
 				{
 					method: "POST",
 					headers: {

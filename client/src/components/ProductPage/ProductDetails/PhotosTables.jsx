@@ -7,12 +7,12 @@ const PhotosTables = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [product, setProduct] = useState(null);
-  let baseUrl = "http://localhost:5000";
+  let baseUrl = "https://greenway-backend.onrender.com";
 
   const fetchProduct = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/v1/product/${id}`,
+        `https://greenway-backend.onrender.com/api/v1/product/${id}`,
         {
           method: "GET",
           headers: {

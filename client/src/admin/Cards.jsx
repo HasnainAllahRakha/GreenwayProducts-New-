@@ -75,7 +75,7 @@ const Cards = () => {
 			setLoading(true);
 			setError(null);
 			try {
-				const response = await fetch("http://localhost:5000/api/v1/count");
+				const response = await fetch("https://greenway-backend.onrender.com/api/v1/count");
 				if (!response.ok) {
 					throw new Error("Server Error or Internet Connection Issue");
 				}

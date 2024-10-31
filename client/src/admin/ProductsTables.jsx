@@ -8,7 +8,7 @@ import { baseUrl } from "../Urls";
 import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
 
 const ProductsTables = () => {
-	const BaseURL = "http://localhost:5000";
+	const BaseURL = "https://greenway-backend.onrender.com";
 	const [products, setProducts] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [currentPage, setCurrentPage] = useState(1);
@@ -200,7 +200,7 @@ const ProductsTables = () => {
 
 		try {
 			const response = await fetch(
-				`http://localhost:5000/api/v1/product/update/${productId}`,
+				`https://greenway-backend.onrender.com/api/v1/product/update/${productId}`,
 				{
 					method: "PATCH",
 					headers: {

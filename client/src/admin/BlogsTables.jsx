@@ -29,7 +29,7 @@ const ImageModal = ({ imageUrl, onClose }) => {
 };
 
 const BlogsTables = () => {
-  const baseURL = "http://localhost:5000";
+  const baseURL = "https://greenway-backend.onrender.com";
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
@@ -123,7 +123,7 @@ const BlogsTables = () => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/v1/blog/${blogId}`,
+        `https://greenway-backend.onrender.com/api/v1/blog/${blogId}`,
         {
           method: "PATCH",
           headers: {

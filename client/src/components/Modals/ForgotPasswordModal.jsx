@@ -18,7 +18,7 @@ const ForgetPasswordModal = ({ isOpen, onClose }) => {
 		setMessage(null);
 		try {
 			const response = await fetch(
-				"http://localhost:5000/api/v1/auth/forgot-password",
+				"https://greenway-backend.onrender.com/api/v1/auth/forgot-password",
 				{
 					method: "POST",
 					headers: {

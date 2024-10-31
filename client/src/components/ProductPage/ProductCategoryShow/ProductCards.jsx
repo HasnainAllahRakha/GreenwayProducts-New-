@@ -12,12 +12,12 @@ const ProductCards = ({ headingText }) => {
 	const [selectedProduct, setSelectedProduct] = useState(null);
 	const navigate = useNavigate(); // Ensure useNavigate is called here
 	const [products, setProducts] = useState([]);
-	let baseUrl = "http://localhost:5000"; // Base URL
+	let baseUrl = "https://greenway-backend.onrender.com"; // Base URL
 
 	const fetchProducts = async () => {
 		try {
 			const response = await fetch(
-				`http://localhost:5000/api/v1/products?categoryName=${headingText}`, // Fetch products based on the name
+				`https://greenway-backend.onrender.com/api/v1/products?categoryName=${headingText}`, // Fetch products based on the name
 				{
 					method: "GET",
 					headers: {
