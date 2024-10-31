@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { Eye, Trash2Icon, ChevronDown, Search } from "lucide-react";
+import { Eye, Trash2Icon, Search, EyeIcon, Pen, Flag } from "lucide-react";
 import AddPrivilegeModal from "./modals/AddPrivilageModal";
+import UpdatePrivilegeModal from "./modals/UpdatePrivilegeModal";
+import { set } from "react-hook-form";
+import { toast } from "react-toastify";
 
 const PrivilegeManagement = () => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
@@ -9,6 +12,8 @@ const PrivilegeManagement = () => {
 	const [currentPage, setCurrentPage] = useState(1);
 	const [loading, setLoading] = useState(true);
 	const [privileges, setPrivileges] = useState([]);
+	const [isUpdatePrivilegeModalOpen, setIsUpdatePrivilegeModalOpen] =
+		useState(false);
 
 	// Fetch privileges from API
 	useEffect(() => {
@@ -57,6 +62,11 @@ const PrivilegeManagement = () => {
 	const handleSearch = (query) => {
 		setSearchQuery(query);
 		setCurrentPage(1);
+	};
+	const onUpdatePrivilege = () => {
+		toast.success("Updated Succesfully");
+
+		setIsUpdatePrivilegeModalOpen(false);
 	};
 
 	const handlePreviousPage = () => {
@@ -159,10 +169,18 @@ const PrivilegeManagement = () => {
 									))}
 									<td className="py-4">
 										<div className="flex items-center justify-center">
-											<div
-												className={`w-2.5 h-2.5 rounded-full mr-2 bg-green-500`}
-											></div>
-											<span>Active</span>
+											<button
+												// onClick={() => openUpdateModal(blog)} // Pass blog data to openUpdateModal
+												className="px-3 py-1 text-primary hover:bg-primary hover:text-white rounded transition-colors"
+											>
+												<Pen className="w-5 h-5" />
+											</button>
+											<button
+												// onClick={() => openModal(blog)}
+												className="px-3 py-1 text-red-500 rounded hover:bg-red-600 hover:text-white transition-colors mr-2" // Add a right margin here
+											>
+												<Trash2Icon className="w-5 h-5" />
+											</button>
 										</div>
 									</td>
 								</tr>
@@ -213,6 +231,12 @@ const PrivilegeManagement = () => {
 					]);
 					closeModal();
 				}}
+			/>
+			<UpdatePrivilegeModal
+				isOpen={() => setIsUpdatePrivilegeModalOpen(true)}
+				onClose={() => setIsUpdatePrivilegeModalOpen(false)}
+				onUpdate={onUpdatePrivilege}
+				// privilgeData={}
 			/>
 		</div>
 	);
