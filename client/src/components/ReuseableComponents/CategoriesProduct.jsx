@@ -31,9 +31,10 @@ const ProductCards = ({  categoryId, check  }) => {
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-
+      
       const json = await response.json();
       setProducts(json.data); // Assuming the response contains an array of products
+    
     } catch (error) {
       console.error("Failed to fetch products:", error);
     } finally {
@@ -45,9 +46,9 @@ const ProductCards = ({  categoryId, check  }) => {
    const fetchProductsSubCategory = async () => {
     setIsLoading(true); // Start loading
     try {
-      console.log(`${baseUrl}${subCategoryBasedProduct}${categoryId}`);
+      
       const response = await fetch(
-        `${baseUrl}${categoryBasedProduct}${categoryId}`, // Fetch products based on the category Id
+        `${baseUrl}${subCategoryBasedProduct}${categoryId}`, // Fetch products based on the category Id
         {
           method: "GET",
           headers: {
@@ -62,6 +63,8 @@ const ProductCards = ({  categoryId, check  }) => {
 
       const json = await response.json();
       setProducts(json.data); // Assuming the response contains an array of products
+      console.log(`${baseUrl}${subCategoryBasedProduct}${categoryId}`);
+      console.log("The function was run yes it was ",json.data)
     } catch (error) {
       console.error("Failed to fetch products:", error);
     } finally {
