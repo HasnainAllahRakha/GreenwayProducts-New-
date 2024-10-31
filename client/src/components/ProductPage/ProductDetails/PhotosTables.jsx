@@ -2,13 +2,12 @@ import React, { useState, useEffect } from "react";
 import QuoteModal from "../../ReuseableComponents/QuoteModel";
 import { useParams } from "react-router-dom";
 
-
 const PhotosTables = () => {
   const { id } = useParams();
   const [selectedImage, setSelectedImage] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [product, setProduct] = useState(null);
-  let baseUrl ="http://localhost:5000"
+  let baseUrl = "http://localhost:5000";
 
   const fetchProduct = async () => {
     try {
@@ -83,9 +82,7 @@ const PhotosTables = () => {
             </svg>
           </li>
           <li>
-            <span className="text-gray-900">
-            {product.name}
-            </span>
+            <span className="text-gray-900">{product.name}</span>
           </li>
         </ol>
       </nav>
@@ -124,11 +121,9 @@ const PhotosTables = () => {
         <div className="lg:pl-8 w-full lg:w-2/5">
           {" "}
           {/* Adjust width here */}
-          <h1 className="text-[24px] font-medium py-10">
-            {product.name}
-          </h1>
+          <h1 className="text-[24px] font-medium py-10">{product.name}</h1>
           <p className="mb-6 text-[18px] leading-8 capitalize font-light">
-          {product.description}
+            {product.description}
           </p>
           <button
             className="bg-primary text-white font-medium py-3 px-8 rounded-lg hover:bg-blue-600 transition duration-300 sm:text-[23px] text-[15px]"
@@ -143,84 +138,86 @@ const PhotosTables = () => {
         <table className="min-w-full bg-white border border-gray-300">
           <tbody className="bg-white divide-y divide-gray-200">
             <tr className="bg-primary border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-sm font-medium border border-gray-300">
-                Brand
-              </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                Greenway Mini Mop Set 200gm
-              </td>
-            </tr>
-            <tr className="bg-[#edf8ff] border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-sm font-medium border border-gray-300">
-                Material
-              </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                PY Yarn
-              </td>
-            </tr>
-            <tr className="bg-primary border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-sm font-medium border border-gray-300">
-                Recommended Uses For Product
-              </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                Reusable and eco-friendly, effective dust and debris removal,
-                durable Cleaning Method Dry or damp use
-              </td>
-            </tr>
-            <tr className="bg-[#edf8ff] border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-sm font-medium border border-gray-300">
-                Surface Recommendation
-              </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                Including Kitchen, Bathroom, Garage, And Outdoors
-              </td>
-            </tr>
-            <tr className="bg-primary border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-sm font-medium border border-gray-300">
-                Color
-              </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                Green, Blue, White, Red
-              </td>
-            </tr>
-            <tr className="bg-[#edf8ff] border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-sm font-medium border border-gray-300">
-                Special Feature
-              </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                Durable
-              </td>
-            </tr>
-            <tr className="bg-primary border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-sm font-medium border border-gray-300">
-                Washable
-              </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                Yes
-              </td>
-            </tr>
-            <tr className="bg-[#edf8ff] border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-sm font-medium border border-gray-300">
-                Item Package Quantity
-              </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                1
-              </td>
-            </tr>
-            <tr className="bg-primary border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-sm font-medium border border-gray-300">
-                Product Dimensions
-              </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                200gm
-              </td>
-            </tr>
-            <tr className="bg-[#edf8ff] border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-sm font-medium border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
                 Product Code
               </td>
               <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                2.11235E+12
+                {product.productCode}
+              </td>
+            </tr>
+            <tr className="border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+                Brand
+              </td>
+              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
+                {product.brand}
+              </td>
+            </tr>
+            <tr className="bg-[#edf8ff] border border-gray-300 bg-primary">
+              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+                Material
+              </td>
+              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
+                {product.material}
+              </td>
+            </tr>
+            <tr className="border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+                Package Quantity
+              </td>
+              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
+                {product.packageQuantity}
+              </td>
+            </tr>
+            <tr className="bg-[#edf8ff] border border-gray-300 bg-primary">
+              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+                Dimension
+              </td>
+              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
+                {product.dimension}
+              </td>
+            </tr>
+            <tr className="border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+                Special Feature
+              </td>
+              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
+                {product.specialFeature}
+              </td>
+            </tr>
+            <tr className="bg-[#edf8ff] border border-gray-300 bg-primary">
+              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+                Recommended Surface
+              </td>
+              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
+                {product.recommendedSurface}
+              </td>
+            </tr>
+            <tr className="border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+                Recommended Usage
+              </td>
+              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
+                {product.recommendedUsage}
+              </td>
+            </tr>
+            <tr className="bg-primary border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+                Colors
+              </td>
+              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
+                <div className="flex space-x-2">
+                  {/* Parse colors and render each color as a circle */}
+                  {product.colors &&
+                    JSON.parse(product.colors[0]).map((color) => (
+                      <div
+                        key={color.id}
+                        title={color.name}
+                        className="w-6 h-6 rounded-full"
+                        style={{ backgroundColor: color.hex }}
+                      ></div>
+                    ))}
+                </div>
               </td>
             </tr>
           </tbody>

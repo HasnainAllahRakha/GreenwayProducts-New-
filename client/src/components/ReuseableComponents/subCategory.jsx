@@ -1,15 +1,14 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { fetchCategoryUrl, baseUrl } from "../../Urls";
 import Loader from "./Loader";
 import noimage from "../../assets/noimage.png";
+import { baseUrl, subCategoryUrl } from "../../Urls";
 
-export function Category({ shouldDisplay }) {
+export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [categoriesPerPage, setCategoriesPerPage] = useState(4);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [subCategoryCounts, setSubCategoryCounts] = useState({});
 
   const updateCategoriesPerPage = () => {
     if (window.innerWidth <= 640) setCategoriesPerPage(1);
@@ -22,7 +21,7 @@ export function Category({ shouldDisplay }) {
     setError(null);
 
     try {
-      const response = await fetch(fetchCategoryUrl, {
+      const response = await fetch(`${baseUrl}${subCategoryUrl}${categoryId}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -34,38 +33,13 @@ export function Category({ shouldDisplay }) {
       }
 
       const json = await response.json();
-      console.log("Fetched categories:", json);
+      console.log("Fetched sub-categories:", json);
       setCategories(json.data);
     } catch (error) {
-      setError("Failed to fetch categories: Server or Internet error.");
+      setError("Failed to fetch sub-categories: Server or Internet error.");
       console.error("Failed to fetch categories", error);
     } finally {
       setLoading(false);
-    }
-  };
-
-  // Fetch subcategory count for each category
-  const fetchSubCategoryCount = async (categoryId) => {
-    try {
-      const response = await fetch(
-        `http://localhost:5000/api/v1/count/sub-category-count-by-category-id/${categoryId}`
-      );
-
-      if (!response.ok) throw new Error("Failed to fetch subcategory count");
-
-      const data = await response.json();
-      console.log("The data u requested", data);
-      if (data.status) {
-        const { count } = data;
-        setSubCategoryCounts((prevCounts) => ({
-          ...prevCounts,
-          [categoryId]: count,
-        }));
-      } else {
-        console.warn(`Failed to retrieve count for category ID: ${categoryId}`);
-      }
-    } catch (error) {
-      console.error("Error fetching subcategory count:", error);
     }
   };
 
@@ -76,12 +50,6 @@ export function Category({ shouldDisplay }) {
 
     return () => window.removeEventListener("resize", updateCategoriesPerPage);
   }, []);
-
-  useEffect(() => {
-    if (categories.length > 0) {
-      categories.forEach((item) => fetchSubCategoryCount(item._id));
-    }
-  }, [categories]);
 
   const visibleCategories = useMemo(() => {
     const startIndex = currentIndex % categories.length;
@@ -124,37 +92,39 @@ export function Category({ shouldDisplay }) {
         </button>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6 px-8 sm:px-12 md:px-16 lg:px-20 flex-grow mt-6">
-          {visibleCategories.map((item, index) => (
-            <div
-              key={`${item._id}-${index}`}
-              className="flex flex-col items-center pt-6 transition-all duration-500 ease-out"
-            >
-              <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden">
-                <button
-                  onClick={() => {
-                    // Add any click functionality here
-                    console.log("Image clicked");
-                  }}
-                  className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
-                >
-                  <img
-                    src={`${baseUrl}${item.image}`}
-                    alt={item.name}
-                    className="object-cover w-full h-full"
-                    onError={(e) => {
-                      e.target.src = noimage;
-                    }}
-                  />
-                </button>
+          {visibleCategories.length > 0 ? (
+            visibleCategories.map((item, index) => (
+              <div
+                key={`${item._id}-${index}`}
+                className="flex flex-col items-center pt-6 transition-all duration-500 ease-out"
+              >
+                <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden">
+                  <button
+                    onClick={() => onSubCategoryClick(item._id)} // Notify parent on click
+                    className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
+                  >
+                    <img
+                      src={`${baseUrl}${item.image}`}
+                      alt={item.name}
+                      className="object-cover w-full h-full"
+                      onError={(e) => {
+                        e.target.src = noimage;
+                      }}
+                    />
+                  </button>
+                </div>
+                <h3 className="mt-4 sm:mt-7 text-base sm:text-lg font-medium text-center">
+                  {item.name}
+                </h3>
               </div>
-              <h3 className="mt-4 sm:mt-7 text-base sm:text-lg font-medium text-center">
-                {item.name}
-              </h3>
-              <h3 className="mt-2 text-base sm:text-sm font-light text-center">
-                Sub-Category: {subCategoryCounts[item._id] || 0}
-              </h3>
+            ))
+          ) : (
+            <div className="text-center col-span-full mt-6">
+              <p className="text-lg font-semibold text-gray-600">
+                No subcategory found
+              </p>
             </div>
-          ))}
+          )}
         </div>
 
         <button
@@ -168,4 +138,4 @@ export function Category({ shouldDisplay }) {
   );
 }
 
-export default Category;
+export default SubCategory;
