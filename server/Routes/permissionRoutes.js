@@ -25,5 +25,10 @@ permissionRouter.patch(
   loggerMiddleware,
   permissionController.updatePermission
 );
+permissionRouter.delete(
+  "/:id",
+  loggerMiddleware,
+  permissionController.deletePermission
+);
 
 module.exports = permissionRouter;

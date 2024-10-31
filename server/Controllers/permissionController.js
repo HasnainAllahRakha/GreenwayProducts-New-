@@ -87,3 +87,27 @@ exports.updatePermission = async (req, res) => {
       .json({ success: false, message: "Error updating permissions", error });
   }
 };
+
+// Delete permissions for a specific role
+exports.deletePermission = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const permission = await Permission.findByIdAndDelete(id);
+
+    if (!permission) {
+      return res.status(404).json({
+        success: false,
+        message: "Permissions not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Permissions deleted successfully",
+    });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ success: false, message: "Internal Server error", error });
+  }
+};
