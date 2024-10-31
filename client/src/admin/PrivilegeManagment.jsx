@@ -5,16 +5,38 @@ import AddPrivilegeModal from "./modals/AddPrivilageModal";
 const PrivilegeManagement = () => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [selectedPrivilege, setSelectedPrivilege] = useState(null);
-	const [showStatusDropdown, setShowStatusDropdown] = useState(false);
-	const [statusFilter, setStatusFilter] = useState("all");
 	const [searchQuery, setSearchQuery] = useState("");
 	const [currentPage, setCurrentPage] = useState(1);
-	const [loading, setLoading] = useState(false);
+	const [loading, setLoading] = useState(true);
+	const [privileges, setPrivileges] = useState([]);
 
-	// Sample data - replace with your actual data fetching logic
-	const [privileges, setPrivileges] = useState([
-		// Add more initial data as needed
-	]);
+	// Fetch privileges from API
+	useEffect(() => {
+		const fetchPrivileges = async () => {
+			try {
+				const token = localStorage.getItem("token"); // Assuming token is stored in localStorage
+				const response = await fetch(
+					"http://localhost:5000/api/v1/permission/",
+					{
+						headers: {
+							Authorization: `Bearer ${token}`,
+						},
+					}
+				);
+				const data = await response.json();
+
+				if (data.success) {
+					setPrivileges(data.permission);
+				}
+				setLoading(false);
+			} catch (error) {
+				console.error("Error fetching privileges:", error);
+				setLoading(false);
+			}
+		};
+
+		fetchPrivileges();
+	}, []);
 
 	// Pagination logic
 	const itemsPerPage = 5;
@@ -22,14 +44,9 @@ const PrivilegeManagement = () => {
 	const indexOfFirstItem = indexOfLastItem - itemsPerPage;
 
 	// Filter and search logic
-	const filteredPrivileges = privileges.filter((privilege) => {
-		const matchesStatus =
-			statusFilter === "all" ? true : privilege.isActive === statusFilter;
-		const matchesSearch = privilege.role
-			.toLowerCase()
-			.includes(searchQuery.toLowerCase());
-		return matchesStatus && matchesSearch;
-	});
+	const filteredPrivileges = privileges.filter((privilege) =>
+		privilege.role.toLowerCase().includes(searchQuery.toLowerCase())
+	);
 
 	const currentPrivileges = filteredPrivileges.slice(
 		indexOfFirstItem,
@@ -48,14 +65,6 @@ const PrivilegeManagement = () => {
 
 	const handleNextPage = () => {
 		setCurrentPage((prev) => Math.min(prev + 1, totalPages));
-	};
-
-	const handleStatusUpdate = (id, newStatus) => {
-		setPrivileges((prev) =>
-			prev.map((priv) =>
-				priv.id === id ? { ...priv, isActive: newStatus } : priv
-			)
-		);
 	};
 
 	const openModal = (privilege) => {
@@ -103,69 +112,58 @@ const PrivilegeManagement = () => {
 						<thead>
 							<tr className="text-center text-gray-500 border-b text-[12px]">
 								<th className="pb-4 font-medium">Role</th>
-								<th className="pb-4 font-medium">Permissions</th>
-								<th className="pb-4 font-medium">Actions</th>
+								<th className="pb-4 font-medium">Blog</th>
+								<th className="pb-4 font-medium">Quotes</th>
+								<th className="pb-4 font-medium">Category</th>
+								<th className="pb-4 font-medium">Sub-Category</th>
+								<th className="pb-4 font-medium">Products</th>
+								<th className="pb-4 font-medium">Status</th>
 							</tr>
 						</thead>
 						<tbody>
 							{currentPrivileges.map((privilege) => (
 								<tr
-									key={privilege.id}
+									key={privilege._id}
 									className="border-b text-center border-gray-100 text-[12px]"
 								>
 									<td className="py-4 text-gray-600 font-semibold">
 										{privilege.role}
 									</td>
-									<td className="py-4">
-										<div className="flex flex-wrap gap-2 justify-center">
-											{privilege.permissions
+									{[
+										{ name: "blog", key: "blog" },
+										{ name: "Quotes", key: "quotations" },
+										{ name: "Category", key: "category" },
+										{ name: "Sub-Category", key: "subCategory" },
+										{ name: "Products", key: "product" },
+									].map((entity) => (
+										<td key={entity.name} className="py-4">
+											{Object.keys(privilege.permissions[entity.key] || {})
 												.filter(
-													(perm) =>
-														perm.create || perm.update || perm.statusChange
+													(perm) => privilege.permissions[entity.key][perm]
 												)
 												.map((perm) => (
 													<span
-														key={perm.name}
-														className="px-2 py-1 text-xs rounded-full bg-orange-50 text-orange-500"
+														key={perm}
+														className={`px-2 py-1 text-xs rounded-full ${
+															perm === "create"
+																? "bg-orange-50 text-orange-500"
+																: perm === "update"
+																? "bg-green-50 text-green-500"
+																: "bg-blue-50 text-blue-500"
+														}`}
 													>
-														{perm.name}
+														{perm.charAt(0).toUpperCase()}
 													</span>
 												))}
-										</div>
-									</td>
+										</td>
+									))}
 									<td className="py-4">
 										<div className="flex items-center justify-center">
 											<div
-												className={`w-2.5 h-2.5 rounded-full mr-2 ${
-													privilege.isActive ? "bg-green-500" : "bg-red-500"
-												}`}
+												className={`w-2.5 h-2.5 rounded-full mr-2 bg-green-500`}
 											></div>
-											<select
-												value={privilege.isActive ? "Active" : "Inactive"}
-												onChange={(e) => {
-													const newStatus = e.target.value === "Active";
-													handleStatusUpdate(privilege.id, newStatus);
-												}}
-												className="bg-white border border-gray-300 rounded p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
-											>
-												<option value="Active">Active</option>
-												<option value="Inactive">Inactive</option>
-											</select>
+											<span>Active</span>
 										</div>
-									</td>
-									<td className="py-4">
-										<button
-											onClick={() => openModal(privilege)}
-											className="px-3 py-1 mx-1 text-orange-500 hover:text-white rounded hover:bg-orange-600 transition-colors"
-										>
-											<Eye className="w-5 h-5" />
-										</button>
-										<button
-											onClick={() => handleDeletePrivilege(privilege.id)}
-											className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
-										>
-											<Trash2Icon className="w-5 h-5" />
-										</button>
 									</td>
 								</tr>
 							))}
@@ -211,7 +209,7 @@ const PrivilegeManagement = () => {
 				onSubmit={(data) => {
 					setPrivileges((prev) => [
 						...prev,
-						{ id: Date.now(), ...data, isActive: true },
+						{ _id: Date.now(), ...data, permissions: {} },
 					]);
 					closeModal();
 				}}

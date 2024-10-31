@@ -1,9 +1,10 @@
 import React from "react";
 import { useForm, Controller } from "react-hook-form";
 import { Shield, X, Save, Lock } from "lucide-react";
+import { toast } from "react-toastify";
 
-const AddPrivilegeModal = ({ isOpen, onClose }) => {
-	const { control, handleSubmit } = useForm({
+const AddPrivilegeModal = ({ isOpen, onClose, token }) => {
+	const { control, handleSubmit, reset } = useForm({
 		defaultValues: {
 			role: "",
 			permissions: {
@@ -25,41 +26,82 @@ const AddPrivilegeModal = ({ isOpen, onClose }) => {
 					update: false,
 					statusChange: false,
 				},
+				Quotations: {
+					update: false,
+					statusChange: false,
+				},
 			},
 		},
 	});
 
-	const onSubmit = (data) => {
-		// Create a new object without statusChange for Category and SubCategory
+	const onSubmit = async (data) => {
+		// Helper function to convert a string to camelCase
+		const toCamelCase = (str) => {
+			return str
+				.replace(/(?:^\w|[A-Z]|\b\w|\s+)/g, (match, index) =>
+					index === 0 ? match.toLowerCase() : match.toUpperCase()
+				)
+				.replace(/\s+/g, "");
+		};
+
+		// Format the data to match the API's expected structure
 		const formattedData = {
-			...data,
+			role: data.role,
 			permissions: Object.entries(data.permissions).reduce(
 				(acc, [key, value]) => {
-					if (key === "Category" || key === "SubCategory") {
-						// Only include create and update
-						const { create, update } = value;
-						acc[key] = { create, update };
-					} else {
-						acc[key] = value;
-					}
+					acc[toCamelCase(key)] = value; // Convert keys to camelCase
 					return acc;
 				},
 				{}
 			),
 		};
 
-		console.log(formattedData);
-		onClose();
+		// Debugging: Log the formatted data
+		console.log("Formatted Data to Submit:", formattedData); // <-- Add this line
+
+		// Send the POST request to the API
+		try {
+			const response = await fetch(
+				"http://localhost:5000/api/v1/permission/create",
+				{
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`, // Include the token in the Authorization header
+					},
+					body: JSON.stringify(formattedData),
+				}
+			);
+
+			const result = await response.json();
+
+			if (response.ok) {
+				toast.success(result.message);
+				reset();
+				onClose(); // Close modal on success
+			} else {
+				toast.error(result.message);
+				console.error(result.message); // Handle error if the request fails
+			}
+		} catch (error) {
+			console.error("Error creating permission:", error);
+		}
 	};
 
 	if (!isOpen) return null;
 
 	// Helper function to determine if a permission has status change
 	const hasStatusChange = (permissionName) => {
-		return ["Products", "Blog"].includes(permissionName);
+		return ["Product", "Blog", "Quotations"].includes(permissionName);
 	};
 
-	const permissionNames = ["Category", "SubCategory", "Products", "Blog"];
+	const permissionNames = [
+		"Category",
+		"SubCategory",
+		"Product",
+		"Blog",
+		"Quotations",
+	];
 
 	return (
 		<div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
@@ -105,7 +147,7 @@ const AddPrivilegeModal = ({ isOpen, onClose }) => {
 
 					{/* Permissions Table */}
 					<div className="overflow-x-auto">
-						<table className="w-full border-collapse text-w">
+						<table className="w-full text-white border-collapse text-w">
 							<thead>
 								<tr className="bg-gray-800">
 									<th className="p-3 text-left font-medium text-gray-300 border border-gray-700">
@@ -127,18 +169,23 @@ const AddPrivilegeModal = ({ isOpen, onClose }) => {
 									<tr key={perm} className="hover:bg-gray-800">
 										<td className="p-3 border border-gray-700">{perm}</td>
 										<td className="p-3 border border-gray-700 text-center">
-											<Controller
-												name={`permissions.${perm}.create`}
-												control={control}
-												render={({ field }) => (
-													<input
-														type="checkbox"
-														checked={field.value}
-														onChange={(e) => field.onChange(e.target.checked)}
-														className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-gray-900"
-													/>
-												)}
-											/>
+											{/* Hide 'create' checkbox for Quotations */}
+											{perm !== "Quotations" ? (
+												<Controller
+													name={`permissions.${perm}.create`}
+													control={control}
+													render={({ field }) => (
+														<input
+															type="checkbox"
+															checked={field.value}
+															onChange={(e) => field.onChange(e.target.checked)}
+															className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-gray-900"
+														/>
+													)}
+												/>
+											) : (
+												<span className="text-gray-500">—</span>
+											)}
 										</td>
 										<td className="p-3 border border-gray-700 text-center">
 											<Controller
