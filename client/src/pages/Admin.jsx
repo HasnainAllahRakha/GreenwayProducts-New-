@@ -11,6 +11,7 @@ import Heading from "../admin/Heading";
 import Privilege from "../admin/privilege";
 import splashScreen from "../assets/Splash/splashblack.png";
 import { Layers } from "lucide-react";
+import PrivilegeManagement from "../admin/PrivilegeManagment";
 
 const Admin = () => {
 	const [selectedOption, setSelectedOption] = useState("dashboard");
@@ -70,7 +71,7 @@ const Admin = () => {
 			case "user-management":
 				return <UserManagement />;
 			case "privilege":
-				return <Privilege />;
+				return <PrivilegeManagement />;
 			default:
 				return null;
 		}
