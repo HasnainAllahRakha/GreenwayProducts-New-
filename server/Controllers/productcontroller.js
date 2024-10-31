@@ -137,6 +137,27 @@ exports.getActiveProductByCategoryId = async (req, res) => {
     res.status(500).json({ success: false, message: "Internal Server Error" });
   }
 };
+// GetActive Products by sub Category ID
+exports.getActiveProductBySubCategoryId = async (req, res) => {
+  try {
+    const products = await Product.find({
+      $and: [{ subCategory: req.params.id }, { isActive: true }],
+    })
+      .populate({
+        path: "category",
+        select: "name",
+      })
+      .populate({
+        path: "subCategory",
+        select: "name",
+      })
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({ success: true, data: products });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Internal Server Error" });
+  }
+};
 // Get all active products
 exports.getActiveProducts = async (req, res) => {
   try {

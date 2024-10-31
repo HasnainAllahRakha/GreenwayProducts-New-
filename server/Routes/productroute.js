@@ -46,6 +46,10 @@ productRouter.get(
   "/active-products-by-category-id/:id",
   productController.getActiveProductByCategoryId
 );
+productRouter.get(
+  "/active-products-by-sub-category-id/:id",
+  productController.getActiveProductBySubCategoryId
+);
 productRouter.get("/active-products", productController.getActiveProducts);
 productRouter.get("/:id", productController.getProductById);
 productRouter.patch(
