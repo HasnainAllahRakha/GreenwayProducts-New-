@@ -8,3 +8,5 @@ export let productsUrl = "http://localhost:5000/api/v1/product/active-products"
 export let blogsUrl = "http://localhost:5000/api/v1/blog/active-blogs"
 //Url to fetch catalog
 export let catalogUrl = "http://localhost:5000/api/v1/catalog/send-catalog"
+//Url to fetch AboutCustomers
+export let AboutCustomersUrl = ""
