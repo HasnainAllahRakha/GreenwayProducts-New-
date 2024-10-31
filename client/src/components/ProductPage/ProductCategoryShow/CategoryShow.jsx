@@ -5,14 +5,7 @@ import ProductCategoryShow from '../../../assets/ProductCategoryShow.png';
 import Catalog from '../../ReuseableComponents/Catalog';
 import ProductCards from './ProductCards';
 import Category from '../../../components/ReuseableComponents/Category'
-import TrolleyWingers from '../../../assets/TrolleyWringers.png'
-const items = [
-	{ img: TrolleyWingers, alt: "Mops", title: "Mops" },
-	{ img: TrolleyWingers, alt: "Wingers Mop Buckets", title: "Wingers Mop Buckets" },
-	{ img: TrolleyWingers, alt: "Brooms", title: "Brooms" },
-	{ img: TrolleyWingers, alt: "Cleaning Cloths", title: "Cleaning Cloths" },
-	{ img: TrolleyWingers, alt: "Detergents", title: "Detergents" },
-];
+import subCategory from '../../ReuseableComponents/subCategory'
 
 const CategoryShow = () => {
   // Use useParams inside the component
@@ -25,7 +18,7 @@ const CategoryShow = () => {
       headingText={name}
       breadcrumbText={`Home/Products/${name}`}
     />
-    <Category items={items} shouldDisplay={true}/>
+    <subCategory/>
     <ProductCards headingText={name}/>
     <Catalog/>
     </>
