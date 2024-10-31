@@ -38,6 +38,7 @@ const UpdateProductModal = ({
 	const [pendingUploads, setPendingUploads] = useState(new Map());
 	const [subCategory, setSubCategory] = useState(null);
 	const [hasChanges, setHasChanges] = useState(false);
+	const [initialColors, setInitialColors] = useState([]);
 	const token = localStorage.getItem("token");
 
 	// Redux state: You may want to use Redux for subCategory data (or use local state)
@@ -60,7 +61,22 @@ const UpdateProductModal = ({
 			dispatch(fetchCategories());
 		}
 	}, [isOpen, dispatch]);
+	useEffect(() => {
+		if (productData) {
+			// Parse initial colors and store them in state
+			try {
+				const parsedColors = JSON.parse(productData.colors[0]) || [];
+				setInitialColors(parsedColors);
+				setSelectedColors(parsedColors); // Also set the selectedColors initially
+			} catch (error) {
+				console.error("Error parsing initial colors:", error);
+				setInitialColors([]);
+				setSelectedColors([]); // Fallback to empty array if error
+			}
 
+			// Set other form values like category, subcategory, etc. here
+		}
+	}, [productData]);
 	// Initialize form data and fetch subcategories when productData changes
 	useEffect(() => {
 		const initializeFormData = async () => {
@@ -259,7 +275,36 @@ const UpdateProductModal = ({
 			toast.error(error.message || "Failed to remove image");
 		}
 	};
+	const getChangedFields = (initialData, newData) => {
+		const changedFields = {};
 
+		// Parse colors if productData.colors is a string
+		const initialColors = Array.isArray(initialData.colors)
+			? initialData.colors
+			: JSON.parse(initialData.colors || "[]"); // Fallback to an empty array if parsing fails
+
+		// Iterate through each field in the new data
+		Object.keys(newData).forEach((key) => {
+			// Special case for colors (because it's an array)
+			if (key === "colors") {
+				if (JSON.stringify(newData[key]) !== JSON.stringify(initialColors)) {
+					changedFields[key] = newData[key]; // Add only if changed
+				}
+			}
+			// Special case for images: only add to payload if they changed
+			else if (key === "images") {
+				if (JSON.stringify(newData[key]) !== JSON.stringify(initialData[key])) {
+					changedFields[key] = newData[key]; // Add only if changed
+				}
+			}
+			// For other fields, compare normally and add to changedFields if different
+			else if (newData[key] !== initialData[key]) {
+				changedFields[key] = newData[key];
+			}
+		});
+
+		return changedFields;
+	};
 	const handleCategoryChange = async (e) => {
 		const selectedId = e.target.value;
 		setCurrentCategoryId(selectedId);
@@ -338,32 +383,55 @@ const UpdateProductModal = ({
 		try {
 			setIsLoading(true);
 
-			// Function to get the changed fields
-			const getChangedFields = (initialData, newData) => {
-				const changedFields = {};
-				Object.keys(newData).forEach((key) => {
-					if (newData[key] !== initialData[key]) {
-						changedFields[key] = newData[key];
-					}
-				});
-				return changedFields;
-			};
-
 			// Extract the current form values
 			const formValues = {
 				...data,
-				colors: JSON.stringify(selectedColors), // Convert colors to JSON string
+				colors: selectedColors, // Use selectedColors directly
+			};
+
+			// Function to get the changed fields
+			const getChangedFields = (initialData, newData) => {
+				const changedFields = {};
+
+				// Iterate through each field in the new data
+				Object.keys(newData).forEach((key) => {
+					// For colors: only add if they have changed
+					if (key === "colors") {
+						if (
+							JSON.stringify(newData[key]) !== JSON.stringify(initialColors)
+						) {
+							changedFields[key] = newData[key]; // Add only if changed
+						}
+					}
+					// For other fields, compare normally and add to changedFields if different
+					else if (newData[key] !== initialData[key]) {
+						changedFields[key] = newData[key];
+					}
+				});
+
+				return changedFields;
 			};
 
 			// Compare formValues with productData to get only changed fields
 			const changedData = getChangedFields(productData, formValues);
 
-			// Always include images in the update (if needed)
-			if (existingImages.length) {
+			// Ensure images are not sent if not changed
+			if (
+				existingImages.length &&
+				JSON.stringify(existingImages) !== JSON.stringify(productData.images)
+			) {
 				changedData.images = existingImages;
 			}
 
-			// Send the changed fields in the PATCH request
+			// If no category or subcategory is changed, exclude them from the payload
+			if (formValues.category === productData.category?._id) {
+				delete changedData.category;
+			}
+			if (formValues.subCategory === productData.subCategory?._id) {
+				delete changedData.subCategory;
+			}
+
+			// Only send the PATCH request if there are changed fields
 			if (Object.keys(changedData).length > 0) {
 				const response = await fetch(
 					`${baseUrl}/api/v1/product/update/${productData._id}`,
