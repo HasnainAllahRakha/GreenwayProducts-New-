@@ -37,6 +37,7 @@ const UpdateProductModal = ({
 	const [isSecondModalOpen, setIsSecondModalOpen] = useState(false);
 	const [pendingUploads, setPendingUploads] = useState(new Map());
 	const [subCategory, setSubCategory] = useState(null);
+	const [hasChanges, setHasChanges] = useState(false);
 	const token = localStorage.getItem("token");
 
 	// Redux state: You may want to use Redux for subCategory data (or use local state)
@@ -121,6 +122,21 @@ const UpdateProductModal = ({
 
 		initializeFormData();
 	}, [productData, setValue]);
+	useEffect(() => {
+		const formValues = getValues();
+		const hasAnyChanges = Object.entries(formValues).some(([key, value]) => {
+			// Handle color comparison separately since it's an array
+			if (key === "colors") {
+				return (
+					JSON.stringify(selectedColors) !== JSON.stringify(productData.colors)
+				);
+			}
+
+			return value !== productData[key];
+		});
+
+		setHasChanges(hasAnyChanges);
+	}, [formValues, productData, selectedColors]);
 
 	const fetchProductData = useCallback(async () => {
 		try {
@@ -190,9 +206,9 @@ const UpdateProductModal = ({
 						{
 							method: "PATCH",
 							body: formData,
-							headers:{
+							headers: {
 								Authorization: `Bearer ${token}`,
-							}
+							},
 						}
 					);
 
@@ -227,6 +243,7 @@ const UpdateProductModal = ({
 					method: "DELETE",
 					headers: {
 						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`,
 					},
 					body: JSON.stringify({ imagePath: imagePath.trim() }),
 				}
@@ -254,7 +271,12 @@ const UpdateProductModal = ({
 			setIsLoading(true);
 			try {
 				const response = await fetch(
-					`${baseUrl}/api/v1/sub-category/by-category-id/${selectedId}`
+					`${baseUrl}/api/v1/sub-category/by-category-id/${selectedId}`,
+					{
+						headers: {
+							Authorization: `Bearer ${token}`,
+						},
+					}
 				);
 				const data = await response.json();
 
@@ -285,7 +307,8 @@ const UpdateProductModal = ({
 		setIsLoading(true);
 		try {
 			const response = await fetch(
-				`http://localhost:5000/api/v1/sub-category/by-category-id/${categoryId}`
+				`http://localhost:5000/api/v1/sub-category/by-category-id/${categoryId}`,
+				{}
 			);
 			const data = await response.json();
 			if (data.success) {
@@ -315,42 +338,67 @@ const UpdateProductModal = ({
 		try {
 			setIsLoading(true);
 
-			const updatedData = {
-				...data,
-				colors: JSON.stringify(selectedColors),
-				images: existingImages,
+			// Function to get the changed fields
+			const getChangedFields = (initialData, newData) => {
+				const changedFields = {};
+				Object.keys(newData).forEach((key) => {
+					if (newData[key] !== initialData[key]) {
+						changedFields[key] = newData[key];
+					}
+				});
+				return changedFields;
 			};
 
-			const response = await fetch(
-				`${baseUrl}/api/v1/product/update/${productData._id}`,
-				{
-					method: "PATCH",
-					body: JSON.stringify(updatedData),
-					headers: {
-						Authorization: `Bearer ${token}`,
-					},
-					
-				}
-			);
+			// Extract the current form values
+			const formValues = {
+				...data,
+				colors: JSON.stringify(selectedColors), // Convert colors to JSON string
+			};
 
-			if (!response.ok) throw new Error("Failed to update product");
+			// Compare formValues with productData to get only changed fields
+			const changedData = getChangedFields(productData, formValues);
 
-			const result = await response.json();
-
-			// Call onUpdate callback if provided
-			if (onUpdate) {
-				onUpdate(result.data);
+			// Always include images in the update (if needed)
+			if (existingImages.length) {
+				changedData.images = existingImages;
 			}
 
-			onClose();
+			// Send the changed fields in the PATCH request
+			if (Object.keys(changedData).length > 0) {
+				const response = await fetch(
+					`${baseUrl}/api/v1/product/update/${productData._id}`,
+					{
+						method: "PATCH",
+						body: JSON.stringify(changedData),
+						headers: {
+							"Content-Type": "application/json",
+							Authorization: `Bearer ${token}`,
+						},
+					}
+				);
+
+				if (!response.ok) throw new Error("Failed to update product");
+
+				const result = await response.json();
+
+				// Call onUpdate callback if provided
+				if (onUpdate) {
+					onUpdate(result.data);
+				}
+
+				onClose();
+			} else {
+				toast.info("No changes detected.");
+				setIsLoading(false);
+			}
 		} catch (err) {
 			toast.error(err.message || "Failed to update product");
 			setError(err.message || "Failed to update product");
-		} finally {
 			setIsLoading(false);
 		}
 	};
 	const isNextButtonDisabled =
+		!hasChanges ||
 		!formValues.category ||
 		!formValues.name ||
 		!formValues.description ||
@@ -550,7 +598,12 @@ const UpdateProductModal = ({
 								</button>
 								<button
 									type="submit"
-									className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
+									disabled={!hasChanges} // Disable when no changes are made
+									className={`px-4 py-2 text-white rounded transition-colors duration-200 focus:outline-none focus:ring-2 ${
+										!hasChanges
+											? "bg-gray-500 cursor-not-allowed"
+											: "bg-green-500 hover:bg-green-600 focus:ring-green-500"
+									}`}
 								>
 									Update Product
 								</button>
