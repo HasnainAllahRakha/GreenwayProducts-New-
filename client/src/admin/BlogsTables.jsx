@@ -173,7 +173,7 @@ const BlogsTables = () => {
   const currentBlogs = filteredBlogs.slice(indexOfFirstBlog, indexOfLastBlog);
 
   const openModal = (blog) => {
-	console.log(blog.content);
+    console.log(blog.content);
     setSelectedBlog(blog);
     setIsModalOpen(true);
   };
@@ -197,7 +197,7 @@ const BlogsTables = () => {
 
   const openUpdateModal = (blog) => {
     setSelectedBlog(blog); // Set the selected blog data
-	console.log(blog.content);
+    console.log(blog.content);
     setIsUpdateBlogModalOpen(true); // Open the update modal
   };
   const closeUpdateModal = () => {
@@ -479,7 +479,7 @@ const BlogsTables = () => {
           isOpen={isUpdateBlogModalOpen}
           onClose={closeUpdateModal}
           blogData={selectedBlog} // Pass selected blog data to modal
-        //   onUpdateBlog={handleProductUpdate}
+          fetchBlog={fetchBlog} // Pass the fetchBlog function to modal
         />
       )}
     </div>

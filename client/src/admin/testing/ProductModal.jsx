@@ -105,12 +105,21 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 	const handleSecondModalSubmit = useCallback(
 		async (data) => {
 			const formData = new FormData();
+
+			// Append other form data
 			Object.entries(data).forEach(([key, value]) => {
 				formData.append(key, value);
 			});
-			formData.append("colors", JSON.stringify(selectedColors));
-			formData.append("subCategory", selectedSubCategoryId);
 
+			// Append colors
+			formData.append("colors", JSON.stringify(selectedColors));
+
+			// Conditionally append subCategory only if selected
+			if (selectedSubCategoryId) {
+				formData.append("subCategory", selectedSubCategoryId);
+			}
+
+			// Append images
 			images.forEach((img) => formData.append("images", img.file));
 
 			try {
@@ -143,8 +152,9 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 			!formValues.name ||
 			!formValues.description ||
 			selectedColors.length === 0 ||
-			images.length === 0 ||
-			!selectedSubCategoryId
+			images.length === 0
+			// ||
+			// !selectedSubCategoryId
 		);
 	}, [
 		formValues.category,
@@ -254,9 +264,9 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 											</option>
 										))}
 									</select>
-									{selectedSubCategoryId === "" && (
+									{/* {selectedSubCategoryId === "" && (
 										<span className="text-red-500 text-sm">Required</span>
-									)}
+									)} */}
 								</div>
 
 								{/* Product Name */}

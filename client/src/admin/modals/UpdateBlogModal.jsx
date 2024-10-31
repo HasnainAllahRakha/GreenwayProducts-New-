@@ -1,29 +1,37 @@
-import React, { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { Trash2Icon } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { Trash2Icon } from "lucide-react";
 import { baseUrl } from "../../Urls";
+import { toast } from "react-toastify";
 
-const UpdateBlogModal = ({ isOpen, onClose, blogData, onUpdateBlog }) => {
+const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
   // Track form errors separately for immediate feedback
   const [formErrors, setFormErrors] = useState({
-    title: '',
-    content: '',
-    image: ''
+    title: "",
+    content: "",
+    image: "",
   });
-  
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const token = localStorage.getItem("token");
+
   // Initialize image with full URL
   const [image, setImage] = useState(
-    blogData?.image ? { 
-      url: baseUrl + blogData.image,
-      originalPath: blogData.image // Store original path for comparison
-    } : null
+    blogData?.image
+      ? {
+          url: baseUrl + blogData.image,
+          originalPath: blogData.image,
+        }
+      : null
   );
-  
+
   const [originalImage] = useState(
-    blogData?.image ? { 
-      url: baseUrl + blogData.image,
-      originalPath: blogData.image 
-    } : null
+    blogData?.image
+      ? {
+          url: baseUrl + blogData.image,
+          originalPath: blogData.image,
+        }
+      : null
   );
 
   const {
@@ -34,47 +42,57 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, onUpdateBlog }) => {
     setValue,
   } = useForm({
     defaultValues: {
-      title: blogData?.title || '',
-      content: blogData?.content || '',
+      title: blogData?.title || "",
+      content: blogData?.content || "",
     },
-    mode: 'onChange'
+    mode: "onChange",
   });
 
   // Watch form values for changes
-  const currentTitle = watch('title');
-  const currentContent = watch('content');
+  const currentTitle = watch("title");
+  const currentContent = watch("content");
+
+  // Validate special characters
+  const containsSpecialChars = (text) => {
+    const specialCharsRegex = /[<>=`%$;'[\]{}<>]/;
+    return specialCharsRegex.test(text);
+  };
 
   // Validate fields and update errors in real time
   useEffect(() => {
     const newErrors = { ...formErrors };
-    
+
     // Title validation
-    if (!currentTitle || currentTitle.trim() === '') {
-      newErrors.title = 'Title cannot be empty';
+    if (!currentTitle || currentTitle.trim() === "") {
+      newErrors.title = "Title cannot be empty";
     } else if (currentTitle.length > 28) {
-      newErrors.title = 'Title cannot exceed 28 characters';
+      newErrors.title = "Title cannot exceed 28 characters";
+    } else if (containsSpecialChars(currentTitle)) {
+      newErrors.title = "Title contains invalid characters";
     } else {
-      newErrors.title = '';
+      newErrors.title = "";
     }
-    
+
     // Content validation
-    if (!currentContent || currentContent.trim() === '') {
-      newErrors.content = 'Content cannot be empty';
+    if (!currentContent || currentContent.trim() === "") {
+      newErrors.content = "Content cannot be empty";
     } else if (currentContent.length < 50) {
       newErrors.content = `Content must be at least 50 characters (currently ${currentContent.length})`;
     } else if (currentContent.length > 500) {
-      newErrors.content = 'Content cannot exceed 500 characters';
+      newErrors.content = "Content cannot exceed 500 characters";
+    } else if (containsSpecialChars(currentContent)) {
+      newErrors.content = "Content contains invalid characters";
     } else {
-      newErrors.content = '';
+      newErrors.content = "";
     }
-    
+
     // Image validation
     if (!image?.url) {
-      newErrors.image = 'Blog image is required';
+      newErrors.image = "Blog image is required";
     } else {
-      newErrors.image = '';
+      newErrors.image = "";
     }
-    
+
     setFormErrors(newErrors);
   }, [currentTitle, currentContent, image]);
 
@@ -82,19 +100,24 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, onUpdateBlog }) => {
   const hasValidChanges = () => {
     // Check if image has changed
     const imageChanged = image?.originalPath !== originalImage?.originalPath;
-    
+
     // Check if title or content has changed
     const titleChanged = currentTitle !== blogData?.title;
     const contentChanged = currentContent !== blogData?.content;
-    
+
     // Validation rules
-    const isContentValid = currentContent?.length >= 50 && currentContent?.length <= 500;
-    const isTitleValid = currentTitle?.length > 0 && currentTitle?.length <= 28;
+    const isContentValid =
+      currentContent?.length >= 50 &&
+      currentContent?.length <= 500 &&
+      !containsSpecialChars(currentContent);
+    const isTitleValid =
+      currentTitle?.length > 0 &&
+      currentTitle?.length <= 28 &&
+      !containsSpecialChars(currentTitle);
     const hasImage = !!image?.url;
-    
-    // Return true if there are valid changes and all conditions are met
+
     return (
-      (imageChanged || titleChanged || contentChanged) && 
+      (imageChanged || titleChanged || contentChanged) &&
       isContentValid &&
       isTitleValid &&
       hasImage
@@ -107,7 +130,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, onUpdateBlog }) => {
       setImage({
         url: URL.createObjectURL(file),
         file,
-        originalPath: null // New file doesn't have original path
+        originalPath: null,
       });
     }
   };
@@ -115,13 +138,59 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, onUpdateBlog }) => {
   const removeImage = () => {
     setImage(null);
   };
+  const onSubmit = async (data) => {
+    if (!hasValidChanges()) return;
 
-  const onSubmit = (data) => {
-    if (hasValidChanges()) {
-      onUpdateBlog({
-        ...data,
-        image: image.file ? image : { originalPath: image.originalPath }
-      });
+    try {
+      setIsSubmitting(true);
+
+      // Send title and content as JSON data
+      const contentResponse = await fetch(
+        `http://localhost:5000/api/v1/blog/${blogData._id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ title: data.title, content: data.content }),
+        }
+      );
+
+      if (!contentResponse.ok) {
+        throw new Error("Failed to update blog content");
+      }
+
+      // If there is a new image file, send it in a separate request
+      if (image.file) {
+        const formData = new FormData();
+        formData.append("image", image.file);
+
+        const imageResponse = await fetch(
+          `http://localhost:5000/api/v1/blog/change-image/${blogData._id}`,
+          {
+            method: "PATCH",
+            body: formData,
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        if (!imageResponse.ok) {
+          throw new Error("Failed to update blog image");
+        }
+      }
+
+      // If both requests succeed
+      toast.success("Blog updated successfully!");
+      fetchBlog();
+      onClose();
+    } catch (error) {
+      console.error("Update failed:", error);
+      toast.error("Failed to update blog!");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -192,7 +261,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, onUpdateBlog }) => {
                 <input
                   {...register("title")}
                   className={`w-full px-4 py-2 border rounded-md bg-gray-800 text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
-                    formErrors.title ? 'border-red-500' : 'border-gray-700'
+                    formErrors.title ? "border-red-500" : "border-gray-700"
                   }`}
                 />
                 {formErrors.title && (
@@ -210,7 +279,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, onUpdateBlog }) => {
                   {...register("content")}
                   rows={4}
                   className={`w-full px-4 py-2 border rounded-md bg-gray-800 text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
-                    formErrors.content ? 'border-red-500' : 'border-gray-700'
+                    formErrors.content ? "border-red-500" : "border-gray-700"
                   }`}
                 />
                 {formErrors.content && (
@@ -227,20 +296,21 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, onUpdateBlog }) => {
                 <button
                   type="button"
                   onClick={onClose}
+                  disabled={isSubmitting}
                   className="px-4 py-2 text-sm font-medium text-gray-300 bg-gray-800 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-600"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  disabled={!hasValidChanges()}
+                  disabled={!hasValidChanges() || isSubmitting}
                   className={`px-4 py-2 text-sm font-medium text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                    hasValidChanges()
-                      ? 'bg-blue-600 hover:bg-blue-700'
-                      : 'bg-gray-600 cursor-not-allowed'
+                    hasValidChanges() && !isSubmitting
+                      ? "bg-blue-600 hover:bg-blue-700"
+                      : "bg-gray-600 cursor-not-allowed"
                   }`}
                 >
-                  Update Blog
+                  {isSubmitting ? "Updating..." : "Update Blog"}
                 </button>
               </div>
             </form>

@@ -1,41 +1,38 @@
 import React, { useState, useEffect } from "react";
+import {baseUrl,AboutCustomersUrl} from "../../Urls"
+import Loader from "../../components/ReuseableComponents/Loader"
 
 const AboutCustomers = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsToShow, setCardsToShow] = useState(3);
+  const [loading,setLoading] = useState(true);
+  const [logos,setLogos] = useState([]);
 
-  const logos = [
-    {
-      id: 1,
-      image:
-        "https://cdn.dribbble.com/users/1363333/screenshots/11340831/media/a673708391f5a8c0950fc71b1202615c.jpg",
-      name: "Carrefour",
-    },
-    {
-      id: 2,
-      image:
-        "https://play-lh.googleusercontent.com/q_NdONBTkDV03jYhK9HX33qC2q0ISOUCfefys0YKTgzFCJtccAGyHNr91wuhxoLIe9LW",
-      name: "Jalal Sons",
-    },
-    {
-      id: 3,
-      image:
-        "https://upload.wikimedia.org/wikipedia/en/thumb/3/31/CSD_Pakistan_Seal.svg/1200px-CSD_Pakistan_Seal.svg.png",
-      name: "The Caring Store",
-    },
-    {
-      id: 4,
-      image:
-        "https://www.logodesign.net/logo/abstract-cuboid-building-4519ld.png",
-      name: "Mega Mart",
-    },
-    {
-      id: 5,
-      image:
-        "https://www.logodesign.net/logo/abstract-wing-building-4516ld.png",
-      name: "Techies Hub",
-    },
-  ];
+
+  
+	const fetchAboutCustomers = async () => {
+		try {
+			const response = await fetch(`${baseUrl}${AboutCustomersUrl}`, {
+				method: "GET",
+				headers: {
+					"Content-Type": "application/json",
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const json = await response.json();
+			setLogos(json.data);
+			//setFilteredBlogs(json.data);
+			setLoading(false);
+		} catch (error) {
+			console.error("Failed to fetch potential Customers:", error);
+			setLoading(false);
+		}
+	};
+
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 768) {

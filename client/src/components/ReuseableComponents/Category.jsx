@@ -100,7 +100,7 @@ export function Category({ shouldDisplay }) {
 							key={`${currentIndex}-${index}`}
 							className="flex flex-col items-center pt-6 transition-all duration-500 ease-out"
 						>
-							<div className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-blue-500 flex items-center justify-center bg-gray-100 overflow-hidden">
+							<div className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden">
 								<img
 									src={`${baseUrl}${item.image}`}
 									alt={item.name}
