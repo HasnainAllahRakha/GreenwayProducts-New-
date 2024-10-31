@@ -1,4 +1,4 @@
-const Permission = require("../models/permission"); // Import the Permission model
+const Permission = require("../Models/permissionModel"); // Import the Permission model
 
 // Create a new permission for a role
 exports.createPermission = async (req, res) => {

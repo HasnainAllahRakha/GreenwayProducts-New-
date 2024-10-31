@@ -14,6 +14,7 @@ const subCategoryRouter = require("./subCategoryRoute");
 const countRouter = require("./counterRoutes");
 const serverLoggerRouter = require("./serverLoggerRoutes");
 const partnerLogoRouter = require("./partnerLogoRoutes");
+const permissionRouter = require("./permissionRoutes");
 
 router.use("/api/v1/product", productRouter);
 router.use("/api/v1/category", categoryRouter);
@@ -28,5 +29,6 @@ router.use("/api/v1/sub-category", subCategoryRouter);
 router.use("/api/v1/count", countRouter);
 router.use("/api/v1/server-logger", serverLoggerRouter);
 router.use("/api/v1/partner-logo", partnerLogoRouter);
+router.use("/api/v1/permission", permissionRouter);
 
 module.exports = router;
