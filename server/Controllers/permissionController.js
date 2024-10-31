@@ -28,6 +28,22 @@ exports.createPermission = async (req, res) => {
 };
 
 // Get permissions for a specific role
+exports.getAllPermissions = async (req, res) => {
+  try {
+    const permission = await Permission.find();
+    if (!permission)
+      return res.status(404).json({
+        success: false,
+        message: "Permissions not found",
+      });
+    res.status(200).json({ success: true, permission });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ success: false, message: "Internal Server error", error });
+  }
+};
+// Get permissions for a specific role
 exports.getPermissionsByRole = async (req, res) => {
   try {
     const { role } = req.params;

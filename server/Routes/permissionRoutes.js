@@ -9,4 +9,16 @@ permissionRouter.post(
   permissionController.createPermission
 );
 
+permissionRouter.get(
+  "/",
+  loggerMiddleware,
+  permissionController.getAllPermissions
+);
+
+permissionRouter.get(
+  "/:role",
+  loggerMiddleware,
+  permissionController.getPermissionsByRole
+);
+
 module.exports = permissionRouter;
