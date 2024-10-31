@@ -423,11 +423,12 @@ const UpdateProductModal = ({
 				changedData.images = existingImages;
 			}
 
-			// If no category is selected, exclude subCategory from the payload
-			if (!formValues.category) {
-				delete changedData.subCategory; // Ensure subCategory is not sent
-			} else if (formValues.subCategory === productData.subCategory?._id) {
-				delete changedData.subCategory; // Exclude if it's not changed
+			// If no category or subcategory is changed, exclude them from the payload
+			if (formValues.category === productData.category?._id) {
+				delete changedData.category;
+			}
+			if (formValues.subCategory === productData.subCategory?._id) {
+				delete changedData.subCategory;
 			}
 
 			// Only send the PATCH request if there are changed fields
@@ -464,7 +465,6 @@ const UpdateProductModal = ({
 			setIsLoading(false);
 		}
 	};
-
 	const isNextButtonDisabled =
 		!hasChanges ||
 		!formValues.category ||
@@ -544,10 +544,12 @@ const UpdateProductModal = ({
 								<div className="mb-4">
 									<label className="block text-sm mb-2">Subcategory</label>
 									<select
-										{...register("subCategory")}
+										{...register("subCategory", { required: true })}
 										onChange={handleSubCategoryChange}
-										value={currentSubCategoryId}
-										className={`w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200 `}
+										value={currentSubCategoryId || ""}
+										className={`w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200 ${
+											errors.subCategory ? "border-red-500" : ""
+										}`}
 									>
 										<option value="">Select a subcategory</option>
 										{subCategories.map((sub) => (
