@@ -15,31 +15,33 @@ const PrivilegeManagement = () => {
 	const [isUpdatePrivilegeModalOpen, setIsUpdatePrivilegeModalOpen] =
 		useState(false);
 
+	const fetchPrivileges = async () => {
+		try {
+			const token = localStorage.getItem("token"); // Assuming token is stored in localStorage
+			const response = await fetch(
+				"https://greenway-backend.onrender.com/api/v1/permission/",
+				{
+					headers: {
+						Authorization: `Bearer ${token}`,
+					},
+				}
+			);
+			const data = await response.json();
+
+			if (data.success) {
+				setPrivileges(data.permission);
+			}
+			setLoading(false);
+		} catch (error) {
+			console.error("Error fetching privileges:", error);
+			setLoading(false);
+		}
+	};
+	const onAddPrivilage = () => {
+		fetchPrivileges();
+	};
 	// Fetch privileges from API
 	useEffect(() => {
-		const fetchPrivileges = async () => {
-			try {
-				const token = localStorage.getItem("token"); // Assuming token is stored in localStorage
-				const response = await fetch(
-					"https://greenway-backend.onrender.com/api/v1/permission/",
-					{
-						headers: {
-							Authorization: `Bearer ${token}`,
-						},
-					}
-				);
-				const data = await response.json();
-
-				if (data.success) {
-					setPrivileges(data.permission);
-				}
-				setLoading(false);
-			} catch (error) {
-				console.error("Error fetching privileges:", error);
-				setLoading(false);
-			}
-		};
-
 		fetchPrivileges();
 	}, []);
 
@@ -224,6 +226,8 @@ const PrivilegeManagement = () => {
 			<AddPrivilegeModal
 				isOpen={isModalOpen}
 				onClose={closeModal}
+				onAddPrivilage={onAddPrivilage}
+				fetchPrivileges={fetchPrivileges}
 				onSubmit={(data) => {
 					setPrivileges((prev) => [
 						...prev,
@@ -236,6 +240,8 @@ const PrivilegeManagement = () => {
 				isOpen={() => setIsUpdatePrivilegeModalOpen(true)}
 				onClose={() => setIsUpdatePrivilegeModalOpen(false)}
 				onUpdate={onUpdatePrivilege}
+				fetchPrivileges={fetchPrivileges}
+
 				// privilgeData={}
 			/>
 		</div>
