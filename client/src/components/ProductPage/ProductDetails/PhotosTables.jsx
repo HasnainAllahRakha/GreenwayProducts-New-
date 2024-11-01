@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import QuoteModal from "../../ReuseableComponents/QuoteModel";
 import { useParams } from "react-router-dom";
+import noImage from "../../../assets/noImage.png";
 
 const PhotosTables = () => {
   const { id } = useParams();
@@ -100,7 +101,10 @@ const PhotosTables = () => {
               <img
                 src={`${baseUrl}${img}`}
                 alt={`Mop Bucket ${index + 1}`}
-                className="object-contain sm:max-w-[100px] h-auto mx-auto" // Adjust size here
+                className="object-contain sm:max-w-[100px] h-auto mx-auto"
+                onError={(e) => {
+                  e.target.src = noImage; // Replace with fallback image if original image fails
+                }}
               />
             </div>
           ))}
@@ -111,8 +115,11 @@ const PhotosTables = () => {
           <div className="border-2 border-primary rounded-md p-2">
             <img
               src={`${baseUrl}${product?.images[selectedImage]}`}
-              alt="Mop Bucket"
-              className="w-full h-[400px] object-contain" // Adjust size here
+              alt="Image"
+              className="w-full h-[400px] object-contain"
+              onError={(e) => {
+                e.target.src = noImage; // Fallback image when the main image fails to load
+              }}
             />
           </div>
         </div>
