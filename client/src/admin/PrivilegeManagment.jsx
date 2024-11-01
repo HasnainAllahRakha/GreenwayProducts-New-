@@ -1,245 +1,293 @@
-import React, { useState, useEffect } from "react";
-import { Eye, Trash2Icon, Search, EyeIcon, Pen, Flag } from "lucide-react";
-import AddPrivilegeModal from "./modals/AddPrivilageModal";
-import UpdatePrivilegeModal from "./modals/UpdatePrivilegeModal";
-import { set } from "react-hook-form";
+import React, { useEffect } from "react";
+import { useForm, Controller } from "react-hook-form";
+import { Shield, X, Save, Lock } from "lucide-react";
 import { toast } from "react-toastify";
 
-const PrivilegeManagement = () => {
-	const [isModalOpen, setIsModalOpen] = useState(false);
-	const [selectedPrivilege, setSelectedPrivilege] = useState(null);
-	const [searchQuery, setSearchQuery] = useState("");
-	const [currentPage, setCurrentPage] = useState(1);
-	const [loading, setLoading] = useState(true);
-	const [privileges, setPrivileges] = useState([]);
-	const [isUpdatePrivilegeModalOpen, setIsUpdatePrivilegeModalOpen] =
-		useState(false);
+const UpdatePrivilegeModal = ({
+	isOpen,
+	onClose,
+	privilegeData,
+	fetchPrivileges,
+	onUpdate,
+}) => {
+	const { control, handleSubmit, reset } = useForm({
+		defaultValues: {
+			role: "",
+			permissions: {
+				Category: {
+					create: false,
+					update: false,
+				},
+				SubCategory: {
+					create: false,
+					update: false,
+				},
+				Products: {
+					create: false,
+					update: false,
+					statusChange: false,
+				},
+				Blog: {
+					create: false,
+					update: false,
+					statusChange: false,
+				},
+				Quotations: {
+					update: false,
+					statusChange: false,
+				},
+			},
+		},
+	});
 
-	// Fetch privileges from API
+	// Set form values when privilegeData changes
 	useEffect(() => {
-		const fetchPrivileges = async () => {
-			try {
-				const token = localStorage.getItem("token"); // Assuming token is stored in localStorage
-				const response = await fetch(
-					"https://greenway-backend.onrender.com/api/v1/permission/",
-					{
-						headers: {
-							Authorization: `Bearer ${token}`,
-						},
-					}
-				);
-				const data = await response.json();
+		if (privilegeData) {
+			const formattedData = {
+				role: privilegeData.role,
+				permissions: {
+					Category: {
+						create: privilegeData.permissions.category?.create || false,
+						update: privilegeData.permissions.category?.update || false,
+					},
+					SubCategory: {
+						create: privilegeData.permissions.subCategory?.create || false,
+						update: privilegeData.permissions.subCategory?.update || false,
+					},
+					Products: {
+						create: privilegeData.permissions.product?.create || false,
+						update: privilegeData.permissions.product?.update || false,
+						statusChange:
+							privilegeData.permissions.product?.statusChange || false,
+					},
+					Blog: {
+						create: privilegeData.permissions.blog?.create || false,
+						update: privilegeData.permissions.blog?.update || false,
+						statusChange: privilegeData.permissions.blog?.statusChange || false,
+					},
+					Quotations: {
+						update: privilegeData.permissions.quotations?.update || false,
+						statusChange:
+							privilegeData.permissions.quotations?.statusChange || false,
+					},
+				},
+			};
+			reset(formattedData);
+		}
+	}, [privilegeData, reset]);
 
-				if (data.success) {
-					setPrivileges(data.permission);
-				}
-				setLoading(false);
-			} catch (error) {
-				console.error("Error fetching privileges:", error);
-				setLoading(false);
-			}
+	const onSubmit = async (data) => {
+		// Helper function to convert a string to camelCase
+		const toCamelCase = (str) => {
+			return str
+				.replace(/(?:^\w|[A-Z]|\b\w|\s+)/g, (match, index) =>
+					index === 0 ? match.toLowerCase() : match.toUpperCase()
+				)
+				.replace(/\s+/g, "");
 		};
 
-		fetchPrivileges();
-	}, []);
+		// Format the data to match the API's expected structure
+		const formattedData = {
+			role: data.role,
+			permissions: Object.entries(data.permissions).reduce(
+				(acc, [key, value]) => {
+					acc[toCamelCase(key)] = value;
+					return acc;
+				},
+				{}
+			),
+		};
 
-	// Pagination logic
-	const itemsPerPage = 5;
-	const indexOfLastItem = currentPage * itemsPerPage;
-	const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+		try {
+			const token = localStorage.getItem("token");
+			const response = await fetch(
+				`http://localhost:5000/api/v1/permission/${privilegeData._id}`,
+				{
+					method: "PATCH",
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`,
+					},
+					body: JSON.stringify(formattedData),
+				}
+			);
 
-	// Filter and search logic
-	const filteredPrivileges = privileges.filter((privilege) =>
-		privilege.role.toLowerCase().includes(searchQuery.toLowerCase())
-	);
+			const result = await response.json();
 
-	const currentPrivileges = filteredPrivileges.slice(
-		indexOfFirstItem,
-		indexOfLastItem
-	);
-	const totalPages = Math.ceil(filteredPrivileges.length / itemsPerPage);
-
-	const handleSearch = (query) => {
-		setSearchQuery(query);
-		setCurrentPage(1);
+			if (result.success) {
+				toast.success(result.message);
+				onClose();
+				fetchPrivileges();
+				onUpdate();
+			} else {
+				toast.error(result.message || "Failed to update privileges");
+			}
+		} catch (error) {
+			console.error("Error updating permission:", error);
+			toast.error("Failed to update privileges");
+		}
 	};
-	const onUpdatePrivilege = () => {
-		toast.success("Updated Succesfully");
 
-		setIsUpdatePrivilegeModalOpen(false);
+	if (!isOpen) return null;
+
+	// Helper function to determine if a permission has status change
+	const hasStatusChange = (permissionName) => {
+		return ["Product", "Blog", "Quotations"].includes(permissionName);
 	};
 
-	const handlePreviousPage = () => {
-		setCurrentPage((prev) => Math.max(prev - 1, 1));
-	};
-
-	const handleNextPage = () => {
-		setCurrentPage((prev) => Math.min(prev + 1, totalPages));
-	};
-
-	const openModal = (privilege) => {
-		setSelectedPrivilege(privilege);
-		setIsModalOpen(true);
-	};
-
-	const closeModal = () => {
-		setIsModalOpen(false);
-		setSelectedPrivilege(null);
-	};
+	const permissionNames = [
+		"Category",
+		"SubCategory",
+		"Product",
+		"Blog",
+		"Quotations",
+	];
 
 	return (
-		<div className="p-6 bg-white rounded-xl shadow-sm">
-			<div className="flex justify-between items-center mb-6">
-				<h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
-					Role Privileges
-				</h2>
-				<div className="flex items-center gap-2">
-					{/* Search Bar */}
-					<div className="relative">
-						<input
-							type="text"
-							placeholder="Search by role"
-							onChange={(e) => handleSearch(e.target.value)}
-							className="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+		<div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+			<div className="bg-gray-900 rounded-lg w-full max-w-3xl shadow-xl">
+				{/* Header */}
+				<div className="flex items-center justify-between p-4 border-b border-gray-700">
+					<div className="flex items-center space-x-2">
+						<Shield className="w-6 h-6 text-blue-500" />
+						<h2 className="text-xl font-semibold text-white">
+							Update Privilege
+						</h2>
+					</div>
+					<button
+						onClick={onClose}
+						className="text-gray-400 hover:text-white transition-colors"
+					>
+						<X className="w-6 h-6" />
+					</button>
+				</div>
+
+				{/* Form */}
+				<form onSubmit={handleSubmit(onSubmit)} className="p-4 space-y-6">
+					{/* Role Input */}
+					<div className="space-y-2">
+						<div className="flex items-center space-x-2">
+							<Lock className="w-4 h-4 text-gray-400" />
+							<label htmlFor="role" className="text-sm font-medium text-white">
+								Role Name
+							</label>
+						</div>
+						<Controller
+							name="role"
+							control={control}
+							rules={{ required: true }}
+							render={({ field }) => (
+								<input
+									{...field}
+									type="text"
+									className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+									placeholder="Enter role name"
+								/>
+							)}
 						/>
-						<Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" />
 					</div>
 
-					<button
-						onClick={() => setIsModalOpen(true)}
-						className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors"
-					>
-						+ Add Role
-					</button>
-				</div>
-			</div>
-
-			{loading ? (
-				<div>Loading...</div>
-			) : (
-				<div className="w-full overflow-x-auto">
-					<table className="w-full text-sm sm:text-base table-auto">
-						<thead>
-							<tr className="text-center text-gray-500 border-b text-[12px]">
-								<th className="pb-4 font-medium">Role</th>
-								<th className="pb-4 font-medium">Blog</th>
-								<th className="pb-4 font-medium">Quotes</th>
-								<th className="pb-4 font-medium">Category</th>
-								<th className="pb-4 font-medium">Sub-Category</th>
-								<th className="pb-4 font-medium">Products</th>
-								<th className="pb-4 font-medium">Status</th>
-							</tr>
-						</thead>
-						<tbody>
-							{currentPrivileges.map((privilege) => (
-								<tr
-									key={privilege._id}
-									className="border-b text-center border-gray-100 text-[12px]"
-								>
-									<td className="py-4 text-gray-600 font-semibold">
-										{privilege.role}
-									</td>
-									{[
-										{ name: "blog", key: "blog" },
-										{ name: "Quotes", key: "quotations" },
-										{ name: "Category", key: "category" },
-										{ name: "Sub-Category", key: "subCategory" },
-										{ name: "Products", key: "product" },
-									].map((entity) => (
-										<td key={entity.name} className="py-4">
-											{Object.keys(privilege.permissions[entity.key] || {})
-												.filter(
-													(perm) => privilege.permissions[entity.key][perm]
-												)
-												.map((perm) => (
-													<span
-														key={perm}
-														className={`px-2 py-1 text-xs rounded-full ${
-															perm === "create"
-																? "bg-orange-50 text-orange-500"
-																: perm === "update"
-																? "bg-green-50 text-green-500"
-																: "bg-blue-50 text-blue-500"
-														}`}
-													>
-														{perm.charAt(0).toUpperCase()}
-													</span>
-												))}
-										</td>
-									))}
-									<td className="py-4">
-										<div className="flex items-center justify-center">
-											<button
-												// onClick={() => openUpdateModal(blog)} // Pass blog data to openUpdateModal
-												className="px-3 py-1 text-primary hover:bg-primary hover:text-white rounded transition-colors"
-											>
-												<Pen className="w-5 h-5" />
-											</button>
-											<button
-												// onClick={() => openModal(blog)}
-												className="px-3 py-1 text-red-500 rounded hover:bg-red-600 hover:text-white transition-colors mr-2" // Add a right margin here
-											>
-												<Trash2Icon className="w-5 h-5" />
-											</button>
-										</div>
-									</td>
+					{/* Permissions Table */}
+					<div className="overflow-x-auto">
+						<table className="w-full text-white border-collapse">
+							<thead>
+								<tr className="bg-gray-800">
+									<th className="p-3 text-left font-medium text-gray-300 border border-gray-700">
+										Permission
+									</th>
+									<th className="p-3 text-center font-medium text-gray-300 border border-gray-700">
+										Create
+									</th>
+									<th className="p-3 text-center font-medium text-gray-300 border border-gray-700">
+										Update
+									</th>
+									<th className="p-3 text-center font-medium text-gray-300 border border-gray-700">
+										Status Change
+									</th>
 								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-			)}
+							</thead>
+							<tbody>
+								{permissionNames.map((perm) => (
+									<tr key={perm} className="hover:bg-gray-800">
+										<td className="p-3 border border-gray-700">{perm}</td>
+										<td className="p-3 border border-gray-700 text-center">
+											{perm !== "Quotations" ? (
+												<Controller
+													name={`permissions.${perm}.create`}
+													control={control}
+													render={({ field }) => (
+														<input
+															type="checkbox"
+															checked={field.value}
+															onChange={(e) => field.onChange(e.target.checked)}
+															className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-gray-900"
+														/>
+													)}
+												/>
+											) : (
+												<span className="text-gray-500">—</span>
+											)}
+										</td>
+										<td className="p-3 border border-gray-700 text-center">
+											<Controller
+												name={`permissions.${perm}.update`}
+												control={control}
+												render={({ field }) => (
+													<input
+														type="checkbox"
+														checked={field.value}
+														onChange={(e) => field.onChange(e.target.checked)}
+														className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-gray-900"
+													/>
+												)}
+											/>
+										</td>
+										<td className="p-3 border border-gray-700 text-center">
+											{hasStatusChange(perm) ? (
+												<Controller
+													name={`permissions.${perm}.statusChange`}
+													control={control}
+													render={({ field }) => (
+														<input
+															type="checkbox"
+															checked={field.value}
+															onChange={(e) => field.onChange(e.target.checked)}
+															className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-gray-900"
+														/>
+													)}
+												/>
+											) : (
+												<span className="text-gray-500">—</span>
+											)}
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
 
-			<div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
-				<div className="text-gray-500">
-					Showing {indexOfFirstItem + 1} to{" "}
-					{Math.min(indexOfLastItem, filteredPrivileges.length)} of{" "}
-					{filteredPrivileges.length} roles
-				</div>
-				<div className="flex gap-2">
-					<button
-						className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${
-							currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
-						}`}
-						onClick={handlePreviousPage}
-						disabled={currentPage === 1}
-					>
-						←
-					</button>
-					<button className="w-8 h-8 flex items-center justify-center rounded bg-orange-500 text-white">
-						{currentPage}
-					</button>
-					<button
-						className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${
-							currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
-						}`}
-						onClick={handleNextPage}
-						disabled={currentPage === totalPages}
-					>
-						→
-					</button>
-				</div>
+					{/* Footer */}
+					<div className="flex justify-end space-x-3">
+						<button
+							type="button"
+							onClick={onClose}
+							className="px-4 py-2 bg-gray-800 text-white rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2"
+						>
+							<X className="w-4 h-4" />
+							<span>Cancel</span>
+						</button>
+						<button
+							type="submit"
+							className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 flex items-center space-x-2"
+						>
+							<Save className="w-4 h-4" />
+							<span>Update Privileges</span>
+						</button>
+					</div>
+				</form>
 			</div>
-
-			<AddPrivilegeModal
-				isOpen={isModalOpen}
-				onClose={closeModal}
-				onSubmit={(data) => {
-					setPrivileges((prev) => [
-						...prev,
-						{ _id: Date.now(), ...data, permissions: {} },
-					]);
-					closeModal();
-				}}
-			/>
-			<UpdatePrivilegeModal
-				isOpen={() => setIsUpdatePrivilegeModalOpen(true)}
-				onClose={() => setIsUpdatePrivilegeModalOpen(false)}
-				onUpdate={onUpdatePrivilege}
-				// privilgeData={}
-			/>
 		</div>
 	);
 };
 
-export default PrivilegeManagement;
+export default UpdatePrivilegeModal;
