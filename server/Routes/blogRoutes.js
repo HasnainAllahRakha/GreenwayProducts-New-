@@ -5,6 +5,7 @@ const upload = require("../middlewares/blogMulter.middleware");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const multer = require("multer");
+const { verifyRole } = require("../middlewares/verifyRole.middleware");
 
 blogRouter.post(
   "/create",
@@ -47,6 +48,7 @@ blogRouter.delete(
   "/:id",
   loggerMiddleware,
   verifyJwt,
+  verifyRole("superAdmin"),
   blogController.deleteBlogById
 );
 
