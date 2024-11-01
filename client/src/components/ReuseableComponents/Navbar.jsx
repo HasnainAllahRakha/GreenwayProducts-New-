@@ -33,28 +33,40 @@ const Navbar = () => {
 					sales@greenwayproduct.com
 				</h1>
 				<div className="flex space-x-2 sm:space-x-4 pr-2 sm:pr-6 ">
-					<Link href="https://instagram.com" target="_blank" rel="noreferrer">
+					<a
+						href="https://www.instagram.com/greenwayproductspakistan"
+						target="_blank"
+						rel="noreferrer"
+					>
 						<div className=" flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
 							<FaInstagram />
 						</div>
-					</Link>
-					<Link href="https://facebook.com" target="_blank" rel="noreferrer">
+					</a>
+					<a
+						href="https://www.facebook.com/profile.php?id=100089571507582&sk=about"
+						target="_blank"
+						rel="noreferrer"
+					>
 						<div className=" flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
 							<FaFacebookF />
 						</div>
-					</Link>
-					<Link href="https://linkedin.com" target="_blank" rel="noreferrer">
+					</a>
+					<a
+						href="https://www.linkedin.com/company/greenwayproductspakistan/"
+						target="_blank"
+						rel="noreferrer"
+					>
 						<div className=" flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
 							<FaLinkedinIn />
 						</div>
-					</Link>
+					</a>
 				</div>
 			</div>
 
 			<div className="navbar bg-base-100 px-4 lg:px-16 shadow-md">
 				<div className="navbar-start">
 					<Link className="text-xl" to="/">
-					<img
+						<img
 							src={footerLogo}
 							alt="Greenway Products"
 							className="h-10 w-auto mx-auto" // Adjust dimensions as needed
