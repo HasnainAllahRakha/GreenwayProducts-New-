@@ -2,9 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Loader from "../ReuseableComponents/Loader";
 import noimage from "../../assets/noimage.png";
-import { baseUrl, fetchCategoryUrl,subCategoryProductCount } from "../../Urls";
+import { baseUrl, fetchCategoryUrl } from "../../Urls";
 import { useNavigate } from "react-router-dom";
-
 
 const ProductCard = ({ name, image, data, subCategoryCount }) => {
   const [imgError, setImgError] = useState(false);
@@ -78,7 +77,7 @@ const ProductDisplay = () => {
   const fetchSubCategoryCount = async (categoryId) => {
     try {
       const response = await fetch(
-        `${baseUrl}${subCategoryProductCount}${categoryId}`
+        `https://greenway-backend.onrender.com/api/v1/count/sub-category-count-by-category-id/${categoryId}`
       );
 
       if (!response.ok) throw new Error("Failed to fetch subcategory count");
@@ -103,7 +102,7 @@ const ProductDisplay = () => {
     <div className="bg-gray-100">
       <div className="container mx-auto px-4">
         <div className="py-28">
-          <div className="max-w-2xl mx-auto text-center px-4">
+          <div className="max-w-4xl mx-auto text-center px-4">
             <h1 className="text-[23px] md:text-[46px] font-bold mb-4">
               Our Categories
             </h1>

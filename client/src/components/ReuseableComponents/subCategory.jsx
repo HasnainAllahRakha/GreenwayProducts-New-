@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Loader from "./Loader";
 import noimage from "../../assets/noimage.png";
-import { baseUrl, subCategoryUrl, subCategoryBasedProduct } from "../../Urls";
+import { baseUrl, subCategoryUrl, subCategoryBasedProduct, subCategoryProductCount } from "../../Urls";
 
 export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -38,7 +38,12 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
       setCategories(json.data);
 
       // Fetch product counts for each subcategory
-      json.data.forEach((subcategory) => fetchProductCount(subcategory._id));
+    
+      json.data.forEach((subcategory) => {
+        // console.log("The subcategory id is", subcategory._id);
+        fetchProductCount(subcategory._id);
+      });
+      
     } catch (error) {
       setError("Failed to fetch sub-categories: Server or Internet error.");
       console.error("Failed to fetch categories", error);
@@ -49,27 +54,31 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
 
   const fetchProductCount = async (subcategoryId) => {
     try {
-      console.log("This is count for total products",`${baseUrl}${subCategoryBasedProduct}${subcategoryId}`)
-      const response = await fetch(`${baseUrl}${subCategoryBasedProduct}${subcategoryId}`, {
+      const response = await fetch(`${baseUrl}${subCategoryProductCount}${subcategoryId}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
         },
       });
-
+  
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-
+  
       const json = await response.json();
       setProductCounts((prevCounts) => ({
         ...prevCounts,
-        [subcategoryId]: json.totalProducts || 0,
+        [subcategoryId]: json.productCounts !== undefined ? json.productCounts : 0, // Set to 0 if productCounts is undefined
       }));
     } catch (error) {
       console.error(`Failed to fetch product count for subcategory ${subcategoryId}`, error);
+      setProductCounts((prevCounts) => ({
+        ...prevCounts,
+        [subcategoryId]: 0, // Ensure 0 is set even in case of an error
+      }));
     }
   };
+  
 
   useEffect(() => {
     fetchCategory();

@@ -34,12 +34,12 @@ const AboutCard = () => {
 
 				<div className="bg-white rounded-lg p-6 shadow-lg max-w-sm mx-auto transform transition duration-300 hover:scale-105 hover:shadow-xl group">
 					<h3 className="text-xl font-bold mb-4 relative text-center">
-						Ensuring Superior Quality
+						Placing Emphasis On Hygiene
 						<span className="absolute mt-8 left-1/2 transform -translate-x-1/2 w-1/2 border-b-[3px] border-[#58addc] transition-all duration-300 ease-in-out group-hover:w-full"></span>
 					</h3>
 					<p className="text-[20px] font-regular text-justify">
-						Our unwavering commitment is to produce top-notch cleaning materials
-						that consistently surpass the expectations of our customers.
+						Our products are meticulosly crafted to adhere to the highest standards of hygiene, ensuring a
+						safe and healthy environment.
 					</p>
 				</div>
 
