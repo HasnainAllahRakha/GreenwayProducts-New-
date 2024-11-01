@@ -164,6 +164,39 @@ exports.updateAdmin = async (req, res) => {
     });
   }
 };
+// Update Admin Role by ID
+exports.updateAdminRole = async (req, res) => {
+  try {
+    const { role } = req.body;
+    const updatedData = {};
+    if (role === "superAdmin") {
+      return res
+        .status(400)
+        .json({ success: false, message: "superAdmin role is not allowed" });
+    }
+    if (role) updatedData.role = role;
+
+    const admin = await Admin.findByIdAndUpdate(req.params.id, updatedData, {
+      new: true,
+      runValidators: true,
+    });
+    if (!admin) {
+      return res
+        .status(404)
+        .json({ status: false, message: "Admin not found" });
+    }
+    res.status(200).json({
+      status: true,
+      message: "Admin updated successfully",
+      data: admin,
+    });
+  } catch (err) {
+    res.status(400).json({
+      status: false,
+      message: "Internal Server error",
+    });
+  }
+};
 
 // Delete Admin by ID
 exports.deleteAdmin = async (req, res) => {
