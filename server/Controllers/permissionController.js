@@ -65,26 +65,33 @@ exports.getPermissionsByRole = async (req, res) => {
 exports.updatePermission = async (req, res) => {
   try {
     const { id } = req.params;
-    const updatedPermissions = req.body;
-    const permission = await Permission.findByIdAndUpdate(
-      { id },
-      { updatedPermissions },
-      { new: true }
-    );
-    if (!permission)
+    const { role, permissions } = req.body;
+
+    const updatedData = { role, permissions };
+
+    const permission = await Permission.findByIdAndUpdate(id, updatedData, {
+      new: true,
+      runValidators: true,
+    });
+
+    if (!permission) {
       return res.status(404).json({
         success: false,
-        message: "Permissions not found for this role",
+        message: "Permissions not found for this ID",
       });
+    }
+
     res.status(200).json({
       success: true,
       message: "Permissions updated successfully",
       permission,
     });
   } catch (error) {
-    res
-      .status(500)
-      .json({ success: false, message: "Error updating permissions", error });
+    res.status(500).json({
+      success: false,
+      message: "Error updating permissions",
+      error: error.message,
+    });
   }
 };
 
