@@ -44,7 +44,7 @@ const AboutCard = () => {
 				</div>
 
 				<div className="bg-white rounded-lg p-6 shadow-lg max-w-sm mx-auto transform transition duration-300 hover:scale-105 group">
-					<h3 className="text-xl font-bold mb-4 relative text-justify">
+					<h3 className="text-xl font-bold mb-4 relative text-center">
 						Pioneering For The Future
 						<span className="absolute mt-8 left-1/2 transform -translate-x-1/2 w-1/2 border-b-[3px] border-[#58addc] transition-all duration-300 ease-in-out group-hover:w-full"></span>
 					</h3>
