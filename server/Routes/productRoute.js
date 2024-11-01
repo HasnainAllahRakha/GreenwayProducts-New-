@@ -5,6 +5,7 @@ const { deleteImage } = require("../middlewares/productImageDelete.middleware");
 const upload = require("../middlewares/multer.middleware");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
+const { verifyRole } = require("../middlewares/verifyRole.middleware");
 const multer = require("multer");
 
 productRouter.post(
@@ -62,6 +63,7 @@ productRouter.delete(
   "/delete/:id",
   loggerMiddleware,
   verifyJwt,
+  verifyRole("superAdmin"),
   productController.deleteProduct
 );
 productRouter.delete(
