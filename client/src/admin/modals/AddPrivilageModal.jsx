@@ -3,7 +3,13 @@ import { useForm, Controller } from "react-hook-form";
 import { Shield, X, Save, Lock } from "lucide-react";
 import { toast } from "react-toastify";
 
-const AddPrivilegeModal = ({ isOpen, onClose, token }) => {
+const AddPrivilegeModal = ({
+	isOpen,
+	onClose,
+	token,
+	fetchPrivileges,
+	onAddPrivilage,
+}) => {
 	const { control, handleSubmit, reset } = useForm({
 		defaultValues: {
 			role: "",
@@ -79,6 +85,8 @@ const AddPrivilegeModal = ({ isOpen, onClose, token }) => {
 				toast.success(result.message);
 				reset();
 				onClose(); // Close modal on success
+				fetchPrivileges();
+				onAddPrivilage();
 			} else {
 				toast.error(result.message);
 				console.error(result.message); // Handle error if the request fails
