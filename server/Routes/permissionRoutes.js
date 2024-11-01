@@ -2,6 +2,8 @@ const express = require("express");
 const permissionRouter = express.Router();
 const permissionController = require("../Controllers/permissionController");
 const loggerMiddleware = require("../middlewares/logger.middleware");
+const { verifyRole } = require("../middlewares/verifyRole.middleware");
+const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 
 permissionRouter.post(
   "/create",
@@ -23,6 +25,8 @@ permissionRouter.get(
 permissionRouter.get(
   "/id/:id",
   loggerMiddleware,
+  verifyJwt,
+  verifyRole("superAdmin"),
   permissionController.getPermissionsById
 );
 
