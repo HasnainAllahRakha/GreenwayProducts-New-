@@ -35,7 +35,9 @@ const ContactForm = () => {
 	useEffect(() => {
 		const fetchProducts = async () => {
 			try {
-				const response = await fetch("https://greenway-backend.onrender.com/api/v1/product");
+				const response = await fetch(
+					"https://greenway-backend.onrender.com/api/v1/product"
+				);
 				if (!response.ok) {
 					throw new Error("Failed to fetch products");
 				}
@@ -137,38 +139,38 @@ const ContactForm = () => {
 						<div className="w-10 h-10 sm:w-20 sm:h-20 mx-auto mb-2">
 							<img src={smallFactory} alt="Factory" />
 						</div>
-						<p className="text-[8px] md:text-[16px] font-bold">
+						<p className="text-[8px] md:text-[16px] font-regular">
 							STATE-OF-THE-ART
 						</p>
-						<p className="text-[8px] md:text-[16px] font-bold">PRODUCTION</p>
+						<p className="text-[8px] md:text-[16px] font-regular">PRODUCTION</p>
 					</div>
 
 					<div className="text-center flex flex-col items-center mb-4">
 						<div className="w-10 h-10 sm:w-20 sm:h-20 mx-auto mb-2">
 							<img src={achievement} alt="Achievement" />
 						</div>
-						<p className="text-[8px] md:text-[16px] font-bold">TRUSTED BY</p>
-						<p className="text-[8px] md:text-[16px] font-bold">THOUSANDS</p>
+						<p className="text-[8px] md:text-[16px] font-regular">TRUSTED BY</p>
+						<p className="text-[8px] md:text-[16px] font-regular">THOUSANDS</p>
 					</div>
 
 					<div className="text-center flex flex-col items-center mb-4">
 						<div className="w-10 h-10 sm:w-20 sm:h-20 mx-auto mb-2">
 							<img src={trust} alt="Quality Assurance" />
 						</div>
-						<p className="text-[8px] md:text-[16px] font-bold">
+						<p className="text-[8px] md:text-[16px] font-regular">
 							QUALITY ASSURANCE
 						</p>
-						<p className="text-[8px] md:text-[16px] font-bold">GUARANTEED</p>
+						<p className="text-[8px] md:text-[16px] font-regular">GUARANTEED</p>
 					</div>
 				</div>
 			</div>
 
 			<div className="container mx-auto px-4 sm:py-12 flex flex-wrap items-center">
 				<div className="w-full lg:w-1/2 pr-0 lg:pr-8 mb-8 lg:mb-0 flex flex-col justify-center">
-					<h2 className="text-[48px] font-bold mb-4 mt-[100px] lg:mt-0 md:text-start text-center">
+					<h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4 mt-[100px] lg:mt-0 md:text-start text-center">
 						GET FREE QUOTE
 					</h2>
-					<p className="text-[20px] md:text-start text-center">
+					<p className="text-[20px] md:text- font-regular text-center">
 						We take pride in manufacturing our own high-quality cleaning
 						products. Whether you need specific quantities, custom orders, or
 						bulk purchases, we're here to cater to your needs. Fill out the form
