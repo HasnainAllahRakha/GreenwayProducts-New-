@@ -8,17 +8,23 @@ const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 permissionRouter.post(
   "/create",
   loggerMiddleware,
+  verifyJwt,
+  verifyRole("superAdmin"),
   permissionController.createPermission
 );
 
 permissionRouter.get(
   "/",
   loggerMiddleware,
+  verifyJwt,
+  verifyRole("superAdmin"),
   permissionController.getAllPermissions
 );
 permissionRouter.get(
   "/role/:role",
   loggerMiddleware,
+  verifyJwt,
+  verifyRole("superAdmin"),
   permissionController.getPermissionsByRole
 );
 
@@ -33,12 +39,16 @@ permissionRouter.get(
 permissionRouter.patch(
   "/:id",
   loggerMiddleware,
+  verifyJwt,
+  verifyRole("superAdmin"),
   permissionController.updatePermission
 );
 
 permissionRouter.delete(
   "/:id",
   loggerMiddleware,
+  verifyJwt,
+  verifyRole("superAdmin"),
   permissionController.deletePermission
 );
 
