@@ -165,6 +165,11 @@ const Signup = () => {
 									},
 								})}
 							/>
+							{/* {errors.password && (
+								<p className="text-red-500 text-xs mt-1">
+									{errors.password.message}
+								</p>
+							)} */}
 						</div>
 
 						<div className="flex flex-col md:flex-row md:space-x-4">
@@ -306,6 +311,11 @@ const Signup = () => {
 							)}
 
 							{errors.password?.type === "pattern" && (
+								<span className="text-sm font-medium text-red-500">
+									{errors.password.message}
+								</span>
+							)}
+							{errors.password?.type === "minLength" && (
 								<span className="text-sm font-medium text-red-500">
 									{errors.password.message}
 								</span>
