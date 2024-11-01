@@ -34,7 +34,7 @@ const ProductCard = ({ name, image, data, subCategoryCount }) => {
         <div className="p-4 transition-opacity duration-300 group-hover:opacity-0">
           <h3 className="text-[16px] font-light text-center">{name}</h3>
           <p className="text-sm text-gray-600 text-center mt-2">
-            Sub-Category Count: {subCategoryCount}
+            Sub-Category: {subCategoryCount}
           </p>
         </div>
       </div>
@@ -101,21 +101,26 @@ const ProductDisplay = () => {
   return (
     <div className="bg-gray-100">
       <div className="container mx-auto">
-        <div className="py-20">
+        <div className="py-24 pb-8">
           <div className="max-w-4xl mx-auto text-center px-4">
             <h1 className="text-[23px] md:text-[46px] font-bold mb-4">
               OUR CATEGORIES
             </h1>
-            <p className="mb-2 font-regular text-text">
-              Greenway products categorizes its extensive range into
-              easy-to-navigate sections. Explore our categories including mops,
-              bins, baskets, and a variety of cleaning liquids to find the
-              perfect solutions for every corner of your home.
-            </p>
+            <div className="font-regular text-text text-center">
+              <p className="text-base">
+                Greenway products categorizes its extensive range into
+                easy-to-navigate sections. Explore our categories
+              </p>
+              <p className="text-base">
+                including mops, bins, baskets, and a variety of cleaning liquids
+                to find the perfect solutions for every
+              </p>
+              <p className="text-base">corner of your home.</p>
+            </div>
           </div>
         </div>
 
-        <div className="grid items-center grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 py-8 px-4 sm:px-8 md:px-12 lg:px-16 w-full max-w-screen-xl mx-auto">
+        <div className="grid items-center grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 py-6 px-4 sm:px-8 md:px-12 lg:px-16 w-full max-w-screen-xl mx-auto">
           {categories.map((category) => (
             <ProductCard
               key={category._id}
