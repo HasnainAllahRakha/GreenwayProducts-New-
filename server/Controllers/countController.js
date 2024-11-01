@@ -61,7 +61,7 @@ exports.subCategoryCountByCategory = async (req, res) => {
 };
 
 exports.productCountBySubCategory = async (req, res) => {
-  const { subCategoryId } = req.body;
+  const subCategoryId = req.params.id;
   try {
     if (!subCategoryId)
       return res
@@ -69,6 +69,7 @@ exports.productCountBySubCategory = async (req, res) => {
         .json({ status: false, message: "sub category id is required" });
     const productCounts = await Product.countDocuments({
       subCategory: subCategoryId,
+      isActive: true,
     });
     if (!productCounts)
       return res.status(404).json({

@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const productRouter = require("./productRoute");
+const productRouter = require("./productroute");
 const categoryRouter = require("./categoryRoute");
 const adminRouter = require("./adminRoutes");
 const blogRouter = require("./blogRoutes");

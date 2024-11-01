@@ -17,12 +17,14 @@ adminRouter.patch(
   "/update/:id",
   loggerMiddleware,
   verifyJwt,
+
   adminController.updateAdmin
 );
 adminRouter.delete(
   "/:id",
   loggerMiddleware,
   verifyJwt,
+  verifyRole("superAdmin"),
   adminController.deleteAdmin
 );
 adminRouter.patch(

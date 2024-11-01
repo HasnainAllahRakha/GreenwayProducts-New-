@@ -5,6 +5,7 @@ const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const multer = require("multer");
 const upload = require("../middlewares/multer.middleware");
+const { verifyRole } = require("../middlewares/verifyRole.middleware");
 
 subCategoryRouter.post(
   "/create",
@@ -52,6 +53,7 @@ subCategoryRouter.delete(
   "/delete/:id",
   loggerMiddleware,
   verifyJwt,
+  verifyRole("superAdmin"),
   subCategoryController.deleteSubCategory
 );
 // subCategoryRouter.delete(

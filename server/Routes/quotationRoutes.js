@@ -3,6 +3,7 @@ const quotationRouter = express.Router();
 const quotationController = require("../Controllers/quotationController");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
+const { verifyRole } = require("../middlewares/verifyRole.middleware");
 
 quotationRouter.post(
   "/create",
@@ -21,6 +22,7 @@ quotationRouter.delete(
   "/:id",
   loggerMiddleware,
   verifyJwt,
+  verifyRole("superAdmin"),
   quotationController.deleteQuotation
 );
 

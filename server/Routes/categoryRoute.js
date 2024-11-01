@@ -3,6 +3,7 @@ const categoryRouter = express.Router();
 const categoryController = require("../Controllers/categoryController");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
+const { verifyRole } = require("../middlewares/verifyRole.middleware");
 const multer = require("multer");
 const upload = require("../middlewares/multer.middleware");
 
@@ -40,6 +41,7 @@ categoryRouter.delete(
   "/delete/:id",
   loggerMiddleware,
   verifyJwt,
+  verifyRole("superAdmin"),
   categoryController.deleteCategory
 );
 
