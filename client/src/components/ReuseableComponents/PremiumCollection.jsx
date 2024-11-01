@@ -45,12 +45,9 @@ const PremiumCollection = () => {
 					DISCOVER OUR PREMIUM COLLECTION
 				</h2>
 				<p className="text-center font-regular text-text mb-8 max-w-full sm:max-w-2xl md:max-w-3xl w-full mx-auto leading-relaxed sm:leading-snug h-auto sm:h-[100px] md:h-[121px] px-4">
-					We provide a wide range of cleaning essentials.
-					<br className="hidden sm:block" /> From mops, bins, and baskets to
-					advanced floor and washroom
-					<br className="hidden sm:block" /> Liquids, our products are crafted
-					to deliver top-notch cleanliness
-					<br className="hidden sm:block" /> With ease and efficiency.
+					We provide a wide range of cleaning essentials. From mops, bins, and
+					baskets to advanced floor and washroom liquids, our products are
+					crafted to deliver top-notch cleanliness with ease and efficiency.
 				</p>
 
 				<div className="flex justify-center">
