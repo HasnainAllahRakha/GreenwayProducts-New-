@@ -141,7 +141,6 @@ exports.updateAdmin = async (req, res) => {
     if (email) updatedData.email = email;
     if (address) updatedData.address = address;
     if (contactNumber) updatedData.contactNumber = contactNumber;
-    if (role) updatedData.role = role;
 
     const admin = await Admin.findByIdAndUpdate(req.params.id, updatedData, {
       new: true,
