@@ -29,7 +29,7 @@ const Content = ({ items, image1, image2 }) => {
 						items.display ? items.display : ""
 					}`}
 				>
-					<div className="lg:w-1/2 flex flex-col justify-center h-full md:ml-10 sm:ml-0">
+					<div className="lg:w-1/2 flex flex-col justify-center h-full md:mr-10  sm:ml-0">
 						<h2 className="text-4xl  mb-4 text-center md:text-left font-bold md:text-[46px] leading-snug">
 							{items[1].heading1}
 							<span className="bg-sky-400 text-white px-2">
