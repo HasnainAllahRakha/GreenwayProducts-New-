@@ -4,7 +4,7 @@ import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import { ChevronDown, Trash2Icon, Eye, UserPen } from "lucide-react";
 
 const UserTable = () => {
-	const BaseURL = "http://localhost:5000";
+	const BaseURL = "https://greenway-backend.onrender.com";
 	const token = localStorage.getItem("token");
 	const [users, setUsers] = React.useState([]);
 	const [loading, setLoading] = React.useState(true);

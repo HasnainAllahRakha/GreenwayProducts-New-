@@ -6,7 +6,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 
 const Heading = () => {
-  const BaseURL = "http://localhost:5000";
+  const BaseURL = "https://greenway-backend.onrender.com";
   const [heading, setHeading] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);

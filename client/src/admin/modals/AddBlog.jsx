@@ -71,7 +71,7 @@ const AddBlog = ({ isOpen, onClose,onAddBlog }) => {
 			formData.append("image", image.file);
 			formData.append("author", author);
 
-			const response = await fetch("http://localhost:5000/api/v1/blog/create", {
+			const response = await fetch("https://greenway-backend.onrender.com/api/v1/blog/create", {
 				method: "POST",
 				headers: {
 					Authorization: `Bearer ${token}`,

@@ -10,7 +10,7 @@ const ProductModal = ({ isOpen, onClose, product }) => {
       onClose();
     }
   };
-  const baseUrl = "http://localhost:5000";
+  const baseUrl = "https://greenway-backend.onrender.com";
   return (
     <div
       className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-2 sm:p-4 z-50"

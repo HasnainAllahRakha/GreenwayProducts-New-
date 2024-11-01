@@ -8,7 +8,7 @@ const LogTable = () => {
 	const [logsPerPage] = useState(10); // Number of logs per page
 	const [searchTerm, setSearchTerm] = useState("");
 
-	const BaseURL = "http://localhost:5000/api/v1/server-logger/";
+	const BaseURL = "https://greenway-backend.onrender.com/api/v1/server-logger/";
 
 	const fetchLogs = async () => {
 		try {

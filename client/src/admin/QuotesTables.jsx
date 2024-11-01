@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 const QuotesTables = () => {
-	const BaseURL = "http://localhost:5000";
+	const BaseURL = "https://greenway-backend.onrender.com";
 
 	const [quotes, setQuotes] = useState([]);
 	const [loading, setLoading] = useState(true);
@@ -104,7 +104,7 @@ const QuotesTables = () => {
 
 		try {
 			const response = await fetch(
-				`http://localhost:5000/api/v1/product/${quote.product}`
+				`https://greenway-backend.onrender.com/api/v1/product/${quote.product}`
 			);
 			if (!response.ok) throw new Error("Failed to fetch product data");
 
@@ -160,7 +160,7 @@ const QuotesTables = () => {
 
 		try {
 			const response = await fetch(
-				`http://localhost:5000/api/v1/quotation/${quoteId}`,
+				`https://greenway-backend.onrender.com/api/v1/quotation/${quoteId}`,
 				{
 					method: "PATCH",
 					headers: {

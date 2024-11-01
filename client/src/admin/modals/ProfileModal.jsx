@@ -116,14 +116,14 @@ const ProfileModal = ({
       // Log the request details
       console.log(
         "Request URL:",
-        `http://localhost:5000/api/v1/admin/update${user._id}`
+        `https://greenway-backend.onrender.com/api/v1/admin/update${user._id}`
       );
       console.log("Changed fields:", changedFields);
       console.log("Request body:", updateData);
       console.log("Request body (stringified):", JSON.stringify(updateData));
 
       const response = await fetch(
-        `http://localhost:5000/api/v1/admin/update/${user._id}`,
+        `https://greenway-backend.onrender.com/api/v1/admin/update/${user._id}`,
         {
           method: "PATCH",
           headers: {

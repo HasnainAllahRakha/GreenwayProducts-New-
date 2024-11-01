@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Loader from "../ReuseableComponents/Loader";
 import noimage from "../../assets/noimage.png";
 
-const BaseURL = "http://localhost:5000";
+const BaseURL = "https://greenway-backend.onrender.com";
 
 const ProductCard = ({ name, image }) => {
 	const [imgError, setImgError] = useState(false);
