@@ -3,7 +3,10 @@ exports.verifyRole = (role) => {
     if (!role.includes(req.admin.role)) {
       return res
         .status(400)
-        .json({ status: false, message: "Unauthorize access" });
+        .json({
+          status: false,
+          message: "Unauthorize access You are not Super Admin",
+        });
     }
     next();
   };

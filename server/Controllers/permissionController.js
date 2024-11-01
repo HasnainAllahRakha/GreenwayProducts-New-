@@ -27,7 +27,7 @@ exports.createPermission = async (req, res) => {
   }
 };
 
-// Get permissions for a specific role
+// Get All permissions
 exports.getAllPermissions = async (req, res) => {
   try {
     const permission = await Permission.find();
@@ -43,6 +43,7 @@ exports.getAllPermissions = async (req, res) => {
       .json({ success: false, message: "Internal Server error", error });
   }
 };
+
 // Get permissions for a specific role
 exports.getPermissionsByRole = async (req, res) => {
   try {
@@ -53,6 +54,24 @@ exports.getPermissionsByRole = async (req, res) => {
         success: false,
         message: "Permissions not found for this role",
       });
+    res.status(200).json({ success: true, permission });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ success: false, message: "Internal Server error", error });
+  }
+};
+
+exports.getPermissionsById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const permission = await Permission.findById(id);
+    if (!permission) {
+      return res.status(404).json({
+        success: false,
+        message: "Permissions not found for this ID",
+      });
+    }
     res.status(200).json({ success: true, permission });
   } catch (error) {
     res

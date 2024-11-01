@@ -14,17 +14,24 @@ permissionRouter.get(
   loggerMiddleware,
   permissionController.getAllPermissions
 );
-
 permissionRouter.get(
-  "/:role",
+  "/role/:role",
   loggerMiddleware,
   permissionController.getPermissionsByRole
 );
+
+permissionRouter.get(
+  "/id/:id",
+  loggerMiddleware,
+  permissionController.getPermissionsById
+);
+
 permissionRouter.patch(
   "/:id",
   loggerMiddleware,
   permissionController.updatePermission
 );
+
 permissionRouter.delete(
   "/:id",
   loggerMiddleware,
