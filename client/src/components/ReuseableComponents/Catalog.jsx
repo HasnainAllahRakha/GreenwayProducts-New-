@@ -63,7 +63,7 @@ const Catalog = () => {
 				<input
 					type="email"
 					placeholder="Email"
-					className="w-full h-[47.9745px] flex-grow py-2 px-2 border border-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 md:w-1/2"
+					className="w-full h-[47.9745px] flex-grow py-2 px-2 border border-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 md:w-1/2 placeholder-black" // Add placeholder-black class
 					value={email}
 					onChange={(e) => setEmail(e.target.value)}
 					required
