@@ -17,7 +17,7 @@ const ProductCards = ({  categoryId, check  }) => {
   const fetchProducts = async () => {
     setIsLoading(true); // Start loading
     try {
-      console.log(`${baseUrl}${categoryBasedProduct}${categoryId}`);
+     
       const response = await fetch(
         `${baseUrl}${categoryBasedProduct}${categoryId}`, // Fetch products based on the category Id
         {
@@ -63,8 +63,6 @@ const ProductCards = ({  categoryId, check  }) => {
 
       const json = await response.json();
       setProducts(json.data); // Assuming the response contains an array of products
-      console.log(`${baseUrl}${subCategoryBasedProduct}${categoryId}`);
-      console.log("The function was run yes it was ",json.data)
     } catch (error) {
       console.error("Failed to fetch products:", error);
     } finally {
@@ -157,7 +155,7 @@ const ProductCards = ({  categoryId, check  }) => {
               ))
             ) : (
               <div className="text-center text-gray-600 text-lg col-span-3">
-                No products found
+                No products available
               </div>
             )}
           </div>

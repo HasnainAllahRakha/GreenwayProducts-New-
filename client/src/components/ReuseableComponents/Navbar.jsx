@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import logo from "../../assets/logo.png";
+import footerLogo from "../../assets/footerLogo.svg";
 import bgHeader from "../../assets/bgHeader.png";
 import { useNavigate, Link } from "react-router-dom";
 import SearchBarNew from "../ReuseableComponents/SearchBarNew";
@@ -54,10 +54,10 @@ const Navbar = () => {
 			<div className="navbar bg-base-100 px-4 lg:px-16 shadow-md">
 				<div className="navbar-start">
 					<Link className="text-xl" to="/">
-						<img
-							src={logo}
-							alt="Logo"
-							className="h-auto max-w-full sm:max-w-[150px] md:max-w-[200px] lg:max-w-[250px] object-contain"
+					<img
+							src={footerLogo}
+							alt="Greenway Products"
+							className="h-10 w-auto mx-auto" // Adjust dimensions as needed
 						/>
 					</Link>
 				</div>
