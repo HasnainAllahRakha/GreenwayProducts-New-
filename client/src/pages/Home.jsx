@@ -8,6 +8,7 @@ import ContactForm from "../components/ReuseableComponents/ContactForm";
 import absImage from "../assets/abs.jfif";
 import cdeImage from "../assets/cde.jpeg";
 import splashwhite from "../assets/Splash/Splash.svg";
+import mobileSplashWhite from "../assets/Splash/SplashMobile.svg"
 
 const items = [
 	{ img: absImage, alt: "Mops", title: "Mops" },
@@ -53,10 +54,19 @@ const Home = () => {
 
 			{/* Splash screen */}
 			{showSplash && (
-				<div className={`splash-container ${splashClass}`}>
-					<img src={splashwhite} alt="Splash Screen" className="splash-image" />
-				</div>
-			)}
+        <div className={`splash-container ${splashClass}`}>
+          <img
+            src={mobileSplashWhite}
+            alt="Mobile Splash Screen"
+            className="splash-image block lg:hidden" // Show on small screens
+          />
+          <img
+            src={splashwhite}
+            alt="Desktop Splash Screen"
+            className="splash-image hidden lg:block" // Show on large screens
+          />
+        </div>
+      )}
 		</div>
 	);
 };
