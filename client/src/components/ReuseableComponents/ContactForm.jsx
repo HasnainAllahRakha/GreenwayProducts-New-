@@ -274,7 +274,13 @@ const ContactForm = () => {
 								<input
 									type="text"
 									placeholder="Address"
-									{...register("address", { required: "Address is required" })} // Add required validation
+									{...register("address", {
+										required: "Address is required",
+										maxLength: {
+											value: 75,
+											message: "Address cannot be more than 75 characters",
+										},
+									})}
 									className="w-full p-2 border border-1 border-black rounded placeholder-black"
 								/>
 								{errors.address && (
