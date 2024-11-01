@@ -113,7 +113,7 @@ const Navbar = () => {
 						</li>
 						<li>
 							<Link to="/products" onClick={() => handleClick("/products")}>
-								Category
+								Products
 							</Link>
 						</li>
 						<li>
@@ -160,7 +160,7 @@ const Navbar = () => {
 								to="/products"
 								onClick={() => handleClick("/products")}
 							>
-								Category
+								Products
 							</Link>
 						</li>
 						<li>
