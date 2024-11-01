@@ -31,7 +31,7 @@ exports.sendCatalogUsingEmail = async (req, res) => {
     });
 
     const mailOptions = {
-      from: "muhammadsaqib4735218@gmail.com",
+      from: process.env.NODE_MAILER_MAIL_ADDRESS,
       to: email,
       subject: "Catalog Download",
       text: "Please find the catalog attached.",
