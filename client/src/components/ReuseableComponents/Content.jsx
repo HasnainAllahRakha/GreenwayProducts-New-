@@ -18,7 +18,7 @@ const Content = ({ items, image1, image2 }) => {
 							{items[0].heading2}
 						</span>
 					</h2>
-					<p className="text-gray-700 leading-relaxed text-center md:text-left md:text-[20px] font-medium mt-10">
+					<p className="text-text leading-relaxed text-center md:text-justify md:text-[20px] font-regular mt-10">
 						{items[0].text}
 					</p>
 				</div>
@@ -36,7 +36,7 @@ const Content = ({ items, image1, image2 }) => {
 								{items[1].heading2}
 							</span>
 						</h2>
-						<p className="text-gray-700 leading-relaxed text-center md:text-left md:text-[20px] font-medium mt-10">
+						<p className="text-text leading-relaxed text-center md:text-justify md:text-[20px] font-regular mt-10">
 							{items[1].text}
 						</p>
 					</div>

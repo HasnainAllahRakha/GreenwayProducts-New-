@@ -11,13 +11,13 @@ const AboutCard = () => {
 				backgroundSize: "1500px 1500px", // Adjust width and height of the background image
 			}}
 		>
-			<h2 className="text-3xl font-bold text-center mb-8 md:text-[46px] md:font-medium">
+			<h2 className="text-3xl font-bold uppercase text-center mb-8 md:text-[46px] md:font-medium">
 				Our Goals
 			</h2>
 
 			<p className="text-lg text-center mb-8 md:text-[20px] md:font-medium">
-				Our Goal Is To Foster A Cleaner, Healthier World For All. We Accomplish
-				This By
+				Our goal is to foster a cleaner, healthier world for all. We accomplish
+				this by
 			</p>
 
 			<div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-black text-center mb-3">
