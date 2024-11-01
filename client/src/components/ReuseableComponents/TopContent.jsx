@@ -6,7 +6,7 @@ const TopContent = ({ backgroundImage, headingText, breadcrumbText }) => {
       className="relative w-full h-96 bg-cover bg-center flex items-center justify-center"
       style={{ backgroundImage: `url(${backgroundImage})` }}
     >
-      <div className="absolute inset-0 bg-[rgba(88,173,220,0.72)]"></div>
+      <div className="absolute inset-0 bg-[rgba(88,173,220,0.50)]"></div>
 
       <h1 className="relative z-10 text-white text-[48px] font-medium uppercase">
         {headingText}

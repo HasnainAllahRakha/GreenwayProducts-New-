@@ -16,3 +16,7 @@ export let subCategoryUrl = "/api/v1/sub-category/by-category-id/"
 export let categoryBasedProduct = "/api/v1/product/active-products-by-category-id/"
 //Url to fetch product based on SubCategory
 export let subCategoryBasedProduct = "/api/v1/product/active-products-by-sub-category-id/"
+//Url to fetch Active product count based on SubCategory
+export let subCategoryProductCount = "/api/v1/count/products-count-by-sub-category-id/"
+
+

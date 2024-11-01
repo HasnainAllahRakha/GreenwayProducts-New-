@@ -7,7 +7,7 @@ import PremiumCollection from "../components/ReuseableComponents/PremiumCollecti
 import ContactForm from "../components/ReuseableComponents/ContactForm";
 import absImage from "../assets/abs.jfif";
 import cdeImage from "../assets/cde.jpeg";
-import splashwhite from "../assets/Splash/splashwhite.png";
+import splashwhite from "../assets/Splash/Splash.svg";
 
 const items = [
 	{ img: absImage, alt: "Mops", title: "Mops" },

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Loader from "./Loader";
 import noimage from "../../assets/noimage.png";
-import { baseUrl, subCategoryUrl } from "../../Urls";
+import { baseUrl, subCategoryUrl, subCategoryBasedProduct } from "../../Urls";
 
 export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -9,6 +9,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [productCounts, setProductCounts] = useState({});
 
   const updateCategoriesPerPage = () => {
     if (window.innerWidth <= 640) setCategoriesPerPage(1);
@@ -35,11 +36,38 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
       const json = await response.json();
       console.log("Fetched sub-categories:", json);
       setCategories(json.data);
+
+      // Fetch product counts for each subcategory
+      json.data.forEach((subcategory) => fetchProductCount(subcategory._id));
     } catch (error) {
       setError("Failed to fetch sub-categories: Server or Internet error.");
       console.error("Failed to fetch categories", error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchProductCount = async (subcategoryId) => {
+    try {
+      console.log("This is count for total products",`${baseUrl}${subCategoryBasedProduct}${subcategoryId}`)
+      const response = await fetch(`${baseUrl}${subCategoryBasedProduct}${subcategoryId}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const json = await response.json();
+      setProductCounts((prevCounts) => ({
+        ...prevCounts,
+        [subcategoryId]: json.totalProducts || 0,
+      }));
+    } catch (error) {
+      console.error(`Failed to fetch product count for subcategory ${subcategoryId}`, error);
     }
   };
 
@@ -100,7 +128,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
               >
                 <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden">
                   <button
-                    onClick={() => onSubCategoryClick(item._id)} // Notify parent on click
+                    onClick={() => onSubCategoryClick(item._id)}
                     className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
                   >
                     <img
@@ -116,6 +144,11 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
                 <h3 className="mt-4 sm:mt-7 text-base sm:text-lg font-medium text-center">
                   {item.name}
                 </h3>
+                <p className="text-sm text-gray-600">
+                  {productCounts[item._id] !== undefined
+                    ? `Total Products: ${productCounts[item._id]}`
+                    : "Loading..."}
+                </p>
               </div>
             ))
           ) : (

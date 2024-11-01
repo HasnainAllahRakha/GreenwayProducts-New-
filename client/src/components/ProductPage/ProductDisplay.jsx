@@ -2,10 +2,11 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Loader from "../ReuseableComponents/Loader";
 import noimage from "../../assets/noimage.png";
-import { baseUrl, fetchCategoryUrl } from "../../Urls";
+import { baseUrl, fetchCategoryUrl,subCategoryProductCount } from "../../Urls";
 import { useNavigate } from "react-router-dom";
 
-const ProductCard = ({ name, image, data }) => {
+
+const ProductCard = ({ name, image, data, subCategoryCount }) => {
   const [imgError, setImgError] = useState(false);
   const navigate = useNavigate();
 
@@ -13,7 +14,7 @@ const ProductCard = ({ name, image, data }) => {
     <button
       onClick={() => {
         navigate(`/categoryShow/${data.name}`, {
-          state: { categoryData: data }, // Pass all data here
+          state: { categoryData: data },
         });
       }}
     >
@@ -33,6 +34,9 @@ const ProductCard = ({ name, image, data }) => {
 
         <div className="p-4 transition-opacity duration-300 group-hover:opacity-0">
           <h3 className="text-[16px] font-light text-center">{name}</h3>
+          <p className="text-sm text-gray-600 text-center mt-2">
+            Sub-Category Count: {subCategoryCount}
+          </p>
         </div>
       </div>
     </button>
@@ -40,7 +44,8 @@ const ProductCard = ({ name, image, data }) => {
 };
 
 const ProductDisplay = () => {
-  const [categories, setcategories] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [subCategoryCounts, setSubCategoryCounts] = useState({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -61,12 +66,32 @@ const ProductDisplay = () => {
       }
 
       const json = await response.json();
-      console.log("Here's the data you requested:", json);
-      setcategories(json.data);
+      setCategories(json.data);
+      json.data.forEach((category) => fetchSubCategoryCount(category._id));
     } catch (error) {
       console.error("Failed to fetch categories:", error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchSubCategoryCount = async (categoryId) => {
+    try {
+      const response = await fetch(
+        `${baseUrl}${subCategoryProductCount}${categoryId}`
+      );
+
+      if (!response.ok) throw new Error("Failed to fetch subcategory count");
+
+      const data = await response.json();
+      if (data.status) {
+        setSubCategoryCounts((prevCounts) => ({
+          ...prevCounts,
+          [categoryId]: data.count,
+        }));
+      }
+    } catch (error) {
+      console.error("Error fetching subcategory count:", error);
     }
   };
 
@@ -79,8 +104,6 @@ const ProductDisplay = () => {
       <div className="container mx-auto px-4">
         <div className="py-28">
           <div className="max-w-2xl mx-auto text-center px-4">
-            {" "}
-            {/* Added mx-auto and moved it to parent */}
             <h1 className="text-[23px] md:text-[46px] font-bold mb-4">
               Our Categories
             </h1>
@@ -94,12 +117,13 @@ const ProductDisplay = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 py-8 px-5">
-          {categories.map((category, index) => (
+          {categories.map((category) => (
             <ProductCard
-              key={index}
-              name={category?.name || "Under Review"}
+              key={category._id}
+              name={category.name || "Under Review"}
               data={category}
               image={category.image ? `${baseUrl}${category.image}` : noimage}
+              subCategoryCount={subCategoryCounts[category._id] || 0}
             />
           ))}
         </div>
