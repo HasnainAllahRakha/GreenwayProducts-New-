@@ -121,7 +121,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
           ) : (
             <div className="text-center col-span-full mt-6">
               <p className="text-lg font-semibold text-gray-600">
-                No subcategory found
+                No subcategory available
               </p>
             </div>
           )}

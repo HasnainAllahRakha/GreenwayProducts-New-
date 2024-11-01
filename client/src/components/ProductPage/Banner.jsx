@@ -25,7 +25,7 @@ const Banner = () => {
   };
 
   return (
-    <div className="relative w-full max-w-5xl mx-auto">
+    <div className="relative w-full mx-auto mb-2">
     <div className="overflow-hidden relative">
       <div
         className="flex transition-transform duration-300 ease-in-out"
@@ -37,7 +37,7 @@ const Banner = () => {
             className="w-full flex-shrink-0 flex justify-center items-center"
           >
             {/* Set width and height on the div */}
-            <div className="w-[200px] h-[200px] sm:w-[400px] sm:h-[200px] md:w-[600px] md:h-[300px] lg:w-[800px] lg:h-[400px]">
+            <div className="w-[200px] h-[200px] sm:w-[400px] sm:h-[200px] md:w-[600px] md:h-[300px] lg:w-[1000px] lg:h-[400px]">
               <img
                 src={slide.image}
                 alt={slide.name}
