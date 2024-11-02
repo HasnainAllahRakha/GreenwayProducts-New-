@@ -193,7 +193,7 @@ const ProfileModal = ({
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
-                    className={`border rounded-md p-2 w-full ${
+                    className={`border rounded-md p-2 w-full  ${
                       !["email", "contactNumber", "address"].includes(field)
                         ? "bg-gray-100 text-gray-600 cursor-default"
                         : errors[field]

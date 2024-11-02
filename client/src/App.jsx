@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
+import { fetchUserPermissions } from "./redux/reducers/userRoleSlice.js";
 import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 import Navbar from "./components/ReuseableComponents/Navbar.jsx";
 import Footer from "./components/ReuseableComponents/Footer.jsx";
@@ -40,7 +41,9 @@ function App() {
 	const location = useLocation();
 	const user = localStorage.getItem("user");
 	const { isAuthenticated } = useSelector((state) => state.auth); // Get authentication status from Redux
-
+	const { permissions, isLoading, error } = useSelector(
+		(state) => state.userPermissions
+	);
 	const isValidPath =
 		validPaths.includes(location.pathname) ||
 		location.pathname.startsWith("/product/") ||
@@ -50,6 +53,27 @@ function App() {
 	useEffect(() => {
 		dispatch(setUserDataFromLocalStorage());
 	}, [dispatch]);
+	useEffect(() => {
+		if (isAuthenticated) {
+			dispatch(fetchUserPermissions())
+				.unwrap()
+				.then((permissions) => {
+					console.log("Successfully fetched user permissions:", permissions);
+				})
+				.catch((error) => {
+					console.error("Error fetching user permissions:", error);
+				});
+		}
+	}, [dispatch, isAuthenticated]);
+	useEffect(() => {
+		if (isAuthenticated) {
+			console.log("Current permissions state:", permissions);
+			console.log("Loading state:", isLoading);
+			if (error) {
+				console.error("Permissions error state:", error);
+			}
+		}
+	}, [permissions, isLoading, error, isAuthenticated]);
 
 	return (
 		<>
