@@ -6,6 +6,7 @@ import UpdateProductModal from "./modals/UpdateProductModal";
 import { toast } from "react-toastify";
 import { baseUrl } from "../Urls";
 import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
+import { useDispatch, useSelector } from "react-redux";
 
 const ProductsTables = () => {
 	const BaseURL = "https://greenway-backend.onrender.com";
@@ -18,6 +19,7 @@ const ProductsTables = () => {
 		useState(false);
 	const [statusFilter, setStatusFilter] = useState("all");
 	const [showStatusDropdown, setShowStatusDropdown] = useState(false);
+	const { permissions } = useSelector((state) => state.userPermissions);
 	const token = localStorage.getItem("token");
 
 	// Filter quotes based on status first
@@ -243,12 +245,14 @@ const ProductsTables = () => {
 						placeholder="Search by name/code"
 						onSearch={handleSearch}
 					/>
-					<button
-						onClick={openAddProductModal}
-						className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors"
-					>
-						+ Add Product
-					</button>
+					{permissions.permissions.product?.create && (
+						<button
+							onClick={openAddProductModal}
+							className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors"
+						>
+							+ Add Product
+						</button>
+					)}
 				</div>
 			</div>
 
@@ -265,57 +269,59 @@ const ProductsTables = () => {
 								<th className="pb-4 font-medium">Brand</th>
 								<th className="pb-4 font-medium">Material</th>
 								<th className="pb-4 font-medium">Quantity</th>
-								<th className="pb-4 font-medium">
-									<div className="flex items-center space-x-2">
-										Status
-										<div className="relative inline-block px-1">
-											<button
-												onClick={() =>
-													setShowStatusDropdown(!showStatusDropdown)
-												}
-												className="flex items-center space-x-2 px-2 py-1 bg-white border rounded-md shadow-sm hover:bg-gray-50"
-											>
-												<ChevronDown className="w-4 h-4" />
-											</button>
+								{permissions.permissions.product?.statusChange && (
+									<th className="pb-4 font-medium">
+										<div className="flex items-center space-x-2">
+											Status
+											<div className="relative inline-block px-1">
+												<button
+													onClick={() =>
+														setShowStatusDropdown(!showStatusDropdown)
+													}
+													className="flex items-center space-x-2 px-2 py-1 bg-white border rounded-md shadow-sm hover:bg-gray-50"
+												>
+													<ChevronDown className="w-4 h-4" />
+												</button>
 
-											{showStatusDropdown && (
-												<div className="absolute z-10 mt-2 w-28 bg-white border rounded-md shadow-lg">
-													<div
-														className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-														onClick={() => {
-															setStatusFilter("all");
-															setShowStatusDropdown(false);
-															setCurrentPage(1);
-														}}
-													>
-														Show All
-													</div>
+												{showStatusDropdown && (
+													<div className="absolute z-10 mt-2 w-28 bg-white border rounded-md shadow-lg">
+														<div
+															className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+															onClick={() => {
+																setStatusFilter("all");
+																setShowStatusDropdown(false);
+																setCurrentPage(1);
+															}}
+														>
+															Show All
+														</div>
 
-													<div
-														className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-														onClick={() => {
-															setStatusFilter(true);
-															setShowStatusDropdown(false);
-															setCurrentPage(1);
-														}}
-													>
-														Active
+														<div
+															className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+															onClick={() => {
+																setStatusFilter(true);
+																setShowStatusDropdown(false);
+																setCurrentPage(1);
+															}}
+														>
+															Active
+														</div>
+														<div
+															className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+															onClick={() => {
+																setStatusFilter(false);
+																setShowStatusDropdown(false);
+																setCurrentPage(1);
+															}}
+														>
+															Inactive
+														</div>
 													</div>
-													<div
-														className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-														onClick={() => {
-															setStatusFilter(false);
-															setShowStatusDropdown(false);
-															setCurrentPage(1);
-														}}
-													>
-														Inactive
-													</div>
-												</div>
-											)}
+												)}
+											</div>
 										</div>
-									</div>
-								</th>
+									</th>
+								)}
 
 								<th className="pb-4 font-medium">Actions</th>
 							</tr>
@@ -342,41 +348,43 @@ const ProductsTables = () => {
 									<td className="py-4 text-gray-600">
 										{product?.packageQuantity}
 									</td>
-									<td className="py-4 flex items-center">
-										<div
-											className={`w-2.5 h-2.5 rounded-full mr-2 ${
-												product.isActive ? "bg-green-500" : "bg-red-500"
-											}`}
-										></div>
-										<select
-											value={product.isActive ? "Active" : "Inactive"}
-											onChange={(e) => {
-												const newStatus = e.target.value;
-												console.log("Selected status:", newStatus);
-												updateProductStatus(
-													product._id,
-													newStatus === "Active"
-												);
-											}}
-											className="bg-white border border-gray-300 rounded p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
-										>
-											<option
+									{permissions.permissions.product?.statusChange && (
+										<td className="py-4 flex items-center">
+											<div
+												className={`w-2.5 h-2.5 rounded-full mr-2 ${
+													product.isActive ? "bg-green-500" : "bg-red-500"
+												}`}
+											></div>
+											<select
 												value={product.isActive ? "Active" : "Inactive"}
-												disabled
+												onChange={(e) => {
+													const newStatus = e.target.value;
+													console.log("Selected status:", newStatus);
+													updateProductStatus(
+														product._id,
+														newStatus === "Active"
+													);
+												}}
+												className="bg-white border border-gray-300 rounded p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
 											>
-												{product.isActive ? "Active" : "Inactive"}
-											</option>
-											{product.isActive ? (
-												<option value="Inactive" className="font-bold">
-													Inactive
+												<option
+													value={product.isActive ? "Active" : "Inactive"}
+													disabled
+												>
+													{product.isActive ? "Active" : "Inactive"}
 												</option>
-											) : (
-												<option value="Active" className="font-bold">
-													Active
-												</option>
-											)}
-										</select>
-									</td>
+												{product.isActive ? (
+													<option value="Inactive" className="font-bold">
+														Inactive
+													</option>
+												) : (
+													<option value="Active" className="font-bold">
+														Active
+													</option>
+												)}
+											</select>
+										</td>
+									)}
 
 									<td className="py-4">
 										<button
@@ -385,12 +393,16 @@ const ProductsTables = () => {
 										>
 											<Eye className="w-5 h-5" />
 										</button>
-										<button
-											onClick={() => handleDeleteProduct(product._id)}
-											className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
-										>
-											<Trash2Icon className="w-5 h-5" />
-										</button>
+										{permissions.role === "superAdmin" ? (
+											<button
+												onClick={() => handleDeleteProduct(product._id)}
+												className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
+											>
+												<Trash2Icon className="w-5 h-5" />
+											</button>
+										) : (
+											""
+										)}
 									</td>
 								</tr>
 							))}
@@ -569,12 +581,14 @@ const ProductsTables = () => {
 							>
 								Close
 							</button>
-							<button
-								onClick={() => openUpdateModal()} // Open modal on click
-								className="px-4 py-2 bg-primary text-white rounded hover:bg-opacity-80 transition-colors"
-							>
-								Update
-							</button>
+							{permissions.permissions.product?.update && (
+								<button
+									onClick={() => openUpdateModal()} // Open modal on click
+									className="px-4 py-2 bg-primary text-white rounded hover:bg-opacity-80 transition-colors"
+								>
+									Update
+								</button>
+							)}
 						</div>
 					</div>
 				</div>
