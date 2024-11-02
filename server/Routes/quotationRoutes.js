@@ -4,6 +4,7 @@ const quotationController = require("../Controllers/quotationController");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
+const checkPermission = require("../middlewares/permissionMiddleware");
 
 quotationRouter.post(
   "/create",
@@ -16,6 +17,7 @@ quotationRouter.patch(
   "/:id",
   loggerMiddleware,
   verifyJwt,
+  checkPermission("quotation", "update"),
   quotationController.updateQuotation
 );
 quotationRouter.delete(
