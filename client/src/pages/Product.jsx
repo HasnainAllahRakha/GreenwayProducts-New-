@@ -16,8 +16,8 @@ const Product = () => {
       />
       <ProductDisplay />
       <Catalog />
-      <Banner />
-      <PremiumCollection />
+      {/* <Banner />
+      <PremiumCollection /> */}
     </>
   );
 };
