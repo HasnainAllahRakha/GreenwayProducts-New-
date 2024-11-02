@@ -3,6 +3,8 @@ import { Pencil } from "lucide-react";
 import Loader from "../components/ReuseableComponents/LoaderAdmin";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
+import { useSelector } from "react-redux";
 
 
 const Heading = () => {
@@ -83,6 +85,7 @@ const Heading = () => {
   };
 
   useEffect(() => {
+    fetchUserPermissions();
     fetchHeading();
   }, []);
 
@@ -162,6 +165,7 @@ const Heading = () => {
               >
                 Cancel
               </button>
+              {permissions.role === "superAdmin" && (
               <button
                 className={`px-4 py-2 rounded-lg ${
                   !newHeading ||
@@ -181,6 +185,7 @@ const Heading = () => {
               >
                 {isUpdating ? <span>Updating...</span> : <span>Update</span>}
               </button>
+              )}
             </div>
           </div>
         </div>
