@@ -12,7 +12,7 @@ const UpdatePrivilegeModal = ({
 }) => {
 	const initialDataRef = useRef(null);
 
-	const { control, handleSubmit, reset } = useForm({
+	const { control, handleSubmit, reset, watch } = useForm({
 		defaultValues: {
 			role: "",
 			permissions: {
@@ -42,9 +42,10 @@ const UpdatePrivilegeModal = ({
 		},
 	});
 
-	// Set form values when privilegeData changes
+	// Watch all form fields
+	const formValues = watch();
+
 	useEffect(() => {
-		console.log("Orignal", privilegeData);
 		if (privilegeData) {
 			const formattedData = {
 				role: privilegeData.role,
@@ -79,24 +80,25 @@ const UpdatePrivilegeModal = ({
 			initialDataRef.current = formattedData;
 		}
 	}, [privilegeData, reset]);
-	// Simple deep comparison function
-	const areObjectsEqual = (obj1, obj2) => {
-		const stringifyObject = (obj) =>
-			JSON.stringify(obj, Object.keys(obj).sort());
-		return stringifyObject(obj1) === stringifyObject(obj2);
+
+	// Deep comparison function for objects
+	const isEqual = (obj1, obj2) => {
+		if (obj1 === obj2) return true;
+		if (typeof obj1 !== "object" || typeof obj2 !== "object")
+			return obj1 === obj2;
+		const keys1 = Object.keys(obj1);
+		const keys2 = Object.keys(obj2);
+		if (keys1.length !== keys2.length) return false;
+		return keys1.every((key) => isEqual(obj1[key], obj2[key]));
 	};
 
 	const onSubmit = async (data) => {
-		// Helper function to convert a string to camelCase
-		if (areObjectsEqual(initialDataRef.current, data)) {
-			toast.info("No changes detected in the form");
+		// Check if the form data has changed
+		if (isEqual(data, initialDataRef.current)) {
+			toast.info("No changes detected");
 			return;
 		}
 
-		if (JSON.stringify(data) === JSON.stringify(privilegeData)) {
-			console.log(true);
-			toast.success("No Changes detected");
-		}
 		const toCamelCase = (str) => {
 			return str
 				.replace(/(?:^\w|[A-Z]|\b\w|\s+)/g, (match, index) =>
@@ -105,7 +107,6 @@ const UpdatePrivilegeModal = ({
 				.replace(/\s+/g, "");
 		};
 
-		// Format the data to match the API's expected structure
 		const formattedData = {
 			role: data.role,
 			permissions: Object.entries(data.permissions).reduce(
@@ -116,8 +117,6 @@ const UpdatePrivilegeModal = ({
 				{}
 			),
 		};
-
-		console.log("Formatted", formattedData);
 
 		try {
 			const token = localStorage.getItem("token");
@@ -151,7 +150,6 @@ const UpdatePrivilegeModal = ({
 
 	if (!isOpen) return null;
 
-	// Helper function to determine if a permission has status change
 	const hasStatusChange = (permissionName) => {
 		return ["Product", "Blog", "Quotations"].includes(permissionName);
 	};
@@ -167,7 +165,6 @@ const UpdatePrivilegeModal = ({
 	return (
 		<div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
 			<div className="bg-gray-900 rounded-lg w-full max-w-3xl shadow-xl">
-				{/* Header */}
 				<div className="flex items-center justify-between p-4 border-b border-gray-700">
 					<div className="flex items-center space-x-2">
 						<Shield className="w-6 h-6 text-blue-500" />
@@ -183,9 +180,7 @@ const UpdatePrivilegeModal = ({
 					</button>
 				</div>
 
-				{/* Form */}
 				<form onSubmit={handleSubmit(onSubmit)} className="p-4 space-y-6">
-					{/* Role Input */}
 					<div className="space-y-2">
 						<div className="flex items-center space-x-2">
 							<Lock className="w-4 h-4 text-gray-400" />
@@ -208,7 +203,6 @@ const UpdatePrivilegeModal = ({
 						/>
 					</div>
 
-					{/* Permissions Table */}
 					<div className="overflow-x-auto">
 						<table className="w-full text-white border-collapse">
 							<thead>
@@ -287,7 +281,6 @@ const UpdatePrivilegeModal = ({
 						</table>
 					</div>
 
-					{/* Footer */}
 					<div className="flex justify-end space-x-3">
 						<button
 							type="button"
