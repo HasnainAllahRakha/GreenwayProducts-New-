@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Loader from "../components/ReuseableComponents/Loader"; // Assuming you have a Loader component
+import Loader from "../components/ReuseableComponents/LoaderAdmin"; // Assuming you have a Loader component
 
 const LogTable = () => {
 	const [logs, setLogs] = useState([]);

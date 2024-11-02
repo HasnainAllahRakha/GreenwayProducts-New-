@@ -185,6 +185,7 @@ const ProfileModal = ({
               { label: "Contact", field: "contactNumber" },
               { label: "Address", field: "address" },
               { label: "Gender", field: "gender" },
+              { label: "Role", field: "role" },
               { label: "Dob", field: "dateOfBirth" },
             ].map(({ label, field }) => (
               <div key={field}>

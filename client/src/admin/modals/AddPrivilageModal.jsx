@@ -6,7 +6,6 @@ import { toast } from "react-toastify";
 const AddPrivilegeModal = ({
 	isOpen,
 	onClose,
-	token,
 	fetchPrivileges,
 	onAddPrivilage,
 }) => {
@@ -73,7 +72,7 @@ const AddPrivilegeModal = ({
 					method: "POST",
 					headers: {
 						"Content-Type": "application/json",
-						Authorization: `Bearer ${token}`, // Include the token in the Authorization header
+						Authorization: `Bearer ${localStorage.getItem('token')}`, // Include the token in the Authorization header
 					},
 					body: JSON.stringify(formattedData),
 				}

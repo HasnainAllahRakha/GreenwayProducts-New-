@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { X } from "lucide-react"; // Using lucide-react for the close icon
-import Loader from "../components/ReuseableComponents/Loader";
+import Loader from "../components/ReuseableComponents/LoaderAdmin";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import AddBlog from "./modals/AddBlog";
 import { ChevronDown, Trash2Icon, EyeIcon, Pen } from "lucide-react";

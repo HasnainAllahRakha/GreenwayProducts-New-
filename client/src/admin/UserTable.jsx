@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import Loader from "../components/ReuseableComponents/Loader";
+import Loader from "../components/ReuseableComponents/LoaderAdmin";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import { ChevronDown, Trash2Icon, Eye, UserPen } from "lucide-react";
 import { baseUrl, userRoles, updateRoles } from "../Urls";
@@ -209,7 +209,7 @@ const UserTable = () => {
                   <td className="py-4 text-gray-600">
                     {formatDate(user.dateOfBirth)}
                   </td>
-                  <td className="py-4 text-gray-600">{user.role}</td>
+                  <td className="py-4 text-gray-600 capitalize">{user.role}</td>
                   <td className="py-4">
                     <button
                       onClick={() => openPrivilegeModal(user)}
