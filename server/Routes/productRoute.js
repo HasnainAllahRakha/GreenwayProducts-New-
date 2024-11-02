@@ -7,11 +7,13 @@ const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
 const multer = require("multer");
+const checkPermission = require("../middlewares/permissionMiddleware");
 
 productRouter.post(
   "/create",
   loggerMiddleware,
   verifyJwt,
+  checkPermission("create", "product"),
   (req, res, next) => {
     upload.array("images", 3)(req, res, (err) => {
       if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
@@ -35,6 +37,7 @@ productRouter.post(
 productRouter.patch(
   "/change-image/:id",
   verifyJwt,
+  checkPermission("update", "product"),
   upload.single("images"),
   productController.uploadImage
 ),
@@ -57,6 +60,7 @@ productRouter.patch(
   "/update/:id",
   loggerMiddleware,
   verifyJwt,
+  checkPermission("update", "product"),
   productController.updateProduct
 );
 productRouter.delete(
