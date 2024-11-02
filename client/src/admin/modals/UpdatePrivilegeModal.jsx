@@ -22,7 +22,7 @@ const UpdatePrivilegeModal = ({
 					create: false,
 					update: false,
 				},
-				Products: {
+				Product: {
 					create: false,
 					update: false,
 					statusChange: false,
@@ -42,6 +42,7 @@ const UpdatePrivilegeModal = ({
 
 	// Set form values when privilegeData changes
 	useEffect(() => {
+		console.log("Orignal", privilegeData);
 		if (privilegeData) {
 			const formattedData = {
 				role: privilegeData.role,
@@ -54,7 +55,7 @@ const UpdatePrivilegeModal = ({
 						create: privilegeData.permissions.subCategory?.create || false,
 						update: privilegeData.permissions.subCategory?.update || false,
 					},
-					Products: {
+					Product: {
 						create: privilegeData.permissions.product?.create || false,
 						update: privilegeData.permissions.product?.update || false,
 						statusChange:
@@ -98,10 +99,12 @@ const UpdatePrivilegeModal = ({
 			),
 		};
 
+		console.log("Formatted", formattedData);
+
 		try {
 			const token = localStorage.getItem("token");
 			const response = await fetch(
-				`http://localhost:5000/api/v1/permission/${privilegeData._id}`,
+				`https://greenway-backend.onrender.com/api/v1/permission/${privilegeData._id}`,
 				{
 					method: "PATCH",
 					headers: {

@@ -72,7 +72,6 @@ const PrivilegeManagement = () => {
 	};
 
 	const onUpdatePrivilege = () => {
-		toast.success("Updated Successfully");
 		setIsUpdatePrivilegeModalOpen(false);
 		setSelectedUpdatePrivilege(null);
 		fetchPrivileges(); // Refresh the list after update
