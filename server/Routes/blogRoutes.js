@@ -6,11 +6,13 @@ const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const multer = require("multer");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
+const checkPermission = require("../middlewares/permissionMiddleware");
 
 blogRouter.post(
   "/create",
   loggerMiddleware,
   verifyJwt,
+  checkPermission("create", "blog"),
   (req, res, next) => {
     upload.single("image")(req, res, (err) => {
       if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
@@ -35,6 +37,7 @@ blogRouter.get("/:id", blogController.getBlogById);
 blogRouter.patch(
   "/change-image/:id",
   verifyJwt,
+  checkPermission("update", "blog"),
   upload.single("image"),
   blogController.uploadImage
 ),
@@ -42,6 +45,7 @@ blogRouter.patch(
     "/:id",
     loggerMiddleware,
     verifyJwt,
+    checkPermission("update", "blog"),
     blogController.updateBlogbyId
   );
 blogRouter.delete(
