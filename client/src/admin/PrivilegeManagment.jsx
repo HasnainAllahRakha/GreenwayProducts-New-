@@ -94,7 +94,32 @@ const PrivilegeManagement = () => {
 		setIsModalOpen(false);
 		setSelectedPrivilege(null);
 	};
-
+	const handleDelete = async (privilegeId) => {
+		console.log("Deleting with id of ", privilegeId);
+		try {
+			const token = localStorage.getItem("token");
+			const response = await fetch(
+				`https://greenway-backend.onrender.com/api/v1/permission/${privilegeId}`,
+				{
+					method: "DELETE",
+					headers: {
+						Authorization: `Bearer ${token}`,
+					},
+				}
+			);
+			const data = await response.json();
+			console.log(data);
+			if (data.success) {
+				toast.success(data.message);
+				fetchPrivileges();
+			}
+			setLoading(false);
+		} catch (error) {
+			toast.error(data.message);
+			console.error("Error deleting privileges:", error);
+			setLoading(false);
+		}
+	};
 	return (
 		<div className="p-6 bg-white rounded-xl shadow-sm">
 			<div className="flex justify-between items-center mb-6">
@@ -186,6 +211,7 @@ const PrivilegeManagement = () => {
 											</button>
 											<button
 												// onClick={() => openModal(blog)}
+												onClick={() => handleDelete(privilege._id)}
 												className="px-3 py-1 text-red-500 rounded hover:bg-red-600 hover:text-white transition-colors mr-2" // Add a right margin here
 											>
 												<Trash2Icon className="w-5 h-5" />
