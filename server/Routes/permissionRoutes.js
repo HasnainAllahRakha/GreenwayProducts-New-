@@ -32,7 +32,14 @@ permissionRouter.get(
   "/id/:id",
   loggerMiddleware,
   verifyJwt,
+  verifyRole("superAdmin"),
   permissionController.getPermissionsById
+);
+permissionRouter.get(
+  "/by-admin",
+  loggerMiddleware,
+  verifyJwt,
+  permissionController.getPermissionsByAdminId
 );
 
 permissionRouter.patch(

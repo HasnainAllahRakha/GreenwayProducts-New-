@@ -80,6 +80,25 @@ exports.getPermissionsById = async (req, res) => {
   }
 };
 
+exports.getPermissionsByAdminId = async (req, res) => {
+  try {
+    const role = req.admin.role;
+
+    const permission = await Permission.findOne({ role });
+    if (!permission) {
+      return res.status(404).json({
+        success: false,
+        message: "Permissions not found for this User",
+      });
+    }
+    res.status(200).json({ success: true, permission });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ success: false, message: "Internal Server error", error });
+  }
+};
+
 // Update permissions for a specific role
 exports.updatePermission = async (req, res) => {
   try {
