@@ -13,11 +13,19 @@ import splashScreen from "../assets/Splash/splashblack.svg";
 import splashScreenMobile from "../assets/Splash/splashblackMobile.svg";
 import { Layers } from "lucide-react";
 import PrivilegeManagement from "../admin/PrivilegeManagment";
+import { useSelector } from "react-redux";
 
 const Admin = () => {
   const [selectedOption, setSelectedOption] = useState("dashboard");
   const [showSplash, setShowSplash] = useState(false);
   const [splashClass, setSplashClass] = useState("splash-visible");
+  const { permissions, isLoading, error} = useSelector(
+    (state) => state.userPermissions
+  );
+
+  // useEffect(() => {
+  //   console.log("Current role:", permissions.role); // Log the role to the console for debugging
+  // }, [role]); // Run this effect whenever role changes
 
   const handleMenuClick = (option) => {
     setSelectedOption(option);
@@ -70,9 +78,9 @@ const Admin = () => {
       case "quotes":
         return <Quotes />;
       case "user-management":
-        return <UserManagement />;
+        return permissions.role === "superAdmin" ? <UserManagement /> : null;
       case "privilege":
-        return <PrivilegeManagement />;
+        return permissions.role === "superAdmin" ? <PrivilegeManagement /> : null;
       default:
         return null;
     }
