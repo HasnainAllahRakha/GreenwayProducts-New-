@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { Shield, X, Save, Lock } from "lucide-react";
 import { toast } from "react-toastify";
@@ -10,6 +10,8 @@ const UpdatePrivilegeModal = ({
 	fetchPrivileges,
 	onUpdate,
 }) => {
+	const initialDataRef = useRef(null);
+
 	const { control, handleSubmit, reset } = useForm({
 		defaultValues: {
 			role: "",
@@ -74,11 +76,27 @@ const UpdatePrivilegeModal = ({
 				},
 			};
 			reset(formattedData);
+			initialDataRef.current = formattedData;
 		}
 	}, [privilegeData, reset]);
+	// Simple deep comparison function
+	const areObjectsEqual = (obj1, obj2) => {
+		const stringifyObject = (obj) =>
+			JSON.stringify(obj, Object.keys(obj).sort());
+		return stringifyObject(obj1) === stringifyObject(obj2);
+	};
 
 	const onSubmit = async (data) => {
 		// Helper function to convert a string to camelCase
+		if (areObjectsEqual(initialDataRef.current, data)) {
+			toast.info("No changes detected in the form");
+			return;
+		}
+
+		if (JSON.stringify(data) === JSON.stringify(privilegeData)) {
+			console.log(true);
+			toast.success("No Changes detected");
+		}
 		const toCamelCase = (str) => {
 			return str
 				.replace(/(?:^\w|[A-Z]|\b\w|\s+)/g, (match, index) =>
