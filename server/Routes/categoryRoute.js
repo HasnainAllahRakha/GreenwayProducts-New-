@@ -6,11 +6,13 @@ const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
 const multer = require("multer");
 const upload = require("../middlewares/multer.middleware");
+const checkPermission = require("../middlewares/permissionMiddleware");
 
 categoryRouter.post(
   "/create",
   loggerMiddleware,
   verifyJwt,
+  checkPermission("create", "category"),
   (req, res, next) => {
     upload.single("image")(req, res, (err) => {
       if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
@@ -35,6 +37,7 @@ categoryRouter.patch(
   "/update/:id",
   loggerMiddleware,
   verifyJwt,
+  checkPermission("update", "category"),
   categoryController.updateCategory
 );
 categoryRouter.delete(
