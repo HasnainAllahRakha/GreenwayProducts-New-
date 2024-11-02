@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import Loader from "../components/ReuseableComponents/LoaderAdmin";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
+import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import {
 	ChevronDown,
 	ChevronLeft,
@@ -11,7 +13,7 @@ import {
 
 const QuotesTables = () => {
 	const BaseURL = "https://greenway-backend.onrender.com";
-
+	const dispatch = useDispatch();
 	const [quotes, setQuotes] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [currentPage, setCurrentPage] = useState(1);
@@ -20,6 +22,7 @@ const QuotesTables = () => {
 	const [statusFilter, setStatusFilter] = useState("all");
 	const [showStatusDropdown, setShowStatusDropdown] = useState(false);
 	const token = localStorage.getItem("token");
+	const { permissions } = useSelector((state) => state.userPermissions);
 	// Filter quotes based on status first
 	const filteredQuotesStatus = quotes.filter((quote) => {
 		if (statusFilter === "all") return true; // Show all if filter is 'all'
@@ -63,9 +66,11 @@ const QuotesTables = () => {
 			setLoading(false);
 		}
 	};
-
+	console.log("Quotes", permissions);
 	useEffect(() => {
 		fetchQuotes();
+		dispatch(fetchUserPermissions());
+		console.log(permissions.permissions.quotations.update);
 	}, []);
 
 	// Pagination calculations
@@ -227,57 +232,60 @@ const QuotesTables = () => {
 								<th className="pb-4 font-medium">PhoneNumber</th>
 								<th className="pb-4 font-medium">Email</th>
 								<th className="pb-4 font-medium">SentAt</th>
-								<th className="pb-4 font-medium">
-									<div className="flex items-center space-x-2">
-										Status
-										<div className="relative inline-block px-1">
-											<button
-												onClick={() =>
-													setShowStatusDropdown(!showStatusDropdown)
-												}
-												className="flex items-center space-x-2 px-2 py-1 bg-white border rounded-md shadow-sm hover:bg-gray-50"
-											>
-												<ChevronDown className="w-4 h-4" />
-											</button>
+								{permissions.permissions.quotations?.update && (
+									<th className="pb-4 font-medium">
+										<div className="flex items-center space-x-2">
+											Status
+											<div className="relative inline-block px-1">
+												<button
+													onClick={() =>
+														setShowStatusDropdown(!showStatusDropdown)
+													}
+													className="flex items-center space-x-2 px-2 py-1 bg-white border rounded-md shadow-sm hover:bg-gray-50"
+												>
+													<ChevronDown className="w-4 h-4" />
+												</button>
 
-											{showStatusDropdown && (
-												<div className="absolute z-10 mt-2 w-28 bg-white border rounded-md shadow-lg">
-													<div
-														className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-														onClick={() => {
-															setStatusFilter("all");
-															setShowStatusDropdown(false);
-															setCurrentPage(1);
-														}}
-													>
-														Show All
-													</div>
+												{showStatusDropdown && (
+													<div className="absolute z-10 mt-2 w-28 bg-white border rounded-md shadow-lg">
+														<div
+															className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+															onClick={() => {
+																setStatusFilter("all");
+																setShowStatusDropdown(false);
+																setCurrentPage(1);
+															}}
+														>
+															Show All
+														</div>
 
-													<div
-														className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-														onClick={() => {
-															setStatusFilter("completed");
-															setShowStatusDropdown(false);
-															setCurrentPage(1);
-														}}
-													>
-														Completed
+														<div
+															className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+															onClick={() => {
+																setStatusFilter("completed");
+																setShowStatusDropdown(false);
+																setCurrentPage(1);
+															}}
+														>
+															Completed
+														</div>
+														<div
+															className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+															onClick={() => {
+																setStatusFilter("pending");
+																setShowStatusDropdown(false);
+																setCurrentPage(1);
+															}}
+														>
+															Pending
+														</div>
 													</div>
-													<div
-														className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-														onClick={() => {
-															setStatusFilter("pending");
-															setShowStatusDropdown(false);
-															setCurrentPage(1);
-														}}
-													>
-														Pending
-													</div>
-												</div>
-											)}
+												)}
+											</div>
 										</div>
-									</div>
-								</th>
+									</th>
+								)}
+
 								<th className="pb-4 font-medium">Actions</th>
 							</tr>
 						</thead>
@@ -299,38 +307,41 @@ const QuotesTables = () => {
 									<td className="py-4 text-gray-600">
 										{formatDate(quote.createdAt) || "null"}
 									</td>
-									<td className="py-4 flex items-center">
-										<div
-											className={`w-2.5 h-2.5 rounded-full mr-2 ${
-												quote.status === "completed"
-													? "bg-green-500"
-													: quote.status === "pending"
-													? "bg-yellow-500"
-													: "bg-gray-300"
-											}`}
-										></div>
-										<select
-											value={quote.status}
-											onChange={(e) => {
-												const newStatus = e.target.value;
-												updateQuoteStatus(quote._id, newStatus);
-											}}
-											className="bg-white border border-gray-300 rounded p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
-										>
-											<option value={quote.status || "null"} disabled>
-												{quote.status || "null"}
-											</option>
-											{quote.status === "completed" ? (
-												<option value="pending" className="font-bold">
-													pending
+									{permissions.permissions.quotations?.update && (
+										<td className="py-4 flex items-center">
+											<div
+												className={`w-2.5 h-2.5 rounded-full mr-2 ${
+													quote.status === "completed"
+														? "bg-green-500"
+														: quote.status === "pending"
+														? "bg-yellow-500"
+														: "bg-gray-300"
+												}`}
+											></div>
+
+											<select
+												value={quote.status}
+												onChange={(e) => {
+													const newStatus = e.target.value;
+													updateQuoteStatus(quote._id, newStatus);
+												}}
+												className="bg-white border border-gray-300 rounded p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
+											>
+												<option value={quote.status || "null"} disabled>
+													{quote.status || "null"}
 												</option>
-											) : (
-												<option value="completed" className="font-bold">
-													completed
-												</option>
-											)}
-										</select>
-									</td>
+												{quote.status === "completed" ? (
+													<option value="pending" className="font-bold">
+														pending
+													</option>
+												) : (
+													<option value="completed" className="font-bold">
+														completed
+													</option>
+												)}
+											</select>
+										</td>
+									)}
 									<td className="py-4">
 										<button
 											onClick={() => openModal(quote)}
