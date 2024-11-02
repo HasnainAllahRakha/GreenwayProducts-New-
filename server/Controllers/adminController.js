@@ -136,7 +136,7 @@ exports.getAdminById = async (req, res) => {
 // Update Admin by ID
 exports.updateAdmin = async (req, res) => {
   try {
-    const { email, address, contactNumber, role } = req.body;
+    const { email, address, contactNumber } = req.body;
     const updatedData = {};
     if (email) updatedData.email = email;
     if (address) updatedData.address = address;

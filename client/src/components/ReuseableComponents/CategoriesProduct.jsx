@@ -1,23 +1,26 @@
 // PremiumCollection.js
 import React, { useState, useEffect } from "react";
 import ProductModal from "../Modals/ProductModal";
+import noImage from "../../assets/noimage.png";
 import { useNavigate } from "react-router-dom";
-import { categoryBasedProduct, baseUrl,subCategoryBasedProduct } from "../../Urls";
+import {
+  categoryBasedProduct,
+  baseUrl,
+  subCategoryBasedProduct,
+} from "../../Urls";
 import Loader from "./Loader";
 
-const ProductCards = ({  categoryId, check  }) => {
+const ProductCards = ({ categoryId, check }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const navigate = useNavigate(); // Ensure useNavigate is called here
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true); // Loading state
 
-
   //fetch products base on category id
   const fetchProducts = async () => {
     setIsLoading(true); // Start loading
     try {
-     
       const response = await fetch(
         `${baseUrl}${categoryBasedProduct}${categoryId}`, // Fetch products based on the category Id
         {
@@ -31,10 +34,9 @@ const ProductCards = ({  categoryId, check  }) => {
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-      
+
       const json = await response.json();
       setProducts(json.data); // Assuming the response contains an array of products
-    
     } catch (error) {
       console.error("Failed to fetch products:", error);
     } finally {
@@ -42,11 +44,10 @@ const ProductCards = ({  categoryId, check  }) => {
     }
   };
 
-   //fetch products base on subCategory id
-   const fetchProductsSubCategory = async () => {
+  //fetch products base on subCategory id
+  const fetchProductsSubCategory = async () => {
     setIsLoading(true); // Start loading
     try {
-      
       const response = await fetch(
         `${baseUrl}${subCategoryBasedProduct}${categoryId}`, // Fetch products based on the category Id
         {
@@ -224,7 +225,9 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
           className={`transition-transform duration-300 ${
             isHovered ? "scale-95" : "scale-100"
           } w-full h-full object-contain`}
+          onError={(e) => (e.target.src = noImage)}
         />
+
         {/* Overlay and Buttons on Hover */}
         {isHovered && (
           <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">

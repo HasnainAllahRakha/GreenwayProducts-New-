@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { Shield, X, Save, Lock } from "lucide-react";
 import { toast } from "react-toastify";
@@ -10,7 +10,9 @@ const UpdatePrivilegeModal = ({
 	fetchPrivileges,
 	onUpdate,
 }) => {
-	const { control, handleSubmit, reset } = useForm({
+	const initialDataRef = useRef(null);
+
+	const { control, handleSubmit, reset, watch } = useForm({
 		defaultValues: {
 			role: "",
 			permissions: {
@@ -22,7 +24,7 @@ const UpdatePrivilegeModal = ({
 					create: false,
 					update: false,
 				},
-				Products: {
+				Product: {
 					create: false,
 					update: false,
 					statusChange: false,
@@ -40,7 +42,9 @@ const UpdatePrivilegeModal = ({
 		},
 	});
 
-	// Set form values when privilegeData changes
+	// Watch all form fields
+	const formValues = watch();
+
 	useEffect(() => {
 		if (privilegeData) {
 			const formattedData = {
@@ -54,7 +58,7 @@ const UpdatePrivilegeModal = ({
 						create: privilegeData.permissions.subCategory?.create || false,
 						update: privilegeData.permissions.subCategory?.update || false,
 					},
-					Products: {
+					Product: {
 						create: privilegeData.permissions.product?.create || false,
 						update: privilegeData.permissions.product?.update || false,
 						statusChange:
@@ -73,11 +77,28 @@ const UpdatePrivilegeModal = ({
 				},
 			};
 			reset(formattedData);
+			initialDataRef.current = formattedData;
 		}
 	}, [privilegeData, reset]);
 
+	// Deep comparison function for objects
+	const isEqual = (obj1, obj2) => {
+		if (obj1 === obj2) return true;
+		if (typeof obj1 !== "object" || typeof obj2 !== "object")
+			return obj1 === obj2;
+		const keys1 = Object.keys(obj1);
+		const keys2 = Object.keys(obj2);
+		if (keys1.length !== keys2.length) return false;
+		return keys1.every((key) => isEqual(obj1[key], obj2[key]));
+	};
+
 	const onSubmit = async (data) => {
-		// Helper function to convert a string to camelCase
+		// Check if the form data has changed
+		if (isEqual(data, initialDataRef.current)) {
+			toast.info("No changes detected");
+			return;
+		}
+
 		const toCamelCase = (str) => {
 			return str
 				.replace(/(?:^\w|[A-Z]|\b\w|\s+)/g, (match, index) =>
@@ -86,7 +107,6 @@ const UpdatePrivilegeModal = ({
 				.replace(/\s+/g, "");
 		};
 
-		// Format the data to match the API's expected structure
 		const formattedData = {
 			role: data.role,
 			permissions: Object.entries(data.permissions).reduce(
@@ -101,7 +121,7 @@ const UpdatePrivilegeModal = ({
 		try {
 			const token = localStorage.getItem("token");
 			const response = await fetch(
-				`http://localhost:5000/api/v1/permission/${privilegeData._id}`,
+				`https://greenway-backend.onrender.com/api/v1/permission/${privilegeData._id}`,
 				{
 					method: "PATCH",
 					headers: {
@@ -130,7 +150,6 @@ const UpdatePrivilegeModal = ({
 
 	if (!isOpen) return null;
 
-	// Helper function to determine if a permission has status change
 	const hasStatusChange = (permissionName) => {
 		return ["Product", "Blog", "Quotations"].includes(permissionName);
 	};
@@ -146,7 +165,6 @@ const UpdatePrivilegeModal = ({
 	return (
 		<div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
 			<div className="bg-gray-900 rounded-lg w-full max-w-3xl shadow-xl">
-				{/* Header */}
 				<div className="flex items-center justify-between p-4 border-b border-gray-700">
 					<div className="flex items-center space-x-2">
 						<Shield className="w-6 h-6 text-blue-500" />
@@ -162,9 +180,7 @@ const UpdatePrivilegeModal = ({
 					</button>
 				</div>
 
-				{/* Form */}
 				<form onSubmit={handleSubmit(onSubmit)} className="p-4 space-y-6">
-					{/* Role Input */}
 					<div className="space-y-2">
 						<div className="flex items-center space-x-2">
 							<Lock className="w-4 h-4 text-gray-400" />
@@ -187,7 +203,6 @@ const UpdatePrivilegeModal = ({
 						/>
 					</div>
 
-					{/* Permissions Table */}
 					<div className="overflow-x-auto">
 						<table className="w-full text-white border-collapse">
 							<thead>
@@ -266,7 +281,6 @@ const UpdatePrivilegeModal = ({
 						</table>
 					</div>
 
-					{/* Footer */}
 					<div className="flex justify-end space-x-3">
 						<button
 							type="button"
