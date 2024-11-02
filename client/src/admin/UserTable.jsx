@@ -212,12 +212,13 @@ const UserTable = () => {
                   <td className="py-4 text-gray-600">{user.role}</td>
                   <td className="py-4">
                     <button
-                      onClick={() => openModal(user)}
-                      className={`px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2 ${
-                        user.role === "superAdmin" ? "hidden" : ""
+                      onClick={() => openPrivilegeModal(user)}
+                      className={`px-3 py-1 text-blue-500 rounded hover:bg-blue-600 hover:text-white transition-colors mr-2 ${
+                           user.role === "superAdmin" ? "hidden" : ""
                       }`}
+                      disabled={user.role === "superAdmin"} // This is redundant with the className approach
                     >
-                      <Eye className="w-5 h-5" />
+                      <UserPen className="w-5 h-5" />
                     </button>
                   </td>
                   <td className="py-4">

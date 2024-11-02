@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import QuoteModal from "../../ReuseableComponents/QuoteModel";
 import { useParams } from "react-router-dom";
-import noImage from "../../../assets/noImage.png";
+import noImage from "../../../assets/noimage.png"
 
 const PhotosTables = () => {
   const { id } = useParams();
