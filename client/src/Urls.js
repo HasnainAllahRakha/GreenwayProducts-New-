@@ -20,5 +20,7 @@ export let subCategoryBasedProduct = "/api/v1/product/active-products-by-sub-cat
 export let subCategoryProductCount = "/api/v1/count/products-count-by-sub-category-id/"
 //Url to fetch User Roles
 export let userRoles = "/api/v1/permission/"
+//Url to update role
+export let updateRoles = "/api/v1/admin/update-role/"
 
 

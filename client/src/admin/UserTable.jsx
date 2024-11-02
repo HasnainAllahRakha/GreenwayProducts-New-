@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/Loader";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import { ChevronDown, Trash2Icon, Eye, UserPen } from "lucide-react";
-import { baseUrl, userRoles } from "../Urls";
+import { baseUrl, userRoles, updateRoles } from "../Urls";
+import { toast } from "react-toastify";
 
 const UserTable = () => {
   const token = localStorage.getItem("token");
@@ -16,6 +17,7 @@ const UserTable = () => {
   const [selectedPrivilege, setSelectedPrivilege] = useState(""); // State for selected privilege
   const [roles, setRoles] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
+  const [disableUpdateButton, setDisableUpdateButton] = useState(true);
   const usersPerPage = 10;
 
   const fetchUsers = async () => {
@@ -58,7 +60,6 @@ const UserTable = () => {
 
       const json = await response.json();
       if (json.success && json.permission && json.permission.length > 0) {
-        // Extract roles from the permission array
         const fetchedRoles = json.permission.map((item) => item.role);
         setRoles(fetchedRoles);
         setErrorMessage("");
@@ -73,6 +74,7 @@ const UserTable = () => {
   };
   useEffect(() => {
     fetchUsers();
+    fetchRoles();
   }, []);
 
   // Filter users based on search term
@@ -124,24 +126,45 @@ const UserTable = () => {
     });
   };
 
-  const openPrivilegeModal = async (user) => {
-    await fetchRoles();
+  const openPrivilegeModal = (user) => {
     setSelectedUser(user);
     setPrivilegeModalOpen(true);
+    setDisableUpdateButton(true); // Disable the button when modal opens
   };
 
   const closePrivilegeModal = () => {
     setPrivilegeModalOpen(false);
-    setSelectedUser(null);
-    setSelectedPrivilege(""); // Reset selected privilege when closing modal
+    setSelectedPrivilege("");
+    setDisableUpdateButton(true); // Reset button state when modal closes
   };
 
-  const handlePrivilegeChange = (privilege) => {
-    console.log(
-      `Updated privileges for user ${selectedUser.username}:`,
-      privilege
-    );
-    // Implement logic to update user privileges here
+  const handlePrivilegeChange = async () => {
+    setDisableUpdateButton(true); // Disable the button at the start of the request
+    try {
+      const response = await fetch(
+        `${baseUrl}${updateRoles}${selectedUser._id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ role: selectedPrivilege }),
+        }
+      );
+
+      if (response.ok) {
+        toast.success("Role updated successfully!");
+        fetchUsers(); // Refresh the user list
+        closePrivilegeModal(); // Close the modal
+      } else {
+        toast.error("Failed to update role.");
+        setDisableUpdateButton(false); // Re-enable button if update fails
+      }
+    } catch (error) {
+      toast.error("An error occurred while updating the role.");
+      setDisableUpdateButton(false); // Re-enable button in case of an error
+    }
   };
 
   return (
@@ -169,8 +192,9 @@ const UserTable = () => {
                 <th className="pb-4 font-medium">Full Name</th>
                 <th className="pb-4 font-medium">Email</th>
                 <th className="pb-4 font-medium">Date of Birth</th>
-                <th className="pb-4 font-medium">Actions</th>
                 <th className="pb-4 font-medium">Role</th>
+                <th className="pb-4 font-medium">Change Role</th>
+                <th className="pb-4 font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -185,20 +209,23 @@ const UserTable = () => {
                   <td className="py-4 text-gray-600">
                     {formatDate(user.dateOfBirth)}
                   </td>
+                  <td className="py-4 text-gray-600">{user.role}</td>
                   <td className="py-4">
                     <button
                       onClick={() => openModal(user)}
-                      className="px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2"
+                      className={`px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2 ${
+                        user.role === "superAdmin" ? "hidden" : ""
+                      }`}
                     >
                       <Eye className="w-5 h-5" />
                     </button>
                   </td>
                   <td className="py-4">
                     <button
-                      onClick={() => openPrivilegeModal(user)}
-                      className="px-3 py-1 text-blue-500 rounded hover:bg-blue-600 hover:text-white transition-colors mr-2"
+                      onClick={() => openModal(user)}
+                      className="px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2"
                     >
-                      <UserPen className="w-5 h-5" />
+                      <Eye className="w-5 h-5" />
                     </button>
                   </td>
                 </tr>
@@ -280,7 +307,6 @@ const UserTable = () => {
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
           <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full">
             <h2 className="text-xl font-semibold mb-4">Update Role</h2>
-
             <div className="mb-4">
               {errorMessage && <p className="text-red-500">{errorMessage}</p>}
               <label htmlFor="privilege" className="block mb-1 font-medium">
@@ -289,11 +315,17 @@ const UserTable = () => {
               <select
                 id="privilege"
                 value={selectedPrivilege}
-                onChange={(e) => setSelectedPrivilege(e.target.value)}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  setSelectedPrivilege(value);
+                  setDisableUpdateButton(!value); // Enable button if a valid role is selected
+                }}
                 className="border border-gray-300 rounded p-2 w-full"
                 disabled={!roles.length}
               >
-                <option value="">Select Role</option>
+                <option value="" disabled>
+                  Select Role
+                </option>
                 {roles.map((role) => (
                   <option key={role} value={role}>
                     {role}
@@ -301,13 +333,21 @@ const UserTable = () => {
                 ))}
               </select>
             </div>
-
             <button
-              onClick={() => {
-                handlePrivilegeChange(selectedPrivilege);
-                closePrivilegeModal();
+              onClick={async () => {
+                setDisableUpdateButton(true);
+                try {
+                  await handlePrivilegeChange();
+                } catch (error) {
+                  setDisableUpdateButton(false);
+                }
               }}
-              className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
+              className={`px-4 py-2 rounded ${
+                disableUpdateButton
+                  ? "bg-gray-300 text-gray-500"
+                  : "bg-primary text-white"
+              }`}
+              disabled={disableUpdateButton}
             >
               Update Role
             </button>
