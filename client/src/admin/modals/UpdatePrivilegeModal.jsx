@@ -285,14 +285,14 @@ const UpdatePrivilegeModal = ({
 						<button
 							type="button"
 							onClick={onClose}
-							className="px-4 py-2 bg-gray-800 text-white rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2"
+							className="px-4 py-2 bg-text text-white rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2"
 						>
 							<X className="w-4 h-4" />
 							<span>Cancel</span>
 						</button>
 						<button
 							type="submit"
-							className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 flex items-center space-x-2"
+							className="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 flex items-center space-x-2"
 						>
 							<Save className="w-4 h-4" />
 							<span>Update Privileges</span>
