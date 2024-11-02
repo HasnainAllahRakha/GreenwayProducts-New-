@@ -32,7 +32,6 @@ permissionRouter.get(
   "/id/:id",
   loggerMiddleware,
   verifyJwt,
-  verifyRole("superAdmin"),
   permissionController.getPermissionsById
 );
 
