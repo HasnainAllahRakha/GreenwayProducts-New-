@@ -33,7 +33,6 @@ const AddPrivilegeModal = ({
 				},
 				Quotations: {
 					update: false,
-					statusChange: false,
 				},
 			},
 		},
@@ -72,7 +71,7 @@ const AddPrivilegeModal = ({
 					method: "POST",
 					headers: {
 						"Content-Type": "application/json",
-						Authorization: `Bearer ${localStorage.getItem('token')}`, // Include the token in the Authorization header
+						Authorization: `Bearer ${localStorage.getItem("token")}`, // Include the token in the Authorization header
 					},
 					body: JSON.stringify(formattedData),
 				}
@@ -99,7 +98,7 @@ const AddPrivilegeModal = ({
 
 	// Helper function to determine if a permission has status change
 	const hasStatusChange = (permissionName) => {
-		return ["Product", "Blog", "Quotations"].includes(permissionName);
+		return ["Product", "Blog"].includes(permissionName);
 	};
 
 	const permissionNames = [

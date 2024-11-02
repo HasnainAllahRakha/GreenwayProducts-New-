@@ -36,7 +36,6 @@ const UpdatePrivilegeModal = ({
 				},
 				Quotations: {
 					update: false,
-					statusChange: false,
 				},
 			},
 		},
@@ -71,8 +70,6 @@ const UpdatePrivilegeModal = ({
 					},
 					Quotations: {
 						update: privilegeData.permissions.quotations?.update || false,
-						statusChange:
-							privilegeData.permissions.quotations?.statusChange || false,
 					},
 				},
 			};
@@ -151,7 +148,7 @@ const UpdatePrivilegeModal = ({
 	if (!isOpen) return null;
 
 	const hasStatusChange = (permissionName) => {
-		return ["Product", "Blog", "Quotations"].includes(permissionName);
+		return ["Product", "Blog"].includes(permissionName);
 	};
 
 	const permissionNames = [
