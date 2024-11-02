@@ -7,6 +7,7 @@ import AddBlog from "./modals/AddBlog";
 import { ChevronDown, Trash2Icon, EyeIcon, Pen } from "lucide-react";
 import noimage from "../assets/noimage.png";
 import UpdateBlogModal from "./modals/UpdateBlogModal";
+import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 
 // ImageModal Component
 const ImageModal = ({ imageUrl, onClose }) => {
@@ -31,6 +32,7 @@ const ImageModal = ({ imageUrl, onClose }) => {
 
 const BlogsTables = () => {
 	const baseURL = "https://greenway-backend.onrender.com";
+
 	const [blogs, setBlogs] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [currentPage, setCurrentPage] = useState(1);
@@ -75,6 +77,7 @@ const BlogsTables = () => {
 
 	useEffect(() => {
 		console.log("Fetching blogs...");
+		fetchUserPermissions();
 		fetchBlog();
 	}, []);
 
@@ -99,7 +102,7 @@ const BlogsTables = () => {
 	const handleImageClick = (imageUrl) => {
 		setSelectedImage(`${baseURL}${imageUrl}`);
 	};
-	console.log("Log", permissions.permissions.blog);
+	console.log("Log", permissions.permissions.blog.statusChange);
 
 	const openAddBlogModal = () => {
 		setIsBlogAddModalOpen(true);
@@ -221,14 +224,14 @@ const BlogsTables = () => {
 						placeholder="Search by title..."
 						onSearch={handleSearch}
 					/>
-					{/* {permissions.permission?.blog?.create && ( */}
-					<button
-						onClick={openAddBlogModal}
-						className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors"
-					>
-						+ Create Blog
-					</button>
-					{/* )} */}
+					{permissions.permissions?.blog?.create && (
+						<button
+							onClick={openAddBlogModal}
+							className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors"
+						>
+							+ Create Blog
+						</button>
+					)}
 				</div>
 			</div>
 
@@ -244,59 +247,59 @@ const BlogsTables = () => {
 								<th className="pb-4 font-medium">Content</th>
 								<th className="pb-4 font-medium">Author</th>
 								<th className="pb-4 font-medium">Created At</th>
-								<th className="pb-4 font-medium">
-									{/* {permissions.permission?.statusChange && ( */}
-									<div className="flex items-center space-x-2">
-										Status
-										<div className="relative inline-block px-1">
-											<button
-												onClick={() =>
-													setShowStatusDropdown(!showStatusDropdown)
-												}
-												className="flex items-center space-x-2 px-2 py-1 bg-white border rounded-md shadow-sm hover:bg-gray-50"
-											>
-												<ChevronDown className="w-4 h-4" />
-											</button>
+								{permissions.permissions.blog.statusChange && (
+									<th className="pb-4 font-medium">
+										<div className="flex items-center space-x-2">
+											Status
+											<div className="relative inline-block px-1">
+												<button
+													onClick={() =>
+														setShowStatusDropdown(!showStatusDropdown)
+													}
+													className="flex items-center space-x-2 px-2 py-1 bg-white border rounded-md shadow-sm hover:bg-gray-50"
+												>
+													<ChevronDown className="w-4 h-4" />
+												</button>
 
-											{showStatusDropdown && (
-												<div className="absolute z-10 mt-2 w-28 bg-white border rounded-md shadow-lg">
-													<div
-														className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-														onClick={() => {
-															setStatusFilter("all");
-															setShowStatusDropdown(false);
-															setCurrentPage(1);
-														}}
-													>
-														Show All
-													</div>
+												{showStatusDropdown && (
+													<div className="absolute z-10 mt-2 w-28 bg-white border rounded-md shadow-lg">
+														<div
+															className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+															onClick={() => {
+																setStatusFilter("all");
+																setShowStatusDropdown(false);
+																setCurrentPage(1);
+															}}
+														>
+															Show All
+														</div>
 
-													<div
-														className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-														onClick={() => {
-															setStatusFilter(true);
-															setShowStatusDropdown(false);
-															setCurrentPage(1);
-														}}
-													>
-														Active
+														<div
+															className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+															onClick={() => {
+																setStatusFilter(true);
+																setShowStatusDropdown(false);
+																setCurrentPage(1);
+															}}
+														>
+															Active
+														</div>
+														<div
+															className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+															onClick={() => {
+																setStatusFilter(false);
+																setShowStatusDropdown(false);
+																setCurrentPage(1);
+															}}
+														>
+															Inactive
+														</div>
 													</div>
-													<div
-														className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-														onClick={() => {
-															setStatusFilter(false);
-															setShowStatusDropdown(false);
-															setCurrentPage(1);
-														}}
-													>
-														Inactive
-													</div>
-												</div>
-											)}
+												)}
+											</div>
 										</div>
-									</div>
-									{/* )} */}
-								</th>
+									</th>
+								)}
 								<th className="pb-4 font-medium">Actions</th>
 							</tr>
 						</thead>
@@ -329,40 +332,40 @@ const BlogsTables = () => {
 									<td className="py-4 text-gray-600">
 										{formatDate(blog.createdAt)}
 									</td>
-									{/* {permissions.permission.blog?.statusChange && ( */}
-									<td className="py-8 flex items-center">
-										<div
-											className={`w-2.5 h-2.5 rounded-full mr-2 ${
-												blog.isActive ? "bg-green-500" : "bg-red-500"
-											}`}
-										></div>
-										<select
-											value={blog.isActive ? "Active" : "Inactive"}
-											onChange={(e) => {
-												const newStatus = e.target.value;
-												console.log("Selected status:", newStatus);
-												updateBlogStatus(blog._id, newStatus === "Active");
-											}}
-											className="bg-white border border-gray-300 rounded p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
-										>
-											<option
+									{permissions.permissions.blog.statusChange && (
+										<td className="py-8 flex items-center">
+											<div
+												className={`w-2.5 h-2.5 rounded-full mr-2 ${
+													blog.isActive ? "bg-green-500" : "bg-red-500"
+												}`}
+											></div>
+											<select
 												value={blog.isActive ? "Active" : "Inactive"}
-												disabled
+												onChange={(e) => {
+													const newStatus = e.target.value;
+													console.log("Selected status:", newStatus);
+													updateBlogStatus(blog._id, newStatus === "Active");
+												}}
+												className="bg-white border border-gray-300 rounded p-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
 											>
-												{blog.isActive ? "Active" : "Inactive"}
-											</option>
-											{blog.isActive ? (
-												<option value="Inactive" className="font-bold">
-													Inactive
+												<option
+													value={blog.isActive ? "Active" : "Inactive"}
+													disabled
+												>
+													{blog.isActive ? "Active" : "Inactive"}
 												</option>
-											) : (
-												<option value="Active" className="font-bold">
-													Active
-												</option>
-											)}
-										</select>
-									</td>
-									{/* )} */}
+												{blog.isActive ? (
+													<option value="Inactive" className="font-bold">
+														Inactive
+													</option>
+												) : (
+													<option value="Active" className="font-bold">
+														Active
+													</option>
+												)}
+											</select>
+										</td>
+									)}
 
 									<td className="py-4">
 										<button
@@ -371,12 +374,14 @@ const BlogsTables = () => {
 										>
 											<EyeIcon className="w-5 h-5" />
 										</button>
-										<button
-											onClick={() => openUpdateModal(blog)} // Pass blog data to openUpdateModal
-											className="px-3 py-1 text-primary hover:bg-primary hover:text-white rounded transition-colors"
-										>
-											<Pen className="w-5 h-5" />
-										</button>
+										{permissions.permissions.blog.update && (
+											<button
+												onClick={() => openUpdateModal(blog)} // Pass blog data to openUpdateModal
+												className="px-3 py-1 text-primary hover:bg-primary hover:text-white rounded transition-colors"
+											>
+												<Pen className="w-5 h-5" />
+											</button>
+										)}
 									</td>
 								</tr>
 							))}
