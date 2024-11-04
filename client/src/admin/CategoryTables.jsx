@@ -345,25 +345,25 @@ const CategoriesTable = () => {
                       )}
                     </td>
                     <td className="py-4">
-                      <div className="flex space-x-1">
+                      <div className="flex items-center justify-center gap-2">
                         {/* Show subcategory button ONLY when this specific category is active */}
                         {activeDropdown === category._id &&
                           permissions.permissions?.subCategory?.create && (
                             <button
                               onClick={() => {
-                                openSubCategoryModal(category); // Open the modal
-                                setActiveDropdown(null); // Set active dropdown to null
+                                openSubCategoryModal(category);
+                                setActiveDropdown(null);
                               }}
-                              className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors flex items-center space-x-1"
+                              className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors flex items-center gap-1"
                             >
-                              <CornerLeftDown className="w-4 h-4 mt-2" />
+                              <CornerLeftDown className="w-4 h-4" />{" "}
+                              {/* Removed mt-2 */}
                               <span>Add</span>
                             </button>
                           )}
-
                         <button
                           onClick={() => handleDropdownClick(category._id)}
-                          className="flex items-center px-2 py-1 bg-primary border rounded-md shadow-sm text-white"
+                          className="px-2 py-1 bg-primary border rounded-md shadow-sm text-white"
                         >
                           {activeDropdown === category._id ? (
                             <ChevronDown className="w-4 h-4" />
