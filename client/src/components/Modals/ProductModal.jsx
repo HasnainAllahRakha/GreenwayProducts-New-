@@ -54,12 +54,12 @@ const ProductModal = ({ isOpen, onClose, product }) => {
             </div>
 
             <div className="mt-2 flex flex-col justify-start items-center md:items-start w-full">
-              <button className="bg-primary font-regular text-white py-2 px-2 rounded hover:bg-blue-600 transition duration-300 w-[200px] h-[35px] mb-3 text-sm sm:text-base flex items-center justify-center">
+              {/* <button className="bg-primary font-regular text-white py-2 px-2 rounded hover:bg-blue-600 transition duration-300 w-[200px] h-[35px] mb-3 text-sm sm:text-base flex items-center justify-center">
                 GET QUOTE
-              </button>
+              </button> */}
 
               <Link to={`/product/${product._id}`}>
-                <button className="text-text font-regular font-semibold px-2 hover:underline text-sm sm:text-base flex items-center">
+                <button className="text-primary font-regular font-semibold px-2 hover:underline text-sm sm:text-base flex items-center">
                   View Full Details
                   <HiArrowLongRight className="ml-1" />
                 </button>

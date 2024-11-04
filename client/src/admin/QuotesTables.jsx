@@ -106,23 +106,33 @@ const QuotesTables = () => {
     setIsModalOpen(true);
     setIsLoading(true);
     setError(null);
-
+  
+    console.log("Hey, your product is", quote.product);
     try {
       const response = await fetch(
         `https://greenway-backend.onrender.com/api/v1/product/${quote.product}`
       );
+  
       if (!response.ok) throw new Error("Failed to fetch product data");
-
+  
       const data = await response.json();
-      console.log("Fetched product data:", data); // Log product data to the console
-      setProductData(data); // Assuming `data` has product details
+      console.log("Fetched product data:", data);
+  
+      if (data.success === false && data.message === "Product not found") {
+        setError("Product not found");
+      } else {
+        setProductData(data); // Assuming `data` contains valid product details
+      }
     } catch (error) {
       console.error("Error fetching product data:", error);
-      setError("Failed to get data: server/network error");
+      if (!error.message.includes("Product not found")) {
+        setError("Product not found");
+      }
     } finally {
       setIsLoading(false);
     }
   };
+  
 
   // Close modal
   const closeModal = () => {

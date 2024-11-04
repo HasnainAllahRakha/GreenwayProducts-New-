@@ -136,7 +136,7 @@ const PhotosTables = () => {
 						className="bg-primary text-white font-medium py-3 px-8 rounded-lg hover:bg-blue-600 transition duration-300 sm:text-[23px] text-[15px]"
 						onClick={() => setIsModalOpen(true)}
 					>
-						FREE QUOTE
+						Get Quote
 					</button>
 				</div>
 			</div>
