@@ -19,7 +19,7 @@ const BlogCard = ({
 	};
 
 	return (
-		<div className="relative flex flex-col sm:flex-row border border-gray-300 bg-white rounded-lg shadow-md w-full h-[250px] overflow-hidden">
+		<div className="relative flex flex-col sm:flex-row border border-gray-300 bg-white rounded-lg shadow-md w-full sm:h-[250px] h-[350px] overflow-hidden">
 			<button
 				onClick={handleNavigate}
 				className="absolute bottom-2 right-2 bg-primary hover:bg-text text-white px-3 py-1 rounded-md z-10"
@@ -28,7 +28,7 @@ const BlogCard = ({
 			</button>
 
 			{/* Image container */}
-			<div className="w-full sm:w-36 md:w-44 lg:w-56 h-32 sm:h-full flex-shrink-0">
+			<div className="w-full sm:w-36 md:w-44 lg:w-56 h-[220px] sm:h-full flex-shrink-0">
 				<img
 					src={image}
 					alt={heading || "Blog post image"}
