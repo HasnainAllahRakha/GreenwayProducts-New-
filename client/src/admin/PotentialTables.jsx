@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/LoaderAdmin";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
+import { toast } from "react-toastify";
 
 const PotentialTables = () => {
+	const token = localStorage.getItem("token");
 	const BaseURL = "https://greenway-backend.onrender.com";
 	const [potentialCustomers, setPotentialCustomers] = useState([]);
 	const [loading, setLoading] = useState(true);
@@ -17,6 +19,7 @@ const PotentialTables = () => {
 				method: "GET",
 				headers: {
 					"Content-Type": "application/json",
+					Authorization: `Bearer ${token}`,
 				},
 			});
 
@@ -25,6 +28,7 @@ const PotentialTables = () => {
 			}
 
 			const json = await response.json();
+
 			setPotentialCustomers(json.data);
 			setLoading(false);
 		} catch (error) {
@@ -78,7 +82,7 @@ const PotentialTables = () => {
 			day: "numeric",
 		});
 	};
-
+	console.log("Customers", potentialCustomers);
 	return (
 		<div className="p-6 bg-white rounded-xl shadow-sm">
 			<div className="flex justify-between items-center mb-6">
