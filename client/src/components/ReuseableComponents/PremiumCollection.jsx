@@ -93,13 +93,13 @@ const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
 
 	return (
 		<div
-			className={`bg-white rounded-lg overflow-hidden relative shadow-md transition-shadow duration-300 ${
+			className={`bg-white rounded-lg overflow-hidden shadow-md transition-shadow duration-300 ${
 				isHovered ? "shadow-lg" : "shadow-md"
 			}`}
 			onMouseEnter={() => setIsHovered(true)}
 			onMouseLeave={() => setIsHovered(false)}
 		>
-			<div className="flex items-center justify-center h-[300px] relative overflow-hidden">
+			<div className="flex items-center justify-center sm:h-[300px] h-[250px] relative overflow-hidden">
 				<img
 					src={getImageSource()}
 					alt={product.name || "Product Image"}
