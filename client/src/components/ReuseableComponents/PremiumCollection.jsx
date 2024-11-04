@@ -93,7 +93,7 @@ const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
 
 	return (
 		<div
-			className={`bg-white rounded-lg overflow-hidden relative w-[350px] h-[380px] shadow-md transition-shadow duration-300 ${
+			className={`bg-white rounded-lg overflow-hidden relative shadow-md transition-shadow duration-300 ${
 				isHovered ? "shadow-lg" : "shadow-md"
 			}`}
 			onMouseEnter={() => setIsHovered(true)}
