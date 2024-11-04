@@ -3,6 +3,8 @@ const Permission = require("../Models/permissionModel");
 const checkPermission = (action, resource) => {
   return async (req, res, next) => {
     const adminRole = req.admin.role; // Assuming role is attached to the user in the request
+    console.log(action);
+    console.log(resource);
 
     const permission = await Permission.findOne({ role: adminRole });
     if (
@@ -10,7 +12,7 @@ const checkPermission = (action, resource) => {
       !permission.permissions[resource] ||
       !permission.permissions[resource][action]
     ) {
-      return res.status(403).json({ message: "Access denied" });
+      return res.status(403).json({ success: false, message: "Access denied" });
     }
     next();
   };

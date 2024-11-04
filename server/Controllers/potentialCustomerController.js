@@ -33,8 +33,73 @@ exports.sendCatalogUsingEmail = async (req, res) => {
     const mailOptions = {
       from: process.env.NODE_MAILER_MAIL_ADDRESS,
       to: email,
-      subject: "Catalog Download",
-      text: "Please find the catalog attached.",
+      subject: "Thank You for Choosing Greenway Products!",
+      html: `
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Thank You for Choosing Greenway Products</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    color: #333333;
+                    background-color: #f9f9f9;
+                    margin: 0;
+                    padding: 0;
+                }
+                .container {
+                    width: 100%;
+                    max-width: 600px;
+                    margin: 0 auto;
+                    background-color: #ffffff;
+                    padding: 20px;
+                    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                }
+                .header {
+                    text-align: center;
+                    color: #4CAF50;
+                }
+                .content {
+                    line-height: 1.6;
+                    font-size: 16px;
+                }
+                .content p {
+                    margin: 15px 0;
+                }
+                .footer {
+                    margin-top: 20px;
+                    text-align: center;
+                    font-size: 14px;
+                    color: #666666;
+                }
+                .footer .contact-info {
+                    margin-top: 10px;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <div class="header">
+                    <h2>Thank You for Choosing Greenway Products!</h2>
+                </div>
+                <div class="content">
+                    <p>Dear,</p>
+                    <p>Thank you for your interest in Greenway Products! We’re thrilled that you've taken the time to explore our catalog. Our team is dedicated to providing high-quality janitorial products to meet your needs, whether for corporate, domestic, or specialized requirements.</p>
+                    <p>Should you have any questions or need assistance in selecting the right products, please don't hesitate to reach out. We’re here to ensure you receive the best solutions that align with your goals.</p>
+                    <p>Thank you again for choosing Greenway Products. We look forward to supporting you with our eco-friendly and reliable services!</p>
+                </div>
+                <div class="footer">
+                    <p>Warm regards,</p>
+                    <p><strong>Greenway Products Team</strong></p>
+                    <p>Email: <a href="mailto:sales@greenwayproduct.com">sales@greenwayproduct.com</a> | <a href="mailto:globalsales@greenwayproduct.com">globalsales@greenwayproduct.com</a></p>
+                    <p class="contact-info">Customer Support Team<br>Contact: +92301 1143779</p>
+                </div>
+            </div>
+        </body>
+        </html>
+    `,
       attachments: [
         {
           filename: "catalog.pdf",
