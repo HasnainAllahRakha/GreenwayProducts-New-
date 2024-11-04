@@ -208,7 +208,7 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
 
   return (
     <div
-      className="bg-white rounded-lg overflow-hidden relative w-[350px] h-[380px] transition-shadow duration-300"
+      className="bg-white rounded-lg overflow-hidden transition-shadow duration-300"
       style={{
         boxShadow: isHovered
           ? "0 10px 15px rgba(0, 0, 0, 0.5)" // Black shadow when hovered
@@ -218,7 +218,7 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image Container */}
-      <div className="flex items-center justify-center h-[300px] relative overflow-hidden">
+      <div className="flex items-center justify-center sm:h-[300px] h-[250px] relative overflow-hidden">
         <img
           src={`${baseUrl}${product.images[0]}`}
           alt={product.name}

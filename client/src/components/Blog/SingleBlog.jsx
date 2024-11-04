@@ -74,20 +74,6 @@ const SingleBlog = () => {
 
 			<div className="flex flex-wrap items-center gap-6 mb-8">
 				<div className="flex items-center gap-2 min-w-0">
-					<div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden flex-shrink-0">
-						{blogData.author?.avatar ? (
-							<img
-								src={blogData.author.avatar}
-								alt={blogData.author.name}
-								className="w-full h-full object-cover"
-								onError={handleImageError}
-							/>
-						) : (
-							<div className="w-full h-full flex items-center justify-center bg-blue-500 text-white">
-								{blogData.author?.name?.charAt(0) || "?"}
-							</div>
-						)}
-					</div>
 					<div className="min-w-0">
 						<p className="font-medium break-words overflow-wrap-anywhere">
 							{blogData.author?.name}
@@ -130,7 +116,7 @@ const SingleBlog = () => {
 				{blogData.content.split("\n").map((paragraph, index) => (
 					<p
 						key={index}
-						className="mb-4 leading-relaxed text-gray-700 text-lg break-words overflow-wrap-anywhere"
+						className="mb-4 font-regular leading-relaxed text-gray-700 text-lg break-words overflow-wrap-anywhere"
 					>
 						{paragraph}
 					</p>

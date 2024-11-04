@@ -9,8 +9,8 @@ const Footer = () => {
 			className="bg-grey text-white  font-regular text-center md:text-start"
 			style={{ backgroundImage: `url(${footerBg})` }}
 		>
-			<div className="max-w-7xl mx-auto px-4 py-12 md:py-20">
-				<div className="flex flex-col md:flex-row justify-between items-end gap-12">
+			<div className="mx-auto px-4 py-12 md:py-20">
+				<div className="flex flex-col md:flex-row justify-evenly items-end gap-12">
 					<div className="mx-auto md:mx-0">
 						<img
 							src={footerLogo}
@@ -24,11 +24,11 @@ const Footer = () => {
 						</p>
 					</div>
 					<div className="flex flex-col mx-auto md:flex-row gap-10">
-						<div className="flex-shrink text-sm flex flex-col justify-between">
-							<h3 className="text-lg mb-2 md:text-[24px] font-bold whitespace-nowrap">
+						<div className="flex-shrink text-sm flex flex-col">
+							<h3 className="text-lg mb-4 md:text-[24px] font-bold whitespace-nowrap">
 								Main Menu
 							</h3>
-							<ul className="space-y-2 md:text-[18px]">
+							<ul className="space-y-4 md:text-[18px]">
 								<li>
 									<Link to="/aboutus" onClick={() => handleClick("/aboutus")}>
 										About Us
@@ -55,11 +55,11 @@ const Footer = () => {
 							</ul>
 						</div>
 						<div className="flex-shrink">
-							<h3 className="text-lg md:text-[24px] font-bold mb-4">
+							<h3 className="text-lg mb-4 md:text-[24px] font-bold whitespace-nowrap">
 								Contact Us
 							</h3>
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:text-[24px]">
-								<div className="space-y-1">
+								<div className="space-y-2">
 									<h4 className="font-medium inline-block border-b-2 border-[#58addc] md:mb-1 ">
 										Pakistan Office
 									</h4>
@@ -74,7 +74,7 @@ const Footer = () => {
 										16 km Raiwind Rd, Kot Araian, Lahore, Punjab
 									</p>
 								</div>
-								<div className="space-y-1">
+								<div className="space-y-2">
 									<h4 className="font-medium inline-block border-b-2 border-[#58addc] md:mb-1">
 										Dubai Office
 									</h4>
@@ -86,7 +86,7 @@ const Footer = () => {
 									</p>
 									<p className="text-sm md:text-[18px]">+97 1586790935</p>
 									<p className="text-sm md:text-[18px]">
-										Al Fattan Downtown Towers Dubai, United Arab Emirates
+										Al Fattan Downtown Towers Dubai, UAE
 									</p>
 								</div>
 							</div>
