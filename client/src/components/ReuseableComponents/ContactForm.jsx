@@ -134,8 +134,8 @@ const ContactForm = () => {
         className="absolute top-0 left-1/2 transform -translate-x-1/2 w-11/12 sm:w-5/6 bg-[#323232] text-white py-4 sm:py-6 z-10 rounded-lg"
         style={{ marginTop: "clamp(-120px, -15vw, -80px)" }}
       >
-        <div className="container mx-auto flex justify-around items-center flex-row w-full px-2 sm:px-4 md:px-8">
-          <div className="text-center flex flex-col items-center">
+        <div className="container mx-auto flex justify-around items-center flex-row w-full px-2 sm:px-4 md:px-8 gap-2 sm:gap-4">
+          <div className="text-center flex flex-col items-center min-w-[80px] sm:min-w-fit">
             <div className="w-8 h-8 xs:w-10 xs:h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 mx-auto mb-1 sm:mb-2">
               <img
                 src={smallFactory}
@@ -143,15 +143,17 @@ const ContactForm = () => {
                 className="w-full h-full object-contain"
               />
             </div>
-            <p className="text-[10px] xs:text-xs sm:text-sm md:text-base font-regular">
-              STATE-OF-THE-ART
-            </p>
-            <p className="text-[10px] xs:text-xs sm:text-sm md:text-base font-regular">
-              PRODUCTION
-            </p>
+            <div className="space-y-0.5">
+              <p className="text-[10px] xs:text-xs sm:text-sm md:text-base font-regular leading-tight">
+                STATE-OF-THE-ART
+              </p>
+              <p className="text-[10px] xs:text-xs sm:text-sm md:text-base font-regular leading-tight">
+                PRODUCTION
+              </p>
+            </div>
           </div>
 
-          <div className="text-center flex flex-col items-center">
+          <div className="text-center flex flex-col items-center min-w-[80px] sm:min-w-fit">
             <div className="w-8 h-8 xs:w-10 xs:h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 mx-auto mb-1 sm:mb-2">
               <img
                 src={achievement}
@@ -159,15 +161,17 @@ const ContactForm = () => {
                 className="w-full h-full object-contain"
               />
             </div>
-            <p className="text-[10px] xs:text-xs sm:text-sm md:text-base font-regular">
-              TRUSTED BY
-            </p>
-            <p className="text-[10px] xs:text-xs sm:text-sm md:text-base font-regular">
-              THOUSANDS
-            </p>
+            <div className="space-y-0.5">
+              <p className="text-[10px] xs:text-xs sm:text-sm md:text-base font-regular leading-tight">
+                TRUSTED BY
+              </p>
+              <p className="text-[10px] xs:text-xs sm:text-sm md:text-base font-regular leading-tight">
+                THOUSANDS
+              </p>
+            </div>
           </div>
 
-          <div className="text-center flex flex-col items-center">
+          <div className="text-center flex flex-col items-center min-w-[80px] sm:min-w-fit">
             <div className="w-8 h-8 xs:w-10 xs:h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 mx-auto mb-1 sm:mb-2">
               <img
                 src={trust}
@@ -175,12 +179,14 @@ const ContactForm = () => {
                 className="w-full h-full object-contain"
               />
             </div>
-            <p className="text-[10px] xs:text-xs sm:text-sm md:text-base font-regular">
-              QUALITY ASSURANCE
-            </p>
-            <p className="text-[10px] xs:text-xs sm:text-sm md:text-base font-regular">
-              GUARANTEED
-            </p>
+            <div className="space-y-0.5">
+              <p className="text-[10px] xs:text-xs sm:text-sm md:text-base font-regular leading-tight">
+                QUALITY ASSURANCE
+              </p>
+              <p className="text-[10px] xs:text-xs sm:text-sm md:text-base font-regular leading-tight">
+                GUARANTEED
+              </p>
+            </div>
           </div>
         </div>
       </div>
