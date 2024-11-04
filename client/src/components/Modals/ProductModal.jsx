@@ -1,5 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { baseUrl } from "../../Urls";
+import noimage from "../../assets/noimage.png"
 
 import { HiArrowLongRight } from "react-icons/hi2";
 const ProductModal = ({ isOpen, onClose, product }) => {
@@ -10,7 +12,7 @@ const ProductModal = ({ isOpen, onClose, product }) => {
       onClose();
     }
   };
-  const baseUrl = "https://greenway-backend.onrender.com";
+  
   return (
     <div
       className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-2 sm:p-4 z-50"
@@ -21,9 +23,12 @@ const ProductModal = ({ isOpen, onClose, product }) => {
           {/* Image Section */}
           <div className="w-full md:w-1/2 p-4 sm:p-6 flex items-center justify-center">
             <img
-              image={`${baseUrl}${product.images}`}
+              src={`${baseUrl}${product.images[0]}`}
               alt={product.name}
               className="max-w-full h-auto object-contain max-h-[300px] md:max-h-[400px]"
+              onError={(e) => {
+                e.target.src = noimage;
+              }}
             />
           </div>
 

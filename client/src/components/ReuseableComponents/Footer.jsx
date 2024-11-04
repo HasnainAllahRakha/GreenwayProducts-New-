@@ -24,11 +24,11 @@ const Footer = () => {
 						</p>
 					</div>
 					<div className="flex flex-col mx-auto md:flex-row gap-10">
-						<div className="flex-shrink text-sm flex flex-col justify-evenly">
-							<h3 className="text-lg mb-2 md:text-[24px] font-bold whitespace-nowrap">
+						<div className="flex-shrink text-sm flex flex-col">
+							<h3 className="text-lg mb-4 md:text-[24px] font-bold whitespace-nowrap">
 								Main Menu
 							</h3>
-							<ul className="space-y-2 md:text-[18px]">
+							<ul className="space-y-4 md:text-[18px]">
 								<li>
 									<Link to="/aboutus" onClick={() => handleClick("/aboutus")}>
 										About Us
@@ -59,7 +59,7 @@ const Footer = () => {
 								Contact Us
 							</h3>
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:text-[24px]">
-								<div className="space-y-1">
+								<div className="space-y-2">
 									<h4 className="font-medium inline-block border-b-2 border-[#58addc] md:mb-1 ">
 										Pakistan Office
 									</h4>
@@ -74,7 +74,7 @@ const Footer = () => {
 										16 km Raiwind Rd, Kot Araian, Lahore, Punjab
 									</p>
 								</div>
-								<div className="space-y-1">
+								<div className="space-y-2">
 									<h4 className="font-medium inline-block border-b-2 border-[#58addc] md:mb-1">
 										Dubai Office
 									</h4>
