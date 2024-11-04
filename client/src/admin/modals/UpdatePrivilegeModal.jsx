@@ -18,11 +18,9 @@ const UpdatePrivilegeModal = ({
 			permissions: {
 				Category: {
 					create: false,
-					update: false,
 				},
 				SubCategory: {
 					create: false,
-					update: false,
 				},
 				Product: {
 					create: false,
@@ -41,7 +39,6 @@ const UpdatePrivilegeModal = ({
 		},
 	});
 
-	// Watch all form fields
 	const formValues = watch();
 
 	useEffect(() => {
@@ -51,11 +48,9 @@ const UpdatePrivilegeModal = ({
 				permissions: {
 					Category: {
 						create: privilegeData.permissions.category?.create || false,
-						update: privilegeData.permissions.category?.update || false,
 					},
 					SubCategory: {
 						create: privilegeData.permissions.subCategory?.create || false,
-						update: privilegeData.permissions.subCategory?.update || false,
 					},
 					Product: {
 						create: privilegeData.permissions.product?.create || false,
@@ -78,7 +73,6 @@ const UpdatePrivilegeModal = ({
 		}
 	}, [privilegeData, reset]);
 
-	// Deep comparison function for objects
 	const isEqual = (obj1, obj2) => {
 		if (obj1 === obj2) return true;
 		if (typeof obj1 !== "object" || typeof obj2 !== "object")
@@ -90,7 +84,6 @@ const UpdatePrivilegeModal = ({
 	};
 
 	const onSubmit = async (data) => {
-		// Check if the form data has changed
 		if (isEqual(data, initialDataRef.current)) {
 			toast.info("No changes detected");
 			return;
@@ -149,6 +142,10 @@ const UpdatePrivilegeModal = ({
 
 	const hasStatusChange = (permissionName) => {
 		return ["Product", "Blog"].includes(permissionName);
+	};
+
+	const hasUpdate = (permissionName) => {
+		return !["Category", "SubCategory"].includes(permissionName);
 	};
 
 	const permissionNames = [
@@ -241,18 +238,22 @@ const UpdatePrivilegeModal = ({
 											)}
 										</td>
 										<td className="p-3 border border-gray-700 text-center">
-											<Controller
-												name={`permissions.${perm}.update`}
-												control={control}
-												render={({ field }) => (
-													<input
-														type="checkbox"
-														checked={field.value}
-														onChange={(e) => field.onChange(e.target.checked)}
-														className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-gray-900"
-													/>
-												)}
-											/>
+											{hasUpdate(perm) ? (
+												<Controller
+													name={`permissions.${perm}.update`}
+													control={control}
+													render={({ field }) => (
+														<input
+															type="checkbox"
+															checked={field.value}
+															onChange={(e) => field.onChange(e.target.checked)}
+															className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-gray-900"
+														/>
+													)}
+												/>
+											) : (
+												<span className="text-gray-500">—</span>
+											)}
 										</td>
 										<td className="p-3 border border-gray-700 text-center">
 											{hasStatusChange(perm) ? (

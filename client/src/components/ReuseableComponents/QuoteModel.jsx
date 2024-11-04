@@ -23,7 +23,6 @@ const QuoteModal = ({ setIsModalOpen, product }) => {
 	});
 
 	const onSubmit = async (data) => {
-		console.log(data);
 		try {
 			const response = await fetch(
 				"https://greenway-backend.onrender.com/api/v1/quotation/create",
