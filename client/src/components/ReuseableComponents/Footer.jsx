@@ -55,7 +55,7 @@ const Footer = () => {
 							</ul>
 						</div>
 						<div className="flex-shrink">
-							<h3 className="text-lg md:text-[24px] font-bold mb-4">
+							<h3 className="text-lg mb-4 md:text-[24px] font-bold whitespace-nowrap">
 								Contact Us
 							</h3>
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:text-[24px]">

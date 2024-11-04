@@ -9,7 +9,7 @@ export let blogsUrl = "https://greenway-backend.onrender.com/api/v1/blog/active-
 //Url to fetch catalog
 export let catalogUrl = "https://greenway-backend.onrender.com/api/v1/catalog/send-catalog"
 //Url to fetch AboutCustomers
-export let AboutCustomersUrl = "/api/v1/partner-logo/"
+export let AboutCustomersUrl = "/api/v1/partner-logo"
 //Url to fetch SubCategory
 export let subCategoryUrl = "/api/v1/sub-category/by-category-id/"
 //Url to fetch product based on Category
