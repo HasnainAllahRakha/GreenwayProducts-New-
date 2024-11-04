@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 import { baseUrl } from "../Urls";
 import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
+import noimage from "../assets/noimage.png"
 
 const ProductsTables = () => {
 	const BaseURL = "https://greenway-backend.onrender.com";
@@ -455,6 +456,9 @@ const ProductsTables = () => {
 										src={`${baseUrl}${selectedProduct.images[currentIndex]}`}
 										alt={`Product Image ${currentIndex + 1}`}
 										className="w-full h-40 object-contain rounded"
+										onError={(e) => {
+											e.target.src = noimage;
+										  }}
 									/>
 									<button
 										onClick={handlePrev}

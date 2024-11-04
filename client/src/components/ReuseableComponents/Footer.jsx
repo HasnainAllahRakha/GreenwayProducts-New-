@@ -9,8 +9,8 @@ const Footer = () => {
 			className="bg-grey text-white  font-regular text-center md:text-start"
 			style={{ backgroundImage: `url(${footerBg})` }}
 		>
-			<div className="max-w-7xl mx-auto px-4 py-12 md:py-20">
-				<div className="flex flex-col md:flex-row justify-between items-end gap-12">
+			<div className="mx-auto px-4 py-12 md:py-20">
+				<div className="flex flex-col md:flex-row justify-evenly items-end gap-12">
 					<div className="mx-auto md:mx-0">
 						<img
 							src={footerLogo}
@@ -24,7 +24,7 @@ const Footer = () => {
 						</p>
 					</div>
 					<div className="flex flex-col mx-auto md:flex-row gap-10">
-						<div className="flex-shrink text-sm flex flex-col justify-between">
+						<div className="flex-shrink text-sm flex flex-col justify-evenly">
 							<h3 className="text-lg mb-2 md:text-[24px] font-bold whitespace-nowrap">
 								Main Menu
 							</h3>
@@ -86,7 +86,7 @@ const Footer = () => {
 									</p>
 									<p className="text-sm md:text-[18px]">+97 1586790935</p>
 									<p className="text-sm md:text-[18px]">
-										Al Fattan Downtown Towers Dubai, United Arab Emirates
+										Al Fattan Downtown Towers Dubai, UAE
 									</p>
 								</div>
 							</div>

@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/LoaderAdmin";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
+import noimage from "../assets/noimage.png";
 import AddSubcategory from "../admin/modals/AddSubCategory";
 import AddCategory from "../admin/modals/AddCategory";
 import UpdateCatergory from "../admin/modals/UpdateCatergory";
 import { toast } from "react-toastify"; // For displaying messages
-import noimage from "../assets/noimage.png";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
 import {
@@ -328,10 +328,10 @@ const CategoriesTable = () => {
                     <td className="py-4 text-gray-600">
                       {formatDate(category.updatedAt)}
                     </td>
-                    <td className="py-4 flex items-center mt-4">
+                    <td className="py-8 flex items-center justify-center">
                       <button
                         onClick={() => openViewModal(category)}
-                        className="px-3 py-1 mx-1 text-orange-500  hover:text-white rounded hover:bg-orange-600 transition-colors"
+                        className="px-3 py-1 mx-1 text-orange-500 hover:text-white rounded hover:bg-orange-600 transition-colors"
                       >
                         <Eye className="w-5 h-5" />
                       </button>
@@ -393,7 +393,7 @@ const CategoriesTable = () => {
                             {" "}
                             {/* Reduced font size */}
                             <thead>
-                              <tr className="text-left text-gray-500 border-b">
+                              <tr className="text-center text-gray-500 border-b">
                                 <th className="py-1.5">Image</th>{" "}
                                 {/* Reduced padding */}
                                 <th className="py-1.5">Name</th>
@@ -406,17 +406,20 @@ const CategoriesTable = () => {
                               {subCategories.map((subCategory) => (
                                 <tr
                                   key={subCategory._id}
-                                  className="border-b border-gray-100 hover:bg-gray-50/50" // Added hover effect
+                                  className="border-b border-gray-100 hover:bg-gray-50/50 text-center" // Added hover effect
                                 >
                                   <td className="py-1.5">
-                                    {" "}
-                                    {/* Reduced padding */}
                                     {subCategory.image && (
-                                      <img
-                                        src={`${BaseURL}${subCategory.image}`}
-                                        alt={subCategory.name}
-                                        className="w-10 h-10 object-cover rounded" // Slightly smaller images
-                                      />
+                                      <div className="flex items-center justify-center">
+                                        <img
+                                          src={`${BaseURL}${subCategory.image}`}
+                                          alt={subCategory.name}
+                                          className="w-10 h-10 object-fit rounded"
+                                          onError={(e) => {
+                                            e.target.src = noimage;
+                                          }}
+                                        />
+                                      </div>
                                     )}
                                   </td>
                                   <td className="py-1.5 text-gray-600">
@@ -428,25 +431,27 @@ const CategoriesTable = () => {
                                   <td className="py-1.5 text-gray-600">
                                     {formatDate(subCategory.createdAt)}
                                   </td>
-                                  <td className="py-1.5 text-gray-600">
-                                    <button
-                                      onClick={() => openModal(subCategory)}
-                                      className="px-3 py-1 mx-1 text-orange-500  hover:text-white rounded hover:bg-orange-600 transition-colors"
-                                    >
-                                      <Eye className="w-5 h-5" />
-                                    </button>
-                                    {permissions.role === "superAdmin" && (
+                                  <td className="p-4 text-center ml-0 mr-0">
+                                    <div className="flex items-center justify-center gap-2">
                                       <button
-                                        onClick={() =>
-                                          handleDeleteSubCategory(
-                                            subCategory._id
-                                          )
-                                        }
-                                        className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
+                                        onClick={() => openModal(subCategory)}
+                                        className="px-3 py-1 text-orange-500 hover:text-white rounded hover:bg-orange-600 transition-colors"
                                       >
-                                        <Trash2Icon className="w-5 h-5" />
+                                        <Eye className="w-5 h-5" />
                                       </button>
-                                    )}
+                                      {permissions.role === "superAdmin" && (
+                                        <button
+                                          onClick={() =>
+                                            handleDeleteSubCategory(
+                                              subCategory._id
+                                            )
+                                          }
+                                          className="px-3 py-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
+                                        >
+                                          <Trash2Icon className="w-5 h-5" />
+                                        </button>
+                                      )}
+                                    </div>
                                   </td>
                                 </tr>
                               ))}
@@ -465,6 +470,9 @@ const CategoriesTable = () => {
                                       src={`${BaseURL}${selectedSubCategory.image}`}
                                       alt="blog image"
                                       className="w-full h-40 object-contain rounded"
+                                      onError={(e) => {
+                                        e.target.src = noimage;
+                                      }}
                                     />
                                   ) : (
                                     <span>No image available</span>
@@ -543,6 +551,9 @@ const CategoriesTable = () => {
               // alt={`Product Image ${currentIndex + 1}`}
               alt="blog image"
               className="w-full h-40 object-contain rounded"
+              onError={(e) => {
+                e.target.src = noimage;
+              }}
             />
             <div className="mb-4">
               <strong>Name:</strong> {selectedCategory.name}
