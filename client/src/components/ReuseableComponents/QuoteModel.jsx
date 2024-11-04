@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
-const QuoteModal = ({ setIsModalOpen, productName, productId }) => {
+const QuoteModal = ({ setIsModalOpen, product }) => {
 	const [successMessage, setSuccessMessage] = useState("");
 	const modalRef = useRef(null);
 
@@ -18,7 +18,7 @@ const QuoteModal = ({ setIsModalOpen, productName, productId }) => {
 			email: "",
 			address: "",
 			message: "",
-			product: productId, // You can set the default value for product
+			product: product._id, // You can set the default value for product
 		},
 	});
 
@@ -99,8 +99,8 @@ const QuoteModal = ({ setIsModalOpen, productName, productId }) => {
 										className="w-full p-2 border border-1 border-black rounded bg-white"
 									>
 										{/* Pre-select the current product */}
-										<option value={productId}>
-											{productName || "Loading..."}
+										<option value={product._id}>
+											{product.name || "Loading..."}
 										</option>
 									</select>
 									{errors.product && (
