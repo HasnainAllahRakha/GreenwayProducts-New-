@@ -412,7 +412,7 @@ const CategoriesTable = () => {
                                     {subCategory.image && (
                                       <div className="flex items-center justify-center">
                                         <img
-                                          src={`${BaseURL}${subCategory.image}`}
+                                          src={`${BaseURL}/${subCategory.image}`}
                                           alt={subCategory.name}
                                           className="w-10 h-10 object-fit rounded"
                                           onError={(e) => {
@@ -467,7 +467,7 @@ const CategoriesTable = () => {
                                 <div className="mb-4 relative">
                                   {selectedSubCategory?.image?.length ? (
                                     <img
-                                      src={`${BaseURL}${selectedSubCategory.image}`}
+                                      src={`${BaseURL}/${selectedSubCategory.image}`}
                                       alt="blog image"
                                       className="w-full h-40 object-contain rounded"
                                       onError={(e) => {
