@@ -3,6 +3,7 @@ const partnerLogoRouter = express.Router();
 const partnerLogoController = require("../Controllers/partnerLogoController");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const upload = require("../middlewares/partnerLogoMulter.middleware");
+const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 
 partnerLogoRouter.post(
   "/create",
@@ -12,6 +13,7 @@ partnerLogoRouter.post(
 );
 partnerLogoRouter.get(
   "/",
+  verifyJwt,
   loggerMiddleware,
   partnerLogoController.getAllPartnerLogos
 );

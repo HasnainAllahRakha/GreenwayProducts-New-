@@ -11,8 +11,8 @@ const checkPermission = require("../middlewares/permissionMiddleware");
 
 productRouter.post(
   "/create",
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   checkPermission("create", "product"),
   (req, res, next) => {
     upload.array("images", 3)(req, res, (err) => {
@@ -37,6 +37,7 @@ productRouter.post(
 productRouter.patch(
   "/change-image/:id",
   verifyJwt,
+  loggerMiddleware,
   checkPermission("update", "product"),
   upload.single("images"),
   productController.uploadImage
@@ -58,23 +59,23 @@ productRouter.get("/active-products", productController.getActiveProducts);
 productRouter.get("/:id", productController.getProductById);
 productRouter.patch(
   "/update/:id",
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   checkPermission("update", "product"),
   productController.updateProduct
 );
 productRouter.delete(
   "/delete/:id",
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   verifyRole("superAdmin"),
   productController.deleteProduct
 );
 productRouter.delete(
   "/image/:id",
   deleteImage,
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   productController.deleteImagePath
 );
 

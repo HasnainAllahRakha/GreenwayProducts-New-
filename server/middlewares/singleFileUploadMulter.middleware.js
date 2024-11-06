@@ -3,7 +3,7 @@ const path = require("path");
 
 // Define a function to create a dynamic storage configuration
 const singleFileUploadMulter = (
-  uploadPath = "uploads/images",
+  uploadPath = "../uploads/images",
   fileSizeLimit = 25 * 1024 * 1024,
   allowedFileTypes = ["jpeg", "jpg", "png", "gif", "pdf", "txt"],
   fieldName = "image"

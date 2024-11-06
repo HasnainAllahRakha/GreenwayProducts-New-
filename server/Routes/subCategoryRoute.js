@@ -11,8 +11,8 @@ const singleFileUploadMulter = require("../middlewares/singleFileUploadMulter.mi
 
 subCategoryRouter.post(
   "/create",
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   checkPermission("create", "subCategory"),
   singleFileUploadMulter(
     "uploads/sub-category-images",
@@ -39,15 +39,15 @@ subCategoryRouter.get(
 );
 subCategoryRouter.patch(
   "/:id",
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   checkPermission("update", "subCategory"),
   subCategoryController.updateSubCategory
 );
 subCategoryRouter.delete(
   "/delete/:id",
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   verifyRole("superAdmin"),
   subCategoryController.deleteSubCategory
 );

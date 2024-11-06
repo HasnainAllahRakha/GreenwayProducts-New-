@@ -4,15 +4,7 @@ const authController = require("../Controllers/authController");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 
 authRouter.post("/login", loggerMiddleware, authController.loginAdmin);
-authRouter.post(
-  "/forgot-password",
-  loggerMiddleware,
-  authController.forgotPassword
-);
-authRouter.post(
-  "/reset-password/:token",
-  loggerMiddleware,
-  authController.resetPassword
-);
+authRouter.post("/forgot-password", authController.forgotPassword);
+authRouter.post("/reset-password/:token", authController.resetPassword);
 
 module.exports = authRouter;
