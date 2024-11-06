@@ -87,6 +87,7 @@ const LogTable = () => {
                 <th className="pb-4 font-medium">Method</th>
                 <th className="pb-4 font-medium">Route</th>
                 <th className="pb-4 font-medium">User Agent</th>
+				<th className="pb-4 font-medium">UserName</th>
                 <th className="pb-4 font-medium">IP Address</th>
                 <th className="pb-4 font-medium">Timestamp</th>
                 <th className="pb-4 font-medium">Status Code</th>
@@ -110,6 +111,9 @@ const LogTable = () => {
                   </td>
                   <td className="py-4 text-gray-600 truncate border-r">
                     {log.ip}
+                  </td>
+				  <td className="py-4 text-gray-600 truncate border-r">
+                    {log.username}
                   </td>
                   <td className="py-4 text-gray-600 truncate border-r">
                     {formatDate(log.timestamp)}
