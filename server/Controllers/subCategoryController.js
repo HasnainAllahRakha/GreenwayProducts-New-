@@ -22,7 +22,10 @@ exports.createSubCategory = async (req, res) => {
       });
     }
 
-    const imageURL = `/uploads/product_images/${req.file.filename}`;
+    // const imageURL = `/uploads/product_images/${req.file.filename}`;
+
+    const fullPath = `${req.file.destination}/${req.file.filename}`;
+    const imageURL = path.join(fullPath.substring(fullPath.indexOf("uploads")));
 
     const subCategory = new SubCategory({
       name,

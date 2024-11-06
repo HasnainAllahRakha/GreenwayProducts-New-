@@ -10,6 +10,9 @@ const loggerSchema = new mongoose.Schema({
   user: {
     type: String,
   },
+  username: {
+    type: String,
+  },
   ip: {
     type: String,
   },

@@ -15,15 +15,15 @@ quotationRouter.get("/", verifyJwt, quotationController.getAllQuotations);
 quotationRouter.get("/:id", verifyJwt, quotationController.getQuotationById);
 quotationRouter.patch(
   "/:id",
-  loggerMiddleware,
   verifyJwt,
-  checkPermission("quotation", "update"),
+  loggerMiddleware,
+  checkPermission("update", "quotations"),
   quotationController.updateQuotation
 );
 quotationRouter.delete(
   "/:id",
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   verifyRole("superAdmin"),
   quotationController.deleteQuotation
 );

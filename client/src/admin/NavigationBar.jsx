@@ -13,6 +13,7 @@ import {
   Pencil,
   LockKeyhole,
   Layers,
+  FileClock 
 } from "lucide-react";
 import logo from "../assets/Logo/Logo.svg";
 import logosmall from "../assets/logosmall.svg";
@@ -69,6 +70,11 @@ const NavigationBar = ({ onMenuClick }) => {
             title: "Privilege",
             icon: <LockKeyhole className="w-5 h-5" />,
             key: "privilege",
+          },
+          {
+            title: "Logs",
+            icon: <FileClock  className="w-5 h-5" />,
+            key: "logs",
           },
         ]
       : []),

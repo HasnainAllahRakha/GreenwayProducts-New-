@@ -10,8 +10,8 @@ const checkPermission = require("../middlewares/permissionMiddleware");
 
 blogRouter.post(
   "/create",
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   checkPermission("create", "blog"),
   (req, res, next) => {
     upload.single("image")(req, res, (err) => {
@@ -37,21 +37,22 @@ blogRouter.get("/:id", blogController.getBlogById);
 blogRouter.patch(
   "/change-image/:id",
   verifyJwt,
+  loggerMiddleware,
   checkPermission("update", "blog"),
   upload.single("image"),
   blogController.uploadImage
 ),
   blogRouter.patch(
     "/:id",
-    loggerMiddleware,
     verifyJwt,
+    loggerMiddleware,
     checkPermission("update", "blog"),
     blogController.updateBlogbyId
   );
 blogRouter.delete(
   "/:id",
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   verifyRole("superAdmin"),
   blogController.deleteBlogById
 );

@@ -7,17 +7,19 @@ const logFilePath = path.join(__dirname, "../server_logger.txt");
 
 // Logging Middleware
 const loggerMiddleware = async (req, res, next) => {
+  const username = req.admin.username || "Not found";
   try {
     const logData = {
       method: req.method,
       route: req.originalUrl,
       user: req.headers["user-agent"],
+      username,
       ip: req.ip,
       timestamp: new Date(),
       statusCode: res.statusCode,
     };
 
-    const logString = `${logData.user} ${logData.ip} ${logData.route} ${logData.method} ${logData.statusCode} ${logData.timestamp} \n`;
+    const logString = `${logData.user} ${logData.username} ${logData.ip} ${logData.route} ${logData.method} ${logData.statusCode} ${logData.timestamp} \n`;
 
     // Append the log to the log file
     fs.appendFile(logFilePath, logString, (err) => {
@@ -39,7 +41,9 @@ const loggerMiddleware = async (req, res, next) => {
     );
     next();
   } catch (error) {
-    res.status(500).json({ status: false, messsage: "Internal server error" });
+    res
+      .status(500)
+      .json({ status: false, messsage: "Internal server error", error });
   }
 };
 

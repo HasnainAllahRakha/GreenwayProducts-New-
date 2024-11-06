@@ -9,11 +9,13 @@ import Quotes from "../admin/Quotes";
 import UserManagement from "../admin/UserManagement";
 import Heading from "../admin/Heading";
 import Privilege from "../admin/privilege";
+import Logs from "../admin/Logs"
 import splashScreen from "../assets/Splash/splashblack.svg";
 import splashScreenMobile from "../assets/Splash/splashblackMobile.svg";
 import { Layers } from "lucide-react";
 import PrivilegeManagement from "../admin/PrivilegeManagment";
 import { useSelector } from "react-redux";
+
 
 const Admin = () => {
   const [selectedOption, setSelectedOption] = useState("dashboard");
@@ -81,6 +83,8 @@ const Admin = () => {
         return permissions.role === "superAdmin" ? <UserManagement /> : null;
       case "privilege":
         return permissions.role === "superAdmin" ? <PrivilegeManagement /> : null;
+        case "logs":
+        return permissions.role === "superAdmin" ? <Logs/> : null;
       default:
         return null;
     }

@@ -114,3 +114,8 @@
 .splash-hidden {
     transform: translateY(-100vh);
 }
+.marginTop {
+	margin-top: clamp(-120px, -15vw, -80px);
+  }
+  
+

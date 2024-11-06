@@ -1,5 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { baseUrl } from "../../Urls";
+import noimage from "../../assets/noimage.png"
 
 import { HiArrowLongRight } from "react-icons/hi2";
 const ProductModal = ({ isOpen, onClose, product }) => {
@@ -10,7 +12,7 @@ const ProductModal = ({ isOpen, onClose, product }) => {
       onClose();
     }
   };
-  const baseUrl = "https://greenway-backend.onrender.com";
+  
   return (
     <div
       className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-2 sm:p-4 z-50"
@@ -21,9 +23,12 @@ const ProductModal = ({ isOpen, onClose, product }) => {
           {/* Image Section */}
           <div className="w-full md:w-1/2 p-4 sm:p-6 flex items-center justify-center">
             <img
-              image={`${baseUrl}${product.images}`}
+              src={`${baseUrl}${product.images[0]}`}
               alt={product.name}
               className="max-w-full h-auto object-contain max-h-[300px] md:max-h-[400px]"
+              onError={(e) => {
+                e.target.src = noimage;
+              }}
             />
           </div>
 
@@ -49,12 +54,12 @@ const ProductModal = ({ isOpen, onClose, product }) => {
             </div>
 
             <div className="mt-2 flex flex-col justify-start items-center md:items-start w-full">
-              <button className="bg-primary font-regular text-white py-2 px-2 rounded hover:bg-blue-600 transition duration-300 w-[200px] h-[35px] mb-3 text-sm sm:text-base flex items-center justify-center">
+              {/* <button className="bg-primary font-regular text-white py-2 px-2 rounded hover:bg-blue-600 transition duration-300 w-[200px] h-[35px] mb-3 text-sm sm:text-base flex items-center justify-center">
                 GET QUOTE
-              </button>
+              </button> */}
 
               <Link to={`/product/${product._id}`}>
-                <button className="text-text font-regular font-semibold px-2 hover:underline text-sm sm:text-base flex items-center">
+                <button className="text-primary font-regular font-semibold px-2 hover:underline text-sm sm:text-base flex items-center">
                   View Full Details
                   <HiArrowLongRight className="ml-1" />
                 </button>
