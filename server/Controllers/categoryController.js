@@ -23,8 +23,10 @@ exports.createCategory = async (req, res) => {
         message: "Category with this name already exists",
       });
     }
+    const fullPath = `${req.file.destination}/${req.file.filename}`;
+    const imageURL = path.join(fullPath.substring(fullPath.indexOf("uploads")));
 
-    const imageURL = `/uploads/product_images/${req.file.filename}`;
+    // const imageURL = `/uploads/product_images/${req.file.filename}`;
 
     const category = new Category({
       name,
