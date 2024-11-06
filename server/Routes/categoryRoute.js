@@ -10,8 +10,8 @@ const checkPermission = require("../middlewares/permissionMiddleware");
 
 categoryRouter.post(
   "/create",
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   checkPermission("create", "category"),
   (req, res, next) => {
     upload.single("image")(req, res, (err) => {
@@ -35,15 +35,15 @@ categoryRouter.get("/", categoryController.getAllCategories);
 categoryRouter.get("/:id", categoryController.getCategoryById);
 categoryRouter.patch(
   "/update/:id",
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   checkPermission("update", "category"),
   categoryController.updateCategory
 );
 categoryRouter.delete(
   "/delete/:id",
-  loggerMiddleware,
   verifyJwt,
+  loggerMiddleware,
   verifyRole("superAdmin"),
   categoryController.deleteCategory
 );
