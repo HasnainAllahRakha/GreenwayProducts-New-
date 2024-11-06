@@ -7,7 +7,9 @@ const logFilePath = path.join(__dirname, "../server_logger.txt");
 
 // Logging Middleware
 const loggerMiddleware = async (req, res, next) => {
-  const username = req.admin.username || "Not found";
+  // Check if req.admin and req.admin.username exist
+  const username = req.admin && req.admin.username ? req.admin.username : "Not found";
+  
   try {
     const logData = {
       method: req.method,
@@ -43,7 +45,7 @@ const loggerMiddleware = async (req, res, next) => {
   } catch (error) {
     res
       .status(500)
-      .json({ status: false, messsage: "Internal server error", error });
+      .json({ status: false, message: "Internal server error", error });
   }
 };
 
