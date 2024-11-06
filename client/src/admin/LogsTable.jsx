@@ -87,8 +87,8 @@ const LogTable = () => {
                 <th className="pb-4 font-medium">Method</th>
                 <th className="pb-4 font-medium">Route</th>
                 <th className="pb-4 font-medium">User Agent</th>
-				<th className="pb-4 font-medium">UserName</th>
                 <th className="pb-4 font-medium">IP Address</th>
+				<th className="pb-4 font-medium">UserName</th>
                 <th className="pb-4 font-medium">Timestamp</th>
                 <th className="pb-4 font-medium">Status Code</th>
                 <th className="pb-4 font-medium">Time</th>
