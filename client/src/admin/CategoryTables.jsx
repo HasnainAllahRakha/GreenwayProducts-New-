@@ -306,7 +306,7 @@ const CategoriesTable = () => {
                       <img
                         src={
                           category?.image
-                            ? `${BaseURL}${category.image}`
+                            ? `${BaseURL}/${category.image}`
                             : noimage
                         }
                         alt={category.title}
@@ -547,7 +547,7 @@ const CategoriesTable = () => {
           <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
             <h2 className="text-xl font-semibold mb-4">Category Details</h2>
             <img
-              src={`${BaseURL}${selectedCategory.image}`}
+              src={`${BaseURL}/${selectedCategory.image}`}
               // alt={`Product Image ${currentIndex + 1}`}
               alt="blog image"
               className="w-full h-40 object-contain rounded"
