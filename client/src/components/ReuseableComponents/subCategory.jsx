@@ -141,7 +141,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
                     className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
                   >
                     <img
-                      src={`${baseUrl}${item.image}`}
+                      src={`${baseUrl}/${item.image}`}
                       alt={item.name}
                       className="object-cover w-full h-full"
                       onError={(e) => {
