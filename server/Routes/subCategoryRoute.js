@@ -23,16 +23,8 @@ subCategoryRouter.post(
   subCategoryController.createSubCategory
 );
 
-subCategoryRouter.get(
-  "/",
-  loggerMiddleware,
-  subCategoryController.getAllSubCategories
-);
-subCategoryRouter.get(
-  "/:id",
-  loggerMiddleware,
-  subCategoryController.getSubCategoryById
-);
+subCategoryRouter.get("/", subCategoryController.getAllSubCategories);
+subCategoryRouter.get("/:id", subCategoryController.getSubCategoryById);
 subCategoryRouter.get(
   "/by-category-id/:id",
   subCategoryController.getSubCatByCatId

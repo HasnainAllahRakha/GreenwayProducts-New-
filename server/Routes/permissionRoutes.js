@@ -16,14 +16,12 @@ permissionRouter.post(
 permissionRouter.get(
   "/",
   verifyJwt,
-  loggerMiddleware,
   verifyRole("superAdmin"),
   permissionController.getAllPermissions
 );
 permissionRouter.get(
   "/role/:role",
   verifyJwt,
-  loggerMiddleware,
   verifyRole("superAdmin"),
   permissionController.getPermissionsByRole
 );
@@ -31,14 +29,12 @@ permissionRouter.get(
 permissionRouter.get(
   "/id/:id",
   verifyJwt,
-  loggerMiddleware,
   verifyRole("superAdmin"),
   permissionController.getPermissionsById
 );
 permissionRouter.get(
   "/by-admin",
   verifyJwt,
-  loggerMiddleware,
   permissionController.getPermissionsByAdminId
 );
 

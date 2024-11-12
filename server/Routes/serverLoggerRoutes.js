@@ -8,7 +8,6 @@ const loggerMiddleware = require("../middlewares/logger.middleware");
 serverLoggerRouter.get(
   "/",
   verifyJwt,
-  loggerMiddleware,
   verifyRole("superAdmin"),
   serverLoggerController.getAllLogs
 );

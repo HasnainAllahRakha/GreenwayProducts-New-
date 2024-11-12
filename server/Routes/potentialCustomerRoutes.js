@@ -7,7 +7,6 @@ const loggerMiddleware = require("../middlewares/logger.middleware");
 PotentialCustomerRouter.get(
   "/",
   verifyJwt,
-  loggerMiddleware,
   PotentialCustomer.getPotentailCustomers
 );
 

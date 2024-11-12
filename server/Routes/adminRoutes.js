@@ -6,13 +6,8 @@ const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
 
 adminRouter.post("/register", loggerMiddleware, adminController.registerAdmin);
-adminRouter.get("/", loggerMiddleware, verifyJwt, adminController.getAllAdmins);
-adminRouter.get(
-  "/:id",
-  verifyJwt,
-  loggerMiddleware,
-  adminController.getAdminById
-);
+adminRouter.get("/", verifyJwt, adminController.getAllAdmins);
+adminRouter.get("/:id", verifyJwt, adminController.getAdminById);
 adminRouter.patch(
   "/update/:id",
   verifyJwt,
