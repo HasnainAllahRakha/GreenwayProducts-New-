@@ -3,11 +3,10 @@ import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-const AddBlog = ({ isOpen, onClose,onAddBlog }) => {
+const AddBlog = ({ isOpen, onClose, onAddBlog }) => {
 	const [image, setImage] = useState(null);
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState(null);
-	
 
 	const {
 		register,
@@ -71,13 +70,16 @@ const AddBlog = ({ isOpen, onClose,onAddBlog }) => {
 			formData.append("image", image.file);
 			formData.append("author", author);
 
-			const response = await fetch("https://greenway-backend.onrender.com/api/v1/blog/create", {
-				method: "POST",
-				headers: {
-					Authorization: `Bearer ${token}`,
-				},
-				body: formData,
-			});
+			const response = await fetch(
+				"https://greenway-backend.onrender.com/api/v1/blog/create",
+				{
+					method: "POST",
+					headers: {
+						Authorization: `Bearer ${token}`,
+					},
+					body: formData,
+				}
+			);
 
 			const responseData = await response.json();
 
@@ -205,6 +207,11 @@ const AddBlog = ({ isOpen, onClose,onAddBlog }) => {
 										minLength: {
 											value: 50,
 											message: "Content must be at least 50 characters long",
+										},
+										pattern: {
+											value: /^[a-zA-Z0-9\s.,?!'"()]*$/,
+											message:
+												"Content must not contain special characters other than punctuation",
 										},
 									})}
 								/>
