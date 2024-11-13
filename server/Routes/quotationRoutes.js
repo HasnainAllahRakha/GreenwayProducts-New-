@@ -17,7 +17,7 @@ quotationRouter.patch(
   "/:id",
   verifyJwt,
   loggerMiddleware,
-  checkPermission("update", "quotations"),
+  checkPermission("statusChange", "quotations"),
   quotationController.updateQuotation
 );
 quotationRouter.delete(
