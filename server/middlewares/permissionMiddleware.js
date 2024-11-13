@@ -3,8 +3,6 @@ const Permission = require("../Models/permissionModel");
 const checkPermission = (action, resource) => {
   return async (req, res, next) => {
     const adminRole = req.admin.role; // Assuming role is attached to the user in the request
-    console.log(action);
-    console.log(resource);
 
     const permission = await Permission.findOne({ role: adminRole });
     if (

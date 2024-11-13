@@ -64,6 +64,13 @@ productRouter.patch(
   checkPermission("update", "product"),
   productController.updateProduct
 );
+productRouter.patch(
+  "/status-change/:id",
+  verifyJwt,
+  loggerMiddleware,
+  checkPermission("statusChange", "product"),
+  productController.statusChangeOfProduct
+);
 productRouter.delete(
   "/delete/:id",
   verifyJwt,

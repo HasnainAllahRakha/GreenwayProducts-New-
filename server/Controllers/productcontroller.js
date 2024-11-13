@@ -215,7 +215,6 @@ exports.updateProduct = async (req, res) => {
       specialFeature,
       recommendedSurface,
       recommendedUsage,
-      isActive,
     } = req.body;
 
     // Create an object with only the fields that are not undefined
@@ -233,7 +232,39 @@ exports.updateProduct = async (req, res) => {
     if (packageQuantity) updateData.packageQuantity = packageQuantity;
     if (recommendedSurface) updateData.recommendedSurface = recommendedSurface;
     if (recommendedUsage) updateData.recommendedUsage = recommendedUsage;
-    if (isActive) updateData.isActive = isActive;
+
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "At least one field is required to update the product",
+      });
+    }
+
+    const updatedProduct = await Product.findByIdAndUpdate(
+      req.params.id,
+      updateData,
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedProduct) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Product not found" });
+    }
+
+    res.status(200).json({ success: true, data: updatedProduct });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Internal Server error" });
+  }
+};
+
+//Status Change of Product
+exports.statusChangeOfProduct = async (req, res) => {
+  try {
+    const { isActive } = req.body;
+
+    // Create an object with only the fields that are not undefined
+    const updateData = { isActive };
 
     if (Object.keys(updateData).length === 0) {
       return res.status(400).json({
