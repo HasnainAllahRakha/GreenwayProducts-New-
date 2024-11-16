@@ -41,7 +41,6 @@ const ResetPassword = () => {
 			);
 
 			const result = await response.json();
-			console.log("API Response:", result);
 
 			if (result.status) {
 				toast.success(result.message);
@@ -129,11 +128,6 @@ const ResetPassword = () => {
 							placeholder="Confirm Password"
 							{...register("confirmPassword", {
 								required: "Please confirm your password",
-								validate: (value) => {
-									const match = value === watch("newPassword");
-									console.log("Password match check:", { value, match });
-									return match || "Passwords do not match";
-								},
 							})}
 						/>
 						{errors.confirmPassword && (
