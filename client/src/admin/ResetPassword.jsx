@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
@@ -15,27 +15,13 @@ const ResetPassword = () => {
 		reset,
 		watch,
 	} = useForm({
-		mode: "onChange", // This enables real-time validation
+		mode: "onChange",
 	});
 	const [message, setMessage] = useState(null);
 	const [loading, setLoading] = useState(false);
 	const navigate = useNavigate();
 
-	// Watch both password fields
-	const newPasswordValue = watch("newPassword");
-	const confirmPasswordValue = watch("confirmPassword");
-
-	// Log password changes
-	useEffect(() => {
-		console.log("Current Password Value:", newPasswordValue);
-	}, [newPasswordValue]);
-
-	useEffect(() => {
-		console.log("Current Confirm Password Value:", confirmPasswordValue);
-	}, [confirmPasswordValue]);
-
 	const onReset = async (data) => {
-		// Log the full form data
 		console.log("Form Data:", data);
 
 		const { newPassword } = data;
@@ -78,11 +64,6 @@ const ResetPassword = () => {
 		}
 	};
 
-	// Form change handler
-	const handleInputChange = (e) => {
-		console.log(`${e.target.name} changed:`, e.target.value);
-	};
-
 	return (
 		<div className="h-screen w-screen bg-white flex flex-col md:flex-row md:justify-evenly space-y-10 my-20 md:m-0 items-center px-6 md:px-8">
 			<div className="md:w-1/3 max-w-lg w-1/2 flex justify-start md:ml-16 md:mb-0 mb-10">
@@ -104,16 +85,11 @@ const ResetPassword = () => {
 						<li>One uppercase letter</li>
 						<li>One lowercase letter</li>
 						<li>One number</li>
+						<li>Special characters are allowed (@, #, $, etc.)</li>
 					</ul>
 				</div>
 
-				<form
-					onSubmit={handleSubmit(onReset)}
-					className="space-y-4"
-					onChange={(e) =>
-						console.log("Form changed:", e.target.name, e.target.value)
-					}
-				>
+				<form onSubmit={handleSubmit(onReset)} className="space-y-4">
 					<div>
 						<input
 							className={`text-sm w-full px-4 py-2 border border-solid ${
@@ -122,7 +98,6 @@ const ResetPassword = () => {
 							type="password"
 							name="newPassword"
 							placeholder="New Password"
-							onChange={handleInputChange}
 							{...register("newPassword", {
 								required: "New password is required",
 								minLength: {
@@ -130,7 +105,8 @@ const ResetPassword = () => {
 									message: "Password must be at least 8 characters long",
 								},
 								pattern: {
-									value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/,
+									// Updated regex to allow special characters
+									value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[\w\W]{8,}$/,
 									message:
 										"Password must contain at least one uppercase letter, one lowercase letter, and one number",
 								},
@@ -151,7 +127,6 @@ const ResetPassword = () => {
 							type="password"
 							name="confirmPassword"
 							placeholder="Confirm Password"
-							onChange={handleInputChange}
 							{...register("confirmPassword", {
 								required: "Please confirm your password",
 								validate: (value) => {
@@ -165,16 +140,6 @@ const ResetPassword = () => {
 							<p className="text-red-500 text-xs mt-1">
 								{errors.confirmPassword.message}
 							</p>
-						)}
-					</div>
-
-					{/* Debug div to show current values */}
-					<div className="text-xs text-gray-500">
-						Current form state:{" "}
-						{JSON.stringify(
-							{ newPasswordValue, confirmPasswordValue },
-							null,
-							2
 						)}
 					</div>
 
