@@ -104,6 +104,19 @@ exports.updatePermission = async (req, res) => {
   try {
     const { id } = req.params;
     const { role, permissions } = req.body;
+    const existingPermission = await Permission.findById(id);
+    if (existingPermission.role === "superAdmin") {
+      return res.status(400).json({
+        success: false,
+        message: "Can't Update superAdmin Role Permissions",
+      });
+    }
+    if (existingPermission.role === "Member") {
+      return res.status(400).json({
+        success: false,
+        message: "Can't Update Member Role Permissions",
+      });
+    }
 
     const updatedData = { role, permissions };
 
@@ -137,6 +150,20 @@ exports.updatePermission = async (req, res) => {
 exports.deletePermission = async (req, res) => {
   try {
     const { id } = req.params;
+    const existingPermission = await Permission.findById(id);
+    if (existingPermission.role === "superAdmin") {
+      return res.status(400).json({
+        success: false,
+        message: "Can't Delete superAdmin Role Permissions",
+      });
+    }
+    if (existingPermission.role === "Member") {
+      return res.status(400).json({
+        success: false,
+        message: "Can't Delete Member Role Permissions",
+      });
+    }
+
     const permission = await Permission.findByIdAndDelete(id);
 
     if (!permission) {
