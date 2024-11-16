@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
@@ -14,12 +14,30 @@ const ResetPassword = () => {
 		formState: { errors },
 		reset,
 		watch,
-	} = useForm();
+	} = useForm({
+		mode: "onChange", // This enables real-time validation
+	});
 	const [message, setMessage] = useState(null);
 	const [loading, setLoading] = useState(false);
 	const navigate = useNavigate();
 
+	// Watch both password fields
+	const newPasswordValue = watch("newPassword");
+	const confirmPasswordValue = watch("confirmPassword");
+
+	// Log password changes
+	useEffect(() => {
+		console.log("Current Password Value:", newPasswordValue);
+	}, [newPasswordValue]);
+
+	useEffect(() => {
+		console.log("Current Confirm Password Value:", confirmPasswordValue);
+	}, [confirmPasswordValue]);
+
 	const onReset = async (data) => {
+		// Log the full form data
+		console.log("Form Data:", data);
+
 		const { newPassword } = data;
 		setLoading(true);
 		setMessage(null);
@@ -37,6 +55,8 @@ const ResetPassword = () => {
 			);
 
 			const result = await response.json();
+			console.log("API Response:", result);
+
 			if (result.status) {
 				toast.success(result.message);
 				setMessage({ type: "success", text: result.message });
@@ -47,6 +67,7 @@ const ResetPassword = () => {
 				setMessage({ type: "error", text: result.message });
 			}
 		} catch (error) {
+			console.error("API Error:", error);
 			toast.error(error.message);
 			setMessage({
 				type: "error",
@@ -55,6 +76,11 @@ const ResetPassword = () => {
 		} finally {
 			setLoading(false);
 		}
+	};
+
+	// Form change handler
+	const handleInputChange = (e) => {
+		console.log(`${e.target.name} changed:`, e.target.value);
 	};
 
 	return (
@@ -71,7 +97,6 @@ const ResetPassword = () => {
 					Reset Password
 				</h1>
 
-				{/* Password requirements info */}
 				<div className="mb-4 p-3 bg-gray-50 rounded-md text-xs text-gray-600">
 					Password must contain:
 					<ul className="list-disc ml-4 mt-1">
@@ -82,14 +107,22 @@ const ResetPassword = () => {
 					</ul>
 				</div>
 
-				<form onSubmit={handleSubmit(onReset)} className="space-y-4">
+				<form
+					onSubmit={handleSubmit(onReset)}
+					className="space-y-4"
+					onChange={(e) =>
+						console.log("Form changed:", e.target.name, e.target.value)
+					}
+				>
 					<div>
 						<input
 							className={`text-sm w-full px-4 py-2 border border-solid ${
 								errors.newPassword ? "border-red-500" : "border-gray-300"
 							} rounded transition-colors focus:outline-none focus:border-primary`}
 							type="password"
+							name="newPassword"
 							placeholder="New Password"
+							onChange={handleInputChange}
 							{...register("newPassword", {
 								required: "New password is required",
 								minLength: {
@@ -116,17 +149,32 @@ const ResetPassword = () => {
 								errors.confirmPassword ? "border-red-500" : "border-gray-300"
 							} rounded transition-colors focus:outline-none focus:border-primary`}
 							type="password"
+							name="confirmPassword"
 							placeholder="Confirm Password"
+							onChange={handleInputChange}
 							{...register("confirmPassword", {
 								required: "Please confirm your password",
-								validate: (value) =>
-									value === watch("newPassword") || "Passwords do not match",
+								validate: (value) => {
+									const match = value === watch("newPassword");
+									console.log("Password match check:", { value, match });
+									return match || "Passwords do not match";
+								},
 							})}
 						/>
 						{errors.confirmPassword && (
 							<p className="text-red-500 text-xs mt-1">
 								{errors.confirmPassword.message}
 							</p>
+						)}
+					</div>
+
+					{/* Debug div to show current values */}
+					<div className="text-xs text-gray-500">
+						Current form state:{" "}
+						{JSON.stringify(
+							{ newPasswordValue, confirmPasswordValue },
+							null,
+							2
 						)}
 					</div>
 
