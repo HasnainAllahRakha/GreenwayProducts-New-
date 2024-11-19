@@ -1,15 +1,13 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { toast } from "react-toastify";
-
+import { baseUrl } from "../../Urls";
 // Fetch all subcategories
 const token = localStorage.getItem("token");
 export const fetchSubCategories = createAsyncThunk(
 	"subCategory/fetchSubCategories",
 	async (_, { rejectWithValue }) => {
 		try {
-			const response = await fetch(
-				"https://greenway-backend.onrender.com/api/v1/sub-category/"
-			);
+			const response = await fetch(`${baseUrl}/api/v1/sub-category/`);
 			const data = await response.json();
 			console.log("Fetched Subcategories:", data.data);
 
@@ -35,7 +33,7 @@ export const fetchSubCategoriesByCategoryId = createAsyncThunk(
 			}
 
 			const response = await fetch(
-				`https://greenway-backend.onrender.com/api/v1/sub-category/by-category-id/${categoryId}`
+				`${baseUrl}/api/v1/sub-category/by-category-id/${categoryId}`
 			);
 
 			const data = await response.json();
@@ -67,7 +65,7 @@ export const fetchSubCategoryById = createAsyncThunk(
 			}
 
 			const response = await fetch(
-				`https://greenway-backend.onrender.com/api/v1/sub-category/${subCategoryId}`
+				`${baseUrl}/api/v1/sub-category/${subCategoryId}`
 			);
 
 			const data = await response.json();
@@ -94,21 +92,19 @@ export const addSubCategory = createAsyncThunk(
 	"subCategory/addSubCategory",
 	async (subCategoryData, { rejectWithValue }) => {
 		try {
-			const response = await fetch(
-				"https://greenway-backend.onrender.com/api/v1/sub-category/create",
-				{
-					method: "POST",
-					headers: {
-						Authorization: `Bearer ${token}`, // Pass Bearer token
-					},
-					body: subCategoryData, // FormData for file upload
-				}
-			);
+			const response = await fetch(`${baseUrl}/api/v1/sub-category/create`, {
+				method: "POST",
+				headers: {
+					Authorization: `Bearer ${token}`, // Pass Bearer token
+				},
+				body: subCategoryData, // FormData for file upload
+			});
 
 			const data = await response.json();
 			console.log("Added Subcategory Response:", data);
 
 			if (!response.ok) {
+				console.log(data.message);
 				throw new Error(data.message || "Failed to add subcategory");
 			}
 

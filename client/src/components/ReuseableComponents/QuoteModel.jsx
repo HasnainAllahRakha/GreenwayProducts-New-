@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { baseUrl } from "../../Urls";
 
 const QuoteModal = ({ setIsModalOpen, product }) => {
 	const [successMessage, setSuccessMessage] = useState("");
@@ -24,16 +25,13 @@ const QuoteModal = ({ setIsModalOpen, product }) => {
 
 	const onSubmit = async (data) => {
 		try {
-			const response = await fetch(
-				"https://greenway-backend.onrender.com/api/v1/quotation/create",
-				{
-					method: "POST",
-					headers: {
-						"Content-Type": "application/json",
-					},
-					body: JSON.stringify(data),
-				}
-			);
+			const response = await fetch(`${baseUrl}/api/v1/quotation/create`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify(data),
+			});
 
 			if (!response.ok) {
 				throw new Error("Failed to submit quote");

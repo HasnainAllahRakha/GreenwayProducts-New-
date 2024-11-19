@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { baseUrl } from "../../Urls";
 
 // Async thunk for login
 
@@ -6,7 +7,7 @@ export const login = createAsyncThunk(
 	"auth/login",
 	async ({ username, password }, { rejectWithValue }) => {
 		try {
-			const response = await fetch("https://greenway-backend.onrender.com/api/v1/auth/login", {
+			const response = await fetch(`${baseUrl}/api/v1/auth/login`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -39,16 +40,13 @@ export const register = createAsyncThunk(
 	"auth/register",
 	async (userData, { rejectWithValue }) => {
 		try {
-			const response = await fetch(
-				"https://greenway-backend.onrender.com/api/v1/admin/register",
-				{
-					method: "POST",
-					headers: {
-						"Content-Type": "application/json",
-					},
-					body: JSON.stringify(userData), // Send the user data as a JSON string
-				}
-			);
+			const response = await fetch(`${baseUrl}/api/v1/admin/register`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify(userData), // Send the user data as a JSON string
+			});
 
 			const result = await response.json();
 

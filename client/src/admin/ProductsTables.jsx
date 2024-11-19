@@ -8,9 +8,9 @@ import { baseUrl } from "../Urls";
 import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import noimage from "../assets/noimage.png";
+import { baseUrl } from "../Urls";
 
 const ProductsTables = () => {
-	const BaseURL = "https://greenway-backend.onrender.com";
 	const [products, setProducts] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [currentPage, setCurrentPage] = useState(1);
@@ -42,7 +42,7 @@ const ProductsTables = () => {
 
 	const fetchProducts = async () => {
 		try {
-			const response = await fetch(`${BaseURL}/api/v1/product`, {
+			const response = await fetch(`${baseUrl}/api/v1/product`, {
 				method: "GET",
 				headers: { "Content-Type": "application/json" },
 			});

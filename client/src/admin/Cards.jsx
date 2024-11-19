@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/LoaderAdmin";
 import { ShoppingCart, Settings, HelpCircle, User, Layers } from "lucide-react";
+import { baseUrl } from "../Urls";
 
 const MetricCard = ({
 	icon: Icon,
@@ -75,7 +76,7 @@ const Cards = () => {
 			setLoading(true);
 			setError(null);
 			try {
-				const response = await fetch("https://greenway-backend.onrender.com/api/v1/count");
+				const response = await fetch(`${baseUrl}/api/v1/count`);
 				if (!response.ok) {
 					throw new Error("Server Error or Internet Connection Issue");
 				}

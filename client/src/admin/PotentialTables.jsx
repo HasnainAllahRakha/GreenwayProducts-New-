@@ -2,10 +2,11 @@ import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/LoaderAdmin";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import { toast } from "react-toastify";
+import { baseUrl } from "../Urls";
 
 const PotentialTables = () => {
 	const token = localStorage.getItem("token");
-	const BaseURL = "https://greenway-backend.onrender.com";
+
 	const [potentialCustomers, setPotentialCustomers] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [currentPage, setCurrentPage] = useState(1);
@@ -15,7 +16,7 @@ const PotentialTables = () => {
 	// Fetch potentialCustomers from API
 	const fetchPotentialCustomers = async () => {
 		try {
-			const response = await fetch(`${BaseURL}/api/v1/potential-customer`, {
+			const response = await fetch(`${baseUrl}/api/v1/potential-customer`, {
 				method: "GET",
 				headers: {
 					"Content-Type": "application/json",

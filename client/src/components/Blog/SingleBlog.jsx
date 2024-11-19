@@ -13,9 +13,7 @@ const SingleBlog = () => {
 	useEffect(() => {
 		const fetchBlogData = async () => {
 			try {
-				const response = await fetch(
-					`https://greenway-backend.onrender.com/api/v1/blog/${blogId}`
-				);
+				const response = await fetch(`${baseUrl}/api/v1/blog/${blogId}`);
 				if (!response.ok) {
 					throw new Error("Failed to fetch blog data");
 				}

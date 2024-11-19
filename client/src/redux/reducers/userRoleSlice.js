@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { baseUrl } from "../../Urls";
 
 const initialState = {
 	permissions: {},
@@ -10,14 +11,11 @@ export const fetchUserPermissions = createAsyncThunk(
 	"userPermissions/fetchUserPermissions",
 	async () => {
 		try {
-			const response = await fetch(
-				"https://greenway-backend.onrender.com/api/v1/permission/by-admin",
-				{
-					headers: {
-						Authorization: `Bearer ${localStorage.getItem("token")}`, // Replace with your token storage method
-					},
-				}
-			);
+			const response = await fetch(`${baseUrl}/api/v1/permission/by-admin`, {
+				headers: {
+					Authorization: `Bearer ${localStorage.getItem("token")}`, // Replace with your token storage method
+				},
+			});
 			const data = await response.json();
 			return data.permission;
 			console.log(data.permission);

@@ -5,9 +5,9 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
+import { baseUrl } from "../Urls";
 
 const Heading = () => {
-	const BaseURL = "https://greenway-backend.onrender.com";
 	const [heading, setHeading] = useState(null);
 	const [loading, setLoading] = useState(true);
 	const [isModalOpen, setIsModalOpen] = useState(false);
@@ -23,7 +23,7 @@ const Heading = () => {
 
 	const fetchHeading = async () => {
 		try {
-			const response = await fetch(`${BaseURL}/api/v1/heading`, {
+			const response = await fetch(`${baseUrl}/api/v1/heading`, {
 				method: "GET",
 				headers: {
 					"Content-Type": "application/json",

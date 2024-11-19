@@ -352,7 +352,7 @@ const UpdateProductModal = ({
 		setIsLoading(true);
 		try {
 			const response = await fetch(
-				`https://greenway-backend.onrender.com/api/v1/sub-category/by-category-id/${categoryId}`,
+				`${baseUrl}/api/v1/sub-category/by-category-id/${categoryId}`,
 				{}
 			);
 			const data = await response.json();

@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux"; // Import these hooks
 import { fetchCategories } from "../../redux/reducers/categorySlice"; // Adjust the path as needed
 import "react-toastify/dist/ReactToastify.css";
 import { ImageIcon } from "lucide-react";
+import { baseUrl } from "../../Urls";
 import { Trash2Icon } from "lucide-react";
 
 const MAX_IMAGES = 3;
@@ -87,7 +88,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 		setLoading(true);
 		try {
 			const response = await fetch(
-				`https://greenway-backend.onrender.com/api/v1/sub-category/by-category-id/${id}`
+				`${baseUrl}/api/v1/sub-category/by-category-id/${id}`
 			);
 			const data = await response.json();
 			if (data.success) {
@@ -123,16 +124,13 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 			images.forEach((img) => formData.append("images", img.file));
 
 			try {
-				const response = await fetch(
-					"https://greenway-backend.onrender.com/api/v1/product/create",
-					{
-						method: "POST",
-						body: formData,
-						headers: {
-							Authorization: `Bearer ${token}`, // Pass Bearer token
-						},
-					}
-				);
+				const response = await fetch(`${baseUrl}/api/v1/product/create`, {
+					method: "POST",
+					body: formData,
+					headers: {
+						Authorization: `Bearer ${token}`, // Pass Bearer token
+					},
+				});
 				if (!response.ok) throw new Error("Network response was not ok");
 
 				toast.success("Product added successfully!");

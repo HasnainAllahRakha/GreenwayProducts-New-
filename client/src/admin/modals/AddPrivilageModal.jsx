@@ -2,6 +2,7 @@ import React from "react";
 import { useForm, Controller } from "react-hook-form";
 import { Shield, X, Save, Lock } from "lucide-react";
 import { toast } from "react-toastify";
+import { baseUrl } from "../../Urls";
 
 const AddPrivilegeModal = ({
 	isOpen,
@@ -57,17 +58,14 @@ const AddPrivilegeModal = ({
 		};
 
 		try {
-			const response = await fetch(
-				"https://greenway-backend.onrender.com/api/v1/permission/create",
-				{
-					method: "POST",
-					headers: {
-						"Content-Type": "application/json",
-						Authorization: `Bearer ${localStorage.getItem("token")}`,
-					},
-					body: JSON.stringify(formattedData),
-				}
-			);
+			const response = await fetch(`${baseUrl}/api/v1/permission/create`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${localStorage.getItem("token")}`,
+				},
+				body: JSON.stringify(formattedData),
+			});
 
 			const result = await response.json();
 

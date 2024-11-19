@@ -1,11 +1,12 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { baseUrl } from "../../Urls";
 
 // Async thunk for fetching all categories
 export const fetchCategories = createAsyncThunk(
 	"category/fetchCategories",
 	async (_, { rejectWithValue }) => {
 		try {
-			const response = await fetch("https://greenway-backend.onrender.com/api/v1/category"); // API endpoint to fetch categories
+			const response = await fetch(`${baseUrl}/api/v1/category`); // API endpoint to fetch categories
 
 			const data = await response.json();
 			console.log("Fetched Categories:", data.data); // Log the fetched data
@@ -27,9 +28,7 @@ export const fetchCategoryById = createAsyncThunk(
 	"category/fetchCategoryById",
 	async (categoryId, { rejectWithValue }) => {
 		try {
-			const response = await fetch(
-				`https://greenway-backend.onrender.com/api/v1/category/${categoryId}`
-			); // Fetch category by ID
+			const response = await fetch(`${baseUrl}/api/v1/category/${categoryId}`); // Fetch category by ID
 
 			const data = await response.json();
 			console.log("Fetched Category by ID:", data.data); // Log the fetched data
@@ -61,17 +60,14 @@ export const addCategory = createAsyncThunk(
 		formData.append("image", categoryData.image); // Append the image file
 
 		try {
-			const response = await fetch(
-				"https://greenway-backend.onrender.com/api/v1/category/create",
-				{
-					method: "POST",
-					headers: {
-						// No need to set Content-Type when using FormData
-						Authorization: `Bearer ${token}`, // Include the token in the request
-					},
-					body: formData,
-				}
-			);
+			const response = await fetch(`${baseUrl}/api/v1/category/create`, {
+				method: "POST",
+				headers: {
+					// No need to set Content-Type when using FormData
+					Authorization: `Bearer ${token}`, // Include the token in the request
+				},
+				body: formData,
+			});
 
 			const result = await response.json();
 

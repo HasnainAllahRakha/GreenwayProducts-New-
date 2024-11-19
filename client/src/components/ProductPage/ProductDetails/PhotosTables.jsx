@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import QuoteModal from "../../ReuseableComponents/QuoteModel";
 import { useParams } from "react-router-dom";
+import { baseUrl } from "../../../Urls";
 import noImage from "../../../assets/noimage.png";
 
 const PhotosTables = () => {
@@ -8,19 +9,15 @@ const PhotosTables = () => {
 	const [selectedImage, setSelectedImage] = useState(0);
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [product, setProduct] = useState(null);
-	let baseUrl = "https://greenway-backend.onrender.com";
 
 	const fetchProduct = async () => {
 		try {
-			const response = await fetch(
-				`https://greenway-backend.onrender.com/api/v1/product/${id}`,
-				{
-					method: "GET",
-					headers: {
-						"Content-Type": "application/json",
-					},
-				}
-			);
+			const response = await fetch(`${baseUrl}/api/v1/product/${id}`, {
+				method: "GET",
+				headers: {
+					"Content-Type": "application/json",
+				},
+			});
 
 			if (!response.ok) {
 				throw new Error(`HTTP error! status: ${response.status}`);

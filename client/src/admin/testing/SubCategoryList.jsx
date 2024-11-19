@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { baseUrl } from "../../Urls";
 
 const SubCategoryList = ({ categoryId }) => {
 	const [subCategories, setSubCategories] = useState([]);
@@ -9,7 +10,7 @@ const SubCategoryList = ({ categoryId }) => {
 		const fetchSubCategories = async () => {
 			try {
 				const response = await fetch(
-					`https://greenway-backend.onrender.com/api/v1/sub-category/by-category-id/${categoryId}`
+					`${baseUrl}/api/v1/sub-category/by-category-id/${categoryId}`
 				);
 				const data = await response.json();
 

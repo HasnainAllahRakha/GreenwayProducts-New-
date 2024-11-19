@@ -6,18 +6,18 @@ import PC3 from "../../../assets/PC3.png";
 import PC4 from "../../../assets/PC4.png";
 import ProductModal from "../../Modals/ProductModal";
 import { useNavigate } from "react-router-dom";
+import { baseUrl } from "../../../Urls";
 
 const ProductCards = ({ headingText }) => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [selectedProduct, setSelectedProduct] = useState(null);
 	const navigate = useNavigate(); // Ensure useNavigate is called here
 	const [products, setProducts] = useState([]);
-	let baseUrl = "https://greenway-backend.onrender.com"; // Base URL
 
 	const fetchProducts = async () => {
 		try {
 			const response = await fetch(
-				`https://greenway-backend.onrender.com/api/v1/products?categoryName=${headingText}`, // Fetch products based on the name
+				`${baseUrl}/api/v1/products?categoryName=${headingText}`, // Fetch products based on the name
 				{
 					method: "GET",
 					headers: {

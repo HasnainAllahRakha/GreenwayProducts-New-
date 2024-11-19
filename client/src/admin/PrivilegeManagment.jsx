@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Eye, Trash2Icon, Search, EyeIcon, Pen, Flag } from "lucide-react";
 import AddPrivilegeModal from "./modals/AddPrivilageModal";
 import UpdatePrivilegeModal from "./modals/UpdatePrivilegeModal";
+import { baseUrl } from "../Urls";
 import { set } from "react-hook-form";
 import { toast } from "react-toastify";
 
@@ -19,14 +20,11 @@ const PrivilegeManagement = () => {
 	const fetchPrivileges = async () => {
 		try {
 			const token = localStorage.getItem("token");
-			const response = await fetch(
-				"https://greenway-backend.onrender.com/api/v1/permission/",
-				{
-					headers: {
-						Authorization: `Bearer ${token}`,
-					},
-				}
-			);
+			const response = await fetch(`${baseUrl}/api/v1/permission/`, {
+				headers: {
+					Authorization: `Bearer ${token}`,
+				},
+			});
 			const data = await response.json();
 
 			if (data.success) {
@@ -99,7 +97,7 @@ const PrivilegeManagement = () => {
 		try {
 			const token = localStorage.getItem("token");
 			const response = await fetch(
-				`https://greenway-backend.onrender.com/api/v1/permission/${privilegeId}`,
+				`${baseUrl}/api/v1/permission/${privilegeId}`,
 				{
 					method: "DELETE",
 					headers: {
