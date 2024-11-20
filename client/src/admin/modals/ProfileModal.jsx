@@ -114,10 +114,6 @@ const ProfileModal = ({
       });
 
       // Log the request details
-      console.log(
-        "Request URL:",
-        `https://greenway-backend.onrender.com/api/v1/admin/update${user._id}`
-      );
       console.log("Changed fields:", changedFields);
       console.log("Request body:", updateData);
       console.log("Request body (stringified):", JSON.stringify(updateData));
