@@ -8,7 +8,6 @@ import UpdateCatergory from "../admin/modals/UpdateCatergory";
 import { toast } from "react-toastify"; // For displaying messages
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
-import { baseUrl } from "../Urls";
 import config from "../config/config";
 import {
 	ChevronDown,
@@ -47,7 +46,7 @@ const CategoriesTable = () => {
 	// Fetch categories from API
 	const fetchCategories = async () => {
 		try {
-			const response = await fetch(`${BaseURL}/api/v1/category`);
+			const response = await fetch(`${config.baseUrl}/api/v1/category`);
 			if (!response.ok) {
 				throw new Error(`HTTP error! status: ${response.status}`);
 			}
@@ -154,7 +153,7 @@ const CategoriesTable = () => {
 	const handleDeleteCategory = async (categoryId) => {
 		try {
 			const response = await fetch(
-				`${BaseURL}/api/v1/category/delete/${categoryId}`,
+				`${config.baseUrl}/api/v1/category/delete/${categoryId}`,
 				{
 					method: "DELETE",
 					headers: {
@@ -188,7 +187,7 @@ const CategoriesTable = () => {
 	const handleDeleteSubCategory = async (categoryId) => {
 		try {
 			const response = await fetch(
-				`${BaseURL}/api/v1/sub-category/delete/${categoryId}`,
+				`${config.baseUrl}/api/v1/sub-category/delete/${categoryId}`,
 				{
 					method: "DELETE",
 					headers: {
@@ -307,7 +306,7 @@ const CategoriesTable = () => {
 											<img
 												src={
 													category?.image
-														? `${BaseURL}/${category.image}`
+														? `${config.baseUrl}/${category.image}`
 														: noimage
 												}
 												alt={category.title}
@@ -413,7 +412,7 @@ const CategoriesTable = () => {
 																		{subCategory.image && (
 																			<div className="flex items-center justify-center">
 																				<img
-																					src={`${BaseURL}/${subCategory.image}`}
+																					src={`${config.baseUrl}/${subCategory.image}`}
 																					alt={subCategory.name}
 																					className="w-10 h-10 object-fit rounded"
 																					onError={(e) => {
@@ -468,7 +467,7 @@ const CategoriesTable = () => {
 																<div className="mb-4 relative">
 																	{selectedSubCategory?.image?.length ? (
 																		<img
-																			src={`${BaseURL}/${selectedSubCategory.image}`}
+																			src={`${config.baseUrl}/${selectedSubCategory.image}`}
 																			alt="blog image"
 																			className="w-full h-40 object-contain rounded"
 																			onError={(e) => {
@@ -548,7 +547,7 @@ const CategoriesTable = () => {
 					<div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
 						<h2 className="text-xl font-semibold mb-4">Category Details</h2>
 						<img
-							src={`${BaseURL}/${selectedCategory.image}`}
+							src={`${config.baseUrl}/${selectedCategory.image}`}
 							// alt={`Product Image ${currentIndex + 1}`}
 							alt="blog image"
 							className="w-full h-40 object-contain rounded"
