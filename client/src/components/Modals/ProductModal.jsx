@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { baseUrl } from "../../Urls.js";
+import config from "../../config/config.js";
 import noimage from "../../assets/noimage.png";
 
 import { HiArrowLongRight } from "react-icons/hi2";
@@ -23,7 +23,7 @@ const ProductModal = ({ isOpen, onClose, product }) => {
 					{/* Image Section */}
 					<div className="w-full md:w-1/2 p-4 sm:p-6 flex items-center justify-center">
 						<img
-							src={`${baseUrl}${product.images[0]}`}
+							src={`${config.baseUrl}${product.images[0]}`}
 							alt={product.name}
 							className="max-w-full h-auto object-contain max-h-[300px] md:max-h-[400px]"
 							onError={(e) => {

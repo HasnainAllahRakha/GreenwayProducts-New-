@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import QuoteModal from "../../ReuseableComponents/QuoteModel";
 import { useParams } from "react-router-dom";
-import { baseUrl } from "../../../Urls";
+import config from "../../../config/config";
 import noImage from "../../../assets/noimage.png";
 
 const PhotosTables = () => {
@@ -12,7 +12,7 @@ const PhotosTables = () => {
 
 	const fetchProduct = async () => {
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/product/${id}`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/product/${id}`, {
 				method: "GET",
 				headers: {
 					"Content-Type": "application/json",
@@ -96,7 +96,7 @@ const PhotosTables = () => {
 							onClick={() => setSelectedImage(index)}
 						>
 							<img
-								src={`${baseUrl}${img}`}
+								src={`${config.baseUrl}${img}`}
 								alt={`Mop Bucket ${index + 1}`}
 								className="object-contain sm:max-w-[100px] h-auto mx-auto"
 								onError={(e) => {
@@ -111,7 +111,7 @@ const PhotosTables = () => {
 				<div className="flex-grow mb-6 lg:mb-0">
 					<div className="border-2 border-primary rounded-md p-2">
 						<img
-							src={`${baseUrl}${product?.images[selectedImage]}`}
+							src={`${config.baseUrl}${product?.images[selectedImage]}`}
 							alt="Image"
 							className="w-full h-[400px] object-contain"
 							onError={(e) => {
