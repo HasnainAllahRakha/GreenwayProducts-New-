@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { baseUrl } from "../Urls";
+
+import config from "../config/config";
 import Loader from "../components/ReuseableComponents/LoaderAdmin"; // Assuming you have a Loader component
 
 const LogTable = () => {
@@ -10,7 +11,7 @@ const LogTable = () => {
 	const [searchTerm, setSearchTerm] = useState("");
 	const token = localStorage.getItem("token");
 
-	const BaseURL = `${baseUrl}/api/v1/server-logger/`;
+	const BaseURL = `${config.baseUrl}/api/v1/server-logger/`;
 
 	const fetchLogs = async () => {
 		try {

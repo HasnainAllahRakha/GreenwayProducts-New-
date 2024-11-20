@@ -4,7 +4,8 @@ import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import AddProduct from "../admin/testing/ProductModal";
 import UpdateProductModal from "./modals/UpdateProductModal";
 import { toast } from "react-toastify";
-import { baseUrl } from "../Urls";
+
+import config from "../config/config";
 import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import noimage from "../assets/noimage.png";
@@ -41,7 +42,7 @@ const ProductsTables = () => {
 
 	const fetchProducts = async () => {
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/product`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/product`, {
 				method: "GET",
 				headers: { "Content-Type": "application/json" },
 			});
@@ -147,7 +148,7 @@ const ProductsTables = () => {
 	const handleDeleteProduct = async (productId) => {
 		try {
 			const response = await fetch(
-				`${BaseURL}/api/v1/product/delete/${productId}`,
+				`${config.baseUrl}/api/v1/product/delete/${productId}`,
 				{
 					method: "DELETE",
 					headers: {
@@ -202,7 +203,7 @@ const ProductsTables = () => {
 
 		try {
 			const response = await fetch(
-				`${BaseURL}/api/v1/product/status-change/${productId}`,
+				`${config.baseUrl}/api/v1/product/status-change/${productId}`,
 				{
 					method: "PATCH",
 					headers: {
@@ -460,7 +461,7 @@ const ProductsTables = () => {
 							{selectedProduct?.images?.length ? (
 								<>
 									<img
-										src={`${baseUrl}${selectedProduct.images[currentIndex]}`}
+										src={`${config.baseUrl}${selectedProduct.images[currentIndex]}`}
 										alt={`Product Image ${currentIndex + 1}`}
 										className="w-full h-40 object-contain rounded"
 										onError={(e) => {

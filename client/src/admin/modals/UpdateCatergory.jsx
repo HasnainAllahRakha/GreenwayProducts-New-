@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import { baseUrl } from "../../Urls";
+import config from "../config/config";
 import { Trash2Icon } from "lucide-react";
 const UpdateCategory = ({
 	isOpen,
@@ -97,7 +97,7 @@ const UpdateCategory = ({
 							{image ? (
 								<div className="relative">
 									<img
-										src={`${baseUrl}${image}`}
+										src={`${config.baseUrl}${image}`}
 										alt="Category"
 										className="w-full h-48 object-cover rounded-lg border-2 border-gray-700"
 									/>

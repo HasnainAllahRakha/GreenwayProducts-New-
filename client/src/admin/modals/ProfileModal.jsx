@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Pencil } from "lucide-react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css"; // Import the CSS for styling
+import config from "../config/config";
 
 const ProfileModal = ({
   user,
@@ -15,6 +16,7 @@ const ProfileModal = ({
   const [changedFields, setChangedFields] = useState({});
   const [isUpdating, setIsUpdating] = useState(false);
   const token = localStorage.getItem("token");
+  
 
   useEffect(() => {
     if (isProfileModalOpen) {
@@ -119,7 +121,7 @@ const ProfileModal = ({
       console.log("Request body (stringified):", JSON.stringify(updateData));
 
       const response = await fetch(
-        `https://greenway-backend.onrender.com/api/v1/admin/update/${user._id}`,
+        `${config.baseUrl}/api/v1/admin/update/${user._id}`,
         {
           method: "PATCH",
           headers: {

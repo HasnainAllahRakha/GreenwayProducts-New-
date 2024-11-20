@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { baseUrl } from "../../Urls";
+import config from "../config/config";
 
 const AddBlog = ({ isOpen, onClose, onAddBlog }) => {
 	const [image, setImage] = useState(null);
@@ -71,7 +71,7 @@ const AddBlog = ({ isOpen, onClose, onAddBlog }) => {
 			formData.append("image", image.file);
 			formData.append("author", author);
 
-			const response = await fetch(`${baseUrl}/api/v1/blog/create`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/blog/create`, {
 				method: "POST",
 				headers: {
 					Authorization: `Bearer ${token}`,
