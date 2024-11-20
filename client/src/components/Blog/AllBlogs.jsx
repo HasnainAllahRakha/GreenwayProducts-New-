@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import BlogCard from "./BlogCard";
 import Loader from "../ReuseableComponents/Loader";
 import SearchBarBlog from "../ReuseableComponents/SearchBarBlog";
-import {blogsUrl,baseUrl} from "../../Urls"
+import { blogsUrl } from "../../Urls";
+import config from "../../config/config";
 
 const AllBlogs = () => {
 	const [blogs, setBlogs] = useState([]);
@@ -10,7 +11,6 @@ const AllBlogs = () => {
 	const [loading, setLoading] = useState(true);
 	const [currentPage, setCurrentPage] = useState(1);
 	const blogsPerPage = 6; // Changed to 6 for better grid display (3 rows of 2)
-
 
 	const fetchBlog = async () => {
 		try {
@@ -97,7 +97,7 @@ const AllBlogs = () => {
 								currentBlogs.map((blog) => (
 									<BlogCard
 										key={blog._id}
-										image={`${baseUrl}${blog?.image}`}
+										image={`${config.baseUrl}${blog?.image}`}
 										heading={blog.title}
 										description={blog.content}
 										blogId={blog._id}

@@ -42,7 +42,7 @@ const ProductsTables = () => {
 
 	const fetchProducts = async () => {
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/product`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/product`, {
 				method: "GET",
 				headers: { "Content-Type": "application/json" },
 			});
@@ -461,7 +461,7 @@ const ProductsTables = () => {
 							{selectedProduct?.images?.length ? (
 								<>
 									<img
-										src={`${baseUrl}${selectedProduct.images[currentIndex]}`}
+										src={`${config.baseUrl}${selectedProduct.images[currentIndex]}`}
 										alt={`Product Image ${currentIndex + 1}`}
 										className="w-full h-40 object-contain rounded"
 										onError={(e) => {

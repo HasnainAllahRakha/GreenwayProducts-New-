@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { baseUrl } from "../../Urls";
+
 import noimage from "../../assets/noimage.png"; // Import default image
+import config from "../../config/config";
 
 const SingleBlog = () => {
 	const { blogId } = useParams();
@@ -13,7 +14,7 @@ const SingleBlog = () => {
 	useEffect(() => {
 		const fetchBlogData = async () => {
 			try {
-				const response = await fetch(`${baseUrl}/api/v1/blog/${blogId}`);
+				const response = await fetch(`${config.baseUrl}/api/v1/blog/${blogId}`);
 				if (!response.ok) {
 					throw new Error("Failed to fetch blog data");
 				}
@@ -99,7 +100,9 @@ const SingleBlog = () => {
 						</div>
 					)}
 					<img
-						src={blogData.image ? `${baseUrl}${blogData.image}` : noimage}
+						src={
+							blogData.image ? `${config.baseUrl}${blogData.image}` : noimage
+						}
 						alt={blogData.title}
 						className={`w-full h-full object-contain ${
 							imageLoaded ? "opacity-100" : "opacity-0"

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import Logo from "../../assets/Logo/Logo.svg";
 import { toast } from "react-toastify";
-import { baseUrl } from "../../Urls";
+import config from "../../config/config";
 
 const ForgetPasswordModal = ({ isOpen, onClose }) => {
 	const {
@@ -18,13 +18,16 @@ const ForgetPasswordModal = ({ isOpen, onClose }) => {
 		setLoading(true);
 		setMessage(null);
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/auth/forgot-password`, {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({ email: data.email }),
-			});
+			const response = await fetch(
+				`${config.baseUrl}/api/v1/auth/forgot-password`,
+				{
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify({ email: data.email }),
+				}
+			);
 
 			const result = await response.json();
 			if (result.status) {
