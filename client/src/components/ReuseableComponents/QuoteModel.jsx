@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { baseUrl } from "../../Urls";
+import config from "../config/config";
 
 const QuoteModal = ({ setIsModalOpen, product }) => {
 	const [successMessage, setSuccessMessage] = useState("");
@@ -25,7 +25,7 @@ const QuoteModal = ({ setIsModalOpen, product }) => {
 
 	const onSubmit = async (data) => {
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/quotation/create`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/quotation/create`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",

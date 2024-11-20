@@ -3,9 +3,9 @@ import React, { useState, useEffect } from "react";
 import ProductModal from "../Modals/ProductModal";
 import noImage from "../../assets/noimage.png";
 import { useNavigate } from "react-router-dom";
+import config from "../config/config";
 import {
   categoryBasedProduct,
-  baseUrl,
   subCategoryBasedProduct,
 } from "../../Urls";
 import Loader from "./Loader";
@@ -22,7 +22,7 @@ const ProductCards = ({ categoryId, check }) => {
     setIsLoading(true); // Start loading
     try {
       const response = await fetch(
-        `${baseUrl}${categoryBasedProduct}${categoryId}`, // Fetch products based on the category Id
+        `${config.baseUrl}${categoryBasedProduct}${categoryId}`, // Fetch products based on the category Id
         {
           method: "GET",
           headers: {
@@ -49,7 +49,7 @@ const ProductCards = ({ categoryId, check }) => {
     setIsLoading(true); // Start loading
     try {
       const response = await fetch(
-        `${baseUrl}${subCategoryBasedProduct}${categoryId}`, // Fetch products based on the category Id
+        `${config.baseUrl}${subCategoryBasedProduct}${categoryId}`, // Fetch products based on the category Id
         {
           method: "GET",
           headers: {
@@ -220,7 +220,7 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
       {/* Image Container */}
       <div className="flex items-center justify-center sm:h-[300px] h-[250px] relative overflow-hidden">
         <img
-          src={`${baseUrl}${product.images[0]}`}
+          src={`${config.baseUrl}${product.images[0]}`}
           alt={product.name}
           className={`transition-transform duration-300 ${
             isHovered ? "scale-95" : "scale-100"

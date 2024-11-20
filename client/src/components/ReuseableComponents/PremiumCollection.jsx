@@ -2,7 +2,8 @@ import React, { useEffect, useState } from "react";
 import ProductModal from "../Modals/ProductModal";
 import { useNavigate } from "react-router-dom";
 import noimage from "../../assets/noimage.png";
-import { productsUrl, baseUrl } from "../../Urls";
+import { productsUrl} from "../../Urls";
+import config from "../config/config";
 
 const PremiumCollection = () => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
@@ -58,7 +59,7 @@ const PremiumCollection = () => {
 								product={product}
 								handleOpenModal={handleOpenModal}
 								navigate={navigate}
-								baseUrl={baseUrl}
+								baseUrl={config.baseUrl}
 							/>
 						))}
 					</div>

@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { fetchCategoryUrl, baseUrl } from "../../Urls";
+import { fetchCategoryUrl} from "../../Urls";
 import Loader from "./Loader";
 import noimage from "../../assets/noimage.png";
 import { useNavigate } from "react-router-dom";
+import config from "../config/config";
 
 export function Category({ shouldDisplay }) {
 	const navigate = useNavigate();
@@ -50,7 +51,7 @@ export function Category({ shouldDisplay }) {
 	const fetchSubCategoryCount = async (categoryId) => {
 		try {
 			const response = await fetch(
-				`${baseUrl}/api/v1/count/sub-category-count-by-category-id/${categoryId}`
+				`${config.baseUrl}/api/v1/count/sub-category-count-by-category-id/${categoryId}`
 			);
 
 			if (!response.ok) throw new Error("Failed to fetch subcategory count");
@@ -141,7 +142,7 @@ export function Category({ shouldDisplay }) {
 									className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
 								>
 									<img
-										src={`${baseUrl}/${item.image}`}
+										src={`${config.baseUrl}/${item.image}`}
 										alt={item.name}
 										className="object-cover w-full h-full"
 										onError={(e) => {

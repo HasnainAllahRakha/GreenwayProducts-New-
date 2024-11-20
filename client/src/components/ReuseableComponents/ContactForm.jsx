@@ -4,7 +4,7 @@ import achievement from "../../assets/achievement.png";
 import smallFactory from "../../assets/smallFactory.png";
 import trust from "../../assets/trust.png";
 import { useForm } from "react-hook-form";
-import { baseUrl } from "../../Urls";
+import config from "../config/config";
 
 const ContactForm = () => {
 	const [successMessage, setSuccessMessage] = useState("");
@@ -36,7 +36,7 @@ const ContactForm = () => {
 	useEffect(() => {
 		const fetchProducts = async () => {
 			try {
-				const response = await fetch(`${baseUrl}/api/v1/product`);
+				const response = await fetch(`${config.baseUrl}/api/v1/product`);
 				if (!response.ok) {
 					throw new Error("Failed to fetch products");
 				}
@@ -90,7 +90,7 @@ const ContactForm = () => {
 	const onSubmit = async (data) => {
 		console.log("Submitting data:", data);
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/quotation/create`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/quotation/create`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
