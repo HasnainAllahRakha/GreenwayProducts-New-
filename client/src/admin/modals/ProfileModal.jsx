@@ -250,7 +250,7 @@ const ProfileModal = ({
               className="px-4 py-2 text-sm sm:text-base bg-gray-500 hover:bg-gray-600 
                 text-white rounded-lg transition-colors"
             >
-              Cancel
+              Cance
             </button>
             <button
               onClick={handleUpdate}
