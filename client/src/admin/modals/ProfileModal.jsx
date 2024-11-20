@@ -177,7 +177,9 @@ const ProfileModal = ({
     isProfileModalOpen && (
       <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
         <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md sm:max-w-sm lg:max-w-lg overflow-y-auto max-h-full">
-          <h2 className="text-lg font-bold mb-4 text-center">User Profile</h2>
+          <h2 className="text-lg lg:text-xl font-bold mb-4 text-center">
+            User Profile
+          </h2>
           <div className="flex flex-col gap-4">
             {[
               { label: "Username", field: "username" },
@@ -189,11 +191,11 @@ const ProfileModal = ({
               { label: "Dob", field: "dateOfBirth" },
             ].map(({ label, field }) => (
               <div key={field}>
-                <label className="block text-gray-700 text-sm">{label}</label>
+                <label className="block text-gray-700 text-sm lg:text-base">{label}</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
-                    className={`border rounded-md p-2 w-full ${
+                    className={`border rounded-md p-2 w-full text-sm lg:text-base ${
                       !["email", "contactNumber", "address"].includes(field)
                         ? "bg-gray-100 text-gray-600 cursor-default"
                         : errors[field]
@@ -218,35 +220,35 @@ const ProfileModal = ({
                       className="bg-gray-700 p-2 rounded-lg hover:bg-primary hover:scale-110 transition-all duration-200 cursor-pointer"
                       onClick={() => setEditableField(field)}
                     >
-                      <Pencil className="text-white" />
+                      <Pencil className="text-white text-sm lg:text-base" />
                     </div>
                   )}
                 </div>
                 {editableField === field && (
-                  <small className="text-green-600 block">
+                  <small className="text-green-600 block text-xs lg:text-sm">
                     Now you can edit this field.
                   </small>
                 )}
                 {errors[field] && (
-                  <small className="text-red-500">{errors[field]}</small>
+                  <small className="text-red-500 text-xs lg:text-sm">{errors[field]}</small>
                 )}
               </div>
             ))}
           </div>
           {errors.submit && (
-            <div className="text-red-500 mt-2">{errors.submit}</div>
+            <div className="text-red-500 mt-2 text-sm lg:text-base">{errors.submit}</div>
           )}
           <div className="flex justify-end gap-2 mt-4">
             <button
               onClick={handleCancel}
-              className="px-4 py-2 bg-gray-500 text-white rounded-lg"
+              className="px-2 py-1 lg:px-4 lg:py-2 bg-gray-500 text-white text-sm lg:text-base rounded-lg"
             >
               Cancel
             </button>
             <button
               onClick={handleUpdate}
               disabled={isUpdateDisabled()}
-              className={`px-4 py-2 ${
+              className={`px-2 py-1 lg:px-4 lg:py-2 text-sm lg:text-base ${
                 isUpdateDisabled()
                   ? "bg-gray-300 cursor-not-allowed"
                   : "bg-primary hover:bg-primary/90"
@@ -259,7 +261,6 @@ const ProfileModal = ({
       </div>
     )
   )
-    
   }    
 
 
