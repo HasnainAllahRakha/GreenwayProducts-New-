@@ -11,11 +11,6 @@ partnerLogoRouter.post(
   upload.single("image"),
   partnerLogoController.createPartnerLogo
 );
-partnerLogoRouter.get(
-  "/",
-  verifyJwt,
-  loggerMiddleware,
-  partnerLogoController.getAllPartnerLogos
-);
+partnerLogoRouter.get("/", partnerLogoController.getAllPartnerLogos);
 
 module.exports = partnerLogoRouter;
