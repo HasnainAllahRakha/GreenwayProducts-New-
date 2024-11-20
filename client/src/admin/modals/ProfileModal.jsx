@@ -14,7 +14,7 @@ const ProfileModal = ({
   const [errors, setErrors] = useState({});
   const [changedFields, setChangedFields] = useState({});
   const [isUpdating, setIsUpdating] = useState(false);
-  const token = localStorage.getItem('token');
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
     if (isProfileModalOpen) {
@@ -191,7 +191,9 @@ const ProfileModal = ({
               { label: "Dob", field: "dateOfBirth" },
             ].map(({ label, field }) => (
               <div key={field}>
-                <label className="block text-gray-700 text-sm lg:text-base">{label}</label>
+                <label className="block text-gray-700 text-sm lg:text-base">
+                  {label}
+                </label>
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
@@ -230,13 +232,17 @@ const ProfileModal = ({
                   </small>
                 )}
                 {errors[field] && (
-                  <small className="text-red-500 text-xs lg:text-sm">{errors[field]}</small>
+                  <small className="text-red-500 text-xs lg:text-sm">
+                    {errors[field]}
+                  </small>
                 )}
               </div>
             ))}
           </div>
           {errors.submit && (
-            <div className="text-red-500 mt-2 text-sm lg:text-base">{errors.submit}</div>
+            <div className="text-red-500 mt-2 text-sm lg:text-base">
+              {errors.submit}
+            </div>
           )}
           <div className="flex justify-end gap-2 mt-4">
             <button
@@ -260,9 +266,7 @@ const ProfileModal = ({
         </div>
       </div>
     )
-  )
-  }    
-
-
+  );
+};
 
 export default ProfileModal;
