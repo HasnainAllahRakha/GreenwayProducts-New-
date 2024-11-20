@@ -171,92 +171,103 @@ const ProfileModal = ({
 		});
 	};
 
-	return (
-		isProfileModalOpen && (
-			<div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-				<div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md">
-					<h2 className="text-lg font-bold mb-4">User Profile</h2>
-					<div className="flex flex-col gap-4">
-						{[
-							{ label: "Username", field: "username" },
-							{ label: "Email", field: "email" },
-							{ label: "Contact", field: "contactNumber" },
-							{ label: "Address", field: "address" },
-							{ label: "Gender", field: "gender" },
-							{ label: "Role", field: "role" },
-							{ label: "Dob", field: "dateOfBirth" },
-						].map(({ label, field }) => (
-							<div key={field}>
-								<label className="block text-gray-700">{label}</label>
-								<div className="flex items-center gap-2">
-									<input
-										type="text"
-										className={`border rounded-md p-2 w-full  ${
-											!["email", "contactNumber", "address"].includes(field)
-												? "bg-gray-100 text-gray-600 cursor-default"
-												: errors[field]
-												? "border-red-500"
-												: changedFields[field]
-												? "border-green-500"
-												: ""
-										}`}
-										value={
-											field === "dateOfBirth"
-												? formatDate(tempUser[field])
-												: tempUser[field] || ""
-										}
-										readOnly={editableField !== field}
-										disabled={
-											!["email", "contactNumber", "address"].includes(field)
-										}
-										onChange={(e) => handleFieldChange(field, e.target.value)}
-									/>
-									{["email", "contactNumber", "address"].includes(field) && (
-										<div
-											className="bg-gray-700 p-2 rounded-lg hover:bg-primary hover:scale-110 transition-all duration-200 cursor-pointer"
-											onClick={() => setEditableField(field)}
-										>
-											<Pencil className="text-white" />
-										</div>
-									)}
-								</div>
-								{editableField === field && (
-									<small className="text-green-600 block">
-										Now you can edit this field.
-									</small>
-								)}
-								{errors[field] && (
-									<small className="text-red-500">{errors[field]}</small>
-								)}
-							</div>
-						))}
-					</div>
-					{errors.submit && (
-						<div className="text-red-500 mt-2">{errors.submit}</div>
-					)}
-					<div className="flex justify-end gap-2 mt-4">
-						<button
-							onClick={handleCancel}
-							className="px-4 py-2 bg-gray-500 text-white rounded-lg"
-						>
-							Cancel
-						</button>
-						<button
-							onClick={handleUpdate}
-							disabled={isUpdateDisabled()}
-							className={`px-4 py-2 ${
-								isUpdateDisabled()
-									? "bg-gray-300 cursor-not-allowed"
-									: "bg-primary hover:bg-primary/90"
-							} text-white rounded-lg`}
-						>
-							{isUpdating ? "Updating..." : "Update"}
-						</button>
-					</div>
-				</div>
-			</div>
-		)
-	);
+	const fields = [
+    { label: "Username", field: "username" },
+    { label: "Email", field: "email" },
+    { label: "Contact", field: "contactNumber" },
+    { label: "Address", field: "address" },
+    { label: "Gender", field: "gender" },
+    { label: "Role", field: "role" },
+    { label: "Date of Birth", field: "dateOfBirth" },
+  ];
+
+  return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-y-auto">
+      <div className="bg-white rounded-lg shadow-lg w-full max-w-md mx-auto">
+        <div className="p-4 sm:p-6">
+          <h2 className="text-xl font-bold mb-4">User Profile</h2>
+          
+          <div className="space-y-4">
+            {fields.map(({ label, field }) => (
+              <div key={field}>
+                <label className="block text-gray-700 text-sm font-medium mb-1">
+                  {label}
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    className={`border rounded-md p-2 w-full text-sm sm:text-base
+                      ${!["email", "contactNumber", "address"].includes(field)
+                        ? "bg-gray-100 text-gray-600 cursor-default"
+                        : errors[field]
+                        ? "border-red-500"
+                        : changedFields[field]
+                        ? "border-green-500"
+                        : "border-gray-300"
+                      }
+                      focus:outline-none focus:ring-2 focus:ring-blue-500
+                    `}
+                    value={
+                      field === "dateOfBirth"
+                        ? formatDate(tempUser[field])
+                        : tempUser[field] || ""
+                    }
+                    readOnly={editableField !== field}
+                    disabled={
+                      !["email", "contactNumber", "address"].includes(field)
+                    }
+                    onChange={(e) => handleFieldChange(field, e.target.value)}
+                  />
+                  {["email", "contactNumber", "address"].includes(field) && (
+                    <button
+                      className="flex-shrink-0 bg-gray-700 p-1.5 sm:p-2 rounded-lg hover:bg-blue-600 
+                        transition-all duration-200 cursor-pointer"
+                      onClick={() => setEditableField(field)}
+                    >
+                      <Pencil className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+                    </button>
+                  )}
+                </div>
+                {editableField === field && (
+                  <small className="text-green-600 block mt-1">
+                    Now you can edit this field.
+                  </small>
+                )}
+                {errors[field] && (
+                  <small className="text-red-500 block mt-1">{errors[field]}</small>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {errors.submit && (
+            <div className="text-red-500 mt-4 text-sm">{errors.submit}</div>
+          )}
+
+          <div className="flex justify-end gap-2 mt-6">
+            <button
+              onClick={handleCancel}
+              className="px-4 py-2 text-sm sm:text-base bg-gray-500 hover:bg-gray-600 
+                text-white rounded-lg transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={handleUpdate}
+              disabled={isUpdateDisabled()}
+              className={`px-4 py-2 text-sm sm:text-base rounded-lg transition-colors
+                ${isUpdateDisabled()
+                  ? "bg-gray-300 cursor-not-allowed"
+                  : "bg-blue-600 hover:bg-blue-700 text-white"
+                }`}
+            >
+              {isUpdating ? "Updating..." : "Update"}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default ProfileModal;
