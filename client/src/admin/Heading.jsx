@@ -6,6 +6,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
 import { baseUrl } from "../Urls";
+import config from "../config/config";
 
 const Heading = () => {
 	const [heading, setHeading] = useState(null);
@@ -23,7 +24,7 @@ const Heading = () => {
 
 	const fetchHeading = async () => {
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/heading`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/heading`, {
 				method: "GET",
 				headers: {
 					"Content-Type": "application/json",

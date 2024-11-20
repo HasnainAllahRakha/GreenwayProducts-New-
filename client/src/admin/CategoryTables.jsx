@@ -9,6 +9,7 @@ import { toast } from "react-toastify"; // For displaying messages
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
 import { baseUrl } from "../Urls";
+import config from "../config/config";
 import {
 	ChevronDown,
 	ChevronLeft,
@@ -232,7 +233,7 @@ const CategoriesTable = () => {
 			try {
 				// Fetch sub-categories for the selected category
 				const response = await fetch(
-					`${baseUrl}/api/v1/sub-category/by-category-id/${id}`
+					`${config.baseUrl}/api/v1/sub-category/by-category-id/${id}`
 				);
 				const data = await response.json();
 				console.log(data);

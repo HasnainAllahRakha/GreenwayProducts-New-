@@ -9,6 +9,7 @@ import noimage from "../assets/noimage.png";
 import UpdateBlogModal from "./modals/UpdateBlogModal";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { baseUrl } from "../Urls";
+import config from "../config/config";
 
 // ImageModal Component
 const ImageModal = ({ imageUrl, onClose }) => {
@@ -129,7 +130,7 @@ const BlogsTables = () => {
 		});
 
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/blog/${blogId}`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/blog/${blogId}`, {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",

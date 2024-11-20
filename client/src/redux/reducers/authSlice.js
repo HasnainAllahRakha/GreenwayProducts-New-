@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { baseUrl } from "../../Urls";
+
+import config from "../../config/config";
 
 // Async thunk for login
 
@@ -7,7 +8,7 @@ export const login = createAsyncThunk(
 	"auth/login",
 	async ({ username, password }, { rejectWithValue }) => {
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/auth/login`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/auth/login`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -40,7 +41,7 @@ export const register = createAsyncThunk(
 	"auth/register",
 	async (userData, { rejectWithValue }) => {
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/admin/register`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/admin/register`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
