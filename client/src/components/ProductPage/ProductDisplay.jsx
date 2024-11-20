@@ -2,7 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Loader from "../ReuseableComponents/Loader";
 import noimage from "../../assets/noimage.png";
-import { baseUrl, fetchCategoryUrl } from "../../Urls";
+import { fetchCategoryUrl } from "../../Urls";
+import config from "../../config/config";
 import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ name, image, data, subCategoryCount }) => {
@@ -126,7 +127,9 @@ const ProductDisplay = () => {
 							key={category._id}
 							name={category.name || "Under Review"}
 							data={category}
-							image={category.image ? `${baseUrl}/${category.image}` : noimage}
+							image={
+								category.image ? `${config.baseUrl}/${category.image}` : noimage
+							}
 							subCategoryCount={subCategoryCounts[category._id] || 0}
 						/>
 					))}

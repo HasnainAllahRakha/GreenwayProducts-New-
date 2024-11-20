@@ -6,7 +6,7 @@ import PC3 from "../../../assets/PC3.png";
 import PC4 from "../../../assets/PC4.png";
 import ProductModal from "../../Modals/ProductModal";
 import { useNavigate } from "react-router-dom";
-import { baseUrl } from "../../../Urls";
+import config from "../../../config/config";
 
 const ProductCards = ({ headingText }) => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
@@ -17,7 +17,7 @@ const ProductCards = ({ headingText }) => {
 	const fetchProducts = async () => {
 		try {
 			const response = await fetch(
-				`${baseUrl}/api/v1/products?categoryName=${headingText}`, // Fetch products based on the name
+				`${config.baseUrl}/api/v1/products?categoryName=${headingText}`, // Fetch products based on the name
 				{
 					method: "GET",
 					headers: {
