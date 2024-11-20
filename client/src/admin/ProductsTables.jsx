@@ -8,7 +8,6 @@ import { baseUrl } from "../Urls";
 import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import noimage from "../assets/noimage.png";
-import { baseUrl } from "../Urls";
 
 const ProductsTables = () => {
 	const [products, setProducts] = useState([]);
