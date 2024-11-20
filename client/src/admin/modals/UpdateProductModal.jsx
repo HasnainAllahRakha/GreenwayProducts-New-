@@ -544,7 +544,7 @@ const UpdateProductModal = ({
 								<div className="mb-4">
 									<label className="block text-sm mb-2">Subcategory</label>
 									<select
-										{...register("subCategory", { required: true })}
+										{...register("subCategory")}
 										onChange={handleSubCategoryChange}
 										value={currentSubCategoryId || ""}
 										className={`w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200 ${
