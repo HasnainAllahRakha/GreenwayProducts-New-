@@ -148,7 +148,7 @@ const ProductsTables = () => {
 	const handleDeleteProduct = async (productId) => {
 		try {
 			const response = await fetch(
-				`${BaseURL}/api/v1/product/delete/${productId}`,
+				`${config.baseUrl}/api/v1/product/delete/${productId}`,
 				{
 					method: "DELETE",
 					headers: {
@@ -203,7 +203,7 @@ const ProductsTables = () => {
 
 		try {
 			const response = await fetch(
-				`${BaseURL}/api/v1/product/status-change/${productId}`,
+				`${config.baseUrl}/api/v1/product/status-change/${productId}`,
 				{
 					method: "PATCH",
 					headers: {

@@ -8,7 +8,6 @@ import { ChevronDown, Trash2Icon, EyeIcon, Pen } from "lucide-react";
 import noimage from "../assets/noimage.png";
 import UpdateBlogModal from "./modals/UpdateBlogModal";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
-import { baseUrl } from "../Urls";
 import config from "../config/config";
 
 // ImageModal Component
@@ -54,7 +53,7 @@ const BlogsTables = () => {
 
 	const fetchBlog = async () => {
 		try {
-			const response = await fetch(`${baseURL}/api/v1/blog`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/blog`, {
 				method: "GET",
 				headers: {
 					"Content-Type": "application/json",
@@ -100,7 +99,7 @@ const BlogsTables = () => {
 
 	// Function to handle image click
 	const handleImageClick = (imageUrl) => {
-		setSelectedImage(`${baseURL}${imageUrl}`);
+		setSelectedImage(`${config.baseUrl}${imageUrl}`);
 	};
 	console.log("Log", permissions.permissions.blog.statusChange);
 
@@ -308,7 +307,7 @@ const BlogsTables = () => {
 								>
 									<td className="py-4 text-gray-600 w-16 px-2">
 										<img
-											src={blog?.image ? `${baseURL}${blog.image}` : noimage}
+											src={blog?.image ? `${config.baseUrl}${blog.image}` : noimage}
 											alt={blog.title || "No image"}
 											className="w-16 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity"
 											onClick={() => handleImageClick(blog?.image)}
@@ -441,7 +440,7 @@ const BlogsTables = () => {
 							{selectedBlog?.image?.length ? (
 								<>
 									<img
-										src={`${baseURL}${selectedBlog.image}`}
+										src={`${config.baseUrl}${selectedBlog.image}`}
 										// alt={`Product Image ${currentIndex + 1}`}
 										alt="blog image"
 										className="w-full h-40 object-contain rounded"
