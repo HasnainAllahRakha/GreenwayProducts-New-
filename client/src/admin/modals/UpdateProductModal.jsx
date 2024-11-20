@@ -9,7 +9,7 @@ import { fetchSubCategoryById } from "../../redux/reducers/subCategorySlice";
 import { toast } from "react-toastify";
 import { ImageIcon } from "lucide-react";
 import ColorPicker from "../testing/ColorPicker";
-import { baseUrl } from "../../Urls";
+import config from "../config/config";
 import { Loader } from "lucide-react";
 import ProductImage from "./ProductImage";
 
@@ -114,7 +114,7 @@ const UpdateProductModal = ({
 					try {
 						// Fetch subcategories for the category
 						const response = await fetch(
-							`${baseUrl}/api/v1/sub-category/by-category-id/${categoryId}`
+							`${config.baseUrl}/api/v1/sub-category/by-category-id/${categoryId}`
 						);
 						const data = await response.json();
 
@@ -157,7 +157,7 @@ const UpdateProductModal = ({
 	const fetchProductData = useCallback(async () => {
 		try {
 			const response = await fetch(
-				`${baseUrl}/api/v1/product/${initialProductData._id}`
+				`${config.baseUrl}/api/v1/product/${initialProductData._id}`
 			);
 			const data = await response.json();
 
@@ -218,7 +218,7 @@ const UpdateProductModal = ({
 
 				try {
 					const response = await fetch(
-						`${baseUrl}/api/v1/product/change-image/${productData._id}`,
+						`${config.baseUrl}/api/v1/product/change-image/${productData._id}`,
 						{
 							method: "PATCH",
 							body: formData,
@@ -254,7 +254,7 @@ const UpdateProductModal = ({
 		}
 		try {
 			const response = await fetch(
-				`${baseUrl}/api/v1/product/image/${productData._id}`,
+				`${config.baseUrl}/api/v1/product/image/${productData._id}`,
 				{
 					method: "DELETE",
 					headers: {
@@ -316,7 +316,7 @@ const UpdateProductModal = ({
 			setIsLoading(true);
 			try {
 				const response = await fetch(
-					`${baseUrl}/api/v1/sub-category/by-category-id/${selectedId}`,
+					`${config.baseUrl}/api/v1/sub-category/by-category-id/${selectedId}`,
 					{
 						headers: {
 							Authorization: `Bearer ${token}`,
@@ -352,7 +352,7 @@ const UpdateProductModal = ({
 		setIsLoading(true);
 		try {
 			const response = await fetch(
-				`${baseUrl}/api/v1/sub-category/by-category-id/${categoryId}`,
+				`${config.baseUrl}/api/v1/sub-category/by-category-id/${categoryId}`,
 				{}
 			);
 			const data = await response.json();
@@ -434,7 +434,7 @@ const UpdateProductModal = ({
 			// Only send the PATCH request if there are changed fields
 			if (Object.keys(changedData).length > 0) {
 				const response = await fetch(
-					`${baseUrl}/api/v1/product/update/${productData._id}`,
+					`${config.baseUrl}/api/v1/product/update/${productData._id}`,
 					{
 						method: "PATCH",
 						body: JSON.stringify(changedData),

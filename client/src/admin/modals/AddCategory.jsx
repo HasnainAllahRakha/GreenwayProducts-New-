@@ -4,7 +4,6 @@ import { useDispatch } from "react-redux";
 import { addCategory } from "../../redux/reducers/categorySlice";
 import "react-toastify/dist/ReactToastify.css";
 import { toast } from "react-toastify";
-import { baseUrl } from "../../Urls";
 
 const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 	const dispatch = useDispatch();

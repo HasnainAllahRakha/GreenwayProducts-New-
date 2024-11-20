@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Trash2Icon } from "lucide-react";
-import { baseUrl } from "../../Urls";
+import config from "../config/config";
 import { toast } from "react-toastify";
 
 const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
@@ -19,7 +19,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 	const [image, setImage] = useState(
 		blogData?.image
 			? {
-					url: baseUrl + blogData.image,
+					url: config.baseUrl + blogData.image,
 					originalPath: blogData.image,
 			  }
 			: null
@@ -28,7 +28,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 	const [originalImage] = useState(
 		blogData?.image
 			? {
-					url: baseUrl + blogData.image,
+					url: config.baseUrl + blogData.image,
 					originalPath: blogData.image,
 			  }
 			: null
@@ -144,7 +144,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 
 			// Send title and content as JSON data
 			const contentResponse = await fetch(
-				`${baseUrl}/api/v1/blog/${blogData._id}`,
+				`${config.baseUrl}/api/v1/blog/${blogData._id}`,
 				{
 					method: "PATCH",
 					headers: {
@@ -165,7 +165,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 				formData.append("image", image.file);
 
 				const imageResponse = await fetch(
-					`${baseUrl}/api/v1/blog/change-image/${blogData._id}`,
+					`${config.baseUrl}/api/v1/blog/change-image/${blogData._id}`,
 					{
 						method: "PATCH",
 						body: formData,

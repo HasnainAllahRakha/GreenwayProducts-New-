@@ -2,7 +2,7 @@ import React from "react";
 import { useForm, Controller } from "react-hook-form";
 import { Shield, X, Save, Lock } from "lucide-react";
 import { toast } from "react-toastify";
-import { baseUrl } from "../../Urls";
+import config from "../config/config";
 
 const AddPrivilegeModal = ({
 	isOpen,
@@ -58,7 +58,7 @@ const AddPrivilegeModal = ({
 		};
 
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/permission/create`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/permission/create`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
