@@ -3,7 +3,7 @@ import { fetchCategoryUrl, baseUrl } from "../../Urls";
 import Loader from "./Loader";
 import noimage from "../../assets/noimage.png";
 import { useNavigate } from "react-router-dom";
-import { baseUrl } from "../../Urls";
+import { baseUrl } from "../../Urls.js";
 
 export function Category({ shouldDisplay }) {
 	const navigate = useNavigate();
