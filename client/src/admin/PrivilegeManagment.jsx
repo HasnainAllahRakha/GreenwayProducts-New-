@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Eye, Trash2Icon, Search, EyeIcon, Pen, Flag } from "lucide-react";
 import AddPrivilegeModal from "./modals/AddPrivilageModal";
 import UpdatePrivilegeModal from "./modals/UpdatePrivilegeModal";
-import { baseUrl } from "../Urls";
+import config from "../config/config";
 import { set } from "react-hook-form";
 import { toast } from "react-toastify";
 
@@ -20,7 +20,7 @@ const PrivilegeManagement = () => {
 	const fetchPrivileges = async () => {
 		try {
 			const token = localStorage.getItem("token");
-			const response = await fetch(`${baseUrl}/api/v1/permission/`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/permission/`, {
 				headers: {
 					Authorization: `Bearer ${token}`,
 				},
@@ -97,7 +97,7 @@ const PrivilegeManagement = () => {
 		try {
 			const token = localStorage.getItem("token");
 			const response = await fetch(
-				`${baseUrl}/api/v1/permission/${privilegeId}`,
+				`${config.baseUrl}/api/v1/permission/${privilegeId}`,
 				{
 					method: "DELETE",
 					headers: {

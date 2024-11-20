@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
-import { baseUrl } from "../Urls";
+
 import config from "../config/config";
 
 const Heading = () => {

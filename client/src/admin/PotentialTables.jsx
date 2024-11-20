@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Loader from "../components/ReuseableComponents/LoaderAdmin";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import { toast } from "react-toastify";
-import { baseUrl } from "../Urls";
+import config from "../config/config";
 
 const PotentialTables = () => {
 	const token = localStorage.getItem("token");
@@ -16,13 +16,16 @@ const PotentialTables = () => {
 	// Fetch potentialCustomers from API
 	const fetchPotentialCustomers = async () => {
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/potential-customer`, {
-				method: "GET",
-				headers: {
-					"Content-Type": "application/json",
-					Authorization: `Bearer ${token}`,
-				},
-			});
+			const response = await fetch(
+				`${config.baseUrl}/api/v1/potential-customer`,
+				{
+					method: "GET",
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`,
+					},
+				}
+			);
 
 			if (!response.ok) {
 				throw new Error(`HTTP error! status: ${response.status}`);

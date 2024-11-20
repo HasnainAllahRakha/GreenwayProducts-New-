@@ -4,7 +4,8 @@ import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import AddProduct from "../admin/testing/ProductModal";
 import UpdateProductModal from "./modals/UpdateProductModal";
 import { toast } from "react-toastify";
-import { baseUrl } from "../Urls";
+
+import config from "../config/config";
 import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import noimage from "../assets/noimage.png";

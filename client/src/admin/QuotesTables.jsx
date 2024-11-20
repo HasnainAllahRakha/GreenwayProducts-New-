@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import Loader from "../components/ReuseableComponents/LoaderAdmin";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
-import { baseUrl } from "../Urls";
+import config from "../config/config";
 import {
 	ChevronDown,
 	ChevronLeft,
@@ -111,7 +111,7 @@ const QuotesTables = () => {
 		console.log("Hey, your product is", quote.product);
 		try {
 			const response = await fetch(
-				`${baseUrl}/api/v1/product/${quote.product}`
+				`${config.baseUrl}/api/v1/product/${quote.product}`
 			);
 
 			if (!response.ok) throw new Error("Failed to fetch product data");
@@ -174,16 +174,19 @@ const QuotesTables = () => {
 		});
 
 		try {
-			const response = await fetch(`${baseUrl}/api/v1/quotation/${quoteId}`, {
-				method: "PATCH",
-				headers: {
-					"Content-Type": "application/json",
-					Authorization: `Bearer ${token}`,
-				},
-				body: JSON.stringify({
-					status, // Send status directly as string
-				}),
-			});
+			const response = await fetch(
+				`${config.baseUrl}/api/v1/quotation/${quoteId}`,
+				{
+					method: "PATCH",
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`,
+					},
+					body: JSON.stringify({
+						status, // Send status directly as string
+					}),
+				}
+			);
 
 			console.log("Request body:", JSON.stringify({ status }));
 
