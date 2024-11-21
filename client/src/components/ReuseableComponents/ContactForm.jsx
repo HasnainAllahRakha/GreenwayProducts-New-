@@ -41,7 +41,7 @@ const ContactForm = () => {
 					throw new Error("Failed to fetch products");
 				}
 				const data = await response.json();
-				console.log(data.data);
+				// console.log(data.data);
 				setProducts(data.data);
 				setFilteredProducts(data.data.slice(0, 5));
 			} catch (error) {
@@ -88,7 +88,7 @@ const ContactForm = () => {
 	};
 
 	const onSubmit = async (data) => {
-		console.log("Submitting data:", data);
+		// console.log("Submitting data:", data);
 		try {
 			const response = await fetch(`${config.baseUrl}/api/v1/quotation/create`, {
 				method: "POST",
@@ -103,7 +103,7 @@ const ContactForm = () => {
 			}
 
 			const responseData = await response.json();
-			console.log(responseData);
+			// console.log(responseData);
 
 			reset();
 			setSuccessMessage("Quote submitted successfully!");

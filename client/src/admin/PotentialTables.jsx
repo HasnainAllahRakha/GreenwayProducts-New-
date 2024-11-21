@@ -86,7 +86,7 @@ const PotentialTables = () => {
 			day: "numeric",
 		});
 	};
-	console.log("Customers", potentialCustomers);
+	// console.log("Customers", potentialCustomers);
 	return (
 		<div className="p-6 bg-white rounded-xl shadow-sm">
 			<div className="flex justify-between items-center mb-6">

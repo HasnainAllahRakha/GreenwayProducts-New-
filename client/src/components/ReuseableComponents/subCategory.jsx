@@ -35,7 +35,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
       }
 
       const json = await response.json();
-      console.log("Fetched sub-categories:", json);
+      // console.log("Fetched sub-categories:", json);
       setCategories(json.data);
 
       // Fetch product counts for each subcategory

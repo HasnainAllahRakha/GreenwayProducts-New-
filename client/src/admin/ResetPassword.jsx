@@ -22,7 +22,7 @@ const ResetPassword = () => {
 	const navigate = useNavigate();
 
 	const onReset = async (data) => {
-		console.log("Form Data:", data);
+		// console.log("Form Data:", data);
 
 		const { newPassword } = data;
 		setLoading(true);

@@ -163,7 +163,7 @@ const ProductsTables = () => {
 			}
 
 			const data = await response.json();
-			console.log("Delete response:", data);
+			// console.log("Delete response:", data);
 
 			// Remove the deleted product from the state
 			setProducts((prevProducts) =>
@@ -196,10 +196,10 @@ const ProductsTables = () => {
 		// Convert boolean to string to match Postman format
 		const isActiveString = String(isActive);
 
-		console.log("Updating product status with:", {
-			productId,
-			isActive: isActiveString, // Now sending "true" or "false" as string
-		});
+		// console.log("Updating product status with:", {
+		// 	productId,
+		// 	isActive: isActiveString, // Now sending "true" or "false" as string
+		// });
 
 		try {
 			const response = await fetch(
@@ -216,17 +216,17 @@ const ProductsTables = () => {
 				}
 			);
 
-			console.log(
-				"Request body:",
-				JSON.stringify({ isActive: isActiveString })
-			);
+			// console.log(
+			// 	"Request body:",
+			// 	JSON.stringify({ isActive: isActiveString })
+			// );
 
 			if (!response.ok) {
 				throw new Error("Failed to update product status");
 			}
 
 			const data = await response.json();
-			console.log("Response data:", data);
+			// console.log("Response data:", data);
 
 			// Call the callback to update the UI
 			fetchProducts();
@@ -366,7 +366,7 @@ const ProductsTables = () => {
 														value={product.isActive ? "Active" : "Inactive"}
 														onChange={(e) => {
 															const newStatus = e.target.value;
-															console.log("Selected status:", newStatus);
+															// console.log("Selected status:", newStatus);
 															updateProductStatus(
 																product._id,
 																newStatus === "Active"

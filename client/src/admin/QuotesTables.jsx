@@ -66,11 +66,11 @@ const QuotesTables = () => {
 			setLoading(false);
 		}
 	};
-	console.log("Quotes", permissions);
+	// console.log("Quotes", permissions);
 	useEffect(() => {
 		fetchQuotes();
 		dispatch(fetchUserPermissions());
-		console.log(permissions.permissions.quotations.update);
+		// console.log(permissions.permissions.quotations.update);
 	}, []);
 
 	// Pagination calculations
@@ -107,7 +107,7 @@ const QuotesTables = () => {
 		setIsLoading(true);
 		setError(null);
 
-		console.log("Hey, your product is", quote.product);
+		// console.log("Hey, your product is", quote.product);
 		try {
 			const response = await fetch(
 				`${config.baseUrl}/api/v1/product/${quote.product}`
@@ -116,7 +116,7 @@ const QuotesTables = () => {
 			if (!response.ok) throw new Error("Failed to fetch product data");
 
 			const data = await response.json();
-			console.log("Fetched product data:", data);
+			// console.log("Fetched product data:", data);
 
 			if (data.success === false && data.message === "Product not found") {
 				setError("Product not found");
@@ -167,10 +167,10 @@ const QuotesTables = () => {
 		}
 	};
 	const updateQuoteStatus = async (quoteId, status) => {
-		console.log("Updating quotation status with:", {
-			quoteId,
-			status, // Now sending status as a string, e.g., "Pending" or "Completed"
-		});
+		// console.log("Updating quotation status with:", {
+		// 	quoteId,
+		// 	status, // Now sending status as a string, e.g., "Pending" or "Completed"
+		// });
 
 		try {
 			const response = await fetch(
@@ -187,14 +187,14 @@ const QuotesTables = () => {
 				}
 			);
 
-			console.log("Request body:", JSON.stringify({ status }));
+			// console.log("Request body:", JSON.stringify({ status }));
 
 			if (!response.ok) {
 				throw new Error("Failed to update quotation status");
 			}
 
 			const data = await response.json();
-			console.log("Response data:", data);
+			// console.log("Response data:", data);
 
 			// Call the callback to update the UI
 			fetchQuotes();

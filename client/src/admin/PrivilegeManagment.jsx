@@ -93,7 +93,7 @@ const PrivilegeManagement = () => {
 		setSelectedPrivilege(null);
 	};
 	const handleDelete = async (privilegeId) => {
-		console.log("Deleting with id of ", privilegeId);
+		// console.log("Deleting with id of ", privilegeId);
 		try {
 			const token = localStorage.getItem("token");
 			const response = await fetch(
@@ -106,7 +106,7 @@ const PrivilegeManagement = () => {
 				}
 			);
 			const data = await response.json();
-			console.log(data);
+			// console.log(data);
 			if (data.success) {
 				toast.success(data.message);
 				fetchPrivileges();

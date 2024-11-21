@@ -56,11 +56,11 @@ const UpdateCategory = ({
 	const onSubmit = async (data) => {
 		try {
 			// This will be replaced with your actual API call
-			console.log("Form data to be submitted:", {
-				...data,
-				image: image?.file,
-				categoryId: categoryData?._id,
-			});
+			// console.log("Form data to be submitted:", {
+			// 	...data,
+			// 	image: image?.file,
+			// 	categoryId: categoryData?._id,
+			// });
 
 			toast.success("Category updated successfully!");
 			onUpdateCategory();

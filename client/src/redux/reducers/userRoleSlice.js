@@ -40,7 +40,7 @@ const userPermissionsSlice = createSlice({
 			.addCase(fetchUserPermissions.fulfilled, (state, action) => {
 				state.isLoading = false;
 				state.permissions = action.payload;
-				console.log("Fetched permissions:", action.payload); // Log the fetched permissions
+				// console.log("Fetched permissions:", action.payload); // Log the fetched permissions
 			})
 			.addCase(fetchUserPermissions.rejected, (state, action) => {
 				state.isLoading = false;

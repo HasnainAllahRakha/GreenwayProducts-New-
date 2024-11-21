@@ -58,17 +58,17 @@ function App() {
 			dispatch(fetchUserPermissions())
 				.unwrap()
 				.then((permissions) => {
-					console.log("Successfully fetched user permissions:", permissions);
+					// console.log("Successfully fetched user permissions:", permissions);
 				})
 				.catch((error) => {
-					console.error("Error fetching user permissions:", error);
+					// console.error("Error fetching user permissions:", error);
 				});
 		}
 	}, [dispatch, isAuthenticated]);
 	useEffect(() => {
 		if (isAuthenticated) {
-			console.log("Current permissions state:", permissions);
-			console.log("Loading state:", isLoading);
+			// console.log("Current permissions state:", permissions);
+			// console.log("Loading state:", isLoading);
 			if (error) {
 				console.error("Permissions error state:", error);
 			}
