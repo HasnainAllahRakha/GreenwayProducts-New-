@@ -92,7 +92,7 @@ const ProductDisplay = () => {
         }));
       }
     } catch (error) {
-      console.error("Error fetching subcategory count:", error);
+    //   console.error("Error fetching subcategory count:", error);
     }
   };
 
