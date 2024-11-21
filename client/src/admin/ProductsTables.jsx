@@ -5,9 +5,9 @@ import AddProduct from "../admin/testing/ProductModal";
 import UpdateProductModal from "./modals/UpdateProductModal";
 import { toast } from "react-toastify";
 
-import config from "../config/config";
 import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
+import config from "../config/config";
 import noimage from "../assets/noimage.png";
 
 const ProductsTables = () => {
