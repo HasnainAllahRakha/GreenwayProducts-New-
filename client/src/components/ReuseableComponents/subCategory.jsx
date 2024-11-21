@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import Loader from "./Loader";
 import noimage from "../../assets/noimage.png";
 import { subCategoryUrl, subCategoryBasedProduct, subCategoryProductCount } from "../../Urls";
-import config from "../config/config";
+import config from "../../config/config";
 
 export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
   const [currentIndex, setCurrentIndex] = useState(0);

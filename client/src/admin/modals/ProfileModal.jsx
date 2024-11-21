@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Pencil } from "lucide-react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css"; // Import the CSS for styling
-import config from "../config/config";
+import config from "../../config/config";
 
 const ProfileModal = ({
   user,

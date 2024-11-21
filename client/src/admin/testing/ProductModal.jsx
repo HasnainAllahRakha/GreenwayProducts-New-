@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from "react-redux"; // Import these hooks
 import { fetchCategories } from "../../redux/reducers/categorySlice"; // Adjust the path as needed
 import "react-toastify/dist/ReactToastify.css";
 import { ImageIcon } from "lucide-react";
-import config from "../config/config";
+import config from "../../config/config";
 import { Trash2Icon } from "lucide-react";
 
 const MAX_IMAGES = 3;

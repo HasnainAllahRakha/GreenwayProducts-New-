@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import config from "../../config/config"
+import config from "../../config/config";
 import ProductModal from "../Modals/ProductModal";
 import { useNavigate } from "react-router-dom";
 import noimage from "../../assets/noimage.png";

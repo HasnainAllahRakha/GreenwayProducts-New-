@@ -9,7 +9,7 @@ import { fetchSubCategoryById } from "../../redux/reducers/subCategorySlice";
 import { toast } from "react-toastify";
 import { ImageIcon } from "lucide-react";
 import ColorPicker from "../testing/ColorPicker";
-import config from "../config/config";
+import config from "../../config/config";
 import { Loader } from "lucide-react";
 import ProductImage from "./ProductImage";
 

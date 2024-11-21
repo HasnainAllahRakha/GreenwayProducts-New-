@@ -4,7 +4,7 @@ import achievement from "../../assets/achievement.png";
 import smallFactory from "../../assets/smallFactory.png";
 import trust from "../../assets/trust.png";
 import { useForm } from "react-hook-form";
-import config from "../config/config";
+import config from "../../config/config";
 
 const ContactForm = () => {
 	const [successMessage, setSuccessMessage] = useState("");

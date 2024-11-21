@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import ProductModal from "../Modals/ProductModal";
 import noImage from "../../assets/noimage.png";
 import { useNavigate } from "react-router-dom";
-import config from "../config/config";
+import config from "../../config/config";
 import {
   categoryBasedProduct,
   subCategoryBasedProduct,

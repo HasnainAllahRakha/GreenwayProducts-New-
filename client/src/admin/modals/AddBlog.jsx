@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import config from "../config/config";
+import config from "../../config/config";
 
 const AddBlog = ({ isOpen, onClose, onAddBlog }) => {
 	const [image, setImage] = useState(null);
