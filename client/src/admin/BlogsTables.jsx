@@ -48,6 +48,8 @@ const BlogsTables = () => {
 	const { permissions, isLoading, error } = useSelector(
 		(state) => state.userPermissions
 	);
+	const url = import.meta.env.VITE_GREENWAY_URL;
+	console.log("Env url is", url);
 	console.log("Url is :", config.baseUrl);
 	const blogsPerPage = 10;
 
