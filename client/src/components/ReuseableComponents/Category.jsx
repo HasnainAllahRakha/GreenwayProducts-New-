@@ -41,7 +41,7 @@ export function Category({ shouldDisplay }) {
 			setCategories(json.data);
 		} catch (error) {
 			setError("Failed to fetch categories: Server or Internet error.");
-			console.error("Failed to fetch categories", error);
+			// console.error("Failed to fetch categories", error);
 		} finally {
 			setLoading(false);
 		}
