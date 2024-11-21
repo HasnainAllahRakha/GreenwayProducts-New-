@@ -23,7 +23,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
     setError(null);
 
     try {
-      const response = await fetch(`${baseUrl}${subCategoryUrl}${categoryId}`, {
+      const response = await fetch(`${config.baseUrl}${subCategoryUrl}${categoryId}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -55,7 +55,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
 
   const fetchProductCount = async (subcategoryId) => {
     try {
-      const response = await fetch(`${baseUrl}${subCategoryProductCount}${subcategoryId}`, {
+      const response = await fetch(`${config.baseUrl}${subCategoryProductCount}${subcategoryId}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -142,7 +142,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
                     className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
                   >
                     <img
-                      src={`${baseUrl}/${item.image}`}
+                      src={`${config.baseUrl}/${item.image}`}
                       alt={item.name}
                       className="object-cover w-full h-full"
                       onError={(e) => {
