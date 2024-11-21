@@ -217,12 +217,14 @@ exports.updateProduct = async (req, res) => {
       recommendedUsage,
     } = req.body;
 
-    // Create an object with only the fields that are not undefined
+    // Separate $set and $unset updates
     const updateData = {};
+    const unsetData = {};
+
+    // Add fields to $set if they are not undefined
     if (name) updateData.name = name;
     if (description) updateData.description = description;
     if (category) updateData.category = category;
-    if (subCategory) updateData.subCategory = subCategory || "";
     if (colors) updateData.colors = colors;
     if (productCode) updateData.productCode = productCode;
     if (brand) updateData.brand = brand;
@@ -233,16 +235,31 @@ exports.updateProduct = async (req, res) => {
     if (recommendedSurface) updateData.recommendedSurface = recommendedSurface;
     if (recommendedUsage) updateData.recommendedUsage = recommendedUsage;
 
-    if (Object.keys(updateData).length === 0) {
+    // Handle subCategory: update or remove
+    if (subCategory === null || subCategory === "") {
+      unsetData.subCategory = ""; // Mark for removal
+    } else if (subCategory) {
+      updateData.subCategory = subCategory; // Update subCategory
+    }
+
+    if (
+      Object.keys(updateData).length === 0 &&
+      Object.keys(unsetData).length === 0
+    ) {
       return res.status(400).json({
         success: false,
         message: "At least one field is required to update the product",
       });
     }
 
+    // Combine $set and $unset for the update
+    const updateQuery = {};
+    if (Object.keys(updateData).length > 0) updateQuery.$set = updateData;
+    if (Object.keys(unsetData).length > 0) updateQuery.$unset = unsetData;
+
     const updatedProduct = await Product.findByIdAndUpdate(
       req.params.id,
-      updateData,
+      updateQuery,
       { new: true, runValidators: true }
     );
 
