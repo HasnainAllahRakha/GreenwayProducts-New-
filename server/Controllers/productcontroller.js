@@ -222,7 +222,7 @@ exports.updateProduct = async (req, res) => {
     if (name) updateData.name = name;
     if (description) updateData.description = description;
     if (category) updateData.category = category;
-    if (subCategory) updateData.subCategory = subCategory;
+    if (subCategory) updateData.subCategory = subCategory || "";
     if (colors) updateData.colors = colors;
     if (productCode) updateData.productCode = productCode;
     if (brand) updateData.brand = brand;
