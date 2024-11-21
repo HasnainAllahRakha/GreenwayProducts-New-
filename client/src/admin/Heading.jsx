@@ -50,7 +50,7 @@ const Heading = () => {
 		setIsUpdating(true);
 
 		try {
-			const response = await fetch(`${BaseURL}/api/v1/heading/update`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/heading/update`, {
 				method: "PUT",
 				headers: {
 					"Content-Type": "application/json",

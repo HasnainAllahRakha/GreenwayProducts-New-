@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 
 const QuotesTables = () => {
-	const BaseURL = "https://greenway-backend.onrender.com";
 	const dispatch = useDispatch();
 	const [quotes, setQuotes] = useState([]);
 	const [loading, setLoading] = useState(true);
@@ -47,7 +46,7 @@ const QuotesTables = () => {
 	// Fetch Quotes from API
 	const fetchQuotes = async () => {
 		try {
-			const response = await fetch(`${BaseURL}/api/v1/quotation`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/quotation`, {
 				method: "GET",
 				headers: {
 					"Content-Type": "application/json",
@@ -143,7 +142,7 @@ const QuotesTables = () => {
 	};
 	const handleDeleteQuote = async (quoteId) => {
 		try {
-			const response = await fetch(`${BaseURL}/api/v1/quotation/${quoteId}`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/quotation/${quoteId}`, {
 				method: "DELETE",
 				headers: {
 					"Content-Type": "application/json",
