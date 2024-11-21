@@ -70,7 +70,7 @@ const ProductDisplay = () => {
       setCategories(json.data);
       json.data.forEach((category) => fetchSubCategoryCount(category._id));
     } catch (error) {
-      console.error("Failed to fetch categories:", error);
+    //   console.error("Failed to fetch categories:", error);
     } finally {
       setLoading(false);
     }
