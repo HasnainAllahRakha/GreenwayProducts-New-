@@ -54,7 +54,7 @@ export function Category({ shouldDisplay }) {
 				`${config.baseUrl}/api/v1/count/sub-category-count-by-category-id/${categoryId}`
 			);
 
-			if (!response.ok) throw new Error("Failed to fetch subcategory count");
+			// if (!response.ok) throw new Error("Failed to fetch subcategory count");
 
 			const data = await response.json();
 			// console.log("The data u requested", data);
