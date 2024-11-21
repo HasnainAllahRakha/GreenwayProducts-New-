@@ -78,7 +78,7 @@ export function Category({ shouldDisplay }) {
         console.warn(`Failed to retrieve count for category ID: ${categoryId}`);
       }
     } catch (error) {
-      console.error("Error fetching subcategory count:", error);
+    //   console.error("Error fetching subcategory count:", error);
     }
   };
 
