@@ -23,8 +23,8 @@ const CategoryShow = () => {
   });
 
   const handleSubCategoryClick = (subCategoryId) => {
-    console.log("I was clciked")
-    console.log("The field",subCategoryId);
+    // console.log("I was clciked")
+    // console.log("The field",subCategoryId);
     setCategoryParams({
       categoryId: subCategoryId,
       check: "subCategory",

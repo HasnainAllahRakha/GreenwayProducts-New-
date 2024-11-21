@@ -9,7 +9,7 @@ export const fetchCategories = createAsyncThunk(
 			const response = await fetch(`${config.baseUrl}/api/v1/category`); // API endpoint to fetch categories
 
 			const data = await response.json();
-			console.log("Fetched Categories:", data.data); // Log the fetched data
+			// console.log("Fetched Categories:", data.data); // Log the fetched data
 
 			if (!response.ok) {
 				return rejectWithValue(data.message || "Failed to fetch categories");
@@ -33,7 +33,7 @@ export const fetchCategoryById = createAsyncThunk(
 			); // Fetch category by ID
 
 			const data = await response.json();
-			console.log("Fetched Category by ID:", data.data); // Log the fetched data
+			// console.log("Fetched Category by ID:", data.data); // Log the fetched data
 
 			if (!response.ok) {
 				return rejectWithValue(

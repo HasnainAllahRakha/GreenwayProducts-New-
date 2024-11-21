@@ -19,7 +19,7 @@ const Navbar = () => {
 	};
 
 	const handleSearch = (term) => {
-		console.log("Searching for:", term);
+		// console.log("Searching for:", term);
 		// Add your search logic here, e.g., navigate or fetch results
 	};
 

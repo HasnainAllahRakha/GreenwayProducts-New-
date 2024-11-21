@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import config from "../config/config";
+import config from "../../config/config";
 import { Trash2Icon } from "lucide-react";
 const UpdateCategory = ({
 	isOpen,
@@ -56,11 +56,11 @@ const UpdateCategory = ({
 	const onSubmit = async (data) => {
 		try {
 			// This will be replaced with your actual API call
-			console.log("Form data to be submitted:", {
-				...data,
-				image: image?.file,
-				categoryId: categoryData?._id,
-			});
+			// console.log("Form data to be submitted:", {
+			// 	...data,
+			// 	image: image?.file,
+			// 	categoryId: categoryData?._id,
+			// });
 
 			toast.success("Category updated successfully!");
 			onUpdateCategory();

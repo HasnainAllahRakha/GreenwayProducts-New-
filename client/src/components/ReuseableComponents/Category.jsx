@@ -3,7 +3,7 @@ import { fetchCategoryUrl} from "../../Urls";
 import Loader from "./Loader";
 import noimage from "../../assets/noimage.png";
 import { useNavigate } from "react-router-dom";
-import config from "../config/config";
+import config from "../../config/config";
 
 export function Category({ shouldDisplay }) {
 	const navigate = useNavigate();
@@ -37,7 +37,7 @@ export function Category({ shouldDisplay }) {
 			}
 
 			const json = await response.json();
-			console.log("Fetched categories:", json);
+			// console.log("Fetched categories:", json);
 			setCategories(json.data);
 		} catch (error) {
 			setError("Failed to fetch categories: Server or Internet error.");
@@ -57,7 +57,7 @@ export function Category({ shouldDisplay }) {
 			if (!response.ok) throw new Error("Failed to fetch subcategory count");
 
 			const data = await response.json();
-			console.log("The data u requested", data);
+			// console.log("The data u requested", data);
 			if (data.status) {
 				const { count } = data;
 				setSubCategoryCounts((prevCounts) => ({

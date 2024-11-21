@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import Loader from "./Loader";
 import noimage from "../../assets/noimage.png";
 import { subCategoryUrl, subCategoryBasedProduct, subCategoryProductCount } from "../../Urls";
-import config from "../config/config";
+import config from "../../config/config";
 
 export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -35,7 +35,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
       }
 
       const json = await response.json();
-      console.log("Fetched sub-categories:", json);
+      // console.log("Fetched sub-categories:", json);
       setCategories(json.data);
 
       // Fetch product counts for each subcategory

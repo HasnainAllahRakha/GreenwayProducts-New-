@@ -48,7 +48,9 @@ const BlogsTables = () => {
 	const { permissions, isLoading, error } = useSelector(
 		(state) => state.userPermissions
 	);
-	console.log("Url is :", config.baseUrl);
+	const url = import.meta.env.VITE_GREENWAY_URL;
+	// console.log("Env url is", url);
+	// console.log("Url is :", config.baseUrl);
 	const blogsPerPage = 10;
 
 	const fetchBlog = async () => {
@@ -66,7 +68,7 @@ const BlogsTables = () => {
 
 			const json = await response.json();
 			setBlogs(json.data);
-			console.log("Fetched blogs:", json.data);
+			// console.log("Fetched blogs:", json.data);
 			setLoading(false);
 		} catch (error) {
 			console.error("Failed to fetch blog:", error);
@@ -75,7 +77,7 @@ const BlogsTables = () => {
 	};
 
 	useEffect(() => {
-		console.log("Fetching blogs...");
+		// console.log("Fetching blogs...");
 		fetchUserPermissions();
 		fetchBlog();
 	}, []);
@@ -101,7 +103,7 @@ const BlogsTables = () => {
 	const handleImageClick = (imageUrl) => {
 		setSelectedImage(`${config.baseUrl}${imageUrl}`);
 	};
-	console.log("Log", permissions.permissions.blog.statusChange);
+	// console.log("Log", permissions.permissions.blog.statusChange);
 
 	const openAddBlogModal = () => {
 		setIsBlogAddModalOpen(true);
@@ -123,10 +125,10 @@ const BlogsTables = () => {
 		// Convert boolean to string to match Postman format
 		const isActiveString = String(isActive);
 
-		console.log("Updating blog status with:", {
-			blogId,
-			isActive: isActiveString, // Now sending "true" or "false" as string
-		});
+		// console.log("Updating blog status with:", {
+		// 	blogId,
+		// 	isActive: isActiveString, // Now sending "true" or "false" as string
+		// });
 
 		try {
 			const response = await fetch(`${config.baseUrl}/api/v1/blog/${blogId}`, {
@@ -140,17 +142,17 @@ const BlogsTables = () => {
 				}),
 			});
 
-			console.log(
-				"Request body:",
-				JSON.stringify({ isActive: isActiveString })
-			);
+			// console.log(
+			// 	"Request body:",
+			// 	JSON.stringify({ isActive: isActiveString })
+			// );
 
 			if (!response.ok) {
 				throw new Error("Failed to update blog status");
 			}
 
 			const data = await response.json();
-			console.log("Response data:", data);
+			// console.log("Response data:", data);
 
 			// Call the callback to update the UI
 			fetchBlog();
@@ -177,7 +179,7 @@ const BlogsTables = () => {
 	const currentBlogs = filteredBlogs.slice(indexOfFirstBlog, indexOfLastBlog);
 
 	const openModal = (blog) => {
-		console.log(blog.content);
+		// console.log(blog.content);
 		setSelectedBlog(blog);
 		setIsModalOpen(true);
 	};
@@ -201,7 +203,7 @@ const BlogsTables = () => {
 
 	const openUpdateModal = (blog) => {
 		setSelectedBlog(blog); // Set the selected blog data
-		console.log(blog.content);
+		// console.log(blog.content);
 		setIsUpdateBlogModalOpen(true); // Open the update modal
 	};
 	const closeUpdateModal = () => {
@@ -348,7 +350,7 @@ const BlogsTables = () => {
 														value={blog.isActive ? "Active" : "Inactive"}
 														onChange={(e) => {
 															const newStatus = e.target.value;
-															console.log("Selected status:", newStatus);
+															// console.log("Selected status:", newStatus);
 															updateBlogStatus(
 																blog._id,
 																newStatus === "Active"

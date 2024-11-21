@@ -9,7 +9,7 @@ export const fetchSubCategories = createAsyncThunk(
 		try {
 			const response = await fetch(`${config.baseUrl}/api/v1/sub-category/`);
 			const data = await response.json();
-			console.log("Fetched Subcategories:", data.data);
+			// console.log("Fetched Subcategories:", data.data);
 
 			if (!response.ok) {
 				return rejectWithValue(data.message || "Failed to fetch subcategories");
@@ -37,7 +37,7 @@ export const fetchSubCategoriesByCategoryId = createAsyncThunk(
 			);
 
 			const data = await response.json();
-			console.log("Fetched Subcategories by Category ID:", data.data);
+			// console.log("Fetched Subcategories by Category ID:", data.data);
 
 			if (!response.ok) {
 				return rejectWithValue(
@@ -69,7 +69,7 @@ export const fetchSubCategoryById = createAsyncThunk(
 			);
 
 			const data = await response.json();
-			console.log("Fetched Subcategory by ID:", data.data);
+			// console.log("Fetched Subcategory by ID:", data.data);
 
 			if (!response.ok) {
 				return rejectWithValue(
@@ -104,10 +104,10 @@ export const addSubCategory = createAsyncThunk(
 			);
 
 			const data = await response.json();
-			console.log("Added Subcategory Response:", data);
+			// console.log("Added Subcategory Response:", data);
 
 			if (!response.ok) {
-				console.log(data.message);
+				// console.log(data.message);
 				throw new Error(data.message || "Failed to add subcategory");
 			}
 

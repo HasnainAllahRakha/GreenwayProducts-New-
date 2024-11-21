@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { baseUrl } from "../../Urls";
+import config from "../../config/config";
 
 const SubCategoryList = ({ categoryId }) => {
 	const [subCategories, setSubCategories] = useState([]);
@@ -10,7 +10,7 @@ const SubCategoryList = ({ categoryId }) => {
 		const fetchSubCategories = async () => {
 			try {
 				const response = await fetch(
-					`${baseUrl}/api/v1/sub-category/by-category-id/${categoryId}`
+					`${config.baseUrl}/api/v1/sub-category/by-category-id/${categoryId}`
 				);
 				const data = await response.json();
 

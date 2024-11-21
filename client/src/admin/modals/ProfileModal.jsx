@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Pencil } from "lucide-react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css"; // Import the CSS for styling
-import config from "../config/config";
+import config from "../../config/config";
 
 const ProfileModal = ({
   user,
@@ -116,9 +116,9 @@ const ProfileModal = ({
       });
 
       // Log the request details
-      console.log("Changed fields:", changedFields);
-      console.log("Request body:", updateData);
-      console.log("Request body (stringified):", JSON.stringify(updateData));
+      // console.log("Changed fields:", changedFields);
+      // console.log("Request body:", updateData);
+      // console.log("Request body (stringified):", JSON.stringify(updateData));
 
       const response = await fetch(
         `${config.baseUrl}/api/v1/admin/update/${user._id}`,
@@ -133,14 +133,14 @@ const ProfileModal = ({
       );
 
       // Log the response details
-      console.log("Response status:", response.status);
+      // console.log("Response status:", response.status);
 
       if (!response.ok) {
         throw new Error("Failed to update profile");
       }
 
       const data = await response.json();
-      console.log("Update successful - Response data:", data);
+      // console.log("Update successful - Response data:", data);
       setIsProfileModalOpen(false);
       toast.info("🔔 Re-login for changes to take effect!", {
         className: "text-black", // Customize the styles

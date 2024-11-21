@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import ProductModal from "../Modals/ProductModal";
 import noImage from "../../assets/noimage.png";
 import { useNavigate } from "react-router-dom";
-import config from "../config/config";
+import config from "../../config/config";
 import {
   categoryBasedProduct,
   subCategoryBasedProduct,
@@ -233,7 +233,7 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
           <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">
             <button
               onClick={() => {
-                console.log("Navigating to /contactus");
+                // console.log("Navigating to /contactus");
                 navigate("/contactus"); // Use navigate here
               }}
               className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300"

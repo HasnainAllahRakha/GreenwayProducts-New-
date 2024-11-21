@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { Shield, X, Save, Lock } from "lucide-react";
 import { toast } from "react-toastify";
-import config from "../config/config";
+import config from "../../config/config";
 
 const UpdatePrivilegeModal = ({
 	isOpen,

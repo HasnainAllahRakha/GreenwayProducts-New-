@@ -5,8 +5,8 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
-
 import config from "../config/config";
+
 
 const Heading = () => {
 	const [heading, setHeading] = useState(null);
@@ -50,7 +50,7 @@ const Heading = () => {
 		setIsUpdating(true);
 
 		try {
-			const response = await fetch(`${BaseURL}/api/v1/heading/update`, {
+			const response = await fetch(`${config.baseUrl}/api/v1/heading/update`, {
 				method: "PUT",
 				headers: {
 					"Content-Type": "application/json",

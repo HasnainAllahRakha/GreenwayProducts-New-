@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from "react-redux"; // Import these hooks
 import { fetchCategories } from "../../redux/reducers/categorySlice"; // Adjust the path as needed
 import "react-toastify/dist/ReactToastify.css";
 import { ImageIcon } from "lucide-react";
-import { baseUrl } from "../../Urls";
+import config from "../../config/config";
 import { Trash2Icon } from "lucide-react";
 
 const MAX_IMAGES = 3;
@@ -88,7 +88,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 		setLoading(true);
 		try {
 			const response = await fetch(
-				`${baseUrl}/api/v1/sub-category/by-category-id/${id}`
+				`${config.baseUrl}/api/v1/sub-category/by-category-id/${id}`
 			);
 			const data = await response.json();
 			if (data.success) {
@@ -124,7 +124,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 			images.forEach((img) => formData.append("images", img.file));
 
 			try {
-				const response = await fetch(`${baseUrl}/api/v1/product/create`, {
+				const response = await fetch(`${config.baseUrl}/api/v1/product/create`, {
 					method: "POST",
 					body: formData,
 					headers: {
