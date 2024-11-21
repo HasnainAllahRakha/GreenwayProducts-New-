@@ -55,9 +55,9 @@ export function Category({ shouldDisplay }) {
       );
 
       if (!response.ok) {
-        console.warn(
-          `Failed to fetch subcategory count for category ID: ${categoryId}`
-        );
+        // console.warn(
+        //   `Failed to fetch subcategory count for category ID: ${categoryId}`
+        // );
 
         return; // Exit early
       }
