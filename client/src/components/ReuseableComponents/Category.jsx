@@ -58,10 +58,12 @@ export function Category({ shouldDisplay }) {
         console.warn(
           `Failed to fetch subcategory count for category ID: ${categoryId}`
         );
+
         return; // Exit early
       }
 
       const data = await response.json();
+	  console.log(data);
 
       if (data && data.status) {
         // Assuming the API returns an object with a "count" property
