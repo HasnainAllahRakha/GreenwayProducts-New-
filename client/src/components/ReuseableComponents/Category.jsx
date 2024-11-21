@@ -55,15 +55,14 @@ export function Category({ shouldDisplay }) {
       );
 
       if (!response.ok) {
-        console.warn(
-          `Failed to fetch subcategory count for category ID: ${categoryId}`
-        );
+        // console.warn(
+        //   `Failed to fetch subcategory count for category ID: ${categoryId}`
+        // );
 
         return; // Exit early
       }
 
       const data = await response.json();
-	  console.log(data);
 
       if (data && data.status) {
         // Assuming the API returns an object with a "count" property
@@ -79,7 +78,7 @@ export function Category({ shouldDisplay }) {
         console.warn(`Failed to retrieve count for category ID: ${categoryId}`);
       }
     } catch (error) {
-      console.error("Error fetching subcategory count:", error);
+    //   console.error("Error fetching subcategory count:", error);
     }
   };
 
