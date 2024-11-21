@@ -63,19 +63,19 @@ exports.subCategoryCountByCategory = async (req, res) => {
 exports.productCountBySubCategory = async (req, res) => {
   const subCategoryId = req.params.id;
   try {
-    if (!subCategoryId)
-      return res
-        .status(400)
-        .json({ status: false, message: "sub category id is required" });
+    // if (!subCategoryId)
+    //   return res
+    //     .status(400)
+    //     .json({ status: false, message: "sub category id is required" });
     const productCounts = await Product.countDocuments({
       subCategory: subCategoryId,
       isActive: true,
     });
-    if (!productCounts)
-      return res.status(404).json({
-        status: false,
-        message: "No Products available in this sub category",
-      });
+    // if (!productCounts)
+    //   return res.status(404).json({
+    //     status: false,
+    //     message: "No Products available in this sub category",
+    //   });
     res.status(200).json({ status: true, productCounts });
   } catch (error) {
     res.stauts(500).json({ status: false, message: "Internal Server error" });
