@@ -48,7 +48,7 @@ const BlogsTables = () => {
 	const { permissions, isLoading, error } = useSelector(
 		(state) => state.userPermissions
 	);
-
+	console.log("Url is :", config.baseUrl);
 	const blogsPerPage = 10;
 
 	const fetchBlog = async () => {
@@ -307,7 +307,9 @@ const BlogsTables = () => {
 								>
 									<td className="py-4 text-gray-600 w-16 px-2">
 										<img
-											src={blog?.image ? `${config.baseUrl}${blog.image}` : noimage}
+											src={
+												blog?.image ? `${config.baseUrl}${blog.image}` : noimage
+											}
 											alt={blog.title || "No image"}
 											className="w-16 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity"
 											onClick={() => handleImageClick(blog?.image)}
