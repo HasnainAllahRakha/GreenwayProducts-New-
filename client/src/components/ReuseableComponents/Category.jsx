@@ -63,7 +63,6 @@ export function Category({ shouldDisplay }) {
       }
 
       const data = await response.json();
-	  console.log(data);
 
       if (data && data.status) {
         // Assuming the API returns an object with a "count" property
