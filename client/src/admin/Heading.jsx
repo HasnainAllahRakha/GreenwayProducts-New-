@@ -24,7 +24,7 @@ const Heading = () => {
 
 	const fetchHeading = async () => {
 		try {
-			const response = await fetch(`${config.baseUrl}/api/v1/heading`, {
+			const response = await fetch(`${config.baseUrl}api/v1/heading`, {
 				method: "GET",
 				headers: {
 					"Content-Type": "application/json",
