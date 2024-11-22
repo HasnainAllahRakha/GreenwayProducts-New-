@@ -383,29 +383,39 @@ const UpdateProductModal = ({
 		try {
 			setIsLoading(true);
 
+			// Extract the current form values
 			const formValues = {
 				...data,
-				colors: selectedColors,
+				colors: selectedColors, // Use selectedColors directly
 			};
 
+			// Function to get the changed fields
 			const getChangedFields = (initialData, newData) => {
 				const changedFields = {};
+
+				// Iterate through each field in the new data
 				Object.keys(newData).forEach((key) => {
+					// For colors: only add if they have changed
 					if (key === "colors") {
 						if (
 							JSON.stringify(newData[key]) !== JSON.stringify(initialColors)
 						) {
-							changedFields[key] = newData[key];
+							changedFields[key] = newData[key]; // Add only if changed
 						}
-					} else if (newData[key] !== initialData[key]) {
+					}
+					// For other fields, compare normally and add to changedFields if different
+					else if (newData[key] !== initialData[key]) {
 						changedFields[key] = newData[key];
 					}
 				});
+
 				return changedFields;
 			};
 
+			// Compare formValues with productData to get only changed fields
 			const changedData = getChangedFields(productData, formValues);
 
+			// Ensure images are not sent if not changed
 			if (
 				existingImages.length &&
 				JSON.stringify(existingImages) !== JSON.stringify(productData.images)
@@ -413,6 +423,7 @@ const UpdateProductModal = ({
 				changedData.images = existingImages;
 			}
 
+			// If no category or subcategory is changed, exclude them from the payload
 			if (formValues.category === productData.category?._id) {
 				delete changedData.category;
 			}
@@ -420,11 +431,7 @@ const UpdateProductModal = ({
 				delete changedData.subCategory;
 			}
 
-			// Ensure colors are sent in the required format
-			if (changedData.colors) {
-				changedData.colors = [JSON.stringify(changedData.colors)];
-			}
-
+			// Only send the PATCH request if there are changed fields
 			if (Object.keys(changedData).length > 0) {
 				const response = await fetch(
 					`${config.baseUrl}/api/v1/product/update/${productData._id}`,
@@ -442,6 +449,7 @@ const UpdateProductModal = ({
 
 				const result = await response.json();
 
+				// Call onUpdate callback if provided
 				if (onUpdate) {
 					onUpdate(result.data);
 				}
@@ -457,7 +465,6 @@ const UpdateProductModal = ({
 			setIsLoading(false);
 		}
 	};
-
 	const isNextButtonDisabled =
 		!hasChanges ||
 		!formValues.category ||
