@@ -330,7 +330,7 @@ const UpdateProductModal = ({
 			setIsLoading(true);
 
 			// Transform colors to the expected format
-			const transformedColors = JSON.stringify(selectedColors);
+			const transformedColors = `${JSON.stringify(selectedColors)}`;
 
 			// Extract the current form values
 			const formValues = {
