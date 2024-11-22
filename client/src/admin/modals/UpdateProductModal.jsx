@@ -393,7 +393,7 @@ const UpdateProductModal = ({
 			// Extract the current form values
 			const formValues = {
 				...data,
-				colors: JSON.parse(selectedColors), // Use selectedColors directly
+				colors: selectedColors, // Use selectedColors directly
 			};
 			console.log(JSON.parse(selectedColors));
 			// Function to get the changed fields
