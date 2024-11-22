@@ -271,7 +271,13 @@ exports.updateProduct = async (req, res) => {
 
     res.status(200).json({ success: true, data: updatedProduct });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Internal Server error" });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal Server error",
+        error: error.message,
+      });
   }
 };
 
