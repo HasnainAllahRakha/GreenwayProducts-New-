@@ -63,18 +63,25 @@ const UpdateProductModal = ({
 	}, [isOpen, dispatch]);
 	useEffect(() => {
 		if (productData) {
-			// Parse initial colors and store them in state
 			try {
-				const parsedColors = JSON.parse(productData.colors[0]) || [];
+				// Handle the case where colors might be a string array or already parsed
+				let parsedColors;
+				if (Array.isArray(productData.colors)) {
+					parsedColors = productData.colors[0];
+					// If it's a string, try to parse it
+					if (typeof parsedColors === "string") {
+						parsedColors = JSON.parse(parsedColors);
+					}
+				} else {
+					parsedColors = [];
+				}
 				setInitialColors(parsedColors);
-				setSelectedColors(parsedColors); // Also set the selectedColors initially
+				setSelectedColors(parsedColors);
 			} catch (error) {
 				console.error("Error parsing initial colors:", error);
 				setInitialColors([]);
-				setSelectedColors([]); // Fallback to empty array if error
+				setSelectedColors([]);
 			}
-
-			// Set other form values like category, subcategory, etc. here
 		}
 	}, [productData]);
 	// Initialize form data and fetch subcategories when productData changes
@@ -388,7 +395,7 @@ const UpdateProductModal = ({
 				...data,
 				colors: selectedColors, // Use selectedColors directly
 			};
-
+			console.log(JSON.parse(selectedColors));
 			// Function to get the changed fields
 			const getChangedFields = (initialData, newData) => {
 				const changedFields = {};
