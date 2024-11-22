@@ -252,6 +252,29 @@ exports.updateProduct = async (req, res) => {
       });
     }
 
+    if (colors) {
+      try {
+        // Parse colors if it's a string
+        const parsedColors =
+          typeof colors === "string" ? JSON.parse(colors) : colors;
+
+        // Validate that parsedColors is an array
+        if (Array.isArray(parsedColors)) {
+          updateData.colors = parsedColors;
+        } else {
+          return res.status(400).json({
+            success: false,
+            message: "Colors must be an array of strings",
+          });
+        }
+      } catch (err) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid colors format",
+        });
+      }
+    }
+
     // Combine $set and $unset for the update
     const updateQuery = {};
     if (Object.keys(updateData).length > 0) updateQuery.$set = updateData;
@@ -271,13 +294,11 @@ exports.updateProduct = async (req, res) => {
 
     res.status(200).json({ success: true, data: updatedProduct });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal Server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal Server error",
+      error: error.message,
+    });
   }
 };
 
