@@ -252,30 +252,30 @@ exports.updateProduct = async (req, res) => {
       });
     }
 
-    if (colors) {
-      try {
-        // Parse colors if it is a string
-        const parsedColors = Array.isArray(colors)
-          ? colors
-          : JSON.parse(colors);
+    // if (colors) {
+    //   try {
+    //     // Parse colors if it is a string
+    //     const parsedColors = Array.isArray(colors)
+    //       ? colors
+    //       : JSON.parse(colors);
 
-        // Validate that parsedColors is an array
-        if (Array.isArray(parsedColors)) {
-          updateData.colors = parsedColors;
-        } else {
-          return res.status(400).json({
-            success: false,
-            message: "Colors must be an array of strings or objects",
-          });
-        }
-      } catch (err) {
-        return res.status(400).json({
-          success: false,
-          message:
-            "Invalid colors format. Ensure it is an array or a valid JSON string.",
-        });
-      }
-    }
+    //     // Validate that parsedColors is an array
+    //     if (Array.isArray(parsedColors)) {
+    //       updateData.colors = parsedColors;
+    //     } else {
+    //       return res.status(400).json({
+    //         success: false,
+    //         message: "Colors must be an array of strings or objects",
+    //       });
+    //     }
+    //   } catch (err) {
+    //     return res.status(400).json({
+    //       success: false,
+    //       message:
+    //         "Invalid colors format. Ensure it is an array or a valid JSON string.",
+    //     });
+    //   }
+    // }
 
     // Combine $set and $unset for the update
     const updateQuery = {};
