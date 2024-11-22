@@ -63,18 +63,25 @@ const UpdateProductModal = ({
 	}, [isOpen, dispatch]);
 	useEffect(() => {
 		if (productData) {
-			// Parse initial colors and store them in state
 			try {
-				const parsedColors = JSON.parse(productData.colors[0]) || [];
+				// Handle the case where colors might be a string array or already parsed
+				let parsedColors;
+				if (Array.isArray(productData.colors)) {
+					parsedColors = productData.colors[0];
+					// If it's a string, try to parse it
+					if (typeof parsedColors === "string") {
+						parsedColors = JSON.parse(parsedColors);
+					}
+				} else {
+					parsedColors = [];
+				}
 				setInitialColors(parsedColors);
-				setSelectedColors(parsedColors); // Also set the selectedColors initially
+				setSelectedColors(parsedColors);
 			} catch (error) {
 				console.error("Error parsing initial colors:", error);
 				setInitialColors([]);
-				setSelectedColors([]); // Fallback to empty array if error
+				setSelectedColors([]);
 			}
-
-			// Set other form values like category, subcategory, etc. here
 		}
 	}, [productData]);
 	// Initialize form data and fetch subcategories when productData changes
@@ -383,10 +390,13 @@ const UpdateProductModal = ({
 		try {
 			setIsLoading(true);
 
+			// Transform colors to the expected format
+			const transformedColors = [JSON.stringify(selectedColors)];
+
 			// Extract the current form values
 			const formValues = {
 				...data,
-				colors: selectedColors, // Use selectedColors directly
+				colors: transformedColors, // Use transformed colors
 			};
 
 			// Function to get the changed fields
@@ -395,15 +405,15 @@ const UpdateProductModal = ({
 
 				// Iterate through each field in the new data
 				Object.keys(newData).forEach((key) => {
-					// For colors: only add if they have changed
+					// Special handling for colors
 					if (key === "colors") {
-						if (
-							JSON.stringify(newData[key]) !== JSON.stringify(initialColors)
-						) {
-							changedFields[key] = newData[key]; // Add only if changed
+						const currentColors = JSON.stringify(selectedColors);
+						const initialColorsStr = JSON.stringify(initialColors);
+						if (currentColors !== initialColorsStr) {
+							changedFields[key] = transformedColors;
 						}
 					}
-					// For other fields, compare normally and add to changedFields if different
+					// For other fields, compare normally
 					else if (newData[key] !== initialData[key]) {
 						changedFields[key] = newData[key];
 					}
@@ -415,7 +425,7 @@ const UpdateProductModal = ({
 			// Compare formValues with productData to get only changed fields
 			const changedData = getChangedFields(productData, formValues);
 
-			// Ensure images are not sent if not changed
+			// Handle images if changed
 			if (
 				existingImages.length &&
 				JSON.stringify(existingImages) !== JSON.stringify(productData.images)
@@ -423,7 +433,7 @@ const UpdateProductModal = ({
 				changedData.images = existingImages;
 			}
 
-			// If no category or subcategory is changed, exclude them from the payload
+			// Remove unchanged category/subcategory
 			if (formValues.category === productData.category?._id) {
 				delete changedData.category;
 			}
@@ -431,7 +441,7 @@ const UpdateProductModal = ({
 				delete changedData.subCategory;
 			}
 
-			// Only send the PATCH request if there are changed fields
+			// Only send request if there are changes
 			if (Object.keys(changedData).length > 0) {
 				const response = await fetch(
 					`${config.baseUrl}/api/v1/product/update/${productData._id}`,
@@ -448,20 +458,17 @@ const UpdateProductModal = ({
 				if (!response.ok) throw new Error("Failed to update product");
 
 				const result = await response.json();
-
-				// Call onUpdate callback if provided
 				if (onUpdate) {
 					onUpdate(result.data);
 				}
-
 				onClose();
 			} else {
 				toast.info("No changes detected.");
-				setIsLoading(false);
 			}
 		} catch (err) {
 			toast.error(err.message || "Failed to update product");
 			setError(err.message || "Failed to update product");
+		} finally {
 			setIsLoading(false);
 		}
 	};
