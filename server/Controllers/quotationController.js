@@ -24,7 +24,10 @@ exports.createQuotation = async (req, res) => {
 
     const isPotentialCustomer = await PotentialCustomer.findOne({ email });
     if (!isPotentialCustomer) {
-      const potentialCustomer = new PotentialCustomer({ email });
+      const potentialCustomer = new PotentialCustomer({
+        email,
+        source: "quotation",
+      });
       await potentialCustomer.save();
     }
 

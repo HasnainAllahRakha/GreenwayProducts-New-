@@ -17,7 +17,10 @@ exports.sendCatalogUsingEmail = async (req, res) => {
     const existingCustomer = await PotentialCustomer.findOne({ email });
     if (!existingCustomer) {
       // Save email to database
-      const potentialCustomer = new PotentialCustomer({ email });
+      const potentialCustomer = new PotentialCustomer({
+        email,
+        source: "catalog",
+      });
       await potentialCustomer.save();
     }
 

@@ -8,6 +8,11 @@ const potentialCustomerSchema = new mongoose.Schema(
       unique: true,
       match: /.+\@.+\..+/,
     },
+    source: {
+      type: String,
+      enum: ["catalog", "quotation"],
+      default: "catalog",
+    },
   },
   { timestamps: true }
 );
