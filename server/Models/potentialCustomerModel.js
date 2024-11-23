@@ -13,6 +13,10 @@ const potentialCustomerSchema = new mongoose.Schema(
       enum: ["catalog", "quotation"],
       default: "catalog",
     },
+    visitCount: {
+      type: Number,
+      default: 1,
+    },
   },
   { timestamps: true }
 );
