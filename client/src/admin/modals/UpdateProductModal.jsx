@@ -460,11 +460,6 @@ const UpdateProductModal = ({
 			return;
 		}
 
-		if (!checkForChanges(data)) {
-			toast.info("No changes detected");
-			return;
-		}
-
 		setIsSecondModalOpen(true);
 	};
 	const handleSecondModalSubmit = async (data) => {
