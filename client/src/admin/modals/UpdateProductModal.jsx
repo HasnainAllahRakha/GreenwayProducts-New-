@@ -329,13 +329,10 @@ const UpdateProductModal = ({
 		try {
 			setIsLoading(true);
 
-			// Transform colors to the expected format
-			const transformedColors = `${JSON.stringify(selectedColors)}`;
-
 			// Extract the current form values
 			const formValues = {
 				...data,
-				colors: transformedColors,
+				colors: selectedColors,
 			};
 
 			// Compare formValues with productData to get only changed fields
