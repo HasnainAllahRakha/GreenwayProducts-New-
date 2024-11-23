@@ -1,6 +1,6 @@
 export const aboutUs = [
 	{
-		heading1: "Who We",
+		heading1: "WHO WE",
 		heading2: "ARE",
 		text: " We are your trusted partner in cleanliness. Committed to excellence, we manufacture a range of high-quality cleaning materials designed to meet the demands of modern living. Our products are crafted with precision, ensuring hygienic standards and exceptional performance.Whether you're looking for household cleaning solutions or commercial-grade products, Greenway Products offers reliable and effective options to keep your spaces spotless.",
 	},
