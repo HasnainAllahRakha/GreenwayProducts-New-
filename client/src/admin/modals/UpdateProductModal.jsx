@@ -383,12 +383,18 @@ const UpdateProductModal = ({
 		try {
 			setIsLoading(true);
 
-			// Extract the current form values
+			// Transform `selectedColors` into the required format
+			const formattedColors = [
+				JSON.stringify(selectedColors), // Stringify the array of color objects
+			];
+
+			// Prepare form values
 			const formValues = {
 				...data,
-				colors: JSON.stringify(selectedColors), // Ensure colors are JSON stringified
+				colors: formattedColors, // Use the transformed colors
 			};
 
+			// Function to get the changed fields
 			const getChangedFields = (initialData, newData) => {
 				const changedFields = {};
 				Object.keys(newData).forEach((key) => {
@@ -405,6 +411,7 @@ const UpdateProductModal = ({
 				return changedFields;
 			};
 
+			// Compare formValues with productData to get only changed fields
 			const changedData = getChangedFields(productData, formValues);
 
 			if (
@@ -419,11 +426,6 @@ const UpdateProductModal = ({
 			}
 			if (formValues.subCategory === productData.subCategory?._id) {
 				delete changedData.subCategory;
-			}
-
-			// Ensure colors are sent in the required format
-			if (changedData.colors) {
-				changedData.colors = [JSON.stringify(selectedColors)]; // Wrap as an array
 			}
 
 			if (Object.keys(changedData).length > 0) {
