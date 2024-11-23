@@ -24,6 +24,10 @@ const UpdateProductModal = ({
 	onUpdate,
 }) => {
 	const dispatch = useDispatch();
+	const [formChanges, setFormChanges] = useState({
+		firstForm: false,
+		secondForm: false,
+	});
 	const categories = useSelector((state) => state.category.categories);
 	const [subCategories, setSubCategories] = useState([]);
 	const [selectedColors, setSelectedColors] = useState([]);
@@ -138,6 +142,68 @@ const UpdateProductModal = ({
 
 		initializeFormData();
 	}, [productData, setValue]);
+	useEffect(() => {
+		const formValues = getValues();
+		const firstFormFields = ["category", "subCategory", "name", "description"];
+		const secondFormFields = [
+			"productCode",
+			"brand",
+			"material",
+			"packageQuantity",
+			"dimension",
+			"specialFeature",
+			"recommendedSurface",
+			"recommendedUsage",
+		];
+
+		let firstFormChanged = false;
+		let secondFormChanged = false;
+
+		// Check first form fields
+		firstFormFields.forEach((field) => {
+			if (
+				field === "category" &&
+				formValues[field] !== productData.category?._id
+			) {
+				firstFormChanged = true;
+			} else if (
+				field === "subCategory" &&
+				formValues[field] &&
+				formValues[field] !== productData.subCategory?._id
+			) {
+				firstFormChanged = true;
+			} else if (formValues[field] !== productData[field]) {
+				firstFormChanged = true;
+			}
+		});
+
+		// Check colors
+		const currentColorsString = JSON.stringify(selectedColors);
+		const originalColorsString = productData.colors?.[0] || "[]";
+		if (currentColorsString !== originalColorsString) {
+			firstFormChanged = true;
+		}
+
+		// Check images
+		if (JSON.stringify(existingImages) !== JSON.stringify(productData.images)) {
+			firstFormChanged = true;
+		}
+
+		// Check second form fields
+		secondFormFields.forEach((field) => {
+			if (formValues[field] !== productData[field]) {
+				secondFormChanged = true;
+			}
+		});
+
+		setFormChanges({
+			firstForm: firstFormChanged,
+			secondForm: secondFormChanged,
+		});
+
+		// Set overall changes state
+		setHasChanges(firstFormChanged || secondFormChanged);
+	}, [formValues, productData, selectedColors, existingImages]);
 	useEffect(() => {
 		const formValues = getValues();
 		const hasAnyChanges = Object.entries(formValues).some(([key, value]) => {
@@ -695,9 +761,9 @@ const UpdateProductModal = ({
 								</button>
 								<button
 									type="submit"
-									disabled={!hasChanges} // Disable when no changes are made
+									disabled={!formChanges.firstForm && !formChanges.secondForm}
 									className={`px-4 py-2 text-white rounded transition-colors duration-200 focus:outline-none focus:ring-2 ${
-										!hasChanges
+										!formChanges.firstForm && !formChanges.secondForm
 											? "bg-gray-500 cursor-not-allowed"
 											: "bg-green-500 hover:bg-green-600 focus:ring-green-500"
 									}`}
