@@ -395,6 +395,7 @@ const UpdateProductModal = ({
 		} catch (err) {
 			toast.error(err.message || "Failed to update product");
 			setError(err.message || "Failed to update product");
+			console.log(err.message);
 		} finally {
 			setIsLoading(false);
 		}
