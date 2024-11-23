@@ -207,8 +207,11 @@ const ProfileModal = ({
                     value={
                       field === "dateOfBirth"
                         ? formatDate(tempUser[field])
+                        : field === "role" && tempUser[field]
+                        ? tempUser[field][0].toUpperCase() + tempUser[field].slice(1)
                         : tempUser[field] || ""
                     }
+                    
                     readOnly={editableField !== field}
                     disabled={
                       !["email", "contactNumber", "address"].includes(field)
