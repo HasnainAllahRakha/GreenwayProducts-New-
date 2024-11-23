@@ -483,10 +483,12 @@ const UpdateProductModal = ({
 				Object.entries(newData).forEach(([key, value]) => {
 					// Handle subcategory specially
 					if (key === "subCategory") {
-						if (value === "" || !value) {
-							changedFields[key] = ""; // Set empty string for empty subcategory
-						} else if (value !== initialData.subCategory?._id) {
-							changedFields[key] = value;
+						const initialSubCategoryId = initialData.subCategory?._id || "";
+						const newSubCategoryValue = value || "";
+
+						// Only include subcategory if it's actually different from the initial state
+						if (initialSubCategoryId !== newSubCategoryValue) {
+							changedFields[key] = newSubCategoryValue;
 						}
 						return;
 					}
@@ -563,7 +565,6 @@ const UpdateProductModal = ({
 			setIsLoading(false);
 		}
 	};
-
 	return (
 		<>
 			{!isSecondModalOpen ? (
