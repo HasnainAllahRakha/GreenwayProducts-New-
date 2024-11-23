@@ -462,14 +462,9 @@ const UpdateProductModal = ({
 
 		setIsSecondModalOpen(true);
 	};
+	// Update the handleSecondModalSubmit function
 	const handleSecondModalSubmit = async (data) => {
 		try {
-			// Check for changes before proceeding
-			if (!checkForChanges(data)) {
-				toast.info("No changes detected");
-				return;
-			}
-
 			setIsLoading(true);
 
 			// Transform selectedColors into the required format
@@ -486,8 +481,13 @@ const UpdateProductModal = ({
 				const changedFields = {};
 
 				Object.entries(newData).forEach(([key, value]) => {
-					// Skip empty subCategory
-					if (key === "subCategory" && value === "") {
+					// Handle subcategory specially
+					if (key === "subCategory") {
+						if (value === "" || !value) {
+							changedFields[key] = ""; // Set empty string for empty subcategory
+						} else if (value !== initialData.subCategory?._id) {
+							changedFields[key] = value;
+						}
 						return;
 					}
 
@@ -501,16 +501,9 @@ const UpdateProductModal = ({
 						return;
 					}
 
-					// Handle category and subCategory comparison
+					// Handle category comparison
 					if (key === "category") {
 						if (value !== initialData.category?._id) {
-							changedFields[key] = value;
-						}
-						return;
-					}
-
-					if (key === "subCategory") {
-						if (value && value !== initialData.subCategory?._id) {
 							changedFields[key] = value;
 						}
 						return;
@@ -536,10 +529,10 @@ const UpdateProductModal = ({
 			}
 
 			// Check if there are any changes
-			// if (Object.keys(changedData).length === 0) {
-			// 	toast.info("No changes detected");
-			// 	return;
-			// }
+			if (Object.keys(changedData).length === 0) {
+				toast.info("No changes detected");
+				return;
+			}
 
 			// Make API call only if there are changes
 			const response = await fetch(
