@@ -233,7 +233,7 @@ const NavigationBar = ({ onMenuClick }) => {
                   className="flex items-center gap-2 p-2 rounded-lg hover:bg-primary"
                   onClick={handleProfileClick}
                 >
-                  <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white">
+                  <div className="w-6 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white">
                     {user?.username?.charAt(0).toUpperCase() || "U"}{" "}
                     {/* Display the first letter of username */}
                   </div>
