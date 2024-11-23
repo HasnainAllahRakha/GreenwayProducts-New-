@@ -379,14 +379,60 @@ const UpdateProductModal = ({
 		setCurrentSubCategoryId(selectedId);
 		setValue("subCategory", selectedId);
 	};
+	// Add Product Handler
+	const handleSecondModalSubmit = useCallback(
+		async (data) => {
+			const formData = new FormData();
+
+			// Append other form data
+			Object.entries(data).forEach(([key, value]) => {
+				formData.append(key, value);
+			});
+
+			// Append colors - keep as array of objects
+			formData.append("colors", JSON.stringify(selectedColors));
+
+			// Conditionally append subCategory only if selected
+			if (selectedSubCategoryId) {
+				formData.append("subCategory", selectedSubCategoryId);
+			}
+
+			// Append images
+			images.forEach((img) => formData.append("images", img.file));
+
+			try {
+				const response = await fetch(
+					`${config.baseUrl}/api/v1/product/create`,
+					{
+						method: "POST",
+						body: formData,
+						headers: {
+							Authorization: `Bearer ${token}`,
+						},
+					}
+				);
+				if (!response.ok) throw new Error("Network response was not ok");
+
+				toast.success("Product added successfully!");
+				onAddProduct();
+				resetForm();
+				onClose();
+			} catch (error) {
+				toast.error("Failed to add product. Please try again.");
+			}
+		},
+		[images, selectedColors, selectedSubCategoryId, resetForm, onClose]
+	);
+
+	// Update Product Handler
 	const handleSecondModalSubmit = async (data) => {
 		try {
 			setIsLoading(true);
 
-			// Extract the current form values
+			// Extract the current form values and ensure colors is properly formatted
 			const formValues = {
 				...data,
-				colors: selectedColors, // Use selectedColors directly
+				colors: JSON.stringify(selectedColors), // Convert colors to JSON string to match add product format
 			};
 
 			// Function to get the changed fields
@@ -395,15 +441,14 @@ const UpdateProductModal = ({
 
 				// Iterate through each field in the new data
 				Object.keys(newData).forEach((key) => {
-					// For colors: only add if they have changed
+					// For colors: compare stringified versions
 					if (key === "colors") {
-						if (
-							JSON.stringify(newData[key]) !== JSON.stringify(initialColors)
-						) {
-							changedFields[key] = newData[key]; // Add only if changed
+						const initialColorsString = JSON.stringify(initialColors);
+						if (newData[key] !== initialColorsString) {
+							changedFields[key] = newData[key];
 						}
 					}
-					// For other fields, compare normally and add to changedFields if different
+					// For other fields, compare normally
 					else if (newData[key] !== initialData[key]) {
 						changedFields[key] = newData[key];
 					}
@@ -445,7 +490,10 @@ const UpdateProductModal = ({
 					}
 				);
 
-				if (!response.ok) throw new Error("Failed to update product");
+				if (!response.ok) {
+					const errorData = await response.json();
+					throw new Error(errorData.message || "Failed to update product");
+				}
 
 				const result = await response.json();
 
@@ -454,14 +502,15 @@ const UpdateProductModal = ({
 					onUpdate(result.data);
 				}
 
+				toast.success("Product updated successfully!");
 				onClose();
 			} else {
 				toast.info("No changes detected.");
-				setIsLoading(false);
 			}
 		} catch (err) {
 			toast.error(err.message || "Failed to update product");
 			setError(err.message || "Failed to update product");
+		} finally {
 			setIsLoading(false);
 		}
 	};
