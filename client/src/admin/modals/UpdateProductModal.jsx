@@ -205,6 +205,64 @@ const UpdateProductModal = ({
 		}
 		return null;
 	};
+	const checkForChanges = (data) => {
+		// Transform colors into the required format for comparison
+		const formattedColors = [JSON.stringify(selectedColors)];
+		const formValues = {
+			...data,
+			colors: formattedColors,
+		};
+
+		// Check each field for changes
+		let hasChanges = false;
+
+		// Check category changes
+		if (formValues.category !== productData.category?._id) {
+			hasChanges = true;
+		}
+
+		// Check subcategory changes
+		if (
+			formValues.subCategory &&
+			formValues.subCategory !== productData.subCategory?._id
+		) {
+			hasChanges = true;
+		}
+
+		// Check colors changes
+		const currentColorsString = formValues.colors[0];
+		const originalColorsString = productData.colors?.[0] || "[]";
+		if (currentColorsString !== originalColorsString) {
+			hasChanges = true;
+		}
+
+		// Check other fields
+		const fieldsToCheck = [
+			"name",
+			"productCode",
+			"description",
+			"material",
+			"packageQuantity",
+			"brand",
+			"dimension",
+			"specialFeature",
+			"recommendedSurface",
+			"recommendedUsage",
+		];
+
+		for (const field of fieldsToCheck) {
+			if (formValues[field] !== productData[field]) {
+				hasChanges = true;
+			}
+		}
+
+		// Check image changes
+		if (JSON.stringify(existingImages) !== JSON.stringify(productData.images)) {
+			hasChanges = true;
+		}
+
+		return hasChanges;
+	};
 
 	const handleImageChange = useCallback(
 		async (e) => {
@@ -324,20 +382,33 @@ const UpdateProductModal = ({
 		}
 	};
 
-	const handleFirstModalSubmit = async (data) => {
-		if (existingImages.length === 0) {
-			toast.error("At least one image is required");
-			return;
-		}
-		setIsSecondModalOpen(true);
-	};
 	const handleSubCategoryChange = (e) => {
 		const selectedId = e.target.value;
 		setCurrentSubCategoryId(selectedId);
 		setValue("subCategory", selectedId);
 	};
+
+	const handleFirstModalSubmit = async (data) => {
+		if (existingImages.length === 0) {
+			toast.error("At least one image is required");
+			return;
+		}
+
+		if (!checkForChanges(data)) {
+			toast.info("No changes detected");
+			return;
+		}
+
+		setIsSecondModalOpen(true);
+	};
 	const handleSecondModalSubmit = async (data) => {
 		try {
+			// Check for changes before proceeding
+			if (!checkForChanges(data)) {
+				toast.info("No changes detected");
+				return;
+			}
+
 			setIsLoading(true);
 
 			// Transform selectedColors into the required format
@@ -378,7 +449,7 @@ const UpdateProductModal = ({
 					}
 
 					if (key === "subCategory") {
-						if (value !== initialData.subCategory?._id) {
+						if (value && value !== initialData.subCategory?._id) {
 							changedFields[key] = value;
 						}
 						return;
@@ -393,7 +464,6 @@ const UpdateProductModal = ({
 				return changedFields;
 			};
 
-			// Get only changed fields
 			const changedData = getChangedFields(productData, formValues);
 
 			// Handle image changes
@@ -406,8 +476,7 @@ const UpdateProductModal = ({
 
 			// Check if there are any changes
 			if (Object.keys(changedData).length === 0) {
-				toast.info("No changes detected.");
-				setIsLoading(false);
+				toast.info("No changes detected");
 				return;
 			}
 
