@@ -117,5 +117,8 @@
 .marginTop {
 	margin-top: clamp(-120px, -15vw, -80px);
   }
+  .shadow-inner-top {
+	box-shadow: inset 0 8px 10px rgba(0, 0, 0, 0.1); /* Adjust the values for shadow size and color */
+  }
   
 
