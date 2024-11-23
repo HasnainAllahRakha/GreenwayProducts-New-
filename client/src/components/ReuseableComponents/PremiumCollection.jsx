@@ -129,7 +129,11 @@ const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
         )}
       </div>
 
-      <div className="p-4">
+      <div
+        className={`p-4 ${isHovered ? "shadow-inner-top" : ""}`}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
         <h3 className="text-sm font-medium text-text text-center">
           {product.name || "Untitled Product"}
         </h3>
