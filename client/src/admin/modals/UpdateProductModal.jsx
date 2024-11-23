@@ -344,7 +344,7 @@ const UpdateProductModal = ({
 					const currentColors = JSON.stringify(selectedColors);
 					const initialColorsStr = JSON.stringify(initialColors);
 					if (currentColors !== initialColorsStr) {
-						changedData[key] = transformedColors;
+						changedData[key] = selectedColors;
 					}
 				} else if (formValues[key] !== productData[key]) {
 					changedData[key] = formValues[key];
