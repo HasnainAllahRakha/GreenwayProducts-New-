@@ -14,6 +14,7 @@ import {
   LockKeyhole,
   Layers,
   FileClock,
+  LogOut
 } from "lucide-react";
 import logo from "../assets/Logo/Logo.svg";
 import logosmall from "../assets/logosmall.svg";
@@ -88,7 +89,7 @@ const NavigationBar = ({ onMenuClick }) => {
     },
     {
       title: "Logout",
-      icon: <X className="w-5 h-5" />,
+      icon: <LogOut className="w-5 h-5" />,
       onClick: () => {
         dispatch(logout());
         navigate("/admin/login");
