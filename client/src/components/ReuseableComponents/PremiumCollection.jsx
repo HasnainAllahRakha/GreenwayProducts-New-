@@ -112,7 +112,7 @@ const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
           } w-full h-full object-contain`}
         />
         {isHovered && (
-          <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">
+          <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center shadow-2xl shadow-black">
             <button
               onClick={() => navigate("/contactus")}
               className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300"
