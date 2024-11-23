@@ -15,8 +15,19 @@ exports.sendCatalogUsingEmail = async (req, res) => {
   try {
     // Check if email already exists
     const existingCustomer = await PotentialCustomer.findOne({ email });
+    if (existingCustomer) {
+      if (existingCustomer.visitCount > 0) {
+        existingCustomer.visitCount = existingCustomer.visitCount + 1;
+        await existingCustomer.save();
+      } else {
+        existingCustomer.visitCount = 1;
+        await existingCustomer.save();
+      }
+    }
+
     if (!existingCustomer) {
       // Save email to database
+
       const potentialCustomer = new PotentialCustomer({
         email,
         source: "catalog",
