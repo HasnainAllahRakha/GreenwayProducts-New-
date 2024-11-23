@@ -94,66 +94,57 @@ const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
 
   return (
     <div
-    className="relative transition-shadow duration-300"
+    className={`relative bg-white rounded-lg overflow-hidden shadow-md transition-shadow duration-300 ${
+      isHovered ? "shadow-xl" : "shadow-md"
+    }`}
     onMouseEnter={() => setIsHovered(true)}
     onMouseLeave={() => setIsHovered(false)}
   >
-    {/* Shadow area */}
-    <div
-      className={`absolute inset-0 rounded-lg bg-transparent ${
-        isHovered ? "shadow-xl" : "shadow-md"
-      }`}
-      style={{ zIndex: -1 }}
-    ></div>
+    {/* Image Section */}
+    <div className="flex items-center justify-center sm:h-[300px] h-[250px] relative overflow-hidden">
+      <img
+        src={getImageSource()}
+        alt={product.name || "Product Image"}
+        onError={(e) => {
+          setImageError(true);
+        }}
+        className={`transition-transform duration-300 ${
+          isHovered ? "scale-95" : "scale-100"
+        } w-full h-full object-contain`}
+      />
+      {isHovered && (
+        <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">
+          <button
+            onClick={() => navigate("/contactus")}
+            className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300"
+          >
+            GET QUOTE
+          </button>
+          <button
+            onClick={() => handleOpenModal(product)}
+            className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300"
+          >
+            QUICK VIEW
+          </button>
+        </div>
+      )}
+    </div>
   
-    {/* Card Content */}
-    <div
-      className={`bg-white rounded-lg overflow-hidden transition-transform duration-300 ${
-        isHovered ? "shadow-lg" : "shadow-md"
-      }`}
-    >
-      <div className="flex items-center justify-center sm:h-[300px] h-[250px] relative overflow-hidden">
-        <img
-          src={getImageSource()}
-          alt={product.name || "Product Image"}
-          onError={(e) => setImageError(true)}
-          className={`transition-transform duration-300 ${
-            isHovered ? "scale-95" : "scale-100"
-          } w-full h-full object-contain`}
-        />
-        {isHovered && (
-          <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">
-            <button
-              onClick={() => navigate("/contactus")}
-              className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300"
-            >
-              GET QUOTE
-            </button>
-            <button
-              onClick={() => handleOpenModal(product)}
-              className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300"
-            >
-              QUICK VIEW
-            </button>
-          </div>
+    {/* Product Details Section */}
+    <div className="p-4">
+      <h3 className="text-sm font-medium text-text text-center">
+        {product.name || "Untitled Product"}
+      </h3>
+      <div className="text-center mt-2">
+        {product.capacity && (
+          <span className="text-sm font-regular text-text block">
+            {product.capacity}
+          </span>
         )}
       </div>
     </div>
-
-
-      <div className="p-4">
-        <h3 className="text-sm font-medium text-text text-center">
-          {product.name || "Untitled Product"}
-        </h3>
-        <div className="text-center mt-2">
-          {product.capacity && (
-            <span className="text-sm font-regular text-text block">
-              {product.capacity}
-            </span>
-          )}
-        </div>
-      </div>
-    </div>
+  </div>
+  
   );
 };
 
