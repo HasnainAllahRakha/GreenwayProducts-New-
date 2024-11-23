@@ -23,6 +23,16 @@ exports.createQuotation = async (req, res) => {
     }
 
     const isPotentialCustomer = await PotentialCustomer.findOne({ email });
+    if (isPotentialCustomer) {
+      if (isPotentialCustomer.visitCount > 0) {
+        isPotentialCustomer.visitCount = isPotentialCustomer.visitCount + 1;
+        await isPotentialCustomer.save();
+      } else {
+        isPotentialCustomer.visitCount = 1;
+        await isPotentialCustomer.save();
+      }
+    }
+
     if (!isPotentialCustomer) {
       const potentialCustomer = new PotentialCustomer({
         email,
