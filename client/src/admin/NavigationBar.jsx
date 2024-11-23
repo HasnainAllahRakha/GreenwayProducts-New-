@@ -13,7 +13,7 @@ import {
   Pencil,
   LockKeyhole,
   Layers,
-  FileClock 
+  FileClock,
 } from "lucide-react";
 import logo from "../assets/Logo/Logo.svg";
 import logosmall from "../assets/logosmall.svg";
@@ -73,7 +73,7 @@ const NavigationBar = ({ onMenuClick }) => {
           },
           {
             title: "Logs",
-            icon: <FileClock  className="w-5 h-5" />,
+            icon: <FileClock className="w-5 h-5" />,
             key: "logs",
           },
         ]
@@ -237,9 +237,9 @@ const NavigationBar = ({ onMenuClick }) => {
                     {user?.username?.charAt(0).toUpperCase() || "U"}{" "}
                     {/* Display the first letter of username */}
                   </div>
-                  <span className="hidden md:inline pr-8">
+                  <span className="hidden md:inline pr-8 truncate max-w-[15ch] overflow-hidden whitespace-nowrap">
                     {user?.username || "User Name"}{" "}
-                    {/* Display the username from Redux */}
+                    {/* Display the username from Redux, truncated */}
                   </span>
                 </button>
 
