@@ -603,10 +603,8 @@ const UpdateProductModal = ({
 									</button>
 									<button
 										type="submit"
-										className={`flex-1 p-2 text-white rounded transition-colors duration-200 focus:outline-none focus:ring-2 bg-blue-500 hover:bg-blue-600 focus:ring-blue-500"
-										}`}
+										className="flex-1 p-2 text-white rounded transition-colors duration-200 focus:outline-none focus:ring-2 bg-blue-500 hover:bg-blue-600 focus:ring-blue-500"
 									>
-										{" "}
 										Next
 									</button>
 								</div>
