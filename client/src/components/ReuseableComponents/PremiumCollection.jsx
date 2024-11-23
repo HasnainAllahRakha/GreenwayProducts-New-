@@ -109,7 +109,7 @@ const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
           }}
           className={`transition-transform duration-300 ${
             isHovered ? "scale-95" : "scale-100"
-          } w-[383px] h-[403px] md:w-[383px] md:h-[403px] object-contain`}
+          } w-[383px] h-[403px] md:w-[383px] md:h-[403px] object-cover`}
         />
         {isHovered && (
           <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">
