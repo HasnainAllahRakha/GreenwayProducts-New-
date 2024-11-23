@@ -112,7 +112,7 @@ const Cards = () => {
 			/>
 			<MetricCard
 				icon={Layers}
-				title="Total Category"
+				title="Total Categories"
 				value={data ? data.categoryCount : "null"}
 				bgColor="bg-primary"
 				error={error}
