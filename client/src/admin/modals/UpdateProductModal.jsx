@@ -379,88 +379,34 @@ const UpdateProductModal = ({
 		setCurrentSubCategoryId(selectedId);
 		setValue("subCategory", selectedId);
 	};
-	// Add Product Handler
-	const handleSecondModalSubmit = useCallback(
-		async (data) => {
-			const formData = new FormData();
-
-			// Append other form data
-			Object.entries(data).forEach(([key, value]) => {
-				formData.append(key, value);
-			});
-
-			// Append colors - keep as array of objects
-			formData.append("colors", JSON.stringify(selectedColors));
-
-			// Conditionally append subCategory only if selected
-			if (selectedSubCategoryId) {
-				formData.append("subCategory", selectedSubCategoryId);
-			}
-
-			// Append images
-			images.forEach((img) => formData.append("images", img.file));
-
-			try {
-				const response = await fetch(
-					`${config.baseUrl}/api/v1/product/create`,
-					{
-						method: "POST",
-						body: formData,
-						headers: {
-							Authorization: `Bearer ${token}`,
-						},
-					}
-				);
-				if (!response.ok) throw new Error("Network response was not ok");
-
-				toast.success("Product added successfully!");
-				onAddProduct();
-				resetForm();
-				onClose();
-			} catch (error) {
-				toast.error("Failed to add product. Please try again.");
-			}
-		},
-		[images, selectedColors, selectedSubCategoryId, resetForm, onClose]
-	);
-
-	// Update Product Handler
 	const handleSecondModalSubmit = async (data) => {
 		try {
 			setIsLoading(true);
 
-			// Extract the current form values and ensure colors is properly formatted
+			// Extract the current form values
 			const formValues = {
 				...data,
-				colors: JSON.stringify(selectedColors), // Convert colors to JSON string to match add product format
+				colors: JSON.stringify(selectedColors), // Ensure colors are JSON stringified
 			};
 
-			// Function to get the changed fields
 			const getChangedFields = (initialData, newData) => {
 				const changedFields = {};
-
-				// Iterate through each field in the new data
 				Object.keys(newData).forEach((key) => {
-					// For colors: compare stringified versions
 					if (key === "colors") {
-						const initialColorsString = JSON.stringify(initialColors);
-						if (newData[key] !== initialColorsString) {
+						if (
+							JSON.stringify(newData[key]) !== JSON.stringify(initialColors)
+						) {
 							changedFields[key] = newData[key];
 						}
-					}
-					// For other fields, compare normally
-					else if (newData[key] !== initialData[key]) {
+					} else if (newData[key] !== initialData[key]) {
 						changedFields[key] = newData[key];
 					}
 				});
-
 				return changedFields;
 			};
 
-			// Compare formValues with productData to get only changed fields
 			const changedData = getChangedFields(productData, formValues);
 
-			// Ensure images are not sent if not changed
 			if (
 				existingImages.length &&
 				JSON.stringify(existingImages) !== JSON.stringify(productData.images)
@@ -468,7 +414,6 @@ const UpdateProductModal = ({
 				changedData.images = existingImages;
 			}
 
-			// If no category or subcategory is changed, exclude them from the payload
 			if (formValues.category === productData.category?._id) {
 				delete changedData.category;
 			}
@@ -476,7 +421,11 @@ const UpdateProductModal = ({
 				delete changedData.subCategory;
 			}
 
-			// Only send the PATCH request if there are changed fields
+			// Ensure colors are sent in the required format
+			if (changedData.colors) {
+				changedData.colors = [JSON.stringify(selectedColors)]; // Wrap as an array
+			}
+
 			if (Object.keys(changedData).length > 0) {
 				const response = await fetch(
 					`${config.baseUrl}/api/v1/product/update/${productData._id}`,
@@ -490,30 +439,26 @@ const UpdateProductModal = ({
 					}
 				);
 
-				if (!response.ok) {
-					const errorData = await response.json();
-					throw new Error(errorData.message || "Failed to update product");
-				}
+				if (!response.ok) throw new Error("Failed to update product");
 
 				const result = await response.json();
 
-				// Call onUpdate callback if provided
 				if (onUpdate) {
 					onUpdate(result.data);
 				}
 
-				toast.success("Product updated successfully!");
 				onClose();
 			} else {
 				toast.info("No changes detected.");
+				setIsLoading(false);
 			}
 		} catch (err) {
 			toast.error(err.message || "Failed to update product");
 			setError(err.message || "Failed to update product");
-		} finally {
 			setIsLoading(false);
 		}
 	};
+
 	const isNextButtonDisabled =
 		!hasChanges ||
 		!formValues.category ||
