@@ -139,20 +139,62 @@ const UpdateProductModal = ({
 		initializeFormData();
 	}, [productData, setValue]);
 	useEffect(() => {
-		const formValues = getValues();
-		const hasAnyChanges = Object.entries(formValues).some(([key, value]) => {
-			// Handle color comparison separately since it's an array
-			if (key === "colors") {
-				return (
-					JSON.stringify(selectedColors) !== JSON.stringify(productData.colors)
-				);
+		const checkForChanges = () => {
+			const formValues = getValues();
+			let hasAnyChanges = false;
+
+			// Compare basic form fields
+			const fieldsToCompare = [
+				"name",
+				"productCode",
+				"description",
+				"material",
+				"packageQuantity",
+				"brand",
+				"dimension",
+				"specialFeature",
+				"recommendedSurface",
+				"recommendedUsage",
+				"category",
+				"subCategory",
+			];
+
+			// Check basic fields
+			for (const field of fieldsToCompare) {
+				const currentValue = formValues[field];
+				const initialValue = productData[field]?._id || productData[field]; // Handle category/subCategory objects
+
+				if (String(currentValue || "") !== String(initialValue || "")) {
+					hasAnyChanges = true;
+					break;
+				}
 			}
 
-			return value !== productData[key];
-		});
+			// Check colors
+			if (!hasAnyChanges) {
+				const initialColorsString = productData.colors[0];
+				const currentColorsString = JSON.stringify(selectedColors);
 
-		setHasChanges(hasAnyChanges);
-	}, [formValues, productData, selectedColors]);
+				if (initialColorsString !== currentColorsString) {
+					hasAnyChanges = true;
+				}
+			}
+
+			// Check images
+			if (!hasAnyChanges) {
+				const initialImagesString = JSON.stringify(productData.images || []);
+				const currentImagesString = JSON.stringify(existingImages);
+
+				if (initialImagesString !== currentImagesString) {
+					hasAnyChanges = true;
+				}
+			}
+
+			setHasChanges(hasAnyChanges);
+		};
+
+		checkForChanges();
+	}, [getValues, productData, selectedColors, existingImages]);
 
 	const fetchProductData = useCallback(async () => {
 		try {
@@ -275,36 +317,6 @@ const UpdateProductModal = ({
 			toast.error(error.message || "Failed to remove image");
 		}
 	};
-	const getChangedFields = (initialData, newData) => {
-		const changedFields = {};
-
-		// Parse colors if productData.colors is a string
-		const initialColors = Array.isArray(initialData.colors)
-			? initialData.colors
-			: JSON.parse(initialData.colors || "[]"); // Fallback to an empty array if parsing fails
-
-		// Iterate through each field in the new data
-		Object.keys(newData).forEach((key) => {
-			// Special case for colors (because it's an array)
-			if (key === "colors") {
-				if (JSON.stringify(newData[key]) !== JSON.stringify(initialColors)) {
-					changedFields[key] = newData[key]; // Add only if changed
-				}
-			}
-			// Special case for images: only add to payload if they changed
-			else if (key === "images") {
-				if (JSON.stringify(newData[key]) !== JSON.stringify(initialData[key])) {
-					changedFields[key] = newData[key]; // Add only if changed
-				}
-			}
-			// For other fields, compare normally and add to changedFields if different
-			else if (newData[key] !== initialData[key]) {
-				changedFields[key] = newData[key];
-			}
-		});
-
-		return changedFields;
-	};
 	const handleCategoryChange = async (e) => {
 		const selectedId = e.target.value;
 		setCurrentCategoryId(selectedId);
@@ -383,80 +395,74 @@ const UpdateProductModal = ({
 		try {
 			setIsLoading(true);
 
-			// Transform `selectedColors` into the required format
-			const formattedColors = [
-				JSON.stringify(selectedColors), // Stringify the array of color objects
-			];
+			// Transform selectedColors into the required format
+			const formattedColors = [JSON.stringify(selectedColors)];
 
-			// Prepare form values
-			const formValues = {
-				...data,
-				colors: formattedColors, // Use the transformed colors
-			};
+			// Create payload only with changed fields
+			const changedFields = {};
 
-			// Function to get the changed fields
-			const getChangedFields = (initialData, newData) => {
-				const changedFields = {};
-				Object.keys(newData).forEach((key) => {
-					if (key === "colors") {
-						if (
-							JSON.stringify(newData[key]) !== JSON.stringify(initialColors)
-						) {
-							changedFields[key] = newData[key];
-						}
-					} else if (newData[key] !== initialData[key]) {
-						changedFields[key] = newData[key];
-					}
-				});
-				return changedFields;
-			};
+			// Compare and add basic fields
+			Object.keys(data).forEach((key) => {
+				const currentValue = data[key];
+				const initialValue = productData[key]?._id || productData[key];
 
-			// Compare formValues with productData to get only changed fields
-			const changedData = getChangedFields(productData, formValues);
+				if (String(currentValue || "") !== String(initialValue || "")) {
+					changedFields[key] = currentValue;
+				}
+			});
 
+			// Compare and add colors if changed
+			const initialColorsString = productData.colors[0];
+			const currentColorsString = JSON.stringify(selectedColors);
+
+			if (initialColorsString !== currentColorsString) {
+				changedFields.colors = formattedColors;
+			}
+
+			// Compare and add images if changed
 			if (
-				existingImages.length &&
 				JSON.stringify(existingImages) !== JSON.stringify(productData.images)
 			) {
-				changedData.images = existingImages;
+				changedFields.images = existingImages;
 			}
 
-			if (formValues.category === productData.category?._id) {
-				delete changedData.category;
-			}
-			if (formValues.subCategory === productData.subCategory?._id) {
-				delete changedData.subCategory;
-			}
-
-			if (Object.keys(changedData).length > 0) {
-				const response = await fetch(
-					`${config.baseUrl}/api/v1/product/update/${productData._id}`,
-					{
-						method: "PATCH",
-						body: JSON.stringify(changedData),
-						headers: {
-							"Content-Type": "application/json",
-							Authorization: `Bearer ${token}`,
-						},
-					}
-				);
-
-				if (!response.ok) throw new Error("Failed to update product");
-
-				const result = await response.json();
-
-				if (onUpdate) {
-					onUpdate(result.data);
-				}
-
-				onClose();
-			} else {
-				toast.info("No changes detected.");
+			// Only proceed with update if there are actual changes
+			if (Object.keys(changedFields).length === 0) {
+				toast.info("No changes detected");
 				setIsLoading(false);
+				return;
 			}
+
+			// Make the update request
+			const response = await fetch(
+				`${config.baseUrl}/api/v1/product/update/${productData._id}`,
+				{
+					method: "PATCH",
+					body: JSON.stringify(changedFields),
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`,
+					},
+				}
+			);
+
+			if (!response.ok) {
+				const errorData = await response.json();
+				throw new Error(errorData.message || "Failed to update product");
+			}
+
+			const result = await response.json();
+
+			if (onUpdate) {
+				onUpdate(result.data);
+			}
+
+			toast.success("Product updated successfully!");
+			onClose();
 		} catch (err) {
 			toast.error(err.message || "Failed to update product");
 			setError(err.message || "Failed to update product");
+		} finally {
 			setIsLoading(false);
 		}
 	};
