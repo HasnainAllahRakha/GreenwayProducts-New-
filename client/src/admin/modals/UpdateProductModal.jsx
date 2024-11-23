@@ -536,10 +536,10 @@ const UpdateProductModal = ({
 			}
 
 			// Check if there are any changes
-			if (Object.keys(changedData).length === 0) {
-				toast.info("No changes detected");
-				return;
-			}
+			// if (Object.keys(changedData).length === 0) {
+			// 	toast.info("No changes detected");
+			// 	return;
+			// }
 
 			// Make API call only if there are changes
 			const response = await fetch(
