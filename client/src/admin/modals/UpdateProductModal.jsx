@@ -603,15 +603,12 @@ const UpdateProductModal = ({
 									</button>
 									<button
 										type="submit"
-										disabled={isNextButtonDisabled}
 										className={`flex-1 p-2 text-white rounded transition-colors duration-200 focus:outline-none focus:ring-2 ${
 											isNextButtonDisabled
 												? "bg-gray-500 cursor-not-allowed"
 												: "bg-blue-500 hover:bg-blue-600 focus:ring-blue-500"
 										}`}
-									>
-										{isNextButtonDisabled ? "Please Fill All Fields" : "Next"}
-									</button>
+									></button>
 								</div>
 							</form>
 						</div>
