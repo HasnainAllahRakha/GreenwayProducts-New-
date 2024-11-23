@@ -97,7 +97,7 @@ const PhotosTables = () => {
 						>
 							<img
 								src={`${config.baseUrl}${img}`}
-								alt={`Mop Bucket ${index + 1}`}
+								alt={`Product Image ${index + 1}`}
 								className="object-contain sm:max-w-[100px] h-auto mx-auto"
 								onError={(e) => {
 									e.target.src = noImage; // Replace with fallback image if original image fails
