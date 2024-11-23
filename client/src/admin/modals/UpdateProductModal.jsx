@@ -463,66 +463,63 @@ const UpdateProductModal = ({
 		setIsSecondModalOpen(true);
 	};
 	// Update the handleSecondModalSubmit function
+	const getChangedFields = (initialData, newData) => {
+		const changedFields = {};
+
+		Object.entries(newData).forEach(([key, value]) => {
+			if (key === "subCategory") {
+				const initialSubCategoryId = initialData.subCategory?._id || "";
+				const newSubCategoryValue = value || "";
+
+				// Include only if `subCategory` is actually different
+				if (initialSubCategoryId !== newSubCategoryValue) {
+					changedFields[key] = newSubCategoryValue;
+				}
+				return;
+			}
+
+			if (key === "colors") {
+				const currentColorsString = value[0];
+				const originalColorsString = initialData.colors?.[0] || "[]";
+				if (currentColorsString !== originalColorsString) {
+					changedFields[key] = value;
+				}
+				return;
+			}
+
+			if (key === "category") {
+				if (value !== initialData.category?._id) {
+					changedFields[key] = value;
+				}
+				return;
+			}
+
+			// For all other fields
+			if (value !== initialData[key]) {
+				changedFields[key] = value;
+			}
+		});
+
+		return changedFields;
+	};
+
 	const handleSecondModalSubmit = async (data) => {
 		try {
 			setIsLoading(true);
 
-			// Transform selectedColors into the required format
+			// Transform colors into the required format
 			const formattedColors = [JSON.stringify(selectedColors)];
 
-			// Get current form values
+			// Prepare form values
 			const formValues = {
 				...data,
 				colors: formattedColors,
 			};
 
-			// Function to get the changed fields
-			const getChangedFields = (initialData, newData) => {
-				const changedFields = {};
-
-				Object.entries(newData).forEach(([key, value]) => {
-					// Handle subcategory specially
-					if (key === "subCategory") {
-						const initialSubCategoryId = initialData.subCategory?._id || "";
-						const newSubCategoryValue = value || "";
-
-						// Only include subcategory if it's actually different from the initial state
-						if (initialSubCategoryId !== newSubCategoryValue) {
-							changedFields[key] = newSubCategoryValue;
-						}
-						return;
-					}
-
-					// Handle colors comparison
-					if (key === "colors") {
-						const currentColorsString = value[0];
-						const originalColorsString = initialData.colors?.[0] || "[]";
-						if (currentColorsString !== originalColorsString) {
-							changedFields[key] = value;
-						}
-						return;
-					}
-
-					// Handle category comparison
-					if (key === "category") {
-						if (value !== initialData.category?._id) {
-							changedFields[key] = value;
-						}
-						return;
-					}
-
-					// Handle other fields
-					if (value !== initialData[key]) {
-						changedFields[key] = value;
-					}
-				});
-
-				return changedFields;
-			};
-
+			// Detect changes
 			const changedData = getChangedFields(productData, formValues);
 
-			// Handle image changes
+			// Check for image changes
 			if (
 				existingImages.length &&
 				JSON.stringify(existingImages) !== JSON.stringify(productData.images)
@@ -530,13 +527,14 @@ const UpdateProductModal = ({
 				changedData.images = existingImages;
 			}
 
-			// Check if there are any changes
+			// If no changes are detected
 			if (Object.keys(changedData).length === 0) {
 				toast.info("No changes detected");
+				setIsLoading(false);
 				return;
 			}
 
-			// Make API call only if there are changes
+			// API call for updating the product
 			const response = await fetch(
 				`${config.baseUrl}/api/v1/product/update/${productData._id}`,
 				{
@@ -565,6 +563,7 @@ const UpdateProductModal = ({
 			setIsLoading(false);
 		}
 	};
+
 	return (
 		<>
 			{!isSecondModalOpen ? (
