@@ -93,7 +93,7 @@ const PotentialTables = () => {
 				<h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
 					Potential Customers
 				</h2>
-				<div className="flex items-center">
+				<div className="flex items-center gap-2 mr-0">
 					{/* Search by Email */}
 					<SearchBarBlog
 						placeholder="Search by email..."
