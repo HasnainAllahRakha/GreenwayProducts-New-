@@ -28,6 +28,7 @@ const TopContent = ({ backgroundImage, headingText, breadcrumbText }) => {
                   >
                     {breadcrumbText}
                   </Link>
+                  <span>/</span>
                   <span className="text-primary"> {headingText}</span>
                 </>
               ) : (
