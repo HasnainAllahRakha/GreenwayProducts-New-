@@ -70,7 +70,7 @@ const Navbar = () => {
 				</div>
 
 				{/* Dropdown button - Moved to the right side */}
-				<div className="ml-auto lg:hidden relative">
+				<div className="ml-auto md:hidden relative">
 					<div
 						tabIndex={0}
 						role="button"
@@ -131,7 +131,7 @@ const Navbar = () => {
 
 				{/* Center menu for larger screens */}
 				<div className="navbar-end hidden lg:flex font-regular text-lg">
-					<ul className="menu menu-horizontal space-x-4 sm:space-x-2">
+					<ul className="menu menu-horizontal space-x-4 sm:space-x-2 flex-nowrap">
 						{" "}
 						{/* Increased space between nav items */}
 						<li>
