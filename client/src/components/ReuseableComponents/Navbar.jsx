@@ -18,15 +18,10 @@ const Navbar = () => {
 		setIsDropdownOpen(false);
 	};
 
-	const handleSearch = (term) => {
-		// console.log("Searching for:", term);
-		// Add your search logic here, e.g., navigate or fetch results
-	};
-
 	return (
 		<>
 			<div
-				className="bg-grey w-full h-11 bg-cover bg-center flex items-center justify-between px-4 sm:px-6 md:px-10 lg:px-20"
+				className="bg-grey w-full h-11 bg-cover bg-center flex items-center justify-around px-4 sm:px-6 md:px-10 lg:px-20"
 				style={{ backgroundImage: `url(${bgHeader})` }}
 			>
 				<h1 className="font-medium text-sm sm:text-md text-white truncate">
@@ -135,7 +130,7 @@ const Navbar = () => {
 				</div>
 
 				{/* Center menu for larger screens */}
-				<div className="navbar-center hidden lg:flex font-regular text-lg">
+				<div className="navbar-center hidden lg:flex font-regular text-lg justify-around">
 					<ul className="menu menu-horizontal space-x-3">
 						<li>
 							<Link
