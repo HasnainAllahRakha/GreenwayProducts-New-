@@ -15,7 +15,7 @@ const AboutUs = () => {
 			<TopContent
 				backgroundImage={machine}
 				headingText="ABOUT US"
-				breadcrumbText="/About Us"
+				breadcrumbText="About Us"
 			/>
 			<Content items={aboutUs} image1={factory1} image2={Hero2} />
 			<AboutCard />

@@ -12,7 +12,7 @@ const Product = () => {
       <TopContent
         backgroundImage={productBanner}
         headingText="PRODUCTS"
-        breadcrumbText="/Products"
+        breadcrumbText="Products"
       />
       <ProductDisplay />
       <Catalog />
