@@ -106,7 +106,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 		// Validation rules
 		const isContentValid =
 			currentContent?.length >= 50 &&
-			currentContent?.length <= 500 &&
+			currentContent?.length <= 5000 &&
 			!containsSpecialChars(currentContent);
 		const isTitleValid =
 			currentTitle?.length > 0 &&
@@ -286,7 +286,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 									</p>
 								)}
 								<p className="mt-1 text-sm text-gray-400">
-									{currentContent?.length || 0}/500 characters
+									{currentContent?.length || 0}/5000 characters
 								</p>
 							</div>
 

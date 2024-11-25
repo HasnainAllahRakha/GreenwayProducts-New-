@@ -180,7 +180,7 @@ const AddBlog = ({ isOpen, onClose, onAddBlog }) => {
 									{...register("title", {
 										required: "Title is required",
 										maxLength: {
-											value: 28,
+											value: 100,
 											message: "Title must be less than 28 characters",
 										},
 									})}
