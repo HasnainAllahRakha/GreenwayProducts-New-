@@ -20,7 +20,8 @@ const TopContent = ({ backgroundImage, headingText, breadcrumbText }) => {
           {breadcrumbText && (
             <>
               <span>/</span>
-              {breadcrumbText.includes("Products") ? ( // Check if "Products" is part of breadcrumbText
+              {breadcrumbText.includes("Products") ? (
+                // Check if "Products" is part of breadcrumbText
                 <>
                   <Link
                     to="/products"
