@@ -170,7 +170,7 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
 							className="w-full p-2 bg-gray-700 rounded border border-gray-600"
 							{...register("name", {
 								required: "Name is required",
-								maxLength: 28,
+								maxLength: 100,
 							})}
 						/>
 						{errors.name && (
@@ -190,7 +190,7 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
 							className="w-full p-2 bg-gray-700 rounded border border-gray-600"
 							{...register("description", {
 								required: "Description is required",
-								maxLength: 80,
+								maxLength: 400,
 							})}
 						/>
 						{errors.description && (
