@@ -39,7 +39,7 @@ const CategoryShow = () => {
       <TopContent
         backgroundImage={ProductCategoryShow}
         headingText={name}
-        breadcrumbText={`Products/${name}`}
+        breadcrumbText={`Products`}
       />
       {/* Pass categoryData._id to SubCategory to fetch subcategories and handle clicks */}
       <SubCategory
