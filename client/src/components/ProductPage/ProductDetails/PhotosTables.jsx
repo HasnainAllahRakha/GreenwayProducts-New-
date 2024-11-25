@@ -79,7 +79,7 @@ const PhotosTables = () => {
               className="text-gray-500"
               onClick={() => {
                 navigate(`/categoryShow/${product.category.name}`, {
-                  state: { categoryData: product.category._id }, // Pass all data here
+                  state: { categoryData: product.category }, // Pass all data here
                 });
               }}
             >
