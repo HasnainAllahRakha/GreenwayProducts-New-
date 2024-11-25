@@ -29,6 +29,7 @@ const PhotosTables = () => {
       const json = await response.json(); // Parse the response as JSON
       // console.log("Here's the product you requested:", json.data); // Log the fetched data
       setProduct(json.data); // Assuming the response contains a single product object
+      console.log("The category is",json.data.category)
     } catch (error) {
       console.error("Failed to fetch product:", error); // Log the error
     }

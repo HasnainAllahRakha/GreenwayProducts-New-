@@ -10,6 +10,8 @@ const CategoryShow = () => {
   const { name } = useParams();
   const location = useLocation();
   const { categoryData } = location.state || {};
+  console.log("The category is",categoryData)
+  console.log("The category is",categoryData._id)
 
   // Initialize selectedSubCategoryId with categoryData._id for initial display
   const [selectedSubCategoryId, setSelectedSubCategoryId] = useState(
