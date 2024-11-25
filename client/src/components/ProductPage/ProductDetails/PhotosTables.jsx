@@ -73,9 +73,17 @@ const PhotosTables = () => {
             </svg>
           </li>
           <li className="flex items-center">
-            <a href="#" className="text-gray-500">
+            <button
+              className="text-gray-500"
+              onClick={() => {
+                navigate(`/categoryShow/${product.category.name}`, {
+                  state: { categoryData: product.category._id }, // Pass all data here
+                });
+              }}
+            >
               {product.category.name}
-            </a>
+            </button>
+
             <svg
               className="fill-current w-3 h-3 mx-3"
               xmlns="http://www.w3.org/2000/svg"
