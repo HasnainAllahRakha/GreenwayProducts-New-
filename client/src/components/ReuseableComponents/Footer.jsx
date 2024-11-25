@@ -95,7 +95,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="bg-primary py-5">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center sm:text-md text-md lg:text-[20px]">
+        <div className="container mx-auto px-8 flex flex-col sm:flex-row justify-between items-center sm:text-md text-md lg:text-[20px]">
           <p className="font-medium">
             &copy; 2024 Greenway. All Rights Reserved.
           </p>
