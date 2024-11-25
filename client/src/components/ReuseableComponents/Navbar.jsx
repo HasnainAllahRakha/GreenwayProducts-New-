@@ -131,7 +131,7 @@ const Navbar = () => {
 
 				{/* Center menu for larger screens */}
 				<div className="navbar-end hidden lg:flex font-regular text-lg">
-					<ul className="menu menu-horizontal space-x-4">
+					<ul className="menu menu-horizontal space-x-4 sm:space-x-2">
 						{" "}
 						{/* Increased space between nav items */}
 						<li>
