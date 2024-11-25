@@ -21,7 +21,7 @@ const Navbar = () => {
   return (
     <>
       <div
-        className="bg-grey w-full h-11 bg-cover bg-center flex items-center justify-between px-8"
+        className="bg-grey w-full h-11 bg-cover bg-center flex items-center justify-between px-12"
         style={{ backgroundImage: `url(${bgHeader})` }}
       >
         <h1 className="font-medium text-sm sm:text-md text-white truncate">
