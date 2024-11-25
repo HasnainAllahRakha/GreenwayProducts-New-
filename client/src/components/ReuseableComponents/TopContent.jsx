@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 const TopContent = ({ backgroundImage, headingText, breadcrumbText }) => {
   return (
     <div
@@ -20,7 +20,16 @@ const TopContent = ({ backgroundImage, headingText, breadcrumbText }) => {
           {breadcrumbText && (
             <>
               <span>/</span>
-              <span className="text-primary">{breadcrumbText}</span>
+              {breadcrumbText === "Products" ? (
+                <Link
+                  to="/products"
+                  className="text-primary hover:text-primary/80"
+                >
+                  {breadcrumbText}
+                </Link>
+              ) : (
+                <span className="text-primary">{breadcrumbText}</span>
+              )}
             </>
           )}
         </div>
