@@ -21,19 +21,19 @@ const Navbar = () => {
   return (
     <>
       <div
-        className="bg-grey w-full h-11 bg-cover bg-center flex items-center justify-between px-4 sm:px-6 md:px-10 lg:px-20"
+        className="bg-grey w-full h-11 bg-cover bg-center flex items-center justify-between px-8"
         style={{ backgroundImage: `url(${bgHeader})` }}
       >
         <h1 className="font-medium text-sm sm:text-md text-white truncate">
           sales@greenwayproduct.com
         </h1>
-        <div className="flex space-x-2 sm:space-x-4 pr-2 sm:pr-6 ">
+        <div className="flex space-x-2 sm:space-x-4">
           <a
             href="https://www.instagram.com/greenwayproductspakistan"
             target="_blank"
             rel="noreferrer"
           >
-            <div className=" flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
+            <div className="flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
               <FaInstagram />
             </div>
           </a>
@@ -42,7 +42,7 @@ const Navbar = () => {
             target="_blank"
             rel="noreferrer"
           >
-            <div className=" flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
+            <div className="flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
               <FaFacebookF />
             </div>
           </a>
@@ -51,7 +51,7 @@ const Navbar = () => {
             target="_blank"
             rel="noreferrer"
           >
-            <div className=" flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
+            <div className="flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
               <FaLinkedinIn />
             </div>
           </a>
