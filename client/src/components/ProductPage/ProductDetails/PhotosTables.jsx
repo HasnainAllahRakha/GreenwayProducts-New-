@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import config from "../../../config/config";
 import noImage from "../../../assets/noimage.png";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const PhotosTables = () => {
   const { id } = useParams();
