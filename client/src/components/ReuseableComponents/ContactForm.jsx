@@ -187,7 +187,7 @@ const ContactForm = () => {
 				</div>
 			</div>
 
-			<div className="container mx-auto px-4 sm:py-12 flex flex-wrap items-center">
+			<div className="container mx-auto px-20 sm:py-12 flex flex-wrap items-center">
 				<div className="w-full lg:w-1/2 pr-0 lg:pr-8 mb-8 lg:mb-0 flex flex-col justify-center">
 					<h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4 mt-[100px] lg:mt-0 md:text-start text-center">
 						GET FREE QUOTE
