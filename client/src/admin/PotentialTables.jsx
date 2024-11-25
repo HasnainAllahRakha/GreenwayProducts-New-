@@ -30,7 +30,8 @@ const PotentialTables = () => {
       if (!response.ok) {
         if (response.status === 401) {
           // Token is invalid or expired, delete it from localStorage
-          localStorage.removeItem("authToken");
+          localStorage.removeItem("token");
+		  localStorage.removeItem("user");
           console.error("Unauthorized! Token removed from localStorage.");
           // Optionally, you can redirect the user to the login page or show a message
           return;
