@@ -39,10 +39,10 @@ const BlogCard = ({
 
 			{/* Content container with improved text wrapping */}
 			<div className="flex-1 flex flex-col justify-start p-3 text-text min-w-0">
-				<h2 className="font-bold text-xl sm:text-base mb-1 line-clamp-1 break-words overflow-wrap-anywhere">
+				<h2 className="font-bold text-md sm:text-lg mb-1 line-clamp-1 break-words overflow-wrap-anywhere">
 					{heading}
 				</h2>
-				<p className="text-lg line-clamp-2 sm:line-clamp-3 md:line-clamp-4 break-words overflow-wrap-anywhere">
+				<p className="text-lg font-regular line-clamp-2 sm:line-clamp-3 md:line-clamp-4 break-words overflow-wrap-anywhere">
 					{description}
 				</p>
 			</div>
