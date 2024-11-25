@@ -14,7 +14,15 @@ const TopContent = ({ backgroundImage, headingText, breadcrumbText }) => {
 
       <div className="absolute bottom-0 left-0 h-10 md:ml-[100px] xs:ml-[50px] overflow-hidden">
         <div className="bg-white text-gray-600 px-4 py-2 rounded-md text-[20px]">
-          {breadcrumbText}
+          <Link to="/" className="hover:text-primary">
+            Home
+          </Link>
+          {breadcrumbText && (
+            <>
+              <span>/</span>
+              <span className="text-primary">{breadcrumbText}</span>
+            </>
+          )}
         </div>
       </div>
     </div>
