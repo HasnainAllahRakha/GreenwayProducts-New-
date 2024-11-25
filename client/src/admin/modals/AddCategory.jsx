@@ -134,7 +134,7 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 								className="w-full p-2 bg-gray-700 rounded border border-gray-600"
 								{...register("description", {
 									required: "Description is required",
-									maxLength: 80,
+									maxLength: 400,
 								})}
 							/>
 							{errors.description && (
