@@ -74,7 +74,7 @@ const PhotosTables = () => {
           </li>
           <li className="flex items-center">
             <a href="#" className="text-gray-500">
-              Mops
+              {product.category.name}
             </a>
             <svg
               className="fill-current w-3 h-3 mx-3"
