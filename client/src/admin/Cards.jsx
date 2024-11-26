@@ -95,13 +95,16 @@ const Cards = () => {
 		return <Loader />;
 	}
 
+	console.log("Potentail data is ",data);
+	console.log("Potentail data is ",data.potentialCustomer);
+
 	// Count catalogs and quotations based on the source field
 	const catalogCount =
-		data?.potentialCustomers?.filter((customer) => customer.source === "catalog")
+		data?.potentialCustomers?.filter((customer) => customer.source == "catalog")
 			.length || 0;
 
 	const quotationCount =
-		data?.potentialCustomers?.filter((customer) => customer.source === "quotation")
+		data?.potentialCustomers?.filter((customer) => customer.source == "quotation")
 			.length || 0;
 
 	return (
