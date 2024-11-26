@@ -37,10 +37,10 @@ const LogsTable = () => {
       const json = await response.json();
 
       // Make sure these properties exist in your API response
-      setLogs(json.data.logs || []);
+      setLogs(json.data || []);
 	  console.log(json);
-      setTotalPages(json.data.totalPages || 1);
-      setTotalLogs(json.data.total || 0);
+      setTotalPages(json.pagination.totalPages || 1);
+      setTotalLogs(json.pagination.total || 0);
     } catch (error) {
       console.error("Failed to fetch logs:", error);
       setLogs([]);
