@@ -5,6 +5,7 @@ import UpdatePrivilegeModal from "./modals/UpdatePrivilegeModal";
 import config from "../config/config";
 import { set } from "react-hook-form";
 import { toast } from "react-toastify";
+import Loader from "../components/ReuseableComponents/LoaderAdmin";
 
 const PrivilegeManagement = () => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
@@ -146,7 +147,7 @@ const PrivilegeManagement = () => {
 			</div>
 
 			{loading ? (
-				<div>Loading...</div>
+				<Loader />
 			) : (
 				<div className="w-full overflow-x-auto">
 					<table className="w-full text-sm sm:text-base table-auto">
