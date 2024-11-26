@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Eye } from 'lucide-react';
+import config from '../config/config';
 
 const LogsTable = () => {
   const [logs, setLogs] = useState([]);
