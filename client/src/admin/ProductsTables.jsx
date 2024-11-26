@@ -265,7 +265,7 @@ const ProductsTables = () => {
 						<thead>
 							<tr className="text-center text-gray-500 border-b text-[12px]">
 								<th className="pb-4 font-medium">Product Code</th>
-								<th className="pb-4 font-medium">Name</th>
+								<th className="pb-4 font-medium text-left">Name</th>
 								<th className="pb-4 font-medium">Description</th>
 								<th className="pb-4 font-medium">Brand</th>
 								<th className="pb-4 font-medium">Material</th>
@@ -335,7 +335,9 @@ const ProductsTables = () => {
 									<td className="py-4 text-gray-600 font-semibold">
 										{product?.productCode}
 									</td>
-									<td className="py-4 text-gray-600">{product?.name}</td>
+									<td className="py-4 text-gray-600 text-left">
+										{product?.name}
+									</td>
 									<td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">
 										{product?.description}
 									</td>
