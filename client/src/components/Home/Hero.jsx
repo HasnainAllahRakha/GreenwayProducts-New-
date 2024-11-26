@@ -63,7 +63,7 @@ you to all our visitors for your support!`,
       style={{ backgroundImage: `url("/Background.svg")` }}
       className=" bg-cover flex items-center justify-center px-2 py-6 mt-1"
     >
-      <div className="mx-auto px-12 flex flex-col lg:flex-row items-center justify-between space-y-8 lg:space-y-0 lg:space-x-10 pb-10">
+      <div className="mx-auto px-12 flex flex-col lg:flex-row items-center justify-between space-y-8 lg:space-y-10 lg:space-x-10 pb-10">
         {/* Left side content */}
         <div className="lg:w-1/2 space-y-6 text-center lg:text-left">
           <h1
