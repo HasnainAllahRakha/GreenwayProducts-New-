@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 
 import config from "../config/config";
 import Loader from "../components/ReuseableComponents/LoaderAdmin"; // Assuming you have a Loader component
+import { Eye } from "lucide-react";
 
 const LogTable = () => {
   const [logs, setLogs] = useState([]);
@@ -93,6 +94,7 @@ const LogTable = () => {
                 <th className="pb-4 font-medium">UserName</th>
                 <th className="pb-4 font-medium">Timestamp</th>
                 <th className="pb-4 font-medium">Status Code</th>
+                <th className="pb-4 font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -127,6 +129,14 @@ const LogTable = () => {
                   </td>
                   <td className="py-4 text-gray-600 truncate border-r">
                     {log.statusCode}
+                  </td>
+                  <td className="py-4">
+                    <button
+                      onClick={() => openModal(user)}
+                      className="px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2"
+                    >
+                      <Eye className="w-5 h-5" />
+                    </button>
                   </td>
                 </tr>
               ))}
