@@ -122,7 +122,7 @@ const PotentialTables = () => {
 								<th className="pb-4 font-medium">Email</th>
 								<th className="pb-4 font-medium">Engaged At</th>
 								<th className="pb-4 font-medium">Visit Count</th>
-								<th className="pb-4 font-medium">Source At</th>
+								<th className="pb-4 font-medium">Source</th>
 							</tr>
 						</thead>
 						<tbody>
