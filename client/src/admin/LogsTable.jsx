@@ -175,7 +175,7 @@ const LogsTable = () => {
       <div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
         <div className="text-gray-500">
           {loading ? (
-            "Loading..."
+            ""
           ) : (
             <>
               Showing {startIndex} to {endIndex} of {totalLogs} logs
