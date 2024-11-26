@@ -161,19 +161,23 @@ const LogTable = () => {
         <div className="flex gap-2">
           <button
             className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${
-              currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
+              currentPage === 1 || loading
+                ? "opacity-50 cursor-not-allowed"
+                : ""
             }`}
             onClick={handlePreviousPage}
-            disabled={currentPage === 1}
+            disabled={currentPage === 1 || loading}
           >
             ←
           </button>
           <button
             className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${
-              currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
+              currentPage === totalPages || loading
+                ? "opacity-50 cursor-not-allowed"
+                : ""
             }`}
             onClick={handleNextPage}
-            disabled={currentPage === totalPages}
+            disabled={currentPage === totalPages || loading}
           >
             →
           </button>
