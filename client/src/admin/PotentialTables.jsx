@@ -119,7 +119,7 @@ const PotentialTables = () => {
 					<table className="w-full text-sm sm:text-base table-auto">
 						<thead>
 							<tr className="text-center text-gray-500 border-b text-[12px]">
-								<th className="pb-4 font-medium">Email</th>
+								<th className="pb-4 font-medium text-left">Email</th>
 								<th className="pb-4 font-medium">Engaged At</th>
 								<th className="pb-4 font-medium">Visit Count</th>
 								<th className="pb-4 font-medium">Source</th>
@@ -131,7 +131,9 @@ const PotentialTables = () => {
 									key={customer._id}
 									className="border-b text-center border-gray-100 text-[12px]"
 								>
-									<td className="py-4 text-gray-600">{customer.email}</td>
+									<td className="py-4 text-gray-600 text-left">
+										{customer.email}
+									</td>
 									<td className="py-4 text-gray-600">
 										{formatDate(customer.createdAt)}
 									</td>
