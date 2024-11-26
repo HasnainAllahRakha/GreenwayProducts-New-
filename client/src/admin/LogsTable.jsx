@@ -38,6 +38,7 @@ const LogsTable = () => {
 
       // Make sure these properties exist in your API response
       setLogs(json.data.logs || []);
+	  console.log(page);
 	  console.log(BaseURL);
 	  console.log(json.data.logs);
       setTotalPages(json.data.totalPages || 1);
