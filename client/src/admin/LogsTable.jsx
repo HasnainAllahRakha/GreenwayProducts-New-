@@ -1,40 +1,27 @@
-import React, { useEffect, useState } from "react";
+import React, { useState, useEffect } from 'react';
+import { Eye } from 'lucide-react';
 
-import config from "../config/config";
-import Loader from "../components/ReuseableComponents/LoaderAdmin"; // Assuming you have a Loader component
-import { Eye } from "lucide-react";
-
-const LogTable = () => {
+const LogsTable = () => {
   const [logs, setLogs] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [totalLogs, setTotalLogs] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
-
+  
   const LOGS_PER_PAGE = 10;
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem('token');
   const BaseURL = `${config.baseUrl}/api/v1/server-logger/`;
 
-  // Debounced search function
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      setCurrentPage(1);
-      fetchLogs(1, searchTerm);
-    }, 500);
-
-    return () => clearTimeout(timeoutId);
-  }, [searchTerm]);
-
-  const fetchLogs = async (page, search = "") => {
+  const fetchLogs = async (page) => {
     try {
       setLoading(true);
       const response = await fetch(
-        `${BaseURL}?page=${page}&limit=${LOGS_PER_PAGE}&search=${search}`,
+        `${BaseURL}?page=${page}&limit=${LOGS_PER_PAGE}`,
         {
           headers: {
-            "Content-Type": "application/json",
+            'Content-Type': 'application/json',
             Authorization: `Bearer ${token}`,
           },
         }
@@ -47,8 +34,9 @@ const LogTable = () => {
       const json = await response.json();
       setLogs(json.data.logs);
       setTotalPages(json.data.totalPages);
+      setTotalLogs(json.data.total);
     } catch (error) {
-      console.error("Failed to fetch logs:", error);
+      console.error('Failed to fetch logs:', error);
       setLogs([]);
     } finally {
       setLoading(false);
@@ -56,28 +44,38 @@ const LogTable = () => {
   };
 
   useEffect(() => {
-    fetchLogs(currentPage, searchTerm);
+    fetchLogs(currentPage);
   }, [currentPage]);
 
   const handlePreviousPage = () => {
     if (currentPage > 1) {
-      setCurrentPage((prev) => prev - 1);
+      setCurrentPage(prev => prev - 1);
     }
   };
 
   const handleNextPage = () => {
     if (currentPage < totalPages) {
-      setCurrentPage((prev) => prev + 1);
+      setCurrentPage(prev => prev + 1);
     }
   };
 
-  const handleSearch = (term) => {
-    setSearchTerm(term);
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleString('en-US');
   };
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleString("en-US");
+  const openModal = (user) => {
+    setSelectedUser(user);
+    setIsModalOpen(true);
   };
+
+  const closeModal = () => {
+    setSelectedUser(null);
+    setIsModalOpen(false);
+  };
+
+  // Calculate the range of items being shown
+  const startIndex = (currentPage - 1) * LOGS_PER_PAGE + 1;
+  const endIndex = Math.min(currentPage * LOGS_PER_PAGE, totalLogs);
 
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
@@ -105,7 +103,7 @@ const LogTable = () => {
               </tr>
             </thead>
             <tbody>
-              {currentLogs.map((log) => (
+              {logs.map((log) => (
                 <tr
                   key={log._id}
                   className="border-b border-gray-100 text-[12px]"
@@ -154,16 +152,18 @@ const LogTable = () => {
 
       <div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
         <div className="text-gray-500">
-          Showing {indexOfFirstLog + 1} to{" "}
-          {Math.min(indexOfLastLog, filteredLogs.length)} of{" "}
-          {filteredLogs.length} logs
+          {loading ? (
+            "Loading..."
+          ) : (
+            <>
+              Showing {startIndex} to {endIndex} of {totalLogs} logs
+            </>
+          )}
         </div>
         <div className="flex gap-2">
           <button
             className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${
-              currentPage === 1 || loading
-                ? "opacity-50 cursor-not-allowed"
-                : ""
+              currentPage === 1 || loading ? "opacity-50 cursor-not-allowed" : ""
             }`}
             onClick={handlePreviousPage}
             disabled={currentPage === 1 || loading}
@@ -172,9 +172,7 @@ const LogTable = () => {
           </button>
           <button
             className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${
-              currentPage === totalPages || loading
-                ? "opacity-50 cursor-not-allowed"
-                : ""
+              currentPage === totalPages || loading ? "opacity-50 cursor-not-allowed" : ""
             }`}
             onClick={handleNextPage}
             disabled={currentPage === totalPages || loading}
@@ -215,4 +213,5 @@ const LogTable = () => {
     </div>
   );
 };
-export default LogTable;
+
+export default LogsTable;
