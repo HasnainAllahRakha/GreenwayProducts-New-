@@ -95,6 +95,15 @@ const Cards = () => {
 		return <Loader />;
 	}
 
+	// Count catalogs and quotations based on the source field
+	const catalogCount =
+		data?.potentialCustomers?.filter((customer) => customer.source === "catalog")
+			.length || 0;
+
+	const quotationCount =
+		data?.potentialCustomers?.filter((customer) => customer.source === "quotation")
+			.length || 0;
+
 	return (
 		<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 mt-5">
 			<MetricCard
@@ -137,6 +146,8 @@ const Cards = () => {
 				value={data ? data.potentialCustomerCount : "null"}
 				bgColor="bg-primary"
 				error={error}
+				pending={catalogCount} // Using "pending" to display catalogs count
+				completed={quotationCount} // Using "completed" to display quotations count
 			/>
 		</div>
 	);
