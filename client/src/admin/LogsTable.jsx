@@ -38,7 +38,7 @@ const LogsTable = () => {
 
       // Make sure these properties exist in your API response
       setLogs(json.data || []);
-	  console.log(json);
+      //   console.log(json);
       setTotalPages(json.pagination.totalPages || 1);
       setTotalLogs(json.pagination.total || 0);
     } catch (error) {
@@ -194,6 +194,9 @@ const LogsTable = () => {
             type="button" // Add explicit button type
           >
             ←
+          </button>
+          <button className="w-8 h-8 flex items-center justify-center rounded bg-orange-500 text-white">
+            {currentPage}
           </button>
           <button
             className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${
