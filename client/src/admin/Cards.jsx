@@ -95,8 +95,8 @@ const Cards = () => {
 		return <Loader />;
 	}
 
-	console.log("Potentail data is ",data);
-	console.log("Potentail data is ",data.potentialCustomer);
+	// console.log("Potentail data is ",data);
+	// console.log("Potentail data is ",data.potentialCustomer);
 
 	// Count catalogs and quotations based on the source field
 	const catalogCount =
@@ -149,8 +149,8 @@ const Cards = () => {
 				value={data ? data.potentialCustomerCount : "null"}
 				bgColor="bg-primary"
 				error={error}
-				pending={catalogCount} // Using "pending" to display catalogs count
-				completed={quotationCount} // Using "completed" to display quotations count
+				// pending={catalogCount} // Using "pending" to display catalogs count
+				// completed={quotationCount} // Using "completed" to display quotations count
 			/>
 		</div>
 	);
