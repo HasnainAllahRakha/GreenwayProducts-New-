@@ -7,10 +7,7 @@ const MetricCard = ({
   icon: Icon,
   title,
   value,
-  pending,
-  completed,
-  active,
-  inactive,
+  items = [], // Array of { label: string, count: number }
   bgColor = "bg-primary",
   error,
 }) => {
