@@ -15,7 +15,7 @@ const LogsTable = () => {
 
   const LOGS_PER_PAGE = 10;
   const token = localStorage.getItem("token");
-  const BaseURL = `${config.baseUrl}/api/v1/server-logger/`;
+  const BaseURL = `${config.baseUrl}/api/v1/server-logger`;
 
   const fetchLogs = async (page) => {
     try {
