@@ -21,7 +21,7 @@ const LogsTable = () => {
 		try {
 		  setLoading(true);
 		  const response = await fetch(
-			`${BaseURL}?page=${page}&limit=${LOGS_PER_PAGE}${searchTerm ? `&search=${searchTerm}` : ''}`,
+			`${BaseURL}?page=${page}&limit=${LOGS_PER_PAGE}`,
 			{
 			  headers: {
 				'Content-Type': 'application/json',
