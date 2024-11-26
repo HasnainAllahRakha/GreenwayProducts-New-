@@ -32,6 +32,8 @@ const LogsTable = () => {
       }
 
       const json = await response.json();
+	  console.log(json.data.logs)
+	  console.log(json.data);
       setLogs(json.data.logs);
       setTotalPages(json.data.totalPages);
       setTotalLogs(json.data.total);
