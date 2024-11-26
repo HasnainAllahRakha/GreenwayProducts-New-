@@ -41,7 +41,7 @@ const PotentialTables = () => {
 			}
 
 			const json = await response.json();
-			// console.log(json.data);
+			console.log(json.data);
 			setPotentialCustomers(json.data);
 			setLoading(false);
 		} catch (error) {
