@@ -5,93 +5,78 @@ import Loader from "../components/ReuseableComponents/LoaderAdmin"; // Assuming 
 import { Eye } from "lucide-react";
 
 const LogTable = () => {
-  const [logsPerPage] = useState(10); // Number of logs per page
-  const token = localStorage.getItem("token");
+  const [logs, setLogs] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const [logs, setLogs] = useState([]); // Store the fetched logs
-  const [loading, setLoading] = useState(false); // Loading state
-
+  const LOGS_PER_PAGE = 10;
+  const token = localStorage.getItem("token");
   const BaseURL = `${config.baseUrl}/api/v1/server-logger/`;
 
-  const fetchLogs = async (page) => {
+  // Debounced search function
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setCurrentPage(1);
+      fetchLogs(1, searchTerm);
+    }, 500);
+
+    return () => clearTimeout(timeoutId);
+  }, [searchTerm]);
+
+  const fetchLogs = async (page, search = "") => {
     try {
-      setLoading(true); // Set loading to true before fetching
-      const response = await fetch(`${BaseURL}?page=${page}&limit=10`, {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`, // Pass Bearer token
-        },
-      });
+      setLoading(true);
+      const response = await fetch(
+        `${BaseURL}?page=${page}&limit=${LOGS_PER_PAGE}&search=${search}`,
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
+
       const json = await response.json();
-      setLogs(json.data.logs); // Update logs with data from the API
-      setTotalPages(json.data.totalPages); // Update total pages from API response
-      setLoading(false); // Set loading to false after fetching
+      setLogs(json.data.logs);
+      setTotalPages(json.data.totalPages);
     } catch (error) {
       console.error("Failed to fetch logs:", error);
       setLogs([]);
+    } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchLogs(currentPage);
+    fetchLogs(currentPage, searchTerm);
   }, [currentPage]);
 
-  // Sort logs by timestamp in descending order
-  const sortedLogs = [...logs].sort(
-    (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
-  );
-
-  const filteredLogs = sortedLogs.filter((log) =>
-    log.user.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  // Pagination logic
-  const indexOfLastLog = currentPage * logsPerPage;
-  const indexOfFirstLog = indexOfLastLog - logsPerPage;
-  const currentLogs = filteredLogs.slice(indexOfFirstLog, indexOfLastLog);
-  const totalPages = Math.ceil(filteredLogs.length / logsPerPage);
-
-  // Handle previous page
   const handlePreviousPage = () => {
     if (currentPage > 1) {
-      setCurrentPage((prevPage) => prevPage - 1);
-      fetchLogs(currentPage - 1); // Fetch logs for the previous page
+      setCurrentPage((prev) => prev - 1);
     }
   };
 
-  // Handle next pageF
   const handleNextPage = () => {
     if (currentPage < totalPages) {
-      setCurrentPage((prevPage) => prevPage + 1);
-      fetchLogs(currentPage + 1); // Fetch logs for the next page
+      setCurrentPage((prev) => prev + 1);
     }
   };
+
   const handleSearch = (term) => {
     setSearchTerm(term);
-    setCurrentPage(1); // Reset to first page on search
   };
 
   const formatDate = (dateString) => {
     return new Date(dateString).toLocaleString("en-US");
-  };
-
-  // Function to open modal with user data
-  const openModal = (user) => {
-    setSelectedUser(user);
-    setIsModalOpen(true);
-  };
-
-  // Function to close modal
-  const closeModal = () => {
-    setSelectedUser(null);
-    setIsModalOpen(false);
   };
 
   return (
