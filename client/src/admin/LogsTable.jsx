@@ -5,20 +5,21 @@ import Loader from "../components/ReuseableComponents/LoaderAdmin"; // Assuming 
 import { Eye } from "lucide-react";
 
 const LogTable = () => {
-  const [logs, setLogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
   const [logsPerPage] = useState(10); // Number of logs per page
-  const [searchTerm, setSearchTerm] = useState("");
   const token = localStorage.getItem("token");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
 
+  const [currentPage, setCurrentPage] = useState(1);
+  const [logs, setLogs] = useState([]); // Store the fetched logs
+  const [loading, setLoading] = useState(false); // Loading state
+
   const BaseURL = `${config.baseUrl}/api/v1/server-logger/`;
 
-  const fetchLogs = async () => {
+  const fetchLogs = async (page) => {
     try {
-      const response = await fetch(BaseURL, {
+      setLoading(true); // Set loading to true before fetching
+      const response = await fetch(`${BaseURL}?page=${page}&limit=10`, {
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`, // Pass Bearer token
@@ -28,8 +29,9 @@ const LogTable = () => {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       const json = await response.json();
-      setLogs(json.data);
-      setLoading(false);
+      setLogs(json.data.logs); // Update logs with data from the API
+      setTotalPages(json.data.totalPages); // Update total pages from API response
+      setLoading(false); // Set loading to false after fetching
     } catch (error) {
       console.error("Failed to fetch logs:", error);
       setLogs([]);
@@ -38,8 +40,8 @@ const LogTable = () => {
   };
 
   useEffect(() => {
-    fetchLogs();
-  }, []);
+    fetchLogs(currentPage);
+  }, [currentPage]);
 
   // Sort logs by timestamp in descending order
   const sortedLogs = [...logs].sort(
@@ -56,14 +58,21 @@ const LogTable = () => {
   const currentLogs = filteredLogs.slice(indexOfFirstLog, indexOfLastLog);
   const totalPages = Math.ceil(filteredLogs.length / logsPerPage);
 
+  // Handle previous page
   const handlePreviousPage = () => {
-    if (currentPage > 1) setCurrentPage(currentPage - 1);
+    if (currentPage > 1) {
+      setCurrentPage((prevPage) => prevPage - 1);
+      fetchLogs(currentPage - 1); // Fetch logs for the previous page
+    }
   };
 
+  // Handle next pageF
   const handleNextPage = () => {
-    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+    if (currentPage < totalPages) {
+      setCurrentPage((prevPage) => prevPage + 1);
+      fetchLogs(currentPage + 1); // Fetch logs for the next page
+    }
   };
-
   const handleSearch = (term) => {
     setSearchTerm(term);
     setCurrentPage(1); // Reset to first page on search
@@ -173,9 +182,6 @@ const LogTable = () => {
             disabled={currentPage === 1}
           >
             ←
-          </button>
-          <button className="w-8 h-8 flex items-center justify-center rounded bg-orange-500 text-white">
-            {currentPage}
           </button>
           <button
             className={`w-8 h-8 flex items-center justify-center rounded border text-gray-500 ${
