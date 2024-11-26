@@ -40,7 +40,7 @@ const LogsTable = () => {
       setLogs(json.data.logs || []);
 	  console.log(page);
 	  console.log(BaseURL);
-	  console.log(json.data.logs);
+	  console.log(json.data);
       setTotalPages(json.data.totalPages || 1);
       setTotalLogs(json.data.total || 0);
     } catch (error) {
