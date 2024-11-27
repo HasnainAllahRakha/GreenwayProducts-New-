@@ -183,7 +183,6 @@ exports.getProductById = async (req, res) => {
   try {
     const product = await Product.findById(req.params.id).populate({
       path: "category",
-      select: "name -_id",
     });
 
     if (!product) {
