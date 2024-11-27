@@ -19,22 +19,8 @@ const TopContent = ({ backgroundImage, headingText, breadcrumbText }) => {
           </Link>
           {breadcrumbText && (
             <>
-              {/* <span>/</span> */}
-              {breadcrumbText.includes("Products") ? (
-                // Check if "Products" is part of breadcrumbText
-                <>
-                  <Link
-                    to="/products"
-                    className="text-primary hover:text-primary/80"
-                  >
-                    {breadcrumbText}
-                  </Link>
-                  {/* <span>/</span> */}
-                  <span className="text-primary">{headingText}</span>
-                </>
-              ) : (
-                <span className="text-primary">{breadcrumbText}</span>
-              )}
+              <span className="text-primary">{breadcrumbText}</span>
+              <span className="text-primary">{headingText}</span>
             </>
           )}
         </div>
