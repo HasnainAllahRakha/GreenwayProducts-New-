@@ -25,9 +25,9 @@ const TopContent = ({ backgroundImage, headingText, breadcrumbText }) => {
               >
                 {breadcrumbText}
               </Link>
-              {breadcrumbText !== "/Products" && (
+              {/* {breadcrumbText !== "/Products" && (
                 <span className="text-primary">{headingText}</span>
-              )}
+              )} */}
             </>
           )}
         </div>
