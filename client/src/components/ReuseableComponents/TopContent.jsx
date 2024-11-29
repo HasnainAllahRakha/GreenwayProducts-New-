@@ -19,15 +19,17 @@ const TopContent = ({ backgroundImage, headingText, breadcrumbText }) => {
           </Link>
           {breadcrumbText && (
             <>
-              <Link
+               {breadcrumbText == "/Products" && (
+                <Link
                 to="/products"
                 className="text-primary hover:text-primary/80"
               >
                 {breadcrumbText}
               </Link>
-              {/* {breadcrumbText !== "/Products" && (
-                <span className="text-primary">{headingText}</span>
-              )} */}
+              )}
+              {breadcrumbText !== "/Products" && (
+                <span className="text-primary">{breadcrumbText}</span>
+              )}
             </>
           )}
         </div>
