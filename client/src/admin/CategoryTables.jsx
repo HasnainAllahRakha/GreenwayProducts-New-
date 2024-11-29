@@ -11,7 +11,7 @@ import { useSelector } from "react-redux";
 import config from "../config/config";
 import {
 	ChevronDown,
-	ChevronLeft,
+	ChevronRight,
 	Trash2Icon,
 	Eye,
 	CornerLeftDown,
@@ -368,7 +368,7 @@ const CategoriesTable = () => {
 													{activeDropdown === category._id ? (
 														<ChevronDown className="w-4 h-4" />
 													) : (
-														<ChevronLeft className="w-4 h-4" />
+														<ChevronRight className="w-4 h-4" />
 													)}
 												</button>
 											</div>
