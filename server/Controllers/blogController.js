@@ -1,6 +1,7 @@
 const Blog = require("../Models/blogModel");
 const fs = require("fs");
 const path = require("path");
+const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
 
 exports.createBlog = async (req, res) => {
   try {
@@ -17,13 +18,20 @@ exports.createBlog = async (req, res) => {
         .status(400)
         .json({ status: false, messsage: "Content is required" });
     }
+    const localFilePath = path.resolve(req.file.path); // Get local file path
+    const folderName = "RandB"; // Replace with desired Cloudinary folder name
+
+    // Upload to Cloudinary
+    const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
+
+    // Save the data and image URL to MongoDB
 
     const imageURL = `/uploads/blog_images/${req.file.filename}`;
     const blog = new Blog({
       title,
       content,
       author,
-      image: imageURL,
+      image: cloudinaryUrl,
     });
 
     await blog.save();

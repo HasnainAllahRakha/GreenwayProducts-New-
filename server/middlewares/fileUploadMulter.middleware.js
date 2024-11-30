@@ -3,9 +3,9 @@ const path = require("path");
 
 // Define a function to create a dynamic storage configuration for single or multiple file uploads
 const fileUploadMulter = (
-  uploadPath = "../uploads/images",
+  uploadPath = "../uploads",
   fileSizeLimit = 25 * 1024 * 1024, // 25 MB
-  allowedFileTypes = ["jpeg", "jpg", "png", "gif", "pdf", "txt"],
+  allowedFileTypes = ["jpeg", "jpg", "jpeg", "png", "gif", "pdf", "txt"],
   fieldName = "image",
   maxFileCount = 3, // Only used if uploading multiple files
   isMultiple = false // Flag to determine single or multiple file upload
