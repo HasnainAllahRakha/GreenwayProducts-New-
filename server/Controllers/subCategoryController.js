@@ -2,6 +2,7 @@ const SubCategory = require("../Models/subCategoryModel");
 const Product = require("../Models/productmodel");
 const fs = require("fs");
 const path = require("path");
+const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
 
 // Create a new Sub Category
 exports.createSubCategory = async (req, res) => {
@@ -22,16 +23,17 @@ exports.createSubCategory = async (req, res) => {
       });
     }
 
-    // const imageURL = `/uploads/product_images/${req.file.filename}`;
+    const localFilePath = path.resolve(req.file.path); // Get local file path
+    const folderName = "RandB"; // Replace with desired Cloudinary folder name
 
-    const fullPath = `${req.file.destination}/${req.file.filename}`;
-    const imageURL = path.join(fullPath.substring(fullPath.indexOf("uploads")));
+    // Upload to Cloudinary
+    const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
 
     const subCategory = new SubCategory({
       name,
       description,
       category,
-      image: imageURL,
+      image: cloudinaryUrl,
     });
 
     await subCategory.save();

@@ -3,23 +3,16 @@ const subCategoryRouter = express.Router();
 const subCategoryController = require("../Controllers/subCategoryController");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
-const multer = require("multer");
-const upload = require("../middlewares/multer.middleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
 const checkPermission = require("../middlewares/permissionMiddleware");
-const singleFileUploadMulter = require("../middlewares/singleFileUploadMulter.middleware");
+const fileUploadMulter = require("../middlewares/fileUploadMulter.middleware");
 
 subCategoryRouter.post(
   "/create",
   verifyJwt,
   loggerMiddleware,
   checkPermission("create", "subCategory"),
-  singleFileUploadMulter(
-    "uploads/sub-category-images",
-    10 * 1024 * 1024,
-    ["jpeg", "jpg", "png", "gif"],
-    "image"
-  ),
+  fileUploadMulter(),
   subCategoryController.createSubCategory
 );
 

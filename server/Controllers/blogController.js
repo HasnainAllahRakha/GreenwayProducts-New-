@@ -18,6 +18,7 @@ exports.createBlog = async (req, res) => {
         .status(400)
         .json({ status: false, messsage: "Content is required" });
     }
+
     const localFilePath = path.resolve(req.file.path); // Get local file path
     const folderName = "RandB"; // Replace with desired Cloudinary folder name
 
@@ -25,7 +26,6 @@ exports.createBlog = async (req, res) => {
     const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
 
     // Save the data and image URL to MongoDB
-
     const imageURL = `/uploads/blog_images/${req.file.filename}`;
     const blog = new Blog({
       title,
