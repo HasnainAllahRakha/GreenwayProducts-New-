@@ -97,7 +97,7 @@ const AllBlogs = () => {
 								currentBlogs.map((blog) => (
 									<BlogCard
 										key={blog._id}
-										image={`${config.baseUrl}${blog?.image}`}
+										image={`${blog?.image}`}
 										heading={blog.title}
 										description={blog.content}
 										blogId={blog._id}
