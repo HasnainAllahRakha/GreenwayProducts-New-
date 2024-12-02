@@ -3,6 +3,8 @@ const Product = require("../Models/productmodel");
 const fs = require("fs");
 const path = require("path");
 const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
+const { v2: cloudinary } = require("cloudinary");
+const { extractPublicId } = require("cloudinary-build-url");
 
 // Create a new Sub Category
 exports.createSubCategory = async (req, res) => {
@@ -127,10 +129,13 @@ exports.deleteSubCategory = async (req, res) => {
 
     // Delete the subcategory's image if it exists
     if (subCategory.image) {
-      const fullPath = path.join(__dirname, "..", subCategory.image); // Adjust the path as necessary
-      fs.unlink(fullPath, (err) => {
-        if (err) console.error("Error deleting image:", err);
-      });
+      // Delete the image from Cloudinary
+      try {
+        const publicId = extractPublicId(subCategory.image); // Extract public_id from the image URL
+        await cloudinary.uploader.destroy(publicId);
+      } catch (error) {
+        console.error("Error deleting image from Cloudinary:", error);
+      }
     }
 
     // Delete the subcategory document
