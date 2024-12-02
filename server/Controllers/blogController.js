@@ -2,6 +2,8 @@ const Blog = require("../Models/blogModel");
 const fs = require("fs");
 const path = require("path");
 const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
+const { v2: cloudinary } = require("cloudinary");
+const { extractPublicId } = require("cloudinary-build-url");
 
 exports.createBlog = async (req, res) => {
   try {
@@ -26,7 +28,6 @@ exports.createBlog = async (req, res) => {
     const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
 
     // Save the data and image URL to MongoDB
-    const imageURL = `/uploads/blog_images/${req.file.filename}`;
     const blog = new Blog({
       title,
       content,
@@ -108,12 +109,15 @@ exports.deleteBlogById = async (req, res) => {
       return res.status(404).json({ status: false, message: "Blog not found" });
     }
 
-    // Check if the blog has an image and delete the image file
+    // Check if the blog has an image
     if (blog.image) {
-      const fullPath = path.join(__dirname, "..", blog.image); // Adjust the path as needed
-      fs.unlink(fullPath, (err) => {
-        if (err) console.error("Error deleting image:", err);
-      });
+      // Delete the image from Cloudinary
+      try {
+        const publicId = extractPublicId(blog.image); // Extract public_id from the image URL
+        await cloudinary.uploader.destroy(publicId);
+      } catch (error) {
+        console.error("Error deleting image from Cloudinary:", error);
+      }
     }
 
     // Delete the blog document
@@ -123,6 +127,7 @@ exports.deleteBlogById = async (req, res) => {
       .status(200)
       .json({ status: true, message: "Blog with image deleted successfully" });
   } catch (error) {
+    console.error("Error in deleteBlogById:", error);
     res.status(500).json({ status: false, message: "Internal Server error" });
   }
 };
