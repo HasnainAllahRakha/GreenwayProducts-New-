@@ -2,6 +2,7 @@
 const Product = require("../Models/productmodel");
 const fs = require("fs");
 const path = require("path");
+const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
 // Create a new product
 exports.createProduct = async (req, res) => {
   try {
@@ -47,11 +48,6 @@ exports.createProduct = async (req, res) => {
         .json({ status: false, message: "No images uploaded" });
     }
 
-    // Collect all uploaded image URLs
-    const imageUrls = req.files.map(
-      (file) => `/uploads/product_images/${file.filename}`
-    );
-
     // Create the new product
     const product = new Product({
       name,
@@ -67,13 +63,31 @@ exports.createProduct = async (req, res) => {
       specialFeature,
       recommendedSurface,
       recommendedUsage,
-      images: imageUrls,
     });
+
+    // Collect all uploaded image URLs
+    if (req.files && req.files.length > 0) {
+      const folderName = "RandB"; // Replace with desired Cloudinary folder name
+
+      // Use Promise.all to upload images concurrently
+      const uploadedImages = await Promise.all(
+        req.files.map(async (file) => {
+          const localFilePath = path.resolve(file.path); // Get local file path
+          const cloudinaryUrl = await uploadToCloudinary(
+            localFilePath,
+            folderName
+          ); // Upload to Cloudinary
+          return cloudinaryUrl; // Return the URL to the Promise array
+        })
+      );
+      product.images = uploadedImages;
+    }
 
     await product.save();
 
     res.status(201).json({ success: true, data: product });
   } catch (error) {
+    console.log(error.message);
     res.status(500).json({ success: false, message: "Internal server error" });
   }
 };

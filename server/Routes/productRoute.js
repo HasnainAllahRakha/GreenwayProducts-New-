@@ -6,31 +6,24 @@ const upload = require("../middlewares/multer.middleware");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
-const multer = require("multer");
 const checkPermission = require("../middlewares/permissionMiddleware");
+const fileUploadMulter = require("../middlewares/fileUploadMulter.middleware");
+
+const multipleFileUploads = fileUploadMulter(
+  "../uploads",
+  10 * 1024 * 1024,
+  ["jpeg", "jpg", "jpeg", "png", "gif"],
+  "images",
+  3,
+  true
+);
 
 productRouter.post(
   "/create",
   verifyJwt,
   loggerMiddleware,
   checkPermission("create", "product"),
-  (req, res, next) => {
-    upload.array("images", 3)(req, res, (err) => {
-      if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
-        return res.status(400).json({
-          success: false,
-          message:
-            "File size is too large. Maximum allowed size is 10MB per file.",
-        });
-      } else if (err) {
-        return res.status(500).json({
-          success: false,
-          message: "An error occurred during file upload.",
-        });
-      }
-      next();
-    });
-  },
+  multipleFileUploads,
   productController.createProduct
 );
 
