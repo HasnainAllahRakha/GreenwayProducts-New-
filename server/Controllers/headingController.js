@@ -1,24 +1,22 @@
-const fs = require("fs");
-const path = require("path");
-
-// Path to the heading.json file
-const dataPath = path.join(__dirname, "../uploads/heading/heading.json");
+const Heading = require("../Models/headingModel");
 
 // Function to get heading
-exports.getHeading = (req, res) => {
-  fs.readFile(dataPath, "utf8", (err, data) => {
-    if (err) {
+exports.getHeading = async (req, res) => {
+  try {
+    const heading = await Heading.findOne();
+    if (!heading) {
       return res
-        .status(500)
-        .json({ status: false, message: "Error reading file" });
+        .status(404)
+        .json({ status: false, message: "Heading not found" });
     }
-    const headingData = JSON.parse(data);
-    res.status(200).json({ status: true, message: headingData });
-  });
+    res.status(200).json({ status: true, message: heading });
+  } catch (error) {
+    res.status(500).json({ status: false, message: "Server error" });
+  }
 };
 
 // Function to update heading
-exports.updateHeading = (req, res) => {
+exports.updateHeading = async (req, res) => {
   const { heading } = req.body;
 
   if (!heading) {
@@ -27,19 +25,19 @@ exports.updateHeading = (req, res) => {
       .json({ status: false, message: "Heading is required" });
   }
 
-  const newHeading = { heading };
+  try {
+    const updatedHeading = await Heading.findOneAndUpdate(
+      {}, // No filter to target the single record
+      { heading }, // Update object
+      { new: true, upsert: true } // Create new if not exists
+    );
 
-  // Write the updated heading back to heading.json
-  fs.writeFile(dataPath, JSON.stringify(newHeading, null, 2), "utf8", (err) => {
-    if (err) {
-      return res
-        .status(500)
-        .json({ status: false, message: "Error writing file" });
-    }
     res.json({
       status: true,
       message: "Heading updated successfully",
-      data: heading,
+      data: updatedHeading,
     });
-  });
+  } catch (error) {
+    res.status(500).json({ status: false, message: "Server error" });
+  }
 };
