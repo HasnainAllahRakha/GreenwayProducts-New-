@@ -5,7 +5,7 @@ import noimage from "../assets/noimage.png";
 import AddSubcategory from "../admin/modals/AddSubCategory";
 import AddCategory from "../admin/modals/AddCategory";
 import UpdateCatergory from "../admin/modals/UpdateCatergory";
-import { toast } from "react-toastify"; // For displaying messages
+import { toast } from "react-toastify";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
 import { Pen } from "lucide-react";
@@ -111,9 +111,10 @@ const CategoriesTable = () => {
 
 	const openUpdateModal = (category) => {
 		setIsViewModalOpen(false);
-		setSelectedCategory(category); // Set the selected category
-		setIsUpdateCategoryModalOpen(true); // Open the update modal
+		setSelectedCategory(category);
+		setIsUpdateCategoryModalOpen(true);
 	};
+
 	const closeUpdateModal = () => {
 		setIsUpdateCategoryModalOpen(false);
 		setSelectedCategory(null);
@@ -343,7 +344,7 @@ const CategoriesTable = () => {
 											{permissions.role === "superAdmin" && (
 												<button
 													onClick={() => openUpdateModal(category)}
-													className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
+													className="px-3 py-1 mx-1 text-blue-500 hover:text-white rounded hover:bg-blue-600 transition-colors"
 												>
 													<Pen className="w-5 h-5" />
 												</button>
@@ -588,9 +589,9 @@ const CategoriesTable = () => {
 			{isUpdateCategoryModalOpen && selectedCategory && (
 				<UpdateCatergory
 					isOpen={isUpdateCategoryModalOpen}
-					category={selectedCategory}
 					onClose={closeUpdateModal}
-					onSuccess={handleUpdateSuccess}
+					categoryData={selectedCategory}
+					fetchCategory={fetchCategories}
 				/>
 			)}
 
