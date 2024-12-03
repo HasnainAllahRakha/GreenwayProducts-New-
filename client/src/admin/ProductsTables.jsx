@@ -463,7 +463,7 @@ const ProductsTables = () => {
 							{selectedProduct?.images?.length ? (
 								<>
 									<img
-										src={`${config.baseUrl}${selectedProduct.images[currentIndex]}`}
+										src={`${selectedProduct.images[currentIndex]}`}
 										alt={`Product Image ${currentIndex + 1}`}
 										className="w-full h-40 object-contain rounded"
 										onError={(e) => {

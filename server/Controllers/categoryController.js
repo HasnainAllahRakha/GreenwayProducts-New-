@@ -4,6 +4,9 @@ const SubCategory = require("../Models/subCategoryModel");
 const Product = require("../Models/productmodel");
 const fs = require("fs");
 const path = require("path");
+const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
+const { v2: cloudinary } = require("cloudinary");
+const { extractPublicId } = require("cloudinary-build-url");
 
 // Create a new product
 exports.createCategory = async (req, res) => {
@@ -23,15 +26,21 @@ exports.createCategory = async (req, res) => {
         message: "Category with this name already exists",
       });
     }
-    const fullPath = `${req.file.destination}/${req.file.filename}`;
-    const imageURL = path.join(fullPath.substring(fullPath.indexOf("uploads")));
+
+    // const fullPath = `${req.file.destination}/${req.file.filename}`;
+    // const imageURL = path.join(fullPath.substring(fullPath.indexOf("uploads")));
+
+    const localFilePath = path.resolve(req.file.path); // Get local file path
+    const folderName = "Greenway"; // Replace with desired Cloudinary folder name
+
+    // Upload to Cloudinary
+    const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
 
     // const imageURL = `/uploads/product_images/${req.file.filename}`;
-
     const category = new Category({
       name,
       description,
-      image: imageURL,
+      image: cloudinaryUrl,
     });
 
     await category.save();
@@ -134,10 +143,13 @@ exports.deleteCategory = async (req, res) => {
 
     // Delete the category's image if it exists
     if (category.image) {
-      const fullPath = path.join(__dirname, "..", category.image); // Adjust the path as necessary
-      fs.unlink(fullPath, (err) => {
-        if (err) console.error("Error deleting image:", err);
-      });
+      // Delete the image from Cloudinary
+      try {
+        const publicId = extractPublicId(category.image); // Extract public_id from the image URL
+        await cloudinary.uploader.destroy(publicId);
+      } catch (error) {
+        console.error("Error deleting image from Cloudinary:", error);
+      }
     }
 
     // Delete the category document

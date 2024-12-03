@@ -127,9 +127,7 @@ const ProductDisplay = () => {
 							key={category._id}
 							name={category.name || "Under Review"}
 							data={category}
-							image={
-								category.image ? `${config.baseUrl}/${category.image}` : noimage
-							}
+							image={category.image ? category.image : noimage}
 							subCategoryCount={subCategoryCounts[category._id] || 0}
 						/>
 					))}
