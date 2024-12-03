@@ -87,6 +87,26 @@ exports.updateCategory = async (req, res) => {
     if (description) updateData.description = description;
     if (isActive) updateData.isActive = isActive;
 
+    const category = await Category.findById(req.params.id);
+    if (!category) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Category not found" });
+    }
+    //Image Uploading to Cloudinary
+    if (req.file) {
+      const localFilePath = path.resolve(req.file.path); // Get local file path
+      const folderName = "Greenway"; // Replace with desired Cloudinary folder name
+
+      // Upload to Cloudinary
+      const cloudinaryUrl = await uploadToCloudinary(
+        localFilePath,
+        folderName,
+        category.image
+      );
+      updateData.image = cloudinaryUrl;
+    }
+
     if (Object.keys(updateData).length === 0) {
       return res.status(400).json({
         success: false,

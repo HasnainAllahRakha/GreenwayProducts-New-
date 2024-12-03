@@ -22,6 +22,7 @@ categoryRouter.patch(
   verifyJwt,
   loggerMiddleware,
   checkPermission("update", "category"),
+  fileUploadMulter(),
   categoryController.updateCategory
 );
 categoryRouter.delete(
