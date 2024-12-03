@@ -67,7 +67,7 @@ exports.createProduct = async (req, res) => {
 
     // Collect all uploaded image URLs
     if (req.files && req.files.length > 0) {
-      const folderName = "RandB"; // Replace with desired Cloudinary folder name
+      const folderName = "Greenway"; // Replace with desired Cloudinary folder name
 
       // Use Promise.all to upload images concurrently
       const uploadedImages = await Promise.all(

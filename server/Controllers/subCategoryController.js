@@ -26,7 +26,7 @@ exports.createSubCategory = async (req, res) => {
     }
 
     const localFilePath = path.resolve(req.file.path); // Get local file path
-    const folderName = "RandB"; // Replace with desired Cloudinary folder name
+    const folderName = "Greenway"; // Replace with desired Cloudinary folder name
 
     // Upload to Cloudinary
     const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
