@@ -115,64 +115,67 @@ const NavigationBar = ({ onMenuClick }) => {
     <div className="flex bg-gray-100 min-h-screen">
       {/* Sidebar */}
       {isSidebarOpen && (
-        <div className="lg:hidden fixed inset-0 bg-grey bg-opacity-50 z-50">
-          <div className="bg-grey w-64 mt-5 h-full flex flex-col pb-6">
-            {/* Header with Menu and Close Button */}
-            <div>
-              <div className="flex justify-between items-center mb-6">
-                <span className="text-[20px] font-bold text-white">Menu</span>
-                <button
-                  onClick={() => setIsSidebarOpen(false)}
-                  className="p-2 rounded-lg hover:bg-grey"
-                >
-                  <X className="w-6 h-6 text-white" />
-                </button>
-              </div>
-              <div className="p-4 flex flex-col items-center mb-6">
-                {/* Logo for Desktop */}
-                <img
-                  src={logosmall}
-                  alt="Logo"
-                  className="lg:w-20 w-16 h-auto"
-                />
-              </div>
-              {/* Menu Items */}
-
-              <div className="flex flex-col gap-4">
-                {menuItems.map((item, index) => (
-                  <button
-                    key={item.key}
-                    className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
-                    onClick={() => handleMenuClick(item.key)} // Pass the key to the handler
-                  >
-                    {/* Background bar */}
-                    <div
-                      className={`absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out ${
-                        activeMenuItem === item.key ? "w-[90%]" : "w-[5%]"
-                      } group-hover:w-[90%] rounded-r-sm`}
-                    />
-
-                    {/* Icon and Text */}
-                    <div className="flex items-center gap-3 z-10 w-full">
-                      {item.icon}
-                      <span className="text-[11px]">{item.title}</span>
-                    </div>
-                  </button>
-                ))}
-              </div>
+        <div 
+        className="lg:hidden fixed inset-0 bg-grey bg-opacity-50 z-50 transition-opacity duration-300"
+      >
+        <div 
+          className={`bg-grey w-64 mt-5 h-full flex flex-col pb-6 transform transition-transform duration-300 ease-in-out ${
+            isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
+          {/* Header with Menu and Close Button */}
+          <div>
+            <div className="flex justify-between items-center mb-6">
+              <span className="text-[20px] font-bold text-white">Menu</span>
+              <button
+                onClick={() => setIsSidebarOpen(false)}
+                className="p-2 rounded-lg hover:bg-grey"
+              >
+                <X className="w-6 h-6 text-white" />
+              </button>
             </div>
-
-            {/* Footer (GWP_AD_V1.0 and Powered By) */}
-            <div className="mt-auto text-center pb-1">
-              <div className="font-thin text-[10px] text-white">
-                GWP_AD_V1.0
-              </div>
-              <div className="text-sm text-white font-thin text-[10px]">
-                Powered By Digital Stationz
-              </div>
+            <div className="p-4 flex flex-col items-center mb-6">
+              {/* Logo for Desktop */}
+              <img
+                src={logosmall}
+                alt="Logo"
+                className="lg:w-20 w-16 h-auto"
+              />
+            </div>
+            {/* Menu Items */}
+            <div className="flex flex-col gap-4">
+              {menuItems.map((item) => (
+                <button
+                  key={item.key}
+                  className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
+                  onClick={() => handleMenuClick(item.key)}
+                >
+                  {/* Background bar */}
+                  <div
+                    className={`absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out ${
+                      activeMenuItem === item.key ? "w-[90%]" : "w-[5%]"
+                    } group-hover:w-[90%] rounded-r-sm`}
+                  />
+                  {/* Icon and Text */}
+                  <div className="flex items-center gap-3 z-10 w-full">
+                    {item.icon}
+                    <span className="text-[11px]">{item.title}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+          {/* Footer */}
+          <div className="mt-auto text-center pb-1">
+            <div className="font-thin text-[10px] text-white">
+              GWP_AD_V1.0
+            </div>
+            <div className="text-sm text-white font-thin text-[10px]">
+              Powered By Digital Stationz
             </div>
           </div>
         </div>
+      </div>
       )}
 
       {/* Desktop Sidebar */}
