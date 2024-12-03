@@ -8,6 +8,7 @@ import UpdateCatergory from "../admin/modals/UpdateCatergory";
 import { toast } from "react-toastify"; // For displaying messages
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
+import { Pen } from "lucide-react";
 import config from "../config/config";
 import {
 	ChevronDown,
@@ -108,11 +109,11 @@ const CategoriesTable = () => {
 		setSelectedCategory(null);
 	};
 
-	const openUpdateModal = () => {
+	const openUpdateModal = (category) => {
 		setIsViewModalOpen(false);
-		setIsUpdateCategoryModalOpen(true);
+		setSelectedCategory(category); // Set the selected category
+		setIsUpdateCategoryModalOpen(true); // Open the update modal
 	};
-
 	const closeUpdateModal = () => {
 		setIsUpdateCategoryModalOpen(false);
 		setSelectedCategory(null);
@@ -337,6 +338,14 @@ const CategoriesTable = () => {
 													className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
 												>
 													<Trash2Icon className="w-5 h-5" />
+												</button>
+											)}
+											{permissions.role === "superAdmin" && (
+												<button
+													onClick={() => openUpdateModal(category)}
+													className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
+												>
+													<Pen className="w-5 h-5" />
 												</button>
 											)}
 										</td>
@@ -579,9 +588,9 @@ const CategoriesTable = () => {
 			{isUpdateCategoryModalOpen && selectedCategory && (
 				<UpdateCatergory
 					isOpen={isUpdateCategoryModalOpen}
+					category={selectedCategory}
 					onClose={closeUpdateModal}
-					categoryData={selectedCategory}
-					onUpdateCategory={handleUpdateSuccess}
+					onSuccess={handleUpdateSuccess}
 				/>
 			)}
 
