@@ -117,7 +117,7 @@ const Heading = () => {
 			{loading ? (
 				<Loader />
 			) : (
-				<div className="bg-grey text-white flex justify-between items-center p-4 rounded-lg mt-2 large:w-[1200px] medium:w-[800px] small:w-[600px] verySmall:w-[500px] extremeSmall:w-[300px] mx-auto">
+				<div className="bg-grey text-white flex justify-between items-center p-4 rounded-lg mt-2 mx-auto">
 					{/* ALERT Label */}
 					<div className="flex-shrink-0 bg-gray-700 p-2 rounded-lg font-bold mr-4">
 						ALERT
