@@ -309,9 +309,7 @@ const BlogsTables = () => {
 								>
 									<td className="py-4 text-gray-600 w-16 px-2">
 										<img
-											src={
-												blog?.image ? `${config.baseUrl}${blog.image}` : noimage
-											}
+											src={blog?.image ? `${blog.image}` : noimage}
 											alt={blog.title || "No image"}
 											className="w-16 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity"
 											onClick={() => handleImageClick(blog?.image)}
@@ -444,7 +442,7 @@ const BlogsTables = () => {
 							{selectedBlog?.image?.length ? (
 								<>
 									<img
-										src={`${config.baseUrl}${selectedBlog.image}`}
+										src={`${selectedBlog.image}`}
 										// alt={`Product Image ${currentIndex + 1}`}
 										alt="blog image"
 										className="w-full h-40 object-contain rounded"

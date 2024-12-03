@@ -304,11 +304,7 @@ const CategoriesTable = () => {
 									<tr className="border-b text-center border-gray-100 text-[12px]">
 										<td className="py-4 text-gray-600 w-16 px-2">
 											<img
-												src={
-													category?.image
-														? `${config.baseUrl}/${category.image}`
-														: noimage
-												}
+												src={category?.image ? `${category.image}` : noimage}
 												alt={category.title}
 												className="w-16 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity"
 												onClick={() => handleImageClick(category?.image)}
@@ -412,7 +408,7 @@ const CategoriesTable = () => {
 																		{subCategory.image && (
 																			<div className="flex items-center justify-center">
 																				<img
-																					src={`${config.baseUrl}/${subCategory.image}`}
+																					src={`${subCategory.image}`}
 																					alt={subCategory.name}
 																					className="w-10 h-10 object-fit rounded"
 																					onError={(e) => {
@@ -467,7 +463,7 @@ const CategoriesTable = () => {
 																<div className="mb-4 relative">
 																	{selectedSubCategory?.image?.length ? (
 																		<img
-																			src={`${config.baseUrl}/${selectedSubCategory.image}`}
+																			src={`${selectedSubCategory.image}`}
 																			alt="blog image"
 																			className="w-full h-40 object-contain rounded"
 																			onError={(e) => {
@@ -547,7 +543,7 @@ const CategoriesTable = () => {
 					<div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
 						<h2 className="text-xl font-semibold mb-4">Category Details</h2>
 						<img
-							src={`${config.baseUrl}/${selectedCategory.image}`}
+							src={`${selectedCategory.image}`}
 							// alt={`Product Image ${currentIndex + 1}`}
 							alt="blog image"
 							className="w-full h-40 object-contain rounded"
