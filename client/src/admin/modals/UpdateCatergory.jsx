@@ -25,6 +25,7 @@ const UpdateCategory = ({
 	// Update form when categoryData changes
 	useEffect(() => {
 		if (categoryData) {
+			console.log(categoryData);
 			reset({
 				name: categoryData.name,
 				description: categoryData.description,
