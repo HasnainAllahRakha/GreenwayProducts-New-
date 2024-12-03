@@ -335,7 +335,7 @@ const ProductsTables = () => {
 									<td className="py-4 text-gray-600 font-semibold">
 										{product?.productCode}
 									</td>
-									<td className="py-4 text-gray-600">
+									<td className="py-4 text-gray-600 px-2">
 										{product?.name}
 									</td>
 									<td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">
