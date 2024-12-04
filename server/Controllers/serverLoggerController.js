@@ -11,7 +11,7 @@ exports.getAllLogs = async (req, res) => {
 
     // Fetch logs with pagination and sort by creation date
     const logs = await Logger.find()
-      .sort({ createdAt: -1 })
+      .sort({ timestamp: -1 })
       .skip(skip)
       .limit(limit);
 

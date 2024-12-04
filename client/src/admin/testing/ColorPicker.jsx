@@ -7,8 +7,9 @@ const colors = [
 	{ id: 4, name: "Blue", hex: "#3B82F6" },
 	{ id: 5, name: "Yellow", hex: "#EAB308" },
 	{ id: 6, name: "Gray", hex: "#6B7280" },
-	{ id: 8, name: "Black", hex: "#000000" },
+
 	{ id: 7, name: "Pink", hex: "#EC4899" },
+	{ id: 8, name: "Black", hex: "#000000" },
 
 	{ id: 9, name: "Purple", hex: "#A855F7" },
 	{ id: 10, name: "Orange", hex: "#F97316" },
@@ -23,6 +24,8 @@ const colors = [
 	{ id: 19, name: "Turquoise", hex: "#40E0D0" },
 	{ id: 20, name: "Violet", hex: "#8B5CF6" },
 	{ id: 21, name: "Dark Red", hex: "#B91C1C" },
+	{ id: 22, name: "Golden", hex: "#FFD700" },
+	{ id: 23, name: "Silver", hex: "C0C0C0" },
 ];
 
 const ColorPicker = ({ selectedColors, setSelectedColors }) => {
