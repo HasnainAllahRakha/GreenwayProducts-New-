@@ -46,7 +46,7 @@ const UpdateSubCategoryModal = ({
 			const formData = new FormData();
 			formData.append("name", data.name);
 			formData.append("description", data.description);
-			formData.append("categoryId", subCategory.categoryId); // Keep category unchanged
+
 			if (image?.file) formData.append("image", image.file);
 
 			// API Call to update subcategory
