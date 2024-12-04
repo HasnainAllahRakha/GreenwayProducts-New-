@@ -1,5 +1,6 @@
 import React from "react";
 import { useForm } from "react-hook-form";
+import config from "../../config/config";
 
 const UpdateSubCategoryModal = ({
 	isOpen,
@@ -24,7 +25,7 @@ const UpdateSubCategoryModal = ({
 			description: subCategory.description,
 		},
 	});
-
+	const token = localStorage.getItem("token");
 	// Handle image removal
 	const removeImage = () => setImage(null);
 
@@ -46,14 +47,17 @@ const UpdateSubCategoryModal = ({
 			const formData = new FormData();
 			formData.append("name", data.name);
 			formData.append("description", data.description);
-			formData.append("categoryId", subCategory.categoryId); // Keep category unchanged
+
 			if (image?.file) formData.append("image", image.file);
 
 			// API Call to update subcategory
 			const response = await fetch(
-				`http://localhost:5000/api/v1/sub-category/${subCategory._id}`,
+				`${config.baseUrl}/api/v1/sub-category/${subCategory._id}`,
 				{
-					method: "PUT",
+					headers: {
+						Authorization: `Bearer ${token}`,
+					},
+					method: "PATCH",
 					body: formData,
 				}
 			);
