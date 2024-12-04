@@ -59,7 +59,7 @@ const UpdateProductModal = ({
 	} = useForm();
 
 	const formValues = watch();
-
+	console.log("Product Data", initialProductData);
 	useEffect(() => {
 		if (isOpen) {
 			dispatch(fetchCategories());

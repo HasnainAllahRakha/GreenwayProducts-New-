@@ -1,0 +1,207 @@
+import React from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
+import config from "../../config/config";
+
+const UpdateSubCategoryModal = ({
+	isOpen,
+	subCategory,
+	onClose,
+	onSuccess,
+}) => {
+	if (!isOpen || !subCategory) return null;
+
+	const [image, setImage] = React.useState(subCategory.image || null);
+	const initialImage = React.useRef(subCategory.image);
+
+	const {
+		register,
+		handleSubmit,
+		formState: { errors, isDirty },
+		watch,
+	} = useForm({
+		defaultValues: {
+			name: subCategory.name,
+			description: subCategory.description,
+		},
+	});
+
+	const token = localStorage.getItem("token");
+
+	// Watch form fields for changes
+	const watchedName = watch("name");
+	const watchedDescription = watch("description");
+
+	const removeImage = () => setImage(null);
+
+	const handleImageChange = (event) => {
+		const file = event.target.files[0];
+		if (file) {
+			const reader = new FileReader();
+			reader.onloadend = () => {
+				setImage({ file, url: reader.result });
+			};
+			reader.readAsDataURL(file);
+		}
+	};
+
+	// Check if any changes are made to the form
+	const hasFormChanges = React.useMemo(() => {
+		const nameChanged = watchedName !== subCategory.name;
+		const descriptionChanged = watchedDescription !== subCategory.description;
+		const imageChanged =
+			image?.file !== undefined ||
+			(initialImage.current !== null && image === null) ||
+			(initialImage.current === null && image !== null);
+
+		return nameChanged || descriptionChanged || imageChanged;
+	}, [
+		watchedName,
+		watchedDescription,
+		image,
+		subCategory.name,
+		subCategory.description,
+	]);
+
+	const onSubmit = async (data) => {
+		if (!hasFormChanges) {
+			toast.info("No changes detected.");
+			return;
+		}
+
+		try {
+			const formData = new FormData();
+			formData.append("name", data.name);
+			formData.append("description", data.description);
+
+			if (image?.file) formData.append("image", image.file);
+
+			const response = await fetch(
+				`${config.baseUrl}/api/v1/sub-category/${subCategory._id}`,
+				{
+					headers: {
+						Authorization: `Bearer ${token}`,
+					},
+					method: "PATCH",
+					body: formData,
+				}
+			);
+
+			if (!response.ok) throw new Error("Failed to update subcategory");
+
+			toast.success("Subcategory updated successfully!");
+			onSuccess();
+		} catch (error) {
+			console.error("Error updating subcategory:", error);
+			toast.error("Error updating subcategory.");
+		}
+	};
+
+	return (
+		<div className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 z-50">
+			<div className="bg-gray-800 text-white p-4 rounded shadow-md max-w-xs w-full flex flex-col">
+				<div className="mb-4">
+					<h3 className="text-lg font-bold">Update Subcategory</h3>
+				</div>
+
+				<div className="mb-4">
+					<h3 className="text-lg font-bold mb-2">Subcategory Image</h3>
+					<div className="mb-4">
+						{image ? (
+							<div className="relative mb-4">
+								<img
+									src={image.url || subCategory.image}
+									alt="Subcategory"
+									className="w-full h-24 object-cover rounded-lg border-2 border-gray-600"
+								/>
+								<button
+									onClick={removeImage}
+									className="absolute top-1 right-1 bg-white text-black rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600"
+								>
+									-
+								</button>
+							</div>
+						) : (
+							<label className="cursor-pointer block">
+								<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex items-center justify-center hover:border-blue-500">
+									<span className="text-3xl text-blue-400">+</span>
+									<input
+										type="file"
+										accept="image/*"
+										onChange={handleImageChange}
+										className="hidden"
+									/>
+								</div>
+							</label>
+						)}
+					</div>
+				</div>
+
+				<form onSubmit={handleSubmit(onSubmit)}>
+					<div className="mb-4">
+						<label htmlFor="name" className="block mb-2">
+							Name:
+						</label>
+						<input
+							type="text"
+							id="name"
+							className="w-full p-2 bg-gray-700 rounded border border-gray-600"
+							{...register("name", {
+								required: "Name is required",
+								maxLength: { value: 100, message: "Max 100 characters" },
+							})}
+						/>
+						{errors.name && (
+							<span className="text-red-500 text-sm">
+								{errors.name.message}
+							</span>
+						)}
+					</div>
+
+					<div className="mb-4">
+						<label htmlFor="description" className="block mb-2">
+							Description:
+						</label>
+						<textarea
+							id="description"
+							className="w-full p-2 bg-gray-700 rounded border border-gray-600"
+							rows={3}
+							{...register("description", {
+								required: "Description is required",
+								maxLength: { value: 400, message: "Max 400 characters" },
+							})}
+						/>
+						{errors.description && (
+							<span className="text-red-500 text-sm">
+								{errors.description.message}
+							</span>
+						)}
+					</div>
+
+					<div className="flex justify-end gap-2">
+						<button
+							type="button"
+							onClick={onClose}
+							className="px-4 py-2 bg-gray-500 text-white rounded"
+						>
+							Cancel
+						</button>
+						<button
+							type="submit"
+							className={`px-4 py-2 ${
+								hasFormChanges
+									? "bg-blue-500 hover:bg-blue-600 text-white"
+									: "bg-gray-500 text-gray-300 cursor-not-allowed"
+							} rounded`}
+							disabled={!hasFormChanges}
+						>
+							Update
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	);
+};
+
+export default UpdateSubCategoryModal;

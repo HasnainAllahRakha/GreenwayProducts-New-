@@ -1,8 +1,6 @@
 const express = require("express");
 const productRouter = express.Router();
 const productController = require("../Controllers/productcontroller");
-const { deleteImage } = require("../middlewares/productImageDelete.middleware");
-const upload = require("../middlewares/multer.middleware");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
@@ -32,7 +30,12 @@ productRouter.patch(
   verifyJwt,
   loggerMiddleware,
   checkPermission("update", "product"),
-  upload.single("images"),
+  fileUploadMulter(
+    "../uploads",
+    10 * 1024 * 1024,
+    ["jpeg", "jpg", "jpeg", "png", "gif", "pdf", "txt"],
+    "images"
+  ),
   productController.uploadImage
 ),
   productRouter.get("/", productController.getAllProducts);
@@ -73,10 +76,9 @@ productRouter.delete(
 );
 productRouter.delete(
   "/image/:id",
-  deleteImage,
   verifyJwt,
   loggerMiddleware,
-  productController.deleteImagePath
+  productController.deleteProductImage
 );
 
 module.exports = productRouter;

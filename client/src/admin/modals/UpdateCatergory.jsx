@@ -1,51 +1,125 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
-import config from "../../config/config";
 import { Trash2Icon } from "lucide-react";
-const UpdateCategory = ({
-	isOpen,
-	onClose,
-	categoryData,
-	onUpdateCategory,
-}) => {
-	const [image, setImage] = useState(null);
+import config from "../../config/config";
+import { toast } from "react-toastify";
+
+const UpdateCategory = ({ isOpen, onClose, categoryData, fetchCategory }) => {
+	const [formErrors, setFormErrors] = useState({
+		name: "",
+		description: "",
+		image: "",
+	});
+
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const token = localStorage.getItem("token");
+
+	const [image, setImage] = useState(
+		categoryData?.image
+			? {
+					url: categoryData.image,
+					originalPath: categoryData.image,
+			  }
+			: null
+	);
+
+	const [originalImage] = useState(
+		categoryData?.image
+			? {
+					url: categoryData.image,
+					originalPath: categoryData.image,
+			  }
+			: null
+	);
+
 	const {
 		register,
 		handleSubmit,
-		reset,
+		watch,
 		formState: { errors },
+		setValue,
 	} = useForm({
 		defaultValues: {
 			name: categoryData?.name || "",
 			description: categoryData?.description || "",
 		},
+		mode: "onChange",
 	});
 
-	// Update form when categoryData changes
-	useEffect(() => {
-		if (categoryData) {
-			reset({
-				name: categoryData.name,
-				description: categoryData.description,
-			});
-			if (categoryData.image) {
-				setImage(categoryData.image);
-			}
-		}
-	}, [categoryData, reset]);
+	const currentName = watch("name");
+	const currentDescription = watch("description");
 
-	const handleImageChange = (e) => {
-		const file = e.target.files[0];
+	const containsSpecialChars = (text) => {
+		const specialCharsRegex = /[<>=`%$;'[\]{}<>]/;
+		return specialCharsRegex.test(text);
+	};
+
+	useEffect(() => {
+		const newErrors = { ...formErrors };
+
+		// Name validation
+		if (!currentName || currentName.trim() === "") {
+			newErrors.name = "Name cannot be empty";
+		} else if (currentName.length > 28) {
+			newErrors.name = "Name cannot exceed 28 characters";
+		} else if (containsSpecialChars(currentName)) {
+			newErrors.name = "Name contains invalid characters";
+		} else {
+			newErrors.name = "";
+		}
+
+		// Description validation
+		if (!currentDescription || currentDescription.trim() === "") {
+			newErrors.description = "Description cannot be empty";
+		} else if (currentDescription.length < 10) {
+			newErrors.description = `Description must be at least 10 characters (currently ${currentDescription.length})`;
+		} else if (containsSpecialChars(currentDescription)) {
+			newErrors.description = "Description contains invalid characters";
+		} else {
+			newErrors.description = "";
+		}
+
+		// Image validation
+		if (!image?.url) {
+			newErrors.image = "Category image is required";
+		} else {
+			newErrors.image = "";
+		}
+
+		setFormErrors(newErrors);
+	}, [currentName, currentDescription, image]);
+
+	const hasValidChanges = () => {
+		const imageChanged = image?.originalPath !== originalImage?.originalPath;
+		const nameChanged = currentName !== categoryData?.name;
+		const descriptionChanged = currentDescription !== categoryData?.description;
+
+		const isDescriptionValid =
+			currentDescription?.length >= 10 &&
+			currentDescription?.length <= 500 &&
+			!containsSpecialChars(currentDescription);
+		const isNameValid =
+			currentName?.length > 0 &&
+			currentName?.length <= 28 &&
+			!containsSpecialChars(currentName);
+		const hasImage = !!image?.url;
+
+		return (
+			(imageChanged || nameChanged || descriptionChanged) &&
+			isDescriptionValid &&
+			isNameValid &&
+			hasImage
+		);
+	};
+
+	const handleImageChange = (event) => {
+		const file = event.target.files[0];
 		if (file) {
-			const reader = new FileReader();
-			reader.onloadend = () => {
-				setImage({
-					file,
-					url: reader.result,
-				});
-			};
-			reader.readAsDataURL(file);
+			setImage({
+				url: URL.createObjectURL(file),
+				file,
+				originalPath: null,
+			});
 		}
 	};
 
@@ -54,24 +128,43 @@ const UpdateCategory = ({
 	};
 
 	const onSubmit = async (data) => {
+		if (!hasValidChanges()) return;
+
 		try {
-			// This will be replaced with your actual API call
-			// console.log("Form data to be submitted:", {
-			// 	...data,
-			// 	image: image?.file,
-			// 	categoryId: categoryData?._id,
-			// });
+			setIsSubmitting(true);
+
+			const formData = new FormData();
+			formData.append("name", data.name);
+			formData.append("description", data.description);
+			if (image.file) {
+				formData.append("image", image.file);
+			}
+
+			const response = await fetch(
+				`${config.baseUrl}/api/v1/category/update/${categoryData._id}`,
+				{
+					method: "PATCH",
+					headers: {
+						Authorization: `Bearer ${token}`,
+					},
+					body: formData,
+				}
+			);
+
+			if (!response.ok) {
+				throw new Error("Failed to update category");
+			}
 
 			toast.success("Category updated successfully!");
-			onUpdateCategory();
+			fetchCategory();
 			onClose();
 		} catch (error) {
-			toast.error("Failed to update category");
-			console.error("Update error:", error);
+			console.error("Update failed:", error);
+			toast.error("Failed to update category!");
+		} finally {
+			setIsSubmitting(false);
 		}
 	};
-
-	if (!isOpen) return null;
 
 	return (
 		<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-50">
@@ -94,10 +187,10 @@ const UpdateCategory = ({
 						</h3>
 
 						<div className="mb-4">
-							{image ? (
+							{image?.url ? (
 								<div className="relative">
 									<img
-										src={`${config.baseUrl}${image}`}
+										src={image.url}
 										alt="Category"
 										className="w-full h-48 object-cover rounded-lg border-2 border-gray-700"
 									/>
@@ -124,6 +217,9 @@ const UpdateCategory = ({
 									</div>
 								</label>
 							)}
+							{formErrors.image && (
+								<p className="mt-1 text-sm text-red-500">{formErrors.image}</p>
+							)}
 						</div>
 					</div>
 
@@ -135,19 +231,13 @@ const UpdateCategory = ({
 									Name
 								</label>
 								<input
-									{...register("name", {
-										required: "Name is required",
-										maxLength: {
-											value: 28,
-											message: "Name cannot exceed 28 characters",
-										},
-									})}
-									className="w-full px-4 py-2 border border-gray-700 rounded-md bg-gray-800 text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+									{...register("name")}
+									className={`w-full px-4 py-2 border rounded-md bg-gray-800 text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+										formErrors.name ? "border-red-500" : "border-gray-700"
+									}`}
 								/>
-								{errors.name && (
-									<p className="mt-1 text-sm text-red-600">
-										{errors.name.message}
-									</p>
+								{formErrors.name && (
+									<p className="mt-1 text-sm text-red-500">{formErrors.name}</p>
 								)}
 							</div>
 
@@ -156,36 +246,43 @@ const UpdateCategory = ({
 									Description
 								</label>
 								<textarea
-									{...register("description", {
-										required: "Description is required",
-										maxLength: {
-											value: 80,
-											message: "Description cannot exceed 80 characters",
-										},
-									})}
+									{...register("description")}
 									rows={4}
-									className="w-full px-4 py-2 border border-gray-700 rounded-md bg-gray-800 text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+									className={`w-full px-4 py-2 border rounded-md bg-gray-800 text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+										formErrors.description
+											? "border-red-500"
+											: "border-gray-700"
+									}`}
 								/>
-								{errors.description && (
-									<p className="mt-1 text-sm text-red-600">
-										{errors.description.message}
+								{formErrors.description && (
+									<p className="mt-1 text-sm text-red-500">
+										{formErrors.description}
 									</p>
 								)}
+								<p className="mt-1 text-sm text-gray-400">
+									{currentDescription?.length || 0}/500 characters
+								</p>
 							</div>
 
 							<div className="flex justify-end gap-4">
 								<button
 									type="button"
 									onClick={onClose}
+									disabled={isSubmitting}
 									className="px-4 py-2 text-sm font-medium text-gray-300 bg-gray-800 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-600"
 								>
 									Cancel
 								</button>
 								<button
 									type="submit"
-									className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+									disabled={!hasValidChanges() || isSubmitting}
+									className={`px-4 py-2 text-sm font-medium text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+										hasValidChanges() && !isSubmitting
+											? "bg-blue-600 hover:bg-blue-700"
+											: "bg-gray-600 cursor-not-allowed"
+									}`}
 								>
-									Update Category
+									{isSubmitting ? "Updating..." : "Update Category"}
 								</button>
 							</div>
 						</form>

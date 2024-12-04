@@ -5,9 +5,10 @@ import noimage from "../assets/noimage.png";
 import AddSubcategory from "../admin/modals/AddSubCategory";
 import AddCategory from "../admin/modals/AddCategory";
 import UpdateCatergory from "../admin/modals/UpdateCatergory";
-import { toast } from "react-toastify"; // For displaying messages
+import { toast } from "react-toastify";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
+import { Pen } from "lucide-react";
 import config from "../config/config";
 import {
 	ChevronDown,
@@ -16,6 +17,7 @@ import {
 	Eye,
 	CornerLeftDown,
 } from "lucide-react";
+import UpdateSubCategory from "./modals/UpdateSubCategory";
 
 const CategoriesTable = () => {
 	const [categories, setCategories] = useState([]);
@@ -38,6 +40,9 @@ const CategoriesTable = () => {
 	const [imgError, setImgError] = useState(false);
 	const [isUpdateCategoryModalOpen, setIsUpdateCategoryModalOpen] =
 		useState(false);
+	const [isUpdateSubCategoryModalOpen, setIsUpdateSubCategoryModalOpen] =
+		useState(false);
+
 	const [statusFilter, setStatusFilter] = useState("all");
 	const token = localStorage.getItem("token");
 	const { permissions, isLoading, error } = useSelector(
@@ -108,8 +113,9 @@ const CategoriesTable = () => {
 		setSelectedCategory(null);
 	};
 
-	const openUpdateModal = () => {
+	const openUpdateModal = (category) => {
 		setIsViewModalOpen(false);
+		setSelectedCategory(category);
 		setIsUpdateCategoryModalOpen(true);
 	};
 
@@ -141,6 +147,21 @@ const CategoriesTable = () => {
 		closeUpdateModal();
 	};
 
+	const openUpdateSubCategoryModal = (subCategory) => {
+		setSelectedSubCategory(subCategory);
+		setIsUpdateSubCategoryModalOpen(true);
+	};
+
+	const closeUpdateSubCategoryModal = () => {
+		setSelectedSubCategory(null);
+		setIsUpdateSubCategoryModalOpen(false);
+	};
+
+	const handleUpdateSubCategorySuccess = () => {
+		// Refresh data
+		fetchCategories();
+		closeUpdateSubCategoryModal();
+	};
 	const formatDate = (dateString) => {
 		return new Date(dateString).toLocaleDateString("en-US", {
 			year: "numeric",
@@ -339,6 +360,14 @@ const CategoriesTable = () => {
 													<Trash2Icon className="w-5 h-5" />
 												</button>
 											)}
+											{permissions.role === "superAdmin" && (
+												<button
+													onClick={() => openUpdateModal(category)}
+													className="px-3 py-1 mx-1 text-blue-500 hover:text-white rounded hover:bg-blue-600 transition-colors"
+												>
+													<Pen className="w-5 h-5" />
+												</button>
+											)}
 										</td>
 										<td className="py-4">
 											<div className="flex items-center justify-center gap-2">
@@ -436,16 +465,28 @@ const CategoriesTable = () => {
 																				<Eye className="w-5 h-5" />
 																			</button>
 																			{permissions.role === "superAdmin" && (
-																				<button
-																					onClick={() =>
-																						handleDeleteSubCategory(
-																							subCategory._id
-																						)
-																					}
-																					className="px-3 py-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
-																				>
-																					<Trash2Icon className="w-5 h-5" />
-																				</button>
+																				<>
+																					<button
+																						onClick={() =>
+																							openUpdateSubCategoryModal(
+																								subCategory
+																							)
+																						}
+																						className="px-3 py-1 text-blue-500 hover:text-white rounded hover:bg-blue-600 transition-colors"
+																					>
+																						<Pen className="w-5 h-5" />
+																					</button>
+																					<button
+																						onClick={() =>
+																							handleDeleteSubCategory(
+																								subCategory._id
+																							)
+																						}
+																						className="px-3 py-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
+																					>
+																						<Trash2Icon className="w-5 h-5" />
+																					</button>
+																				</>
 																			)}
 																		</div>
 																	</td>
@@ -581,7 +622,7 @@ const CategoriesTable = () => {
 					isOpen={isUpdateCategoryModalOpen}
 					onClose={closeUpdateModal}
 					categoryData={selectedCategory}
-					onUpdateCategory={handleUpdateSuccess}
+					fetchCategory={fetchCategories}
 				/>
 			)}
 
@@ -591,7 +632,14 @@ const CategoriesTable = () => {
 					isOpen={isSubCategoryModalOpen}
 					onClose={closeSubCategoryModal}
 					categoryId={selectedCategory._id}
-					categoryName={selectedCategory.name}
+				/>
+			)}
+			{isUpdateSubCategoryModalOpen && selectedSubCategory && (
+				<UpdateSubCategory
+					isOpen={isUpdateSubCategoryModalOpen}
+					subCategory={selectedSubCategory}
+					onClose={closeUpdateSubCategoryModal}
+					onSuccess={handleUpdateSubCategorySuccess}
 				/>
 			)}
 

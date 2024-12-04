@@ -1,8 +1,10 @@
 // controllers/productController.js
 const Product = require("../Models/productmodel");
-const fs = require("fs");
 const path = require("path");
 const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
+const cloudinary = require("cloudinary").v2;
+const { extractPublicId } = require("cloudinary-build-url");
+
 // Create a new product
 exports.createProduct = async (req, res) => {
   try {
@@ -265,31 +267,6 @@ exports.updateProduct = async (req, res) => {
       });
     }
 
-    // if (colors) {
-    //   try {
-    //     // Parse colors if it is a string
-    //     const parsedColors = Array.isArray(colors)
-    //       ? colors
-    //       : JSON.parse(colors);
-
-    //     // Validate that parsedColors is an array
-    //     if (Array.isArray(parsedColors)) {
-    //       updateData.colors = parsedColors;
-    //     } else {
-    //       return res.status(400).json({
-    //         success: false,
-    //         message: "Colors must be an array of strings or objects",
-    //       });
-    //     }
-    //   } catch (err) {
-    //     return res.status(400).json({
-    //       success: false,
-    //       message:
-    //         "Invalid colors format. Ensure it is an array or a valid JSON string.",
-    //     });
-    //   }
-    // }
-
     // Combine $set and $unset for the update
     const updateQuery = {};
     if (Object.keys(updateData).length > 0) updateQuery.$set = updateData;
@@ -355,21 +332,24 @@ exports.deleteProduct = async (req, res) => {
   try {
     // Find the product to access its images before deletion
     const product = await Product.findById(req.params.id);
-
     if (!product) {
       return res
         .status(404)
         .json({ success: false, message: "Product not found" });
     }
 
-    // Check if images exist and delete each file
+    // Check if images exist and delete all in parallel
     if (product.images && product.images.length > 0) {
-      product.images.forEach((imagePath) => {
-        const fullPath = path.join(__dirname, "..", imagePath); // Adjust the path as needed
-        fs.unlink(fullPath, (err) => {
-          if (err) console.error("Error deleting image:", err);
-        });
+      const deletePromises = product.images.map((imageUrl) => {
+        const publicId = extractPublicId(imageUrl); // Extract public_id
+        return cloudinary.uploader.destroy(publicId); // Return the deletion promise
       });
+
+      try {
+        await Promise.all(deletePromises); // Execute all deletions concurrently
+      } catch (error) {
+        console.error("Error deleting images from Cloudinary:", error);
+      }
     }
 
     // Delete the product document
@@ -380,21 +360,41 @@ exports.deleteProduct = async (req, res) => {
       message: "Product with images deleted successfully",
     });
   } catch (error) {
+    console.error("Error in deleteProduct:", error);
     res.status(500).json({ success: false, message: "Internal Server Error" });
   }
 };
 
-exports.deleteImagePath = async (req, res) => {
+exports.deleteProductImage = async (req, res) => {
   try {
-    // Find product by ID
     const { imagePath } = req.body;
 
+    // Find product by ID
     const product = await Product.findById(req.params.id);
 
     if (!product) {
       return res
         .status(404)
         .json({ success: false, message: "Product not found" });
+    }
+
+    // Check if the image exists in the product
+    if (!product.images.includes(imagePath)) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Image not found in product" });
+    }
+
+    // Delete the image from Cloudinary
+    try {
+      const publicId = extractPublicId(imagePath); // Extract public_id from the image URL
+      await cloudinary.uploader.destroy(publicId); // Delete image from Cloudinary
+    } catch (error) {
+      console.error("Error deleting image from Cloudinary:", error);
+      return res.status(500).json({
+        success: false,
+        message: "Error deleting image from Cloudinary",
+      });
     }
 
     // Filter the image array to remove the specified link
@@ -405,6 +405,7 @@ exports.deleteImagePath = async (req, res) => {
 
     return res.status(200).json({ success: true, data: product });
   } catch (error) {
+    console.error("Error in deleteImagePath:", error);
     return res
       .status(500)
       .json({ success: false, message: "Internal server error" });
@@ -413,8 +414,9 @@ exports.deleteImagePath = async (req, res) => {
 
 exports.uploadImage = async (req, res) => {
   const { id } = req.params;
+
   try {
-    // Check if product with the same name or productCode already exists
+    // Check if the product exists
     const existingProduct = await Product.findById(id);
     if (!existingProduct) {
       return res.status(400).json({
@@ -423,32 +425,43 @@ exports.uploadImage = async (req, res) => {
       });
     }
 
-    // Check if images were uploaded
+    // Check if an image file was uploaded
     if (!req.file) {
       return res
         .status(400)
-        .json({ status: false, message: "No images uploaded" });
+        .json({ success: false, message: "No images uploaded" });
     }
 
-    // Collect image URL
-    const imageUrl = `/uploads/product_images/${req.file.filename}`;
-    if (existingProduct) {
-      if (existingProduct.images.length < 3) {
-        existingProduct.images = [...existingProduct.images, imageUrl];
-        await existingProduct.save();
-        res.status(201).json({
-          status: true,
-          message: "Image uploaded Success",
-          data: existingProduct,
-        });
-      } else {
-        res
-          .status(400)
-          .json({ status: false, message: "Only 3 Images are allowed" });
-      }
+    // Upload the image to Cloudinary
+    let imageUrl;
+    try {
+      const folderName = "Greenway";
+      const localFilePath = path.resolve(req.file.path);
+      imageUrl = await uploadToCloudinary(localFilePath, folderName);
+    } catch (error) {
+      console.error("Error uploading image to Cloudinary:", error);
+      return res.status(500).json({
+        success: false,
+        message: "Error uploading image to Cloudinary",
+      });
+    }
+
+    // Add the uploaded image URL to the product's images array
+    if (existingProduct.images.length < 3) {
+      existingProduct.images = [...existingProduct.images, imageUrl];
+      await existingProduct.save();
+      res.status(201).json({
+        success: true,
+        message: "Image uploaded Success",
+        data: existingProduct,
+      });
+    } else {
+      res
+        .status(400)
+        .json({ success: false, message: "Only 3 Images are allowed" });
     }
   } catch (error) {
-    console.log(error.message);
-    res.status(500).json({ status: false, message: "Internal Server error" });
+    console.error("Error in uploadImage:", error.message);
+    res.status(500).json({ success: false, message: "Internal Server error" });
   }
 };

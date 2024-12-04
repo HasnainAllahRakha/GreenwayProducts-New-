@@ -27,6 +27,7 @@ subCategoryRouter.patch(
   verifyJwt,
   loggerMiddleware,
   checkPermission("update", "subCategory"),
+  fileUploadMulter(),
   subCategoryController.updateSubCategory
 );
 subCategoryRouter.delete(

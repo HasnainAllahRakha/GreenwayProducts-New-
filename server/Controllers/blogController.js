@@ -85,6 +85,27 @@ exports.getBlogById = async (req, res) => {
 
 exports.updateBlogbyId = async (req, res) => {
   try {
+    const blog = await Blog.findById(req.params.id);
+    if (!blog) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Blog not found" });
+    }
+
+    if (req.file) {
+      const localFilePath = path.resolve(req.file.path); // Get local file path
+      const folderName = "Greenway"; // Replace with desired Cloudinary folder name
+
+      // Upload to Cloudinary
+      const cloudinaryUrl = await uploadToCloudinary(
+        localFilePath,
+        folderName,
+        blog.image
+      );
+      blog.image = cloudinaryUrl;
+      await blog.save();
+    }
+
     const updatedBlog = await Blog.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
       runValidators: true,

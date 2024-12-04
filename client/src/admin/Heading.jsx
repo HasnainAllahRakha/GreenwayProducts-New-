@@ -7,7 +7,6 @@ import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
 import config from "../config/config";
 
-
 const Heading = () => {
 	const [heading, setHeading] = useState(null);
 	const [loading, setLoading] = useState(true);
@@ -134,15 +133,16 @@ const Heading = () => {
 							)}
 						</div>
 					</div>
-
-					<div className="flex-shrink-0">
-						<div
-							className="bg-gray-700 p-2 rounded-lg hover:bg-primary hover:scale-110 transition-all duration-200 cursor-pointer"
-							onClick={() => setIsModalOpen(true)}
-						>
-							<Pencil className="text-white" />
+					{permissions.role === "superAdmin" && (
+						<div className="flex-shrink-0">
+							<div
+								className="bg-gray-700 p-2 rounded-lg hover:bg-primary hover:scale-110 transition-all duration-200 cursor-pointer"
+								onClick={() => setIsModalOpen(true)}
+							>
+								<Pencil className="text-white" />
+							</div>
 						</div>
-					</div>
+					)}
 				</div>
 			)}
 
