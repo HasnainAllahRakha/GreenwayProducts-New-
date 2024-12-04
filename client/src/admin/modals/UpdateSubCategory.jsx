@@ -25,7 +25,7 @@ const UpdateSubCategoryModal = ({
 			description: subCategory.description,
 		},
 	});
-
+	const token = localStorage.getItem("token");
 	// Handle image removal
 	const removeImage = () => setImage(null);
 
@@ -54,6 +54,9 @@ const UpdateSubCategoryModal = ({
 			const response = await fetch(
 				`${config.baseUrl}/api/v1/sub-category/${subCategory._id}`,
 				{
+					headers: {
+						Authorization: `Bearer ${token}`,
+					},
 					method: "PATCH",
 					body: formData,
 				}
