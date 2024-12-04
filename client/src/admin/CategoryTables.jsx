@@ -625,7 +625,6 @@ const CategoriesTable = () => {
 					isOpen={isSubCategoryModalOpen}
 					onClose={closeSubCategoryModal}
 					categoryId={selectedCategory._id}
-					categoryName={selectedCategory.name}
 				/>
 			)}
 			{/* Update Modal */}

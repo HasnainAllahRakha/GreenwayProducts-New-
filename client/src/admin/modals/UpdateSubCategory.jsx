@@ -4,7 +4,7 @@ import config from "../../config/config";
 
 const UpdateSubcategory = ({
 	onClose,
-	categoryName,
+
 	initialData,
 	onSuccess,
 }) => {
@@ -76,13 +76,6 @@ const UpdateSubcategory = ({
 	return (
 		<div className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 z-50">
 			<div className="bg-gray-800 text-white p-4 rounded shadow-md max-w-xs w-full flex flex-col">
-				{/* Category Info Section */}
-				<div className="mb-4">
-					<h3 className="text-lg font-bold mb-2">
-						Update Subcategory for: {categoryName}
-					</h3>
-				</div>
-
 				{/* Error Message */}
 				{error && (
 					<div className="mb-4 p-2 bg-red-500/10 border border-red-500 rounded text-red-500 text-sm">
