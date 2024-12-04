@@ -54,7 +54,7 @@ const UpdateSubCategoryModal = ({
 			const response = await fetch(
 				`${config.baseUrl}/api/v1/sub-category/${subCategory._id}`,
 				{
-					method: "PUT",
+					method: "PATCH",
 					body: formData,
 				}
 			);
