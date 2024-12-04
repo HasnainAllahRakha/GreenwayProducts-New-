@@ -1,5 +1,6 @@
 import React from "react";
 import { useForm } from "react-hook-form";
+import config from "../../config/config";
 
 const UpdateSubCategoryModal = ({
 	isOpen,
@@ -51,7 +52,7 @@ const UpdateSubCategoryModal = ({
 
 			// API Call to update subcategory
 			const response = await fetch(
-				`http://localhost:5000/api/v1/sub-category/${subCategory._id}`,
+				`${config.baseUrl}/api/v1/sub-category/${subCategory._id}`,
 				{
 					method: "PUT",
 					body: formData,
