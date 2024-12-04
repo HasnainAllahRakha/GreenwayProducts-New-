@@ -616,12 +616,12 @@ const CategoriesTable = () => {
 			)}
 
 			{/* Update Category Modal */}
-			{isUpdateSubCategoryModalOpen && selectedSubCategory && (
-				<UpdateSubCategoryModal
-					isOpen={isUpdateSubCategoryModalOpen}
-					subCategory={selectedSubCategory}
-					onClose={closeUpdateSubCategoryModal}
-					onSuccess={handleUpdateSubCategorySuccess}
+			{isUpdateCategoryModalOpen && selectedCategory && (
+				<UpdateCatergory
+					isOpen={isUpdateCategoryModalOpen}
+					onClose={closeUpdateModal}
+					categoryData={selectedCategory}
+					fetchCategory={fetchCategories}
 				/>
 			)}
 
@@ -633,16 +633,12 @@ const CategoriesTable = () => {
 					categoryId={selectedCategory._id}
 				/>
 			)}
-			{/* Update Modal */}
-			{isUpdateModalOpen && (
+			{isUpdateSubCategoryModalOpen && selectedSubCategory && (
 				<UpdateSubCategory
+					isOpen={isUpdateSubCategoryModalOpen}
+					subCategory={selectedSubCategory}
 					onClose={closeUpdateSubCategoryModal}
-					categoryName={category.name}
-					initialData={selectedSubCategory}
-					onSuccess={(updatedData) => {
-						// Handle successful update, e.g. refresh the subcategories list
-						fetchSubCategories();
-					}}
+					onSuccess={handleUpdateSubCategorySuccess}
 				/>
 			)}
 
