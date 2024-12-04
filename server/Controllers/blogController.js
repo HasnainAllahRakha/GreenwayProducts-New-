@@ -103,7 +103,7 @@ exports.updateBlogbyId = async (req, res) => {
         blog.image
       );
       blog.image = cloudinaryUrl;
-      await Blog.save();
+      await blog.save();
     }
 
     const updatedBlog = await Blog.findByIdAndUpdate(req.params.id, req.body, {
