@@ -32,6 +32,7 @@ blogRouter.patch(
     verifyJwt,
     loggerMiddleware,
     checkPermission("update", "blog"),
+    fileUploadMulter(),
     blogController.updateBlogbyId
   );
 blogRouter.delete(
