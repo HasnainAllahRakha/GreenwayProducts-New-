@@ -76,7 +76,7 @@ productRouter.delete(
   deleteImage,
   verifyJwt,
   loggerMiddleware,
-  productController.deleteImagePath
+  productController.deleteProductImage
 );
 
 module.exports = productRouter;

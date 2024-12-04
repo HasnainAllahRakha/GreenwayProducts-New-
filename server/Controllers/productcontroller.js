@@ -328,12 +328,10 @@ exports.statusChangeOfProduct = async (req, res) => {
 };
 
 // Delete a product by ID
-
 exports.deleteProduct = async (req, res) => {
   try {
     // Find the product to access its images before deletion
     const product = await Product.findById(req.params.id);
-
     if (!product) {
       return res
         .status(404)
@@ -367,17 +365,36 @@ exports.deleteProduct = async (req, res) => {
   }
 };
 
-exports.deleteImagePath = async (req, res) => {
+exports.deleteProductImage = async (req, res) => {
   try {
-    // Find product by ID
     const { imagePath } = req.body;
 
+    // Find product by ID
     const product = await Product.findById(req.params.id);
 
     if (!product) {
       return res
         .status(404)
         .json({ success: false, message: "Product not found" });
+    }
+
+    // Check if the image exists in the product
+    if (!product.images.includes(imagePath)) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Image not found in product" });
+    }
+
+    // Delete the image from Cloudinary
+    try {
+      const publicId = extractPublicId(imagePath); // Extract public_id from the image URL
+      await cloudinary.uploader.destroy(publicId); // Delete image from Cloudinary
+    } catch (error) {
+      console.error("Error deleting image from Cloudinary:", error);
+      return res.status(500).json({
+        success: false,
+        message: "Error deleting image from Cloudinary",
+      });
     }
 
     // Filter the image array to remove the specified link
@@ -388,6 +405,7 @@ exports.deleteImagePath = async (req, res) => {
 
     return res.status(200).json({ success: true, data: product });
   } catch (error) {
+    console.error("Error in deleteImagePath:", error);
     return res
       .status(500)
       .json({ success: false, message: "Internal server error" });
@@ -410,7 +428,7 @@ exports.uploadImage = async (req, res) => {
     if (!req.file) {
       return res
         .status(400)
-        .json({ status: false, message: "No images uploaded" });
+        .json({ success: false, message: "No images uploaded" });
     }
 
     // Collect image URL
@@ -420,18 +438,18 @@ exports.uploadImage = async (req, res) => {
         existingProduct.images = [...existingProduct.images, imageUrl];
         await existingProduct.save();
         res.status(201).json({
-          status: true,
+          success: true,
           message: "Image uploaded Success",
           data: existingProduct,
         });
       } else {
         res
           .status(400)
-          .json({ status: false, message: "Only 3 Images are allowed" });
+          .json({ success: false, message: "Only 3 Images are allowed" });
       }
     }
   } catch (error) {
     console.log(error.message);
-    res.status(500).json({ status: false, message: "Internal Server error" });
+    res.status(500).json({ success: false, message: "Internal Server error" });
   }
 };
