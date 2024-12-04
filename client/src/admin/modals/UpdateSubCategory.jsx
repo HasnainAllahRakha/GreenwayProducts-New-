@@ -1,5 +1,6 @@
 import React from "react";
 import { useForm } from "react-hook-form";
+import toast from "react-hot-toast"; // Import for displaying toast notifications
 import config from "../../config/config";
 
 const UpdateSubCategoryModal = ({
@@ -19,13 +20,19 @@ const UpdateSubCategoryModal = ({
 		handleSubmit,
 		formState: { errors },
 		setValue,
+		watch,
 	} = useForm({
 		defaultValues: {
 			name: subCategory.name,
 			description: subCategory.description,
 		},
 	});
+
 	const token = localStorage.getItem("token");
+
+	// Watch form fields for changes
+	const watchedFields = watch(["name", "description"]);
+
 	// Handle image removal
 	const removeImage = () => setImage(null);
 
@@ -43,6 +50,17 @@ const UpdateSubCategoryModal = ({
 
 	// Form submit handler
 	const onSubmit = async (data) => {
+		// Check for changes
+		const hasChanges =
+			data.name !== subCategory.name ||
+			data.description !== subCategory.description ||
+			image?.file;
+
+		if (!hasChanges) {
+			toast.info("No changes detected.");
+			return;
+		}
+
 		try {
 			const formData = new FormData();
 			formData.append("name", data.name);
@@ -63,11 +81,20 @@ const UpdateSubCategoryModal = ({
 			);
 
 			if (!response.ok) throw new Error("Failed to update subcategory");
+
+			toast.success("Subcategory updated successfully!");
 			onSuccess(); // Refresh parent data and close modal
 		} catch (error) {
 			console.error("Error updating subcategory:", error);
+			toast.error("Error updating subcategory.");
 		}
 	};
+
+	// Check if any changes are made to the form
+	const hasChanges =
+		watchedFields[0] !== subCategory.name ||
+		watchedFields[1] !== subCategory.description ||
+		image?.file;
 
 	return (
 		<div className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 z-50">
@@ -166,7 +193,12 @@ const UpdateSubCategoryModal = ({
 						</button>
 						<button
 							type="submit"
-							className="px-4 py-2 bg-blue-500 text-white rounded"
+							className={`px-4 py-2 ${
+								hasChanges
+									? "bg-blue-500 hover:bg-blue-600 text-white"
+									: "bg-gray-500 text-gray-300 cursor-not-allowed"
+							} rounded`}
+							disabled={!hasChanges}
 						>
 							Update
 						</button>
