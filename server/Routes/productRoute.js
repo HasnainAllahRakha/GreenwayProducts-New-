@@ -32,7 +32,7 @@ productRouter.patch(
   verifyJwt,
   loggerMiddleware,
   checkPermission("update", "product"),
-  upload.single("images"),
+  fileUploadMulter(),
   productController.uploadImage
 ),
   productRouter.get("/", productController.getAllProducts);
