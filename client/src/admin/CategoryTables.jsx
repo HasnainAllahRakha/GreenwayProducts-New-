@@ -40,7 +40,8 @@ const CategoriesTable = () => {
 	const [imgError, setImgError] = useState(false);
 	const [isUpdateCategoryModalOpen, setIsUpdateCategoryModalOpen] =
 		useState(false);
-	const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+	const [isUpdateSubCategoryModalOpen, setIsUpdateSubCategoryModalOpen] =
+		useState(false);
 
 	const [statusFilter, setStatusFilter] = useState("all");
 	const token = localStorage.getItem("token");
@@ -148,12 +149,17 @@ const CategoriesTable = () => {
 
 	const openUpdateSubCategoryModal = (subCategory) => {
 		setSelectedSubCategory(subCategory);
-		setIsUpdateModalOpen(true);
+		setIsUpdateSubCategoryModalOpen(true);
 	};
 
 	const closeUpdateSubCategoryModal = () => {
 		setSelectedSubCategory(null);
-		setIsUpdateModalOpen(false);
+		setIsUpdateSubCategoryModalOpen(false);
+	};
+
+	const handleUpdateSubCategorySuccess = () => {
+		fetchSubCategories(); // Refresh data
+		closeUpdateSubCategoryModal();
 	};
 	const formatDate = (dateString) => {
 		return new Date(dateString).toLocaleDateString("en-US", {
@@ -610,12 +616,12 @@ const CategoriesTable = () => {
 			)}
 
 			{/* Update Category Modal */}
-			{isUpdateCategoryModalOpen && selectedCategory && (
-				<UpdateCatergory
-					isOpen={isUpdateCategoryModalOpen}
-					onClose={closeUpdateModal}
-					categoryData={selectedCategory}
-					fetchCategory={fetchCategories}
+			{isUpdateSubCategoryModalOpen && selectedSubCategory && (
+				<UpdateSubCategoryModal
+					isOpen={isUpdateSubCategoryModalOpen}
+					subCategory={selectedSubCategory}
+					onClose={closeUpdateSubCategoryModal}
+					onSuccess={handleUpdateSubCategorySuccess}
 				/>
 			)}
 
