@@ -414,8 +414,9 @@ exports.deleteProductImage = async (req, res) => {
 
 exports.uploadImage = async (req, res) => {
   const { id } = req.params;
+
   try {
-    // Check if product with the same name or productCode already exists
+    // Check if the product exists
     const existingProduct = await Product.findById(id);
     if (!existingProduct) {
       return res.status(400).json({
@@ -424,32 +425,44 @@ exports.uploadImage = async (req, res) => {
       });
     }
 
-    // Check if images were uploaded
+    // Check if an image file was uploaded
     if (!req.file) {
       return res
         .status(400)
         .json({ success: false, message: "No images uploaded" });
     }
 
-    // Collect image URL
-    const imageUrl = `/uploads/product_images/${req.file.filename}`;
-    if (existingProduct) {
-      if (existingProduct.images.length < 3) {
-        existingProduct.images = [...existingProduct.images, imageUrl];
-        await existingProduct.save();
-        res.status(201).json({
-          success: true,
-          message: "Image uploaded Success",
-          data: existingProduct,
-        });
-      } else {
-        res
-          .status(400)
-          .json({ success: false, message: "Only 3 Images are allowed" });
-      }
+    // Upload the image to Cloudinary
+    let imageUrl;
+    try {
+      const folderName = "Greenway";
+      const localFilePath = path.resolve(req.file.path);
+      const result = await uploadToCloudinary(localFilePath, folderName);
+      imageUrl = result.secure_url; // Get the secure URL of the uploaded image
+    } catch (error) {
+      console.error("Error uploading image to Cloudinary:", error);
+      return res.status(500).json({
+        success: false,
+        message: "Error uploading image to Cloudinary",
+      });
+    }
+
+    // Add the uploaded image URL to the product's images array
+    if (existingProduct.images.length < 3) {
+      existingProduct.images = [...existingProduct.images, imageUrl];
+      await existingProduct.save();
+      res.status(201).json({
+        success: true,
+        message: "Image uploaded Success",
+        data: existingProduct,
+      });
+    } else {
+      res
+        .status(400)
+        .json({ success: false, message: "Only 3 Images are allowed" });
     }
   } catch (error) {
-    console.log(error.message);
+    console.error("Error in uploadImage:", error.message);
     res.status(500).json({ success: false, message: "Internal Server error" });
   }
 };
