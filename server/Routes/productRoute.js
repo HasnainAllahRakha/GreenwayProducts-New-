@@ -30,7 +30,12 @@ productRouter.patch(
   verifyJwt,
   loggerMiddleware,
   checkPermission("update", "product"),
-  fileUploadMulter(),
+  fileUploadMulter(
+    "../uploads",
+    10 * 1024 * 1024,
+    ["jpeg", "jpg", "jpeg", "png", "gif", "pdf", "txt"],
+    "images"
+  ),
   productController.uploadImage
 ),
   productRouter.get("/", productController.getAllProducts);

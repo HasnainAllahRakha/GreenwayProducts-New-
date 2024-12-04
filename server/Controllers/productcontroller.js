@@ -437,8 +437,7 @@ exports.uploadImage = async (req, res) => {
     try {
       const folderName = "Greenway";
       const localFilePath = path.resolve(req.file.path);
-      const result = await uploadToCloudinary(localFilePath, folderName);
-      imageUrl = result.secure_url; // Get the secure URL of the uploaded image
+      imageUrl = await uploadToCloudinary(localFilePath, folderName);
     } catch (error) {
       console.error("Error uploading image to Cloudinary:", error);
       return res.status(500).json({
