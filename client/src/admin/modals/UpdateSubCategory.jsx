@@ -1,6 +1,6 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import toast from "react-hot-toast"; // Import for displaying toast notifications
+import toast from "react-hot-toast";
 import config from "../../config/config";
 
 const UpdateSubCategoryModal = ({
@@ -11,15 +11,13 @@ const UpdateSubCategoryModal = ({
 }) => {
 	if (!isOpen || !subCategory) return null;
 
-	// State for image preview
 	const [image, setImage] = React.useState(subCategory.image || null);
+	const initialImage = React.useRef(subCategory.image);
 
-	// React Hook Form
 	const {
 		register,
 		handleSubmit,
-		formState: { errors },
-		setValue,
+		formState: { errors, isDirty },
 		watch,
 	} = useForm({
 		defaultValues: {
@@ -31,12 +29,11 @@ const UpdateSubCategoryModal = ({
 	const token = localStorage.getItem("token");
 
 	// Watch form fields for changes
-	const watchedFields = watch(["name", "description"]);
+	const watchedName = watch("name");
+	const watchedDescription = watch("description");
 
-	// Handle image removal
 	const removeImage = () => setImage(null);
 
-	// Handle image upload
 	const handleImageChange = (event) => {
 		const file = event.target.files[0];
 		if (file) {
@@ -48,15 +45,26 @@ const UpdateSubCategoryModal = ({
 		}
 	};
 
-	// Form submit handler
-	const onSubmit = async (data) => {
-		// Check for changes
-		const hasChanges =
-			data.name !== subCategory.name ||
-			data.description !== subCategory.description ||
-			image?.file;
+	// Check if any changes are made to the form
+	const hasFormChanges = React.useMemo(() => {
+		const nameChanged = watchedName !== subCategory.name;
+		const descriptionChanged = watchedDescription !== subCategory.description;
+		const imageChanged =
+			image?.file !== undefined ||
+			(initialImage.current !== null && image === null) ||
+			(initialImage.current === null && image !== null);
 
-		if (!hasChanges) {
+		return nameChanged || descriptionChanged || imageChanged;
+	}, [
+		watchedName,
+		watchedDescription,
+		image,
+		subCategory.name,
+		subCategory.description,
+	]);
+
+	const onSubmit = async (data) => {
+		if (!hasFormChanges) {
 			toast.info("No changes detected.");
 			return;
 		}
@@ -68,7 +76,6 @@ const UpdateSubCategoryModal = ({
 
 			if (image?.file) formData.append("image", image.file);
 
-			// API Call to update subcategory
 			const response = await fetch(
 				`${config.baseUrl}/api/v1/sub-category/${subCategory._id}`,
 				{
@@ -83,28 +90,20 @@ const UpdateSubCategoryModal = ({
 			if (!response.ok) throw new Error("Failed to update subcategory");
 
 			toast.success("Subcategory updated successfully!");
-			onSuccess(); // Refresh parent data and close modal
+			onSuccess();
 		} catch (error) {
 			console.error("Error updating subcategory:", error);
 			toast.error("Error updating subcategory.");
 		}
 	};
 
-	// Check if any changes are made to the form
-	const hasChanges =
-		watchedFields[0] !== subCategory.name ||
-		watchedFields[1] !== subCategory.description ||
-		image?.file;
-
 	return (
 		<div className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 z-50">
 			<div className="bg-gray-800 text-white p-4 rounded shadow-md max-w-xs w-full flex flex-col">
-				{/* Modal Header */}
 				<div className="mb-4">
 					<h3 className="text-lg font-bold">Update Subcategory</h3>
 				</div>
 
-				{/* Image Upload Section */}
 				<div className="mb-4">
 					<h3 className="text-lg font-bold mb-2">Subcategory Image</h3>
 					<div className="mb-4">
@@ -138,9 +137,7 @@ const UpdateSubCategoryModal = ({
 					</div>
 				</div>
 
-				{/* Form Section */}
 				<form onSubmit={handleSubmit(onSubmit)}>
-					{/* Subcategory Name */}
 					<div className="mb-4">
 						<label htmlFor="name" className="block mb-2">
 							Name:
@@ -161,7 +158,6 @@ const UpdateSubCategoryModal = ({
 						)}
 					</div>
 
-					{/* Description */}
 					<div className="mb-4">
 						<label htmlFor="description" className="block mb-2">
 							Description:
@@ -182,7 +178,6 @@ const UpdateSubCategoryModal = ({
 						)}
 					</div>
 
-					{/* Buttons */}
 					<div className="flex justify-end gap-2">
 						<button
 							type="button"
@@ -194,11 +189,11 @@ const UpdateSubCategoryModal = ({
 						<button
 							type="submit"
 							className={`px-4 py-2 ${
-								hasChanges
+								hasFormChanges
 									? "bg-blue-500 hover:bg-blue-600 text-white"
 									: "bg-gray-500 text-gray-300 cursor-not-allowed"
 							} rounded`}
-							disabled={!hasChanges}
+							disabled={!hasFormChanges}
 						>
 							Update
 						</button>
