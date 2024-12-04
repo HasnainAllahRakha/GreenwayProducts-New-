@@ -1,8 +1,6 @@
 const express = require("express");
 const productRouter = express.Router();
 const productController = require("../Controllers/productcontroller");
-const { deleteImage } = require("../middlewares/productImageDelete.middleware");
-const upload = require("../middlewares/multer.middleware");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
@@ -73,7 +71,6 @@ productRouter.delete(
 );
 productRouter.delete(
   "/image/:id",
-  deleteImage,
   verifyJwt,
   loggerMiddleware,
   productController.deleteProductImage
