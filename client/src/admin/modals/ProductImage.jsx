@@ -15,7 +15,7 @@ const ProductImage = ({ src, onRemove, path }) => {
 			)}
 
 			<img
-				src={`${config.baseUrl}${src}`}
+				src={`${src}`}
 				alt="Product"
 				className={`w-full h-full object-cover rounded-lg transition-opacity duration-200 ${
 					isLoading ? "opacity-0" : "opacity-100"
