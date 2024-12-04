@@ -143,6 +143,7 @@ const ProductsTables = () => {
 	};
 	const closeUpdateModal = () => {
 		setIsUpdateProductModalOpen(false);
+		fetchProducts();
 	};
 
 	const [currentIndex, setCurrentIndex] = useState(0);
