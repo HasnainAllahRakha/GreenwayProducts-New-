@@ -161,7 +161,6 @@ const CategoriesTable = () => {
 		// Refresh data
 		fetchCategories();
 		closeUpdateSubCategoryModal();
-		toast.success("Updated Succesfully");
 	};
 	const formatDate = (dateString) => {
 		return new Date(dateString).toLocaleDateString("en-US", {
