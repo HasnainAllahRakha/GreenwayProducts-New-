@@ -92,7 +92,7 @@ const Login = () => {
 						</div>
 						<div className="mb-2">
 							<label
-								htmlFor={id}
+								htmlFor="password"
 								className="block text-text text-sm font-bold mb-2"
 							>
 								Password
@@ -100,7 +100,7 @@ const Login = () => {
 							<div className="relative">
 								<input
 									type={showPassword ? "text" : "password"}
-									id={id}
+									id="password"
 									{...register("password", { required: true })}
 									className="w-full px-3 bg-[#E6EEF1] py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
 									placeholder="Password"
