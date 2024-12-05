@@ -74,9 +74,9 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 								/>
 								<button
 									onClick={removeImage}
-									className="absolute top-1 right-1 bg-white text-black rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600"
+									className="absolute top-2 right-2 bg-gray-800 text-gray-400 rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors shadow-md"
 								>
-									<Trash2Icon className="w-4 h-4 text-white" />
+									<Trash2Icon className="w-4 h-4  text-red-800 hover:text-white" />
 								</button>
 							</div>
 						)}
@@ -135,6 +135,7 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 								className="w-full p-2 bg-gray-700 rounded border border-gray-600"
 								{...register("description", {
 									required: "Description is required",
+									minLength: 10,
 									maxLength: 400,
 								})}
 							/>

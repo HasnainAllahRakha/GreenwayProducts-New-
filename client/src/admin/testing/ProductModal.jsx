@@ -124,13 +124,16 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 			images.forEach((img) => formData.append("images", img.file));
 
 			try {
-				const response = await fetch(`${config.baseUrl}/api/v1/product/create`, {
-					method: "POST",
-					body: formData,
-					headers: {
-						Authorization: `Bearer ${token}`, // Pass Bearer token
-					},
-				});
+				const response = await fetch(
+					`${config.baseUrl}/api/v1/product/create`,
+					{
+						method: "POST",
+						body: formData,
+						headers: {
+							Authorization: `Bearer ${token}`, // Pass Bearer token
+						},
+					}
+				);
 				if (!response.ok) throw new Error("Network response was not ok");
 
 				toast.success("Product added successfully!");
@@ -281,14 +284,18 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 
 								{/* Description */}
 								<div className="mb-4">
-									<label className="block text-sm mb-2">Description</label>
 									<textarea
-										{...register("description", { required: true })}
+										{...register("description", {
+											required: "Description is required",
+											minLength: 10,
+											maxLength: 400,
+										})}
 										className="w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200"
-										rows={4}
 									/>
 									{errors.description && (
-										<span className="text-red-500 text-sm">Required</span>
+										<span className="text-red-500 text-sm">
+											{errors.description.message}
+										</span>
 									)}
 								</div>
 
