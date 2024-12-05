@@ -5,6 +5,7 @@ import config from "../../../config/config";
 import noImage from "../../../assets/noimage.png";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import Loader from "../../ReuseableComponents/LoaderAdmin";
 
 const PhotosTables = () => {
 	const navigate = useNavigate();
@@ -40,7 +41,7 @@ const PhotosTables = () => {
 	}, []); // Re-fetch the product when the `id` changes
 
 	if (!product) {
-		return <div>Loading...</div>;
+		return <Loader/>;
 	}
 
 	return (
