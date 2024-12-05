@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
 import { addCategory } from "../../redux/reducers/categorySlice";
@@ -8,12 +8,9 @@ import { Trash2Icon } from "lucide-react";
 
 const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 	const dispatch = useDispatch();
-	const [image, setImage] = useState(null); // State to store the uploaded image
-	const [formErrors, setFormErrors] = useState({
-		name: "",
-		description: "",
-		image: "",
-	});
+	const [image, setImage] = useState(null);
+	const [submitErrors, setSubmitErrors] = useState({});
+
 	const {
 		register,
 		handleSubmit,
@@ -24,76 +21,59 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 
 	const currentName = watch("name");
 	const currentDescription = watch("description");
-	useEffect(() => {
-		const newErrors = { ...formErrors };
+
+	const containsSpecialChars = (text) => {
+		const specialCharsRegex = /[<>=`%$;'[\]{}<>]/;
+		return specialCharsRegex.test(text);
+	};
+
+	const validateForm = (data) => {
+		const errors = {};
 
 		// Name validation
-		if (!currentName || currentName.trim() === "") {
-			newErrors.name = "Name cannot be empty";
-		} else if (currentName.length > 28) {
-			newErrors.name = "Name cannot exceed 28 characters";
-		} else if (containsSpecialChars(currentName)) {
-			newErrors.name = "Name contains invalid characters";
-		} else {
-			newErrors.name = "";
+		if (!data.name || data.name.trim() === "") {
+			errors.name = "Name cannot be empty";
+		} else if (data.name.length > 28) {
+			errors.name = "Name cannot exceed 28 characters";
+		} else if (containsSpecialChars(data.name)) {
+			errors.name = "Name contains invalid characters";
 		}
 
 		// Description validation
-		if (!currentDescription || currentDescription.trim() === "") {
-			newErrors.description = "Description cannot be empty";
-		} else if (currentDescription.length < 10) {
-			newErrors.description = `Description must be at least 10 characters (currently ${currentDescription.length})`;
-		} else if (containsSpecialChars(currentDescription)) {
-			newErrors.description = "Description contains invalid characters";
-		} else {
-			newErrors.description = "";
+		if (!data.description || data.description.trim() === "") {
+			errors.description = "Description cannot be empty";
+		} else if (data.description.length < 10) {
+			errors.description = `Description must be at least 10 characters (currently ${data.description.length})`;
+		} else if (containsSpecialChars(data.description)) {
+			errors.description = "Description contains invalid characters";
 		}
 
 		// Image validation
 		if (!image?.url) {
-			newErrors.image = "Category image is required";
-		} else {
-			newErrors.image = "";
+			errors.image = "Category image is required";
 		}
 
-		setFormErrors(newErrors);
-	}, [currentName, currentDescription, image]);
-	const hasValidChanges = () => {
-		const nameChanged = currentName !== categoryData?.name;
-		const descriptionChanged = currentDescription !== categoryData?.description;
-
-		const isDescriptionValid =
-			currentDescription?.length >= 10 &&
-			currentDescription?.length <= 500 &&
-			!containsSpecialChars(currentDescription);
-		const isNameValid =
-			currentName?.length > 0 &&
-			currentName?.length <= 28 &&
-			!containsSpecialChars(currentName);
-		const containsSpecialChars = (text) => {
-			const specialCharsRegex = /[<>=`%$;'[\]{}<>]/;
-			return specialCharsRegex.test(text);
-		};
-		return (
-			(nameChanged || descriptionChanged) && isDescriptionValid && isNameValid
-		);
+		return errors;
 	};
 
 	const handleImageChange = (event) => {
 		const file = event.target.files[0];
 		if (file) {
 			const imageUrl = URL.createObjectURL(file);
-			setImage({ file, url: imageUrl }); // Store both the file and the preview URL
+			setImage({ file, url: imageUrl });
+			setSubmitErrors((prev) => ({ ...prev, image: "" }));
 		}
 	};
 
 	const removeImage = () => {
-		setImage(null); // Clear the image state
+		setImage(null);
 	};
 
 	const onSubmit = async (data) => {
-		if (!image) {
-			console.error("Image is required");
+		const validationErrors = validateForm(data);
+
+		if (Object.keys(validationErrors).length > 0) {
+			setSubmitErrors(validationErrors);
 			return;
 		}
 
@@ -105,14 +85,15 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 
 		try {
 			await dispatch(addCategory(categoryData)).unwrap();
-			toast.success("Category added successfully!"); // Display success message
-			reset(); // Reset form after successful submission
-			removeImage(); // Clear image preview
-			onAddCategory(); // Notify parent to refresh category list
-			onClose(); // Close the modal
+			toast.success("Category added successfully!");
+			reset();
+			removeImage();
+			setSubmitErrors({});
+			onAddCategory();
+			onClose();
 		} catch (error) {
 			console.error("Error adding category:", error);
-			toast.error("Failed to add category."); // Display error message
+			toast.error("Failed to add category.");
 		}
 	};
 
@@ -125,7 +106,6 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 				<div className="flex-none w-full md:w-1/4 md:mr-4">
 					<h3 className="text-lg font-bold mb-4">Category Image</h3>
 
-					{/* Image Preview */}
 					<div className="mb-4">
 						{image && (
 							<div className="relative mb-4">
@@ -138,13 +118,12 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 									onClick={removeImage}
 									className="absolute top-2 right-2 bg-gray-800 text-gray-400 rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors shadow-md"
 								>
-									<Trash2Icon className="w-4 h-4  text-red-800 hover:text-white" />
+									<Trash2Icon className="w-4 h-4 text-red-800 hover:text-white" />
 								</button>
 							</div>
 						)}
 					</div>
 
-					{/* Upload Button */}
 					{!image && (
 						<label className="cursor-pointer block">
 							<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex items-center justify-center hover:border-blue-500">
@@ -158,8 +137,8 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 							</div>
 						</label>
 					)}
-					{!image && (
-						<p className="text-red-500 text-sm mt-2">An image is required</p>
+					{submitErrors.image && (
+						<p className="text-red-500 text-sm mt-2">{submitErrors.image}</p>
 					)}
 				</div>
 
@@ -174,11 +153,11 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 							<input
 								{...register("name")}
 								className={`w-full px-4 py-2 border rounded-md bg-gray-800 text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
-									formErrors.name ? "border-red-500" : "border-gray-700"
+									submitErrors.name ? "border-red-500" : "border-gray-700"
 								}`}
 							/>
-							{formErrors.name && (
-								<p className="mt-1 text-sm text-red-500">{formErrors.name}</p>
+							{submitErrors.name && (
+								<p className="mt-1 text-sm text-red-500">{submitErrors.name}</p>
 							)}
 						</div>
 
@@ -191,12 +170,14 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 								{...register("description")}
 								rows={4}
 								className={`w-full px-4 py-2 border rounded-md bg-gray-800 text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
-									formErrors.description ? "border-red-500" : "border-gray-700"
+									submitErrors.description
+										? "border-red-500"
+										: "border-gray-700"
 								}`}
 							/>
-							{formErrors.description && (
+							{submitErrors.description && (
 								<p className="mt-1 text-sm text-red-500">
-									{formErrors.description}
+									{submitErrors.description}
 								</p>
 							)}
 							<p className="mt-1 text-sm text-gray-400">
