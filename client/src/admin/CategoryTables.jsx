@@ -240,38 +240,39 @@ const CategoriesTable = () => {
   };
 
   const handleDropdownClick = async (id, event) => {
-    if (event) event.preventDefault(); // Prevent default behavior if passed
-
-    // Toggle dropdown for the specific category
-    if (activeDropdown === id) {
-      setActiveDropdown(null);
-      setShowSubCategoryButton(false);
-    } else {
-      setActiveDropdown(id);
-      setLoading(true);
-      setErrorMessage("");
-      setShowSubCategoryButton(true);
-
-      try {
-        const response = await fetch(
-          `${config.baseUrl}/api/v1/sub-category/by-category-id/${id}`
-        );
-        const data = await response.json();
-        console.log(data);
-
-        if (data.success && data.data && data.data.length > 0) {
-          setSubCategories(data.data);
-        } else {
-          setSubCategories([]);
-          setErrorMessage("No sub-categories available.");
-        }
-      } catch (error) {
-        setErrorMessage("Failed to load sub-categories.");
-      } finally {
-        setLoading(false);
-      }
-    }
+	if (event) {
+	  event.preventDefault();
+	  event.stopPropagation();
+	}
+  
+	// Toggle dropdown for the specific category
+	if (activeDropdown === id) {
+	  setActiveDropdown(null);
+	  setShowSubCategoryButton(false);
+	} else {
+	  setActiveDropdown(id);
+	  setLoading(false); // Changed from true to false since we don't need to show loading for the whole table
+	  setErrorMessage("");
+	  setShowSubCategoryButton(true);
+  
+	  try {
+		const response = await fetch(
+		  `${config.baseUrl}/api/v1/sub-category/by-category-id/${id}`
+		);
+		const data = await response.json();
+  
+		if (data.success && data.data && data.data.length > 0) {
+		  setSubCategories(data.data);
+		} else {
+		  setSubCategories([]);
+		  setErrorMessage("No sub-categories available.");
+		}
+	  } catch (error) {
+		setErrorMessage("Failed to load sub-categories.");
+	  }
+	}
   };
+   
 
   // for subcategory view
   const openModal = (subcategory) => {
@@ -405,7 +406,7 @@ const CategoriesTable = () => {
                   {activeDropdown === category._id && (
                     <tr>
                       <td colSpan="7" className="bg-gray-50">
-                        <div className="py-2 px-8 border-l-4 border-primary">
+					  <div className="py-2 px-8 border-l-4 border-primary overflow-y-auto" style={{ maxHeight: '400px' }}>
                           {" "}
                           {/* Added left border and padding */}
                           <h3 className="text-[13px] font-medium mb-2 text-primary flex items-center">
