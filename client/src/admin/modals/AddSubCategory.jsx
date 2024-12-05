@@ -191,6 +191,7 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
 							className="w-full p-2 bg-gray-700 rounded border border-gray-600"
 							{...register("description", {
 								required: "Description is required",
+								minLength: 10,
 								maxLength: 400,
 							})}
 						/>
