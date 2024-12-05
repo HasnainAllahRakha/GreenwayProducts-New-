@@ -251,6 +251,7 @@ const CategoriesTable = () => {
       setActiveDropdown(null);
       setShowSubCategoryButton(false);
     } else {
+	  setSubCategories(null);
       setActiveDropdown(id);
       setsubCategoryLoading(true); // Set loading to true when fetching starts
       setErrorMessage("");
