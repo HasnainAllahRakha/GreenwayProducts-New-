@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import { addCategory } from "../../redux/reducers/categorySlice";
 import "react-toastify/dist/ReactToastify.css";
 import { toast } from "react-toastify";
+import { Trash2Icon } from "lucide-react";
 
 const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 	const dispatch = useDispatch();
@@ -75,7 +76,7 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 									onClick={removeImage}
 									className="absolute top-1 right-1 bg-white text-black rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600"
 								>
-									-
+									<Trash2Icon className="w-4 h-4 text-white" />
 								</button>
 							</div>
 						)}
