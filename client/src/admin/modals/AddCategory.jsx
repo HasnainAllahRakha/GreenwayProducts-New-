@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
 import { addCategory } from "../../redux/reducers/categorySlice";
@@ -9,13 +9,72 @@ import { Trash2Icon } from "lucide-react";
 const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 	const dispatch = useDispatch();
 	const [image, setImage] = useState(null); // State to store the uploaded image
-
+	const [formErrors, setFormErrors] = useState({
+		name: "",
+		description: "",
+		image: "",
+	});
 	const {
 		register,
 		handleSubmit,
 		formState: { errors },
 		reset,
+		watch,
 	} = useForm();
+
+	const currentName = watch("name");
+	const currentDescription = watch("description");
+	useEffect(() => {
+		const newErrors = { ...formErrors };
+
+		// Name validation
+		if (!currentName || currentName.trim() === "") {
+			newErrors.name = "Name cannot be empty";
+		} else if (currentName.length > 28) {
+			newErrors.name = "Name cannot exceed 28 characters";
+		} else if (containsSpecialChars(currentName)) {
+			newErrors.name = "Name contains invalid characters";
+		} else {
+			newErrors.name = "";
+		}
+
+		// Description validation
+		if (!currentDescription || currentDescription.trim() === "") {
+			newErrors.description = "Description cannot be empty";
+		} else if (currentDescription.length < 10) {
+			newErrors.description = `Description must be at least 10 characters (currently ${currentDescription.length})`;
+		} else if (containsSpecialChars(currentDescription)) {
+			newErrors.description = "Description contains invalid characters";
+		} else {
+			newErrors.description = "";
+		}
+
+		// Image validation
+		if (!image?.url) {
+			newErrors.image = "Category image is required";
+		} else {
+			newErrors.image = "";
+		}
+
+		setFormErrors(newErrors);
+	}, [currentName, currentDescription, image]);
+	const hasValidChanges = () => {
+		const nameChanged = currentName !== categoryData?.name;
+		const descriptionChanged = currentDescription !== categoryData?.description;
+
+		const isDescriptionValid =
+			currentDescription?.length >= 10 &&
+			currentDescription?.length <= 500 &&
+			!containsSpecialChars(currentDescription);
+		const isNameValid =
+			currentName?.length > 0 &&
+			currentName?.length <= 28 &&
+			!containsSpecialChars(currentName);
+
+		return (
+			(nameChanged || descriptionChanged) && isDescriptionValid && isNameValid
+		);
+	};
 
 	const handleImageChange = (event) => {
 		const file = event.target.files[0];
@@ -106,44 +165,40 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 					<form onSubmit={handleSubmit(onSubmit)}>
 						{/* Category Name */}
 						<div className="mb-4">
-							<label htmlFor="name" className="block mb-2">
-								Name:
+							<label className="block text-sm font-medium text-gray-400 mb-2">
+								Name
 							</label>
 							<input
-								type="text"
-								id="name"
-								className="w-full p-2 bg-gray-700 rounded border border-gray-600"
-								{...register("name", {
-									required: "Name is required",
-									maxLength: 28,
-								})}
+								{...register("name")}
+								className={`w-full px-4 py-2 border rounded-md bg-gray-800 text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+									formErrors.name ? "border-red-500" : "border-gray-700"
+								}`}
 							/>
-							{errors.name && (
-								<span className="text-red-500 text-sm">
-									{errors.name.message}
-								</span>
+							{formErrors.name && (
+								<p className="mt-1 text-sm text-red-500">{formErrors.name}</p>
 							)}
 						</div>
 
 						{/* Description */}
 						<div className="mb-4">
-							<label htmlFor="description" className="block mb-2">
-								Description:
+							<label className="block text-sm font-medium text-gray-400 mb-2">
+								Description
 							</label>
 							<textarea
-								id="description"
-								className="w-full p-2 bg-gray-700 rounded border border-gray-600"
-								{...register("description", {
-									required: "Description is required",
-									minLength: 10,
-									maxLength: 400,
-								})}
+								{...register("description")}
+								rows={4}
+								className={`w-full px-4 py-2 border rounded-md bg-gray-800 text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+									formErrors.description ? "border-red-500" : "border-gray-700"
+								}`}
 							/>
-							{errors.description && (
-								<span className="text-red-500 text-sm">
-									{errors.description.message}
-								</span>
+							{formErrors.description && (
+								<p className="mt-1 text-sm text-red-500">
+									{formErrors.description}
+								</p>
 							)}
+							<p className="mt-1 text-sm text-gray-400">
+								{currentDescription?.length || 0}/500 characters
+							</p>
 						</div>
 
 						{/* Buttons */}
