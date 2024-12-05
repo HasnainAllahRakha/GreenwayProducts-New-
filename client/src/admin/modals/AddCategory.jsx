@@ -70,7 +70,10 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 			currentName?.length > 0 &&
 			currentName?.length <= 28 &&
 			!containsSpecialChars(currentName);
-
+		const containsSpecialChars = (text) => {
+			const specialCharsRegex = /[<>=`%$;'[\]{}<>]/;
+			return specialCharsRegex.test(text);
+		};
 		return (
 			(nameChanged || descriptionChanged) && isDescriptionValid && isNameValid
 		);
