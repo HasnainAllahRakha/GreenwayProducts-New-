@@ -1,6 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
+import { Trash2Icon } from "lucide-react";
 import config from "../../config/config";
 
 const UpdateSubCategoryModal = ({
@@ -118,7 +119,7 @@ const UpdateSubCategoryModal = ({
 									onClick={removeImage}
 									className="absolute top-1 right-1 bg-white text-black rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600"
 								>
-									-
+									<Trash2Icon className="w-4 h-4 text-white" />
 								</button>
 							</div>
 						) : (
