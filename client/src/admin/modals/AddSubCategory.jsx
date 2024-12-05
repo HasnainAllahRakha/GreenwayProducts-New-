@@ -96,7 +96,6 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
 		try {
 			const actionResult = await dispatch(addSubCategory(formData)).unwrap();
 			if (actionResult) {
-				toast.success("Subcategory added successfully!");
 				reset();
 				setImage(null);
 				setSelectedCategoryId("");
