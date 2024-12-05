@@ -23,6 +23,7 @@ const CategoriesTable = () => {
   const [categories, setCategories] = useState([]);
   const [subCategories, setSubCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [subCategoryloading, setsubCategoryLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
   const categoriesPerPage = 10;
@@ -251,7 +252,7 @@ const CategoriesTable = () => {
       setShowSubCategoryButton(false);
     } else {
       setActiveDropdown(id);
-      setLoading(true); // Set loading to true when fetching starts
+      setsubCategoryLoading(true); // Set loading to true when fetching starts
       setErrorMessage("");
       setShowSubCategoryButton(true);
 
@@ -270,7 +271,7 @@ const CategoriesTable = () => {
       } catch (error) {
         setErrorMessage("Failed to load sub-categories.");
       } finally {
-        setLoading(false); // Set loading to false when fetching ends
+        setsubCategoryLoading(false); // Set loading to false when fetching ends
       }
     }
   };
@@ -418,90 +419,90 @@ const CategoriesTable = () => {
                               {subCategories.length}
                             </span>
                           </h3>
-						  {loading ? (
-          <div className="flex justify-center items-center py-4">
-            <Loader />
-          </div>
-        ) : (
-                          <table className="w-full text-[11px]">
-                            <thead>
-                              <tr className="text-center text-gray-500 border-b">
-                                <th className="py-1.5">Image</th>
+                          {subCategoryloading ? (
+                            <div className="flex justify-center items-center py-4">
+                              <Loader />
+                            </div>
+                          ) : (
+                            <table className="w-full text-[11px]">
+                              <thead>
+                                <tr className="text-center text-gray-500 border-b">
+                                  <th className="py-1.5">Image</th>
 
-                                <th className="py-1.5">Name</th>
-                                <th className="py-1.5">Description</th>
-                                <th className="py-1.5">Created At</th>
-                                <th className="py-1.5">Actions</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {subCategories.map((subCategory) => (
-                                <tr
-                                  key={subCategory._id}
-                                  className="border-b border-gray-100 hover:bg-gray-50/50 text-center" // Added hover effect
-                                >
-                                  <td className="py-1.5">
-                                    {subCategory.image && (
-                                      <div className="flex items-center justify-center">
-                                        <img
-                                          src={`${subCategory.image}`}
-                                          alt={subCategory.name}
-                                          className="w-10 h-10 object-fit rounded"
-                                          onError={(e) => {
-                                            e.target.src = noimage;
-                                          }}
-                                        />
-                                      </div>
-                                    )}
-                                  </td>
-                                  <td className="py-1.5 text-gray-600">
-                                    {subCategory.name}
-                                  </td>
-                                  <td className="py-1.5 px-2 text-gray-600 max-w-px truncate overflow-hidden whitespace-nowrap">
-                                    {subCategory.description}
-                                  </td>
-                                  <td className="py-1.5 text-gray-600">
-                                    {formatDate(subCategory.createdAt)}
-                                  </td>
-                                  <td className="p-4 text-center ml-0 mr-0">
-                                    <div className="flex items-center justify-center gap-2">
-                                      <button
-                                        onClick={() => openModal(subCategory)}
-                                        className="px-3 py-1 text-orange-500 hover:text-white rounded hover:bg-orange-600 transition-colors"
-                                      >
-                                        <Eye className="w-5 h-5" />
-                                      </button>
-                                      {permissions.role === "superAdmin" && (
-                                        <>
-                                          <button
-                                            onClick={() =>
-                                              openUpdateSubCategoryModal(
-                                                subCategory
-                                              )
-                                            }
-                                            className="px-3 py-1 text-blue-500 hover:text-white rounded hover:bg-blue-600 transition-colors"
-                                          >
-                                            <Pen className="w-5 h-5" />
-                                          </button>
-                                          <button
-                                            onClick={() =>
-                                              handleDeleteSubCategory(
-                                                subCategory._id
-                                              )
-                                            }
-                                            className="px-3 py-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
-                                          >
-                                            <Trash2Icon className="w-5 h-5" />
-                                          </button>
-                                        </>
-                                      )}
-                                    </div>
-                                  </td>
+                                  <th className="py-1.5">Name</th>
+                                  <th className="py-1.5">Description</th>
+                                  <th className="py-1.5">Created At</th>
+                                  <th className="py-1.5">Actions</th>
                                 </tr>
-                              ))}
-                            </tbody>
-                          </table>
-						       )}
+                              </thead>
+                              <tbody>
+                                {subCategories.map((subCategory) => (
+                                  <tr
+                                    key={subCategory._id}
+                                    className="border-b border-gray-100 hover:bg-gray-50/50 text-center" // Added hover effect
+                                  >
+                                    <td className="py-1.5">
+                                      {subCategory.image && (
+                                        <div className="flex items-center justify-center">
+                                          <img
+                                            src={`${subCategory.image}`}
+                                            alt={subCategory.name}
+                                            className="w-10 h-10 object-fit rounded"
+                                            onError={(e) => {
+                                              e.target.src = noimage;
+                                            }}
+                                          />
+                                        </div>
+                                      )}
+                                    </td>
+                                    <td className="py-1.5 text-gray-600">
+                                      {subCategory.name}
+                                    </td>
+                                    <td className="py-1.5 px-2 text-gray-600 max-w-px truncate overflow-hidden whitespace-nowrap">
+                                      {subCategory.description}
+                                    </td>
+                                    <td className="py-1.5 text-gray-600">
+                                      {formatDate(subCategory.createdAt)}
+                                    </td>
+                                    <td className="p-4 text-center ml-0 mr-0">
+                                      <div className="flex items-center justify-center gap-2">
+                                        <button
+                                          onClick={() => openModal(subCategory)}
+                                          className="px-3 py-1 text-orange-500 hover:text-white rounded hover:bg-orange-600 transition-colors"
+                                        >
+                                          <Eye className="w-5 h-5" />
+                                        </button>
+                                        {permissions.role === "superAdmin" && (
+                                          <>
+                                            <button
+                                              onClick={() =>
+                                                openUpdateSubCategoryModal(
+                                                  subCategory
+                                                )
+                                              }
+                                              className="px-3 py-1 text-blue-500 hover:text-white rounded hover:bg-blue-600 transition-colors"
+                                            >
+                                              <Pen className="w-5 h-5" />
+                                            </button>
+                                            <button
+                                              onClick={() =>
+                                                handleDeleteSubCategory(
+                                                  subCategory._id
+                                                )
+                                              }
+                                              className="px-3 py-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
+                                            >
+                                              <Trash2Icon className="w-5 h-5" />
+                                            </button>
+                                          </>
+                                        )}
+                                      </div>
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          )}
                           {/* Modal remains the same */}
                           {isModalOpen && (
                             <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
