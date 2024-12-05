@@ -14,11 +14,12 @@ const UpdateSubCategoryModal = ({
 
 	const [image, setImage] = React.useState(subCategory.image || null);
 	const initialImage = React.useRef(subCategory.image);
+	const [submitErrors, setSubmitErrors] = React.useState({});
 
 	const {
 		register,
 		handleSubmit,
-		formState: { errors, isDirty },
+		formState: { isDirty },
 		watch,
 	} = useForm({
 		defaultValues: {
@@ -32,6 +33,35 @@ const UpdateSubCategoryModal = ({
 	// Watch form fields for changes
 	const watchedName = watch("name");
 	const watchedDescription = watch("description");
+
+	const containsSpecialChars = (text) => {
+		const specialCharsRegex = /[<>=`%$;'[\]{}<>]/;
+		return specialCharsRegex.test(text);
+	};
+
+	const validateForm = (data) => {
+		const errors = {};
+
+		// Name validation
+		if (!data.name || data.name.trim() === "") {
+			errors.name = "Name cannot be empty";
+		} else if (data.name.length > 28) {
+			errors.name = "Name cannot exceed 28 characters";
+		} else if (containsSpecialChars(data.name)) {
+			errors.name = "Name contains invalid characters";
+		}
+
+		// Description validation
+		if (!data.description || data.description.trim() === "") {
+			errors.description = "Description cannot be empty";
+		} else if (data.description.length < 10) {
+			errors.description = `Description must be at least 10 characters (currently ${data.description.length})`;
+		} else if (containsSpecialChars(data.description)) {
+			errors.description = "Description contains invalid characters";
+		}
+
+		return errors;
+	};
 
 	const removeImage = () => setImage(null);
 
@@ -70,6 +100,13 @@ const UpdateSubCategoryModal = ({
 			return;
 		}
 
+		// Validate form
+		const validationErrors = validateForm(data);
+		if (Object.keys(validationErrors).length > 0) {
+			setSubmitErrors(validationErrors);
+			return;
+		}
+
 		try {
 			const formData = new FormData();
 			formData.append("name", data.name);
@@ -91,6 +128,7 @@ const UpdateSubCategoryModal = ({
 			if (!response.ok) throw new Error("Failed to update subcategory");
 
 			toast.success("Subcategory updated successfully!");
+			setSubmitErrors({});
 			onSuccess();
 		} catch (error) {
 			console.error("Error updating subcategory:", error);
@@ -146,16 +184,13 @@ const UpdateSubCategoryModal = ({
 						<input
 							type="text"
 							id="name"
-							className="w-full p-2 bg-gray-700 rounded border border-gray-600"
-							{...register("name", {
-								required: "Name is required",
-								maxLength: { value: 100, message: "Max 100 characters" },
-							})}
+							className={`w-full p-2 bg-gray-700 rounded border ${
+								submitErrors.name ? "border-red-500" : "border-gray-600"
+							}`}
+							{...register("name")}
 						/>
-						{errors.name && (
-							<span className="text-red-500 text-sm">
-								{errors.name.message}
-							</span>
+						{submitErrors.name && (
+							<span className="text-red-500 text-sm">{submitErrors.name}</span>
 						)}
 					</div>
 
@@ -165,18 +200,20 @@ const UpdateSubCategoryModal = ({
 						</label>
 						<textarea
 							id="description"
-							className="w-full p-2 bg-gray-700 rounded border border-gray-600"
+							className={`w-full p-2 bg-gray-700 rounded border ${
+								submitErrors.description ? "border-red-500" : "border-gray-600"
+							}`}
 							rows={3}
-							{...register("description", {
-								required: "Description is required",
-								maxLength: { value: 400, message: "Max 400 characters" },
-							})}
+							{...register("description")}
 						/>
-						{errors.description && (
+						{submitErrors.description && (
 							<span className="text-red-500 text-sm">
-								{errors.description.message}
+								{submitErrors.description}
 							</span>
 						)}
+						<p className="mt-1 text-sm text-gray-400">
+							{watchedDescription?.length || 0}/500 characters
+						</p>
 					</div>
 
 					<div className="flex justify-end gap-2">
