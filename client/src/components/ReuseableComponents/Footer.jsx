@@ -99,7 +99,7 @@ const Footer = () => {
           <p className="font-medium">
             &copy; 2024 Greenway. All Rights Reserved.
           </p>
-          <p className="font-medium px-6">Powered by Digital Stationz</p>
+          <p className="font-medium px-4">Powered by Digital Stationz</p>
         </div>
       </div>
     </footer>
