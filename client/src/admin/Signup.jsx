@@ -7,8 +7,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { register } from "../redux/reducers/authSlice";
 import BackgroundLogin from "../assets/pics/BackgroundLogin.png";
 import { useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 
 const Signup = () => {
+	const [showPassword, setShowPassword] = useState(false);
 	const dispatch = useDispatch();
 	const { loading, error, user, isAuthenticated } = useSelector(
 		(state) => state.auth
@@ -148,6 +150,7 @@ const Signup = () => {
 							>
 								Password
 							</label>
+							<div className="relative">
 							<input
 								id="password"
 								className={`text-sm w-full px-3 py-2 border border-solid font-regular ${
@@ -169,6 +172,18 @@ const Signup = () => {
 									},
 								})}
 							/>
+							<button
+									type="button"
+									onClick={() => setShowPassword(!showPassword)}
+									className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
+								>
+									{showPassword ? (
+										<EyeOff className="h-5 w-5" />
+									) : (
+										<Eye className="h-5 w-5" />
+									)}
+								</button>
+							</div>
 							{/* {errors.password && (
 								<p className="text-red-500 text-xs mt-1">
 									{errors.password.message}
