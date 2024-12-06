@@ -15,7 +15,7 @@ export const contactUs = [
 	{
 		heading1: "WE'RE HERE TO",
 		heading2: "HELP!",
-		text: "At Greenway Products, we're always available to assist you. Whether you have questions about our eco-friendly products,need technical support, or are interested in exploring a partnership with us, we’re just a message away. Our team is dedicated to providing prompt, helpful responses to ensure you get the information or assistance you need. Feel free to contact us with any inquiries, and we’ll make sure you receive the best support possible. Your satisfaction and feedback are important to us!",
+		text: "At Greenway Products, we're always available to assist you. Whether you have questions about our eco-friendly products, need technical support, or are interested in exploring a partnership with us, we’re just a message away. Our team is dedicated to providing prompt, helpful responses to ensure you get the information or assistance you need. Feel free to contact us with any inquiries, and we’ll make sure you receive the best support possible. Your satisfaction and feedback are important to us!",
 		display: "hidden",
 	},
 ];
