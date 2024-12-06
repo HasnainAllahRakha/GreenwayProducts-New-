@@ -64,7 +64,7 @@ const Navbar = () => {
 						<img
 							src={footerLogo}
 							alt="Greenway Products"
-							className="h-10 w-auto mx-auto"
+							className="h-10 w-auto mx-auto ml-6"
 						/>
 					</Link>
 				</div>

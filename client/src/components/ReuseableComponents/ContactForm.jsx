@@ -137,7 +137,7 @@ const ContactForm = () => {
     >
       {/* Stats Banner */}
       <div
-        className="absolute top-0 left-1/2 transform -translate-x-1/2 w-11/12 sm:w-5/6 bg-[#323232] text-white py-4 sm:py-6 rounded-lg"
+        className="absolute top-0 left-1/2 transform -translate-x-1/2 w-11/12 sm:w-[85%] bg-[#323232] text-white py-4 sm:py-6 rounded-lg"
         style={{ marginTop: "clamp(-80px, -15vw, -120px)" }}
       >
         <div className="container mx-auto flex justify-around items-center flex-row w-full px-2 sm:px-4 md:px-8 gap-2 sm:gap-4">
