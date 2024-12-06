@@ -25,7 +25,7 @@ const colors = [
 	{ id: 20, name: "Violet", hex: "#8B5CF6" },
 	{ id: 21, name: "Dark Red", hex: "#B91C1C" },
 	{ id: 22, name: "Golden", hex: "#FFD700" },
-	{ id: 23, name: "Silver", hex: "C0C0C0" },
+	{ id: 23, name: "Silver", hex: "#C0C0C0" },
 ];
 
 const ColorPicker = ({ selectedColors, setSelectedColors }) => {
