@@ -318,7 +318,7 @@ const BlogsTables = () => {
                       src={blog?.image ? `${blog.image}` : noimage}
                       alt={blog.title || "No image"}
                       className="w-16 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity"
-                      onClick={() => handleImageClick(blog?.image)}
+                      // onClick={() => handleImageClick(blog?.image)}
                       onError={(e) => {
                         e.target.src = noimage;
                       }}
