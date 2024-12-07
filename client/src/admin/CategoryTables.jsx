@@ -246,6 +246,7 @@ const CategoriesTable = () => {
       event.preventDefault();
       event.stopPropagation();
     }
+    console.log(id);
 
     // Toggle dropdown for the specific category
     if (activeDropdown === id) {
