@@ -101,7 +101,7 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName,handleDropdo
 				setSelectedCategoryId("");
 				setSubmitErrors({});
 				onClose();
-				handleDropdownClick(categoryId);
+				handleDropdownClick(categoryId, null, true); // Prevent toggle
 			}
 		} catch (error) {
 			console.error("Error adding subcategory:", error);

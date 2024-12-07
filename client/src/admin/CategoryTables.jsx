@@ -240,47 +240,43 @@ const CategoriesTable = () => {
     }
   };
 
-  const handleDropdownClick = async (id, event) => {
-    console.log(event);
-    console.log(id);
-    console.log("I am i nhandle drop down");
+  const handleDropdownClick = async (id, event, preventToggle = false) => {
     if (event) {
       event.preventDefault();
       event.stopPropagation();
     }
-    
-  
 
-    // Toggle dropdown for the specific category
-    if (activeDropdown === id) {
-      console.log(" I am in IF STATEEMENT");
-      setActiveDropdown(null);
-      setShowSubCategoryButton(false);
-    } else {
-      console.log("I am in else statement");
+    // Prevent toggling if preventToggle is true
+    if (!preventToggle) {
+      if (activeDropdown === id) {
+        setActiveDropdown(null);
+        setShowSubCategoryButton(false);
+        return;
+      }
       setSubCategories([]);
       setActiveDropdown(id);
-      setsubCategoryLoading(true); // Set loading to true when fetching starts
-      setErrorMessage("");
       setShowSubCategoryButton(true);
+    }
 
-      try {
-        const response = await fetch(
-          `${config.baseUrl}/api/v1/sub-category/by-category-id/${id}`
-        );
-        const data = await response.json();
+    setsubCategoryLoading(true); // Set loading to true when fetching starts
+    setErrorMessage("");
 
-        if (data.success && data.data && data.data.length > 0) {
-          setSubCategories(data.data);
-        } else {
-          setSubCategories([]);
-          setErrorMessage("No sub-categories available.");
-        }
-      } catch (error) {
-        setErrorMessage("Failed to load sub-categories.");
-      } finally {
-        setsubCategoryLoading(false); // Set loading to false when fetching ends
+    try {
+      const response = await fetch(
+        `${config.baseUrl}/api/v1/sub-category/by-category-id/${id}`
+      );
+      const data = await response.json();
+
+      if (data.success && data.data && data.data.length > 0) {
+        setSubCategories(data.data);
+      } else {
+        setSubCategories([]);
+        setErrorMessage("No sub-categories available.");
       }
+    } catch (error) {
+      setErrorMessage("Failed to load sub-categories.");
+    } finally {
+      setsubCategoryLoading(false); // Set loading to false when fetching ends
     }
   };
 
