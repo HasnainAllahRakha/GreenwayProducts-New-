@@ -642,6 +642,7 @@ const CategoriesTable = () => {
           isOpen={isSubCategoryModalOpen}
           onClose={closeSubCategoryModal}
           categoryId={selectedCategory._id}
+        handleDropdownClick={handleDropdownClick}
         />
       )}
       {isUpdateSubCategoryModalOpen && selectedSubCategory && (
@@ -650,6 +651,8 @@ const CategoriesTable = () => {
           subCategory={selectedSubCategory}
           onClose={closeUpdateSubCategoryModal}
           onSuccess={handleUpdateSubCategorySuccess}
+          handleDropdownClick={handleDropdownClick}
+          
         />
       )}
 

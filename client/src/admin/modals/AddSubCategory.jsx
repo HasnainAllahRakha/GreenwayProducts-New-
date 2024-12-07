@@ -6,7 +6,7 @@ import { addSubCategory } from "../../redux/reducers/subCategorySlice";
 import { fetchCategories } from "../../redux/reducers/categorySlice";
 import { Trash2Icon } from "lucide-react";
 
-const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
+const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName , handleDropdownClick }) => {
 	const dispatch = useDispatch();
 	const [image, setImage] = useState(null);
 	const [selectedCategoryId, setSelectedCategoryId] = useState("");
@@ -101,6 +101,7 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
 				setSelectedCategoryId("");
 				setSubmitErrors({});
 				onClose();
+				handleDropdownClick();
 			}
 		} catch (error) {
 			console.error("Error adding subcategory:", error);
