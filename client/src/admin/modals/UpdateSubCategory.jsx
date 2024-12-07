@@ -132,7 +132,7 @@ const UpdateSubCategoryModal = ({
 			toast.success("Subcategory updated successfully!");
 			setSubmitErrors({});
 			onSuccess();
-			handleDropdownClick(categoryId, null, true); // Prevent toggle
+			handleDropdownClick(subCategory._id, null, true); // Prevent toggle
 
 		} catch (error) {
 			console.error("Error updating subcategory:", error);
