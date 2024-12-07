@@ -9,6 +9,7 @@ import noimage from "../assets/noimage.png";
 import UpdateBlogModal from "./modals/UpdateBlogModal";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import config from "../config/config";
+import { toast } from "react-toastify";
 
 // ImageModal Component
 const ImageModal = ({ imageUrl, onClose }) => {
@@ -227,13 +228,11 @@ const BlogsTables = () => {
 			}
 
 			// If successful, remove the category from the state
-			setCategories((prevCategories) =>
-				prevCategories.filter((category) => category._id !== categoryId)
-			);
+			setBlogs((prevBlog) => prevBlog.filter((blog) => blog._id !== blogId));
 
 			// Show success message
-			toast.success("Category deleted successfully");
-			fetchCategories();
+			toast.success("Blog deleted successfully");
+			fetchBlog();
 		} catch (error) {
 			// Handle error when category is in use
 			toast.error(error.message || "Failed to delete category");
@@ -421,7 +420,10 @@ const BlogsTables = () => {
 										</button>
 										{permissions.role === "superAdmin" && (
 											<button
-												onClick={() => handleDeleteBlog(blog._id)}
+												onClick={() => {
+													console.log("blog clicked ", blog._id);
+													handleDeleteBlog(blog._id);
+												}}
 												className="px-3 py-1 mx-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
 											>
 												<Trash2Icon className="w-5 h-5" />
