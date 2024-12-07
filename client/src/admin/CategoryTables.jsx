@@ -149,10 +149,6 @@ const CategoriesTable = () => {
   };
 
   const openUpdateSubCategoryModal = (subCategory) => {
-    if (!selectedCategory) {
-      console.error("Cannot open update modal. Selected category is null.");
-      return;
-    }
     setSelectedSubCategory(subCategory);
     setIsUpdateSubCategoryModalOpen(true);
   };
