@@ -241,12 +241,15 @@ const CategoriesTable = () => {
   };
 
   const handleDropdownClick = async (id, event) => {
+    console.log(event);
+    console.log(id);
     console.log("I am i nhandle drop down");
     if (event) {
       event.preventDefault();
       event.stopPropagation();
     }
-    console.log(id);
+    
+  
 
     // Toggle dropdown for the specific category
     if (activeDropdown === id) {
