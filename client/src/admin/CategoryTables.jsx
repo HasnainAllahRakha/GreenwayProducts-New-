@@ -156,7 +156,6 @@ const CategoriesTable = () => {
     setSelectedSubCategory(subCategory);
     setIsUpdateSubCategoryModalOpen(true);
   };
-  
 
   const closeUpdateSubCategoryModal = () => {
     setSelectedSubCategory(null);
@@ -655,7 +654,7 @@ const CategoriesTable = () => {
           handleDropdownClick={handleDropdownClick}
         />
       )}
-      {isUpdateSubCategoryModalOpen && selectedSubCategory && selectedCategory &&(
+      {isUpdateSubCategoryModalOpen && selectedSubCategory && (
         <UpdateSubCategory
           isOpen={isUpdateSubCategoryModalOpen}
           subCategory={selectedSubCategory}
