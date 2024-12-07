@@ -154,20 +154,23 @@ const QuotesTables = () => {
 				}
 			);
 
+			const result = await response.json();
+
 			if (!response.ok) {
-				throw new Error(`HTTP error! status: ${response.status}`);
+				throw new Error(result.message);
 			}
 
-			const result = await response.json();
-			if (result.status) {
-				toast.success(result.message); // Success notification
-				fetchQuotes(); // Refresh the quotes list
-			} else {
-				toast.error("Failed to delete the quotation.");
-			}
+			// If successful, remove the category from the state
+			setQuotes((prevQuote) =>
+				prevQuote.filter((quote) => quote._id !== quoteId)
+			);
+
+			// Show success message
+			toast.success("Quote deleted successfully");
+			fetchQuotes();
 		} catch (error) {
-			console.error("Error deleting quote:", error);
-			toast.error("Failed to delete the quotation.");
+			// Handle error when category is in use
+			toast.error(error.message || "Failed to delete Quote");
 		}
 	};
 	const updateQuoteStatus = async (quoteId, status) => {
