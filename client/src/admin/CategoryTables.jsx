@@ -206,10 +206,10 @@ const CategoriesTable = () => {
   };
 
   // Handle Delete Category
-  const handleDeleteSubCategory = async (categoryId) => {
+  const handleDeleteSubCategory = async (category) => {
     try {
       const response = await fetch(
-        `${config.baseUrl}/api/v1/sub-category/delete/${categoryId}`,
+        `${config.baseUrl}/api/v1/sub-category/delete/${category._id}`,
         {
           method: "DELETE",
           headers: {
@@ -232,6 +232,8 @@ const CategoriesTable = () => {
 
       // Show success message
       toast.success("Sub Category deleted successfully");
+      handleDropdownClick(category.category,null,true);
+
       // setActiveDropdown(null);
       // fetchCategories();
     } catch (error) {
@@ -491,7 +493,7 @@ const CategoriesTable = () => {
                                             <button
                                               onClick={() =>
                                                 handleDeleteSubCategory(
-                                                  subCategory._id
+                                                  subCategory
                                                 )
                                               }
                                               className="px-3 py-1 text-red-500 hover:text-white rounded hover:bg-red-600 transition-colors"
