@@ -649,14 +649,14 @@ const CategoriesTable = () => {
           handleDropdownClick={handleDropdownClick}
         />
       )}
-      {isUpdateSubCategoryModalOpen && selectedSubCategory && (
+      {isUpdateSubCategoryModalOpen && selectedSubCategory && selectedCategory&&(
         <UpdateSubCategory
           isOpen={isUpdateSubCategoryModalOpen}
           subCategory={selectedSubCategory}
           onClose={closeUpdateSubCategoryModal}
           onSuccess={handleUpdateSubCategorySuccess}
           handleDropdownClick={handleDropdownClick}
-          //categoryId={selectedCategory._id}
+          categoryId={selectedCategory._id}
         />
       )}
 
