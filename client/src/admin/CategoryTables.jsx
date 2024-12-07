@@ -149,9 +149,14 @@ const CategoriesTable = () => {
   };
 
   const openUpdateSubCategoryModal = (subCategory) => {
+    if (!selectedCategory) {
+      console.error("Cannot open update modal. Selected category is null.");
+      return;
+    }
     setSelectedSubCategory(subCategory);
     setIsUpdateSubCategoryModalOpen(true);
   };
+  
 
   const closeUpdateSubCategoryModal = () => {
     setSelectedSubCategory(null);
@@ -160,7 +165,7 @@ const CategoriesTable = () => {
 
   const handleUpdateSubCategorySuccess = () => {
     // Refresh data
-    fetchCategories();
+    //fetchCategories();
     closeUpdateSubCategoryModal();
   };
   const formatDate = (dateString) => {
