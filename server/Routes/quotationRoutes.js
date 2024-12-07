@@ -5,9 +5,11 @@ const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
 const checkPermission = require("../middlewares/permissionMiddleware");
+const requestRateLimiter = require("../middlewares/requestRateLimiter.middleware");
 
 quotationRouter.post(
   "/create",
+  requestRateLimiter,
   loggerMiddleware,
   quotationController.createQuotation
 );
