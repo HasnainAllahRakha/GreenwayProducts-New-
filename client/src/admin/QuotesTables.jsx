@@ -4,6 +4,7 @@ import Loader from "../components/ReuseableComponents/LoaderAdmin";
 import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import config from "../config/config";
+import { toast } from "react-toastify";
 import {
 	ChevronDown,
 	ChevronLeft,
@@ -368,7 +369,7 @@ const QuotesTables = () => {
 										</div>
 									</td>
 
-									<td className="py-4">
+									<td className="py-4 flex flex-row">
 										<button
 											onClick={() => openModal(quote)}
 											className="px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2" // Add a right margin here
