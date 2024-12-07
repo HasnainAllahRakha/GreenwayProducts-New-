@@ -101,7 +101,7 @@ const SingleBlog = () => {
 					)}
 					<img
 						src={
-							blogData.image ? `${config.baseUrl}${blogData.image}` : noimage
+							blogData.image ? `${blogData.image}` : noimage
 						}
 						alt={blogData.title}
 						className={`w-full h-full object-contain ${

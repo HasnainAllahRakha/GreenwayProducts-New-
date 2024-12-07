@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import config from "../../config/config";
-
+import { Trash2Icon } from "lucide-react";
 const AddBlog = ({ isOpen, onClose, onAddBlog }) => {
 	const [image, setImage] = useState(null);
 	const [isLoading, setIsLoading] = useState(false);
@@ -134,9 +134,9 @@ const AddBlog = ({ isOpen, onClose, onAddBlog }) => {
 										type="button"
 										onClick={removeImage}
 										disabled={isLoading}
-										className="absolute top-1 right-1 bg-white text-black rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600 disabled:opacity-50"
+										className="absolute top-2 right-2 bg-gray-800 text-gray-400 rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors shadow-md"
 									>
-										-
+										<Trash2Icon className="w-4 h-4 text-white" />
 									</button>
 								</div>
 							)}

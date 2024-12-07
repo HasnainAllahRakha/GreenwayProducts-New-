@@ -4,22 +4,20 @@ import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { addSubCategory } from "../../redux/reducers/subCategorySlice";
 import { fetchCategories } from "../../redux/reducers/categorySlice";
+import { Trash2Icon } from "lucide-react";
 
-const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
+const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName,handleDropdownClick  }) => {
 	const dispatch = useDispatch();
 	const [image, setImage] = useState(null);
 	const [selectedCategoryId, setSelectedCategoryId] = useState("");
+	const [submitErrors, setSubmitErrors] = useState({});
 	const { categories, loading, error } = useSelector((state) => state.category);
 
-	const {
-		register,
-		handleSubmit,
-		formState: { errors },
-		reset,
-	} = useForm();
-	const removeImage = () => {
-		setImage(null); // Clear the image state
-	};
+	const { register, handleSubmit, watch, reset } = useForm();
+
+	const watchedName = watch("name");
+	const watchedDescription = watch("description");
+
 	useEffect(() => {
 		if (categoryId) {
 			setSelectedCategoryId(categoryId);
@@ -27,23 +25,51 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
 		dispatch(fetchCategories());
 	}, [dispatch, categoryId]);
 
+	const containsSpecialChars = (text) => {
+		const specialCharsRegex = /[<>=`%$;'[\]{}<>]/;
+		return specialCharsRegex.test(text);
+	};
+
+	const validateForm = (data) => {
+		const errors = {};
+
+		// Name validation
+		if (!data.name || data.name.trim() === "") {
+			errors.name = "Name cannot be empty";
+		} else if (data.name.length > 28) {
+			errors.name = "Name cannot exceed 28 characters";
+		} else if (containsSpecialChars(data.name)) {
+			errors.name = "Name contains invalid characters";
+		}
+
+		// Description validation
+		if (!data.description || data.description.trim() === "") {
+			errors.description = "Description cannot be empty";
+		} else if (data.description.length < 10) {
+			errors.description = `Description must be at least 10 characters (currently ${data.description.length})`;
+		} else if (containsSpecialChars(data.description)) {
+			errors.description = "Description contains invalid characters";
+		}
+
+		return errors;
+	};
+
+	const removeImage = () => {
+		setImage(null);
+	};
+
 	const handleImageChange = (event) => {
 		const file = event.target.files[0];
 		if (file) {
-			const imageUrl = URL.createObjectURL(file);
-			setImage({ file, url: imageUrl });
-			// Log the image file for debugging
-			console.log("Image file selected:", file);
+			const reader = new FileReader();
+			reader.onloadend = () => {
+				setImage({ file, url: reader.result });
+			};
+			reader.readAsDataURL(file);
 		}
 	};
 
 	const onSubmit = async (data) => {
-		// Debug logging
-		console.log("Form submission started");
-		console.log("Form data:", data);
-		console.log("Selected category:", selectedCategoryId);
-		console.log("Image:", image);
-
 		if (!image?.file) {
 			toast.error("Image is required.");
 			return;
@@ -54,28 +80,28 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
 			return;
 		}
 
-		const formData = new FormData();
+		// Validate form
+		const validationErrors = validateForm(data);
+		if (Object.keys(validationErrors).length > 0) {
+			setSubmitErrors(validationErrors);
+			return;
+		}
 
-		// Add all form fields with debug logging
+		const formData = new FormData();
 		formData.append("name", data.name);
 		formData.append("description", data.description);
 		formData.append("category", selectedCategoryId);
 		formData.append("image", image.file);
 
-		// Debug: Log FormData contents
-		for (let [key, value] of formData.entries()) {
-			console.log(`FormData entry - ${key}:`, value);
-		}
-
 		try {
 			const actionResult = await dispatch(addSubCategory(formData)).unwrap();
-			console.log("API Response:", actionResult); // Debug log
-
 			if (actionResult) {
 				reset();
 				setImage(null);
 				setSelectedCategoryId("");
+				setSubmitErrors({});
 				onClose();
+				handleDropdownClick(categoryId, null, true); // Prevent toggle
 			}
 		} catch (error) {
 			console.error("Error adding subcategory:", error);
@@ -88,20 +114,16 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
 	return (
 		<div className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 z-50">
 			<div className="bg-gray-800 text-white p-4 rounded shadow-md max-w-xs w-full flex flex-col">
-				{/* Category Info Section */}
 				<div className="mb-4">
 					<h3 className="text-lg font-bold mb-2">
 						Subcategory for: {categoryName}
 					</h3>
 				</div>
 
-				{/* Image Upload Section */}
 				<div className="mb-4">
 					<h3 className="text-lg font-bold mb-2">Subcategory Image</h3>
-
-					{/* Image Preview */}
 					<div className="mb-4">
-						{image && (
+						{image ? (
 							<div className="relative mb-4">
 								<img
 									src={image.url}
@@ -110,34 +132,30 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
 								/>
 								<button
 									onClick={removeImage}
-									className="absolute top-1 right-1 bg-white text-black rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600"
+									className="absolute top-2 right-2 bg-gray-800 text-gray-400 rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors shadow-md"
 								>
-									-
+									<Trash2Icon className="w-4 h-4 text-white" />
 								</button>
 							</div>
+						) : (
+							<label className="cursor-pointer block">
+								<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex items-center justify-center hover:border-blue-500">
+									<span className="text-3xl text-blue-400">+</span>
+									<input
+										type="file"
+										accept="image/*"
+										onChange={handleImageChange}
+										className="hidden"
+									/>
+								</div>
+							</label>
+						)}
+						{!image && (
+							<p className="text-red-500 text-sm mt-2">An image is required</p>
 						)}
 					</div>
-
-					{/* Upload Button */}
-					{!image && (
-						<label className="cursor-pointer block">
-							<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex items-center justify-center hover:border-blue-500">
-								<span className="text-3xl text-blue-400">+</span>
-								<input
-									type="file"
-									accept="image/*"
-									onChange={handleImageChange}
-									className="hidden"
-								/>
-							</div>
-						</label>
-					)}
-					{!image && (
-						<p className="text-red-500 text-sm mt-2">An image is required</p>
-					)}
 				</div>
 
-				{/* Category Selection Dropdown */}
 				<div className="mb-4">
 					<label htmlFor="category" className="block mb-2">
 						Select Category:
@@ -153,13 +171,11 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
 								  )?.name
 								: "Choose a category"
 						}
-						readOnly // Makes the input field read-only
+						readOnly
 					/>
 				</div>
 
-				{/* Form Section */}
 				<form onSubmit={handleSubmit(onSubmit)}>
-					{/* Subcategory Name */}
 					<div className="mb-4">
 						<label htmlFor="name" className="block mb-2">
 							Name:
@@ -167,40 +183,38 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
 						<input
 							type="text"
 							id="name"
-							className="w-full p-2 bg-gray-700 rounded border border-gray-600"
-							{...register("name", {
-								required: "Name is required",
-								maxLength: 100,
-							})}
+							className={`w-full p-2 bg-gray-700 rounded border ${
+								submitErrors.name ? "border-red-500" : "border-gray-600"
+							}`}
+							{...register("name")}
 						/>
-						{errors.name && (
-							<span className="text-red-500 text-sm">
-								{errors.name.message}
-							</span>
+						{submitErrors.name && (
+							<span className="text-red-500 text-sm">{submitErrors.name}</span>
 						)}
 					</div>
 
-					{/* Description */}
 					<div className="mb-4">
 						<label htmlFor="description" className="block mb-2">
 							Description:
 						</label>
 						<textarea
 							id="description"
-							className="w-full p-2 bg-gray-700 rounded border border-gray-600"
-							{...register("description", {
-								required: "Description is required",
-								maxLength: 400,
-							})}
+							className={`w-full p-2 bg-gray-700 rounded border ${
+								submitErrors.description ? "border-red-500" : "border-gray-600"
+							}`}
+							rows={3}
+							{...register("description")}
 						/>
-						{errors.description && (
+						{submitErrors.description && (
 							<span className="text-red-500 text-sm">
-								{errors.description.message}
+								{submitErrors.description}
 							</span>
 						)}
+						<p className="mt-1 text-sm text-gray-400">
+							{watchedDescription?.length || 0}/500 characters
+						</p>
 					</div>
 
-					{/* Buttons */}
 					<div className="flex justify-end gap-2">
 						<button
 							type="button"
@@ -211,7 +225,7 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName }) => {
 						</button>
 						<button
 							type="submit"
-							className="px-4 py-2 bg-blue-500 text-white rounded"
+							className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded"
 						>
 							Add
 						</button>

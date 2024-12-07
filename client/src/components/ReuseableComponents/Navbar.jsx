@@ -24,7 +24,7 @@ const Navbar = () => {
 				className="bg-grey w-full h-11 bg-cover bg-center flex items-center justify-between px-12"
 				style={{ backgroundImage: `url(${bgHeader})` }}
 			>
-				<h1 className="font-medium text-sm sm:text-md text-white truncate">
+				<h1 className="font-medium text-sm sm:text-md text-white truncate ml-5">
 					sales@greenwayproduct.com
 				</h1>
 				<div className="flex space-x-2 sm:space-x-4">
@@ -64,7 +64,7 @@ const Navbar = () => {
 						<img
 							src={footerLogo}
 							alt="Greenway Products"
-							className="h-10 w-auto mx-auto"
+							className="h-10 w-auto mx-auto ml-6"
 						/>
 					</Link>
 				</div>

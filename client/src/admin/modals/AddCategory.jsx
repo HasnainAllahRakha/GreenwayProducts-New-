@@ -4,33 +4,76 @@ import { useDispatch } from "react-redux";
 import { addCategory } from "../../redux/reducers/categorySlice";
 import "react-toastify/dist/ReactToastify.css";
 import { toast } from "react-toastify";
+import { Trash2Icon } from "lucide-react";
 
 const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 	const dispatch = useDispatch();
-	const [image, setImage] = useState(null); // State to store the uploaded image
+	const [image, setImage] = useState(null);
+	const [submitErrors, setSubmitErrors] = useState({});
 
 	const {
 		register,
 		handleSubmit,
 		formState: { errors },
 		reset,
+		watch,
 	} = useForm();
+
+	const currentName = watch("name");
+	const currentDescription = watch("description");
+
+	const containsSpecialChars = (text) => {
+		const specialCharsRegex = /[<>=`%$;'[\]{}<>]/;
+		return specialCharsRegex.test(text);
+	};
+
+	const validateForm = (data) => {
+		const errors = {};
+
+		// Name validation
+		if (!data.name || data.name.trim() === "") {
+			errors.name = "Name cannot be empty";
+		} else if (data.name.length > 28) {
+			errors.name = "Name cannot exceed 28 characters";
+		} else if (containsSpecialChars(data.name)) {
+			errors.name = "Name contains invalid characters";
+		}
+
+		// Description validation
+		if (!data.description || data.description.trim() === "") {
+			errors.description = "Description cannot be empty";
+		} else if (data.description.length < 10) {
+			errors.description = `Description must be at least 10 characters (currently ${data.description.length})`;
+		} else if (containsSpecialChars(data.description)) {
+			errors.description = "Description contains invalid characters";
+		}
+
+		// Image validation
+		if (!image?.url) {
+			errors.image = "Category image is required";
+		}
+
+		return errors;
+	};
 
 	const handleImageChange = (event) => {
 		const file = event.target.files[0];
 		if (file) {
 			const imageUrl = URL.createObjectURL(file);
-			setImage({ file, url: imageUrl }); // Store both the file and the preview URL
+			setImage({ file, url: imageUrl });
+			setSubmitErrors((prev) => ({ ...prev, image: "" }));
 		}
 	};
 
 	const removeImage = () => {
-		setImage(null); // Clear the image state
+		setImage(null);
 	};
 
 	const onSubmit = async (data) => {
-		if (!image) {
-			console.error("Image is required");
+		const validationErrors = validateForm(data);
+
+		if (Object.keys(validationErrors).length > 0) {
+			setSubmitErrors(validationErrors);
 			return;
 		}
 
@@ -42,14 +85,15 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 
 		try {
 			await dispatch(addCategory(categoryData)).unwrap();
-			toast.success("Category added successfully!"); // Display success message
-			reset(); // Reset form after successful submission
-			removeImage(); // Clear image preview
-			onAddCategory(); // Notify parent to refresh category list
-			onClose(); // Close the modal
+			toast.success("Category added successfully!");
+			reset();
+			removeImage();
+			setSubmitErrors({});
+			onAddCategory();
+			onClose();
 		} catch (error) {
 			console.error("Error adding category:", error);
-			toast.error("Failed to add category."); // Display error message
+			toast.error("Failed to add category.");
 		}
 	};
 
@@ -62,7 +106,6 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 				<div className="flex-none w-full md:w-1/4 md:mr-4">
 					<h3 className="text-lg font-bold mb-4">Category Image</h3>
 
-					{/* Image Preview */}
 					<div className="mb-4">
 						{image && (
 							<div className="relative mb-4">
@@ -73,15 +116,14 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 								/>
 								<button
 									onClick={removeImage}
-									className="absolute top-1 right-1 bg-white text-black rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600"
+									className="absolute top-2 right-2 bg-gray-800 text-gray-400 rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors shadow-md"
 								>
-									-
+									<Trash2Icon className="w-4 h-4 text-red-800 hover:text-white" />
 								</button>
 							</div>
 						)}
 					</div>
 
-					{/* Upload Button */}
 					{!image && (
 						<label className="cursor-pointer block">
 							<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex items-center justify-center hover:border-blue-500">
@@ -95,8 +137,8 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 							</div>
 						</label>
 					)}
-					{!image && (
-						<p className="text-red-500 text-sm mt-2">An image is required</p>
+					{submitErrors.image && (
+						<p className="text-red-500 text-sm mt-2">{submitErrors.image}</p>
 					)}
 				</div>
 
@@ -105,43 +147,42 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 					<form onSubmit={handleSubmit(onSubmit)}>
 						{/* Category Name */}
 						<div className="mb-4">
-							<label htmlFor="name" className="block mb-2">
-								Name:
+							<label className="block text-sm font-medium text-gray-400 mb-2">
+								Name
 							</label>
 							<input
-								type="text"
-								id="name"
-								className="w-full p-2 bg-gray-700 rounded border border-gray-600"
-								{...register("name", {
-									required: "Name is required",
-									maxLength: 28,
-								})}
+								{...register("name")}
+								className={`w-full px-4 py-2 border rounded-md bg-gray-800 text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+									submitErrors.name ? "border-red-500" : "border-gray-700"
+								}`}
 							/>
-							{errors.name && (
-								<span className="text-red-500 text-sm">
-									{errors.name.message}
-								</span>
+							{submitErrors.name && (
+								<p className="mt-1 text-sm text-red-500">{submitErrors.name}</p>
 							)}
 						</div>
 
 						{/* Description */}
 						<div className="mb-4">
-							<label htmlFor="description" className="block mb-2">
-								Description:
+							<label className="block text-sm font-medium text-gray-400 mb-2">
+								Description
 							</label>
 							<textarea
-								id="description"
-								className="w-full p-2 bg-gray-700 rounded border border-gray-600"
-								{...register("description", {
-									required: "Description is required",
-									maxLength: 400,
-								})}
+								{...register("description")}
+								rows={4}
+								className={`w-full px-4 py-2 border rounded-md bg-gray-800 text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+									submitErrors.description
+										? "border-red-500"
+										: "border-gray-700"
+								}`}
 							/>
-							{errors.description && (
-								<span className="text-red-500 text-sm">
-									{errors.description.message}
-								</span>
+							{submitErrors.description && (
+								<p className="mt-1 text-sm text-red-500">
+									{submitErrors.description}
+								</p>
 							)}
+							<p className="mt-1 text-sm text-gray-400">
+								{currentDescription?.length || 0}/500 characters
+							</p>
 						</div>
 
 						{/* Buttons */}

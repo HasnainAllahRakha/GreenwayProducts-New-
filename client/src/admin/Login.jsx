@@ -138,15 +138,6 @@ const Login = () => {
 					{error && (
 						<p className="mt-4 text-center text-red-500 text-sm">{error}</p>
 					)}
-					<p className="mt-2 text-center font-regular text-sm text-text">
-						Not Registered Yet?{" "}
-						<Link
-							to="/admin/signUp"
-							className="text-primary font-medium hover:underline"
-						>
-							Request an account
-						</Link>
-					</p>
 				</div>
 			</div>
 

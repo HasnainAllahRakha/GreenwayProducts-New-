@@ -14,6 +14,8 @@ const ContactForm = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedProduct, setSelectedProduct] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isProductSelected, setIsProductSelected] = useState(false);
+
   const dropdownRef = useRef(null);
 
   const {
@@ -85,6 +87,7 @@ const ContactForm = () => {
     setSelectedProduct(product.name);
     setValue("product", product._id);
     setIsDropdownOpen(false);
+    setIsProductSelected(true); // Disable input after selection
   };
 
   const onSubmit = async (data) => {
@@ -123,22 +126,22 @@ const ContactForm = () => {
   };
 
   return (
-	<div 
-	className="relative mt-[100px] mb-20"
-	style={{
-	  backgroundImage: `url(${Form})`,
-	  backgroundSize: 'cover',
-	  backgroundPosition: 'center',
-	  backgroundRepeat: 'no-repeat'
-	}}
+    <div
+    className=""
+    style={{
+      backgroundImage: `url(${Form})`,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      backgroundRepeat: "no-repeat",
+    }}
   >
+    <div className="relative">
       {/* Stats Banner */}
       <div
-        className="absolute top-0 left-1/2 transform -translate-x-1/2 w-11/12 sm:w-5/6 bg-[#323232] text-white py-4 sm:py-6 rounded-lg"
-        style={{ marginTop: "clamp(-80px, -15vw, -120px)" }}
+        className="w-[90%] bg-[#323232] text-white py-4 sm:py-6 rounded-lg top-[-70px] sm:top-[-80px] absolute"
+        style={{  left:"5%"}}
       >
-        <div className="container mx-auto flex justify-around items-center flex-row w-full px-2 sm:px-4 md:px-8 gap-2 sm:gap-4">
-          {/* Stats Items */}
+        <div className="flex justify-around items-center flex-row w-full px-2 sm:px-4 md:px-8 gap-2 sm:gap-4">
           {[
             {
               title: ["STATE-OF-THE-ART", "PRODUCTION"],
@@ -176,31 +179,39 @@ const ContactForm = () => {
         </div>
       </div>
 
-	  <div className="container mx-auto px-4 sm:px-20 py-6 sm:py-12 flex flex-wrap items-center">
-        {/* Left Column */}
-        <div className="w-full lg:w-1/2 pr-0 lg:pr-8 mb-8 lg:mb-0 flex flex-col justify-center">
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4 mt-[100px] lg:mt-0 text-center lg:text-start">
-            GET FREE QUOTE
-          </h2>
-          <p className="text-base sm:text-lg md:text-[20px] text-center lg:text-justify font-regular">
-            We take pride in manufacturing our own high-quality cleaning products. Whether you need specific quantities, custom orders, or bulk purchases, we're here to cater to your needs. Fill out the form below to request a personalized quote, and let us help you find the perfect cleaning solutions for your business or home.
-          </p>
-        </div>
+      {/* Main Content */}
+      <div className="">
+        <div className="flex flex-wrap items-center py-[50px] pt-[77px] sm:py-[150px] sm:pt-[250px]" style={{paddingRight:"5%",paddingLeft:"5%"}}>
+          {/* Left Column */}
+          <div className="w-full lg:w-1/2 pr-0 lg:pr-8 mb-8 lg:mb-0 flex flex-col justify-center">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center lg:text-start mb-4">
+              GET FREE QUOTE
+            </h2>
+            <p className="text-base sm:text-lg md:text-[20px] text-center lg:text-justify font-regular">
+              We take pride in manufacturing our own high-quality cleaning
+              products. Whether you need specific quantities, custom orders, or
+              bulk purchases, we're here to cater to your needs. Fill out the form
+              below to request a personalized quote, and let us help you find the
+              perfect cleaning solutions for your business or home.
+            </p>
+          </div>
 
-        {/* Right Column - Form */}
-        <div className="w-full lg:w-1/2 mb-2 mt-10 sm:mt-[100px]">
-          <div className="bg-white p-4 sm:p-6 rounded-lg shadow-lg">
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          {/* Right Column - Form */}
+          <div className="w-full lg:w-1/2">
+            <div className="bg-white p-4 sm:p-6 rounded-lg shadow-lg">
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               {/* Product Search */}
               <div className="relative" ref={dropdownRef}>
                 <input
                   type="text"
                   value={selectedProduct}
                   onChange={handleSearch}
-                  onClick={() => setIsDropdownOpen(true)}
+                  onClick={() => !isProductSelected && setIsDropdownOpen(true)}
                   placeholder="Search for a product"
                   className="w-full p-2 border border-black rounded bg-white"
+                  readOnly={isProductSelected} // Prevent typing after selection
                 />
+
                 {isDropdownOpen && (
                   <ul className="absolute z-10 w-full bg-white border border-gray-300 mt-1 max-h-60 overflow-auto rounded">
                     {filteredProducts.map((product) => (
@@ -213,6 +224,20 @@ const ContactForm = () => {
                       </li>
                     ))}
                   </ul>
+                )}
+
+                {isProductSelected && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedProduct("");
+                      setValue("product", "");
+                      setIsProductSelected(false);
+                    }}
+                    className="absolute right-2 top-2 text-gray-500 hover:text-black"
+                  >
+                    Clear
+                  </button>
                 )}
               </div>
 
@@ -316,10 +341,12 @@ const ContactForm = () => {
                 <p className="text-red-500 mt-2">{errorMessage}</p>
               )}
             </form>
+            </div>
           </div>
         </div>
       </div>
     </div>
+  </div>
   );
 };
 

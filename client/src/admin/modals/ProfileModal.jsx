@@ -56,8 +56,8 @@ const ProfileModal = ({
         return "Email must be in the format user@provider.com";
       }
     } // For other fields, check max length
-    else if (value.length > 30) {
-      return "Field cannot be more than 30 characters";
+    else if (value.length > 50) {
+      return "Field cannot be more than 50 characters";
     }
 
     return null; // No validation errors

@@ -28,7 +28,7 @@ const ProductImage = ({ src, onRemove, path }) => {
 			/>
 			<button
 				onClick={() => onRemove(path)}
-				className="absolute top-1 right-1 p-1 bg-black bg-opacity-50 rounded-full hover:bg-red-600 transition-colors duration-200"
+				className="absolute top-2 right-2 bg-gray-800 text-gray-400 rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors shadow-md"
 			>
 				<Trash2Icon className="w-4 h-4 text-white" />
 			</button>
