@@ -227,12 +227,12 @@ const CategoriesTable = () => {
 
       // If successful, remove the category from the state
       setCategories((prevCategories) =>
-        prevCategories.filter((category) => category._id !== categoryId)
+        prevCategories.filter((category) => category._id !== category._id)
       );
 
       // Show success message
       toast.success("Sub Category deleted successfully");
-      handleDropdownClick(category.category,null,true);
+      handleDropdownClick(category.category, null, true);
 
       // setActiveDropdown(null);
       // fetchCategories();
