@@ -372,7 +372,7 @@ const QuotesTables = () => {
 										</div>
 									</td>
 
-									<td className="py-4 flex flex-row">
+									<td className="py-4 flex flex-row justify-center align-middle">
 										<button
 											onClick={() => openModal(quote)}
 											className="px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2" // Add a right margin here
