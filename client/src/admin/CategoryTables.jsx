@@ -251,7 +251,7 @@ const CategoriesTable = () => {
       setActiveDropdown(null);
       setShowSubCategoryButton(false);
     } else {
-	  setSubCategories([])
+      setSubCategories([]);
       setActiveDropdown(id);
       setsubCategoryLoading(true); // Set loading to true when fetching starts
       setErrorMessage("");
@@ -642,7 +642,7 @@ const CategoriesTable = () => {
           isOpen={isSubCategoryModalOpen}
           onClose={closeSubCategoryModal}
           categoryId={selectedCategory._id}
-        handleDropdownClick={handleDropdownClick}
+          handleDropdownClick={handleDropdownClick}
         />
       )}
       {isUpdateSubCategoryModalOpen && selectedSubCategory && (
@@ -652,7 +652,6 @@ const CategoriesTable = () => {
           onClose={closeUpdateSubCategoryModal}
           onSuccess={handleUpdateSubCategorySuccess}
           handleDropdownClick={handleDropdownClick}
-          
         />
       )}
 
