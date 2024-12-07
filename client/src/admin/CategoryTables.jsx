@@ -198,7 +198,7 @@ const CategoriesTable = () => {
 
       // Show success message
       toast.success("Category deleted successfully");
-      fetchCategories();
+      //fetchCategories();
     } catch (error) {
       // Handle error when category is in use
       toast.error(error.message || "Failed to delete category");
@@ -226,13 +226,13 @@ const CategoriesTable = () => {
       }
 
       // If successful, remove the category from the state
-      setCategories((prevCategories) =>
+      setSubCategories((prevCategories) =>
         prevCategories.filter((category) => category._id !== category._id)
       );
 
       // Show success message
       toast.success("Sub Category deleted successfully");
-      handleDropdownClick(category.category, null, true);
+     // handleDropdownClick(category.category, null, true);
 
       // setActiveDropdown(null);
       // fetchCategories();
