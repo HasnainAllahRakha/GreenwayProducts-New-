@@ -9,7 +9,7 @@ const UpdateSubCategoryModal = ({
   subCategory,
   onClose,
   onSuccess,
-  handleDropdownClick,
+  //handleDropdownClick,
   categoryId,
 }) => {
   if (!isOpen || !subCategory) return null;
