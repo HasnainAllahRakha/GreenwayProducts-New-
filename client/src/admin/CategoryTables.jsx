@@ -267,6 +267,7 @@ const CategoriesTable = () => {
     setErrorMessage("");
 
     try {
+      console.log(config.baseUrl);
       const response = await fetch(
         `${config.baseUrl}/api/v1/sub-category/by-category-id/${id}`
       );
