@@ -205,7 +205,6 @@ const CategoriesTable = () => {
     }
   };
 
-  // Handle Delete Category
   const handleDeleteSubCategory = async (category) => {
     try {
       const response = await fetch(
@@ -225,15 +224,17 @@ const CategoriesTable = () => {
         throw new Error(result.message);
       }
 
+      console.log(subCategories);
       // If successful, remove the category from the state
       setSubCategories((prevCategories) =>
-        prevCategories.filter((category) => category._id !== category._id)
+        prevCategories.filter((item) => item._id !== category._id)
       );
 
       // Show success message
       toast.success("Sub Category deleted successfully");
-     // handleDropdownClick(category.category, null, true);
 
+      // Optional: Additional actions
+      // handleDropdownClick(category.category, null, true);
       // setActiveDropdown(null);
       // fetchCategories();
     } catch (error) {
