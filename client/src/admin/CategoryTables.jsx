@@ -636,6 +636,7 @@ const CategoriesTable = () => {
           onClose={closeUpdateModal}
           categoryData={selectedCategory}
           fetchCategory={fetchCategories}
+          handleDropdownClick={handleDropdownClick}
         />
       )}
 
