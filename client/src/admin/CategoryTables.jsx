@@ -655,8 +655,8 @@ const CategoriesTable = () => {
           subCategory={selectedSubCategory}
           onClose={closeUpdateSubCategoryModal}
           onSuccess={handleUpdateSubCategorySuccess}
-          //handleDropdownClick={handleDropdownClick}
-          categoryId={selectedCategory._id}
+          handleDropdownClick={handleDropdownClick}
+          //categoryId={selectedCategory._id}
         />
       )}
 
