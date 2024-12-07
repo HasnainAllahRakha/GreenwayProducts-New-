@@ -241,6 +241,7 @@ const CategoriesTable = () => {
   };
 
   const handleDropdownClick = async (id, event) => {
+    console.log("I am i nhandle drop down");
     if (event) {
       event.preventDefault();
       event.stopPropagation();
@@ -248,9 +249,11 @@ const CategoriesTable = () => {
 
     // Toggle dropdown for the specific category
     if (activeDropdown === id) {
+      console.log(" I am in IF STATEEMENT");
       setActiveDropdown(null);
       setShowSubCategoryButton(false);
     } else {
+      console.log("I am in else statement");
       setSubCategories([]);
       setActiveDropdown(id);
       setsubCategoryLoading(true); // Set loading to true when fetching starts
