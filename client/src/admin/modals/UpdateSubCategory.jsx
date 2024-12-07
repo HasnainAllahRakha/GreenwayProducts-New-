@@ -9,7 +9,8 @@ const UpdateSubCategoryModal = ({
 	subCategory,
 	onClose,
 	onSuccess,
-	handleDropdownClick
+	handleDropdownClick,
+	categoryId
 	
 }) => {
 	if (!isOpen || !subCategory) return null;
@@ -132,7 +133,7 @@ const UpdateSubCategoryModal = ({
 			toast.success("Subcategory updated successfully!");
 			setSubmitErrors({});
 			onSuccess();
-			handleDropdownClick(subCategory._id, null, true); // Prevent toggle
+			handleDropdownClick(categoryId, null, true); // Prevent toggle
 
 		} catch (error) {
 			console.error("Error updating subcategory:", error);
