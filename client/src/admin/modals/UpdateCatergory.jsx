@@ -60,8 +60,8 @@ const UpdateCategory = ({ isOpen, onClose, categoryData, fetchCategory }) => {
 		// Name validation
 		if (!currentName || currentName.trim() === "") {
 			newErrors.name = "Name cannot be empty";
-		} else if (currentName.length > 28) {
-			newErrors.name = "Name cannot exceed 28 characters";
+		} else if (currentName.length > 50) {
+			newErrors.name = "Name cannot exceed 50 characters";
 		} else if (containsSpecialChars(currentName)) {
 			newErrors.name = "Name contains invalid characters";
 		} else {
