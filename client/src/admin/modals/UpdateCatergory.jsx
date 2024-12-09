@@ -71,8 +71,8 @@ const UpdateCategory = ({ isOpen, onClose, categoryData, fetchCategory }) => {
 		// Description validation
 		if (!currentDescription || currentDescription.trim() === "") {
 			newErrors.description = "Description cannot be empty";
-		} else if (currentDescription.length < 10) {
-			newErrors.description = `Description must be at least 10 characters (currently ${currentDescription.length})`;
+		} else if (currentDescription.length > 1) {
+			newErrors.description = `Description must be at least 1 characters (currently ${currentDescription.length})`;
 		} else if (containsSpecialChars(currentDescription)) {
 			newErrors.description = "Description contains invalid characters";
 		} else {
