@@ -6,7 +6,13 @@ import { addSubCategory } from "../../redux/reducers/subCategorySlice";
 import { fetchCategories } from "../../redux/reducers/categorySlice";
 import { Trash2Icon } from "lucide-react";
 
-const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName,handleDropdownClick  }) => {
+const AddSubCategory = ({
+	isOpen,
+	onClose,
+	categoryId,
+	categoryName,
+	handleDropdownClick,
+}) => {
 	const dispatch = useDispatch();
 	const [image, setImage] = useState(null);
 	const [selectedCategoryId, setSelectedCategoryId] = useState("");
@@ -36,8 +42,8 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName,handleDropdo
 		// Name validation
 		if (!data.name || data.name.trim() === "") {
 			errors.name = "Name cannot be empty";
-		} else if (data.name.length > 28) {
-			errors.name = "Name cannot exceed 28 characters";
+		} else if (data.name.length > 50) {
+			errors.name = "Name cannot exceed 50 characters";
 		} else if (containsSpecialChars(data.name)) {
 			errors.name = "Name contains invalid characters";
 		}
@@ -45,8 +51,8 @@ const AddSubCategory = ({ isOpen, onClose, categoryId, categoryName,handleDropdo
 		// Description validation
 		if (!data.description || data.description.trim() === "") {
 			errors.description = "Description cannot be empty";
-		} else if (data.description.length < 10) {
-			errors.description = `Description must be at least 10 characters (currently ${data.description.length})`;
+		} else if (data.description.length < 1) {
+			errors.description = `Description must be at least 1 characters (currently ${data.description.length})`;
 		} else if (containsSpecialChars(data.description)) {
 			errors.description = "Description contains invalid characters";
 		}

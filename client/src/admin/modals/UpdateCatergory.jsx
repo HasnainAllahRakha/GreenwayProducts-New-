@@ -60,8 +60,8 @@ const UpdateCategory = ({ isOpen, onClose, categoryData, fetchCategory }) => {
 		// Name validation
 		if (!currentName || currentName.trim() === "") {
 			newErrors.name = "Name cannot be empty";
-		} else if (currentName.length > 28) {
-			newErrors.name = "Name cannot exceed 28 characters";
+		} else if (currentName.length > 50) {
+			newErrors.name = "Name cannot exceed 50 characters";
 		} else if (containsSpecialChars(currentName)) {
 			newErrors.name = "Name contains invalid characters";
 		} else {
@@ -71,8 +71,8 @@ const UpdateCategory = ({ isOpen, onClose, categoryData, fetchCategory }) => {
 		// Description validation
 		if (!currentDescription || currentDescription.trim() === "") {
 			newErrors.description = "Description cannot be empty";
-		} else if (currentDescription.length < 10) {
-			newErrors.description = `Description must be at least 10 characters (currently ${currentDescription.length})`;
+		} else if (currentDescription.length < 1) {
+			newErrors.description = `Description must be at least 1 characters (currently ${currentDescription.length})`;
 		} else if (containsSpecialChars(currentDescription)) {
 			newErrors.description = "Description contains invalid characters";
 		} else {
