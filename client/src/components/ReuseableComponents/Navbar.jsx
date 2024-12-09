@@ -107,6 +107,11 @@ const Navbar = () => {
 							</Link>
 						</li>
 						<li>
+							<Link to="/aboutus" onClick={() => handleClick("/aboutus")}>
+								About Us
+							</Link>
+						</li>
+						<li>
 							<Link to="/products" onClick={() => handleClick("/products")}>
 								Products
 							</Link>
@@ -116,11 +121,7 @@ const Navbar = () => {
 								Blog
 							</Link>
 						</li>
-						<li>
-							<Link to="/aboutus" onClick={() => handleClick("/aboutus")}>
-								About Us
-							</Link>
-						</li>
+
 						<li>
 							<Link to="/contactus" onClick={() => handleClick("/contactus")}>
 								Contact
@@ -150,6 +151,19 @@ const Navbar = () => {
 						<li>
 							<Link
 								className={`text-lg ${
+									activeLink === "/aboutus"
+										? "text-primary underline decoration-2 underline-offset-4 font-bold"
+										: "text-black"
+								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+								to="/aboutus"
+								onClick={() => handleClick("/aboutus")}
+							>
+								About Us
+							</Link>
+						</li>
+						<li>
+							<Link
+								className={`text-lg ${
 									activeLink === "/products"
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
@@ -171,19 +185,6 @@ const Navbar = () => {
 								onClick={() => handleClick("/blog")}
 							>
 								Blog
-							</Link>
-						</li>
-						<li>
-							<Link
-								className={`text-lg ${
-									activeLink === "/aboutus"
-										? "text-primary underline decoration-2 underline-offset-4 font-bold"
-										: "text-black"
-								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
-								to="/aboutus"
-								onClick={() => handleClick("/aboutus")}
-							>
-								About Us
 							</Link>
 						</li>
 						<li>
