@@ -55,8 +55,8 @@ const UpdateSubCategoryModal = ({
 		// Description validation
 		if (!data.description || data.description.trim() === "") {
 			errors.description = "Description cannot be empty";
-		} else if (data.description.length < 10) {
-			errors.description = `Description must be at least 10 characters (currently ${data.description.length})`;
+		} else if (data.description.length < 1) {
+			errors.description = `Description must be at least 11 characters (currently ${data.description.length})`;
 		} else if (containsSpecialChars(data.description)) {
 			errors.description = "Description contains invalid characters";
 		}
