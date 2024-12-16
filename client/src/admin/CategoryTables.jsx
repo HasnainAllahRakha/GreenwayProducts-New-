@@ -248,7 +248,7 @@ const CategoriesTable = () => {
       event.preventDefault();
       event.stopPropagation();
     }
-    console.log(id);
+
     // Prevent toggling if preventToggle is true
     if (!preventToggle) {
       if (activeDropdown === id) {

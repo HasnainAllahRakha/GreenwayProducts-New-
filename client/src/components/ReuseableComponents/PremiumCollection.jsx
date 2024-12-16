@@ -40,7 +40,7 @@ const PremiumCollection = () => {
 	};
 
 	return (
-		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8 mb-[80px]">
+		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8 mb-[100px]">
 			<div className="max-w-7xl mx-auto">
 				<h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 text-text">
 					DISCOVER OUR PREMIUM COLLECTION
@@ -51,7 +51,7 @@ const PremiumCollection = () => {
 					crafted to deliver top-notch cleanliness with ease and efficiency.
 				</p>
 
-				<div className="flex justify-center">
+				<div className="flex justify-center mb-10">
 					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mx-auto">
 						{products.slice(0, 6).map((product, index) => (
 							<ProductCard
