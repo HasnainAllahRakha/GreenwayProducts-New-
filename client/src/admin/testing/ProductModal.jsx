@@ -135,13 +135,13 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 					}
 				);
 				if (!response.ok) throw new Error("Network response was not ok");
-
+				console.log(response);
 				toast.success(response.message);
 				onAddProduct();
 				resetForm();
 				onClose();
 			} catch (error) {
-				toast.error(response.error.message);
+				toast.error(response.message);
 			}
 		},
 		[images, selectedColors, selectedSubCategoryId, resetForm, onClose]
