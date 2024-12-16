@@ -213,7 +213,13 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 									{images.length < MAX_IMAGES && (
 										<label className="cursor-pointer block">
 											<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-blue-500 transition-colors duration-200">
-												<div className="w-6 h-6 text-blue-400">+</div>
+												<div className="fle flex-col">
+													<div className="w-6 h-6 text-blue-400">+</div>
+													<p className="text-center text-blue-400 ">
+														Image must be jpeg, jpg or png
+													</p>
+												</div>
+
 												<span className="text-sm text-blue-400">Add Image</span>
 												<input
 													type="file"
