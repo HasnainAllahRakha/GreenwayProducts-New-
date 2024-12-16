@@ -127,7 +127,13 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
 					{!image && (
 						<label className="cursor-pointer block">
 							<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex items-center justify-center hover:border-blue-500">
-								<span className="text-3xl text-blue-400">+</span>
+								<div className="flex flex-col justify-center items-center">
+									<span className="text-3xl text-blue-400">+</span>
+									<span className="text-sm text-blue-400">
+										Image must be JPG, JPEG , PNG
+									</span>
+								</div>
+
 								<input
 									type="file"
 									accept="image/*"

@@ -591,8 +591,12 @@ const UpdateProductModal = ({
 									{existingImages.length < MAX_IMAGES && (
 										<label className="cursor-pointer block">
 											<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-blue-500 transition-colors duration-200">
-												<div className="w-6 h-6 text-blue-400">+</div>
-												<span className="text-sm text-blue-400">Add Image</span>
+												<div className="flex flex-col justify-center items-center">
+													<span className="text-3xl text-blue-400">+</span>
+													<span className="text-sm text-blue-400">
+														Image must be JPG, JPEG , PNG
+													</span>
+												</div>
 												<input
 													type="file"
 													accept="image/*"
@@ -718,29 +722,72 @@ const UpdateProductModal = ({
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 								{/* Additional Fields */}
 								{[
-									{ name: "productCode", label: "Product Code" },
-									{ name: "brand", label: "Brand" },
-									{ name: "material", label: "Material" },
+									{
+										name: "productCode",
+										label: "Product Code",
+										validation: { minLength: 1, maxLength: 15 },
+									},
+									{
+										name: "brand",
+										label: "Brand",
+										validation: { minLength: 1, maxLength: 50 },
+									},
+									{
+										name: "material",
+										label: "Material",
+										validation: { minLength: 1, maxLength: 50 },
+									},
 									{
 										name: "packageQuantity",
 										label: "Package Quantity",
 										type: "number",
+										validation: { min: 1, max: 1000 },
 									},
-									{ name: "dimension", label: "Product Dimensions" },
-									{ name: "specialFeature", label: "Special Feature" },
-									{ name: "recommendedSurface", label: "Recommended Surface" },
-									{ name: "recommendedUsage", label: "Recommended Usage" },
-								].map(({ name, label, type = "text" }) => (
+									{
+										name: "dimension",
+										label: "Product Dimensions",
+										validation: { minLength: 1, maxLength: 100 },
+									},
+									{
+										name: "specialFeature",
+										label: "Special Feature",
+										validation: { minLength: 1, maxLength: 50 },
+									},
+									{
+										name: "recommendedSurface",
+										label: "Recommended Surface",
+										validation: { minLength: 1, maxLength: 50 },
+									},
+									{
+										name: "recommendedUsage",
+										label: "Recommended Usage",
+										validation: { minLength: 1, maxLength: 50 },
+									},
+								].map(({ name, label, type = "text", validation }) => (
 									<div key={name} className="mb-4">
 										<label className="block mb-2">{label}:</label>
 										<input
 											type={type}
-											{...register(name, { required: true })}
-											className="w-full p-2 bg-gray-700 rounded border border-gray-600"
+											{...register(name, {
+												required: `${label} is required`,
+												...validation,
+											})}
+											className={`w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200`}
 											autoComplete="off"
 										/>
 										{errors[name] && (
-											<span className="text-red-500">Required</span>
+											<span className="text-red-500 text-sm">
+												{errors[name].type === "required" &&
+													errors[name].message}
+												{errors[name].type === "minLength" &&
+													`${label} must be at least ${validation.minLength} characters`}
+												{errors[name].type === "maxLength" &&
+													`${label} must be less than ${validation.maxLength} characters`}
+												{errors[name].type === "min" &&
+													`${label} must be at least ${validation.min}`}
+												{errors[name].type === "max" &&
+													`${label} must not exceed ${validation.max}`}
+											</span>
 										)}
 									</div>
 								))}
