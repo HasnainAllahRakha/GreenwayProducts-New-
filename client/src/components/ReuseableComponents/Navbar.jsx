@@ -107,6 +107,11 @@ const Navbar = () => {
 							</Link>
 						</li>
 						<li>
+							<Link to="/aboutus" onClick={() => handleClick("/aboutus")}>
+								About Us
+							</Link>
+						</li>
+						<li>
 							<Link to="/products" onClick={() => handleClick("/products")}>
 								Products
 							</Link>
@@ -116,14 +121,10 @@ const Navbar = () => {
 								Blog
 							</Link>
 						</li>
-						<li>
-							<Link to="/aboutus" onClick={() => handleClick("/aboutus")}>
-								About Us
-							</Link>
-						</li>
+
 						<li>
 							<Link to="/contactus" onClick={() => handleClick("/contactus")}>
-								Contact
+								Contact Us
 							</Link>
 						</li>
 					</ul>
@@ -145,6 +146,19 @@ const Navbar = () => {
 								onClick={() => handleClick("/")}
 							>
 								Home
+							</Link>
+						</li>
+						<li>
+							<Link
+								className={`text-lg ${
+									activeLink === "/aboutus"
+										? "text-primary underline decoration-2 underline-offset-4 font-bold"
+										: "text-black"
+								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+								to="/aboutus"
+								onClick={() => handleClick("/aboutus")}
+							>
+								About Us
 							</Link>
 						</li>
 						<li>
@@ -176,19 +190,6 @@ const Navbar = () => {
 						<li>
 							<Link
 								className={`text-lg ${
-									activeLink === "/aboutus"
-										? "text-primary underline decoration-2 underline-offset-4 font-bold"
-										: "text-black"
-								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
-								to="/aboutus"
-								onClick={() => handleClick("/aboutus")}
-							>
-								About Us
-							</Link>
-						</li>
-						<li>
-							<Link
-								className={`text-lg ${
 									activeLink === "/contactus"
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
@@ -196,7 +197,7 @@ const Navbar = () => {
 								to="/contactus"
 								onClick={() => handleClick("/contactus")}
 							>
-								Contact
+								Contact Us
 							</Link>
 						</li>
 					</ul>

@@ -7,6 +7,7 @@ const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 
 partnerLogoRouter.post(
   "/create",
+  verifyJwt,
   loggerMiddleware,
   upload.single("image"),
   partnerLogoController.createPartnerLogo

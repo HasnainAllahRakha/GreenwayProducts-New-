@@ -108,7 +108,7 @@ function App() {
 					element={isAuthenticated ? <Navigate to="/admin" /> : <Login />}
 				/>
 				<Route
-					path="/admin/signUp"
+					path="/admin/DigitalStationz#898649627268263872368223signUp"
 					element={isAuthenticated ? <Navigate to="/admin" /> : <Signup />}
 				/>
 				<Route

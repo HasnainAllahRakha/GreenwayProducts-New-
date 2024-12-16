@@ -230,10 +230,12 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 							) : (
 								<label className="cursor-pointer block">
 									<div className="w-full h-48 border-2 border-dashed border-gray-600 rounded-lg flex flex-col items-center justify-center hover:border-blue-500 transition-colors">
-										<span className="text-4xl text-gray-500 mb-2">+</span>
-										<span className="text-sm text-gray-400">
-											Click to upload image
-										</span>
+										<div className="flex flex-col justify-center items-center">
+											<span className="text-3xl text-blue-400">+</span>
+											<span className="text-sm text-blue-400">
+												Image must be JPG, JPEG , PNG
+											</span>
+										</div>
 										<input
 											type="file"
 											accept="image/*"
