@@ -142,6 +142,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 				}
 
 				const responseData = await response.json(); // Handle successful response
+				console.log(responseData);
 				toast.success(responseData.message);
 				onAddProduct();
 				resetForm();

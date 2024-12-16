@@ -124,7 +124,7 @@ const Navbar = () => {
 
 						<li>
 							<Link to="/contactus" onClick={() => handleClick("/contactus")}>
-								Contact
+								Contact Us
 							</Link>
 						</li>
 					</ul>
@@ -197,7 +197,7 @@ const Navbar = () => {
 								to="/contactus"
 								onClick={() => handleClick("/contactus")}
 							>
-								Contact
+								Contact Us
 							</Link>
 						</li>
 					</ul>
