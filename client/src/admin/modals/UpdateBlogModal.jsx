@@ -234,6 +234,9 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 										<span className="text-sm text-gray-400">
 											Click to upload image
 										</span>
+										<span className="text-sm text-blue-400">
+											Image must be JPG, JPEG , PNG
+										</span>
 										<input
 											type="file"
 											accept="image/*"
