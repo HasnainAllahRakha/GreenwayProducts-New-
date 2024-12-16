@@ -134,14 +134,21 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 						},
 					}
 				);
-				if (!response.ok) throw new Error("Network response was not ok");
-				console.log(response);
-				toast.success(response.message);
+
+				// Check if response is not ok and extract error message
+				if (!response.ok) {
+					const errorData = await response.json(); // Parse response body
+					throw new Error(errorData.message || "An error occurred");
+				}
+
+				const responseData = await response.json(); // Handle successful response
+				toast.success(responseData.message);
 				onAddProduct();
 				resetForm();
 				onClose();
 			} catch (error) {
-				toast.error(response.message);
+				// Display backend error message
+				toast.error(error.message || "Something went wrong");
 			}
 		},
 		[images, selectedColors, selectedSubCategoryId, resetForm, onClose]
