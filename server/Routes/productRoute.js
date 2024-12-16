@@ -10,7 +10,7 @@ const fileUploadMulter = require("../middlewares/fileUploadMulter.middleware");
 const multipleFileUploads = fileUploadMulter(
   "../uploads",
   10 * 1024 * 1024,
-  ["jpeg", "jpg", "jpeg", "png", "gif"],
+  ["jpeg", "jpg", "png", "gif"],
   "images",
   3,
   true
@@ -33,7 +33,7 @@ productRouter.patch(
   fileUploadMulter(
     "../uploads",
     10 * 1024 * 1024,
-    ["jpeg", "jpg", "jpeg", "png", "gif", "pdf", "txt"],
+    ["jpeg", "jpg", "png", "gif", "pdf", "txt"],
     "images"
   ),
   productController.uploadImage

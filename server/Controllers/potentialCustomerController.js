@@ -1,11 +1,9 @@
 const PotentialCustomer = require("../Models/potentialCustomerModel");
 const nodemailer = require("nodemailer");
 const path = require("path");
-const potentialCustomer = require("../Models/potentialCustomerModel");
 
 exports.sendCatalogUsingEmail = async (req, res) => {
   const { email } = req.body;
-  console.log(path.join(__dirname, "uploads/catalogs/catalog.pdf"));
 
   // Validate email
   if (!email) {
