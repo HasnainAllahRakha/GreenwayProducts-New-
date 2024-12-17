@@ -40,7 +40,7 @@ const PremiumCollection = () => {
 	};
 
 	return (
-		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8 mb-[63px]">
+		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8 mb-[30px] md:mb-[63px] ">
 			<div className="max-w-7xl mx-auto">
 				<h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 text-text">
 					DISCOVER OUR PREMIUM COLLECTION
