@@ -1,7 +1,7 @@
 import React, { useState, useRef } from "react";
 import footerLogo from "../../assets/footerLogo.svg";
 import bgHeader from "../../assets/bgHeader.png";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, NavLink } from "react-router-dom";
 import SearchBarNew from "../ReuseableComponents/SearchBarNew";
 import { FaFacebookF } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa6";
@@ -60,13 +60,13 @@ const Navbar = () => {
 
 			<div className="navbar bg-base-100 px-8 lg:px-8 shadow-md">
 				<div className="navbar-start">
-					<Link className="text-xl" to="/">
+					<NavLink className="text-xl" to="/">
 						<img
 							src={footerLogo}
 							alt="Greenway Products"
 							className="h-10 w-auto mx-auto ml-6"
 						/>
-					</Link>
+					</NavLink>
 				</div>
 
 				{/* Dropdown button - Moved to the right side */}
@@ -102,30 +102,33 @@ const Navbar = () => {
 						style={{ top: "100%", left: "-150px" }}
 					>
 						<li>
-							<Link to="/" onClick={() => handleClick("/")}>
+							<NavLink to="/" onClick={() => handleClick("/")}>
 								Home
-							</Link>
+							</NavLink>
 						</li>
 						<li>
-							<Link to="/aboutus" onClick={() => handleClick("/aboutus")}>
+							<NavLink to="/aboutus" onClick={() => handleClick("/aboutus")}>
 								About Us
-							</Link>
+							</NavLink>
 						</li>
 						<li>
-							<Link to="/products" onClick={() => handleClick("/products")}>
+							<NavLink to="/products" onClick={() => handleClick("/products")}>
 								Products
-							</Link>
+							</NavLink>
 						</li>
 						<li>
-							<Link to="/blog" onClick={() => handleClick("/blog")}>
+							<NavLink to="/blog" onClick={() => handleClick("/blog")}>
 								Blog
-							</Link>
+							</NavLink>
 						</li>
 
 						<li>
-							<Link to="/contactus" onClick={() => handleClick("/contactus")}>
+							<NavLink
+								to="/contactus"
+								onClick={() => handleClick("/contactus")}
+							>
 								Contact Us
-							</Link>
+							</NavLink>
 						</li>
 					</ul>
 				</div>
@@ -136,69 +139,84 @@ const Navbar = () => {
 						{" "}
 						{/* Increased space between nav items */}
 						<li>
-							<Link
-								className={`text-lg ${
-									activeLink === "/"
-										? "text-primary underline decoration-2 underline-offset-4 font-bold"
-										: "text-black"
-								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+							<NavLink
+								className={({ isActive }) => `text-lg 
+									${
+										isActive
+											? "text-primary underline decoration-2 underline-offset-4 font-bold"
+											: "text-black"
+									}
+										
+								}} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
 								to="/"
 								onClick={() => handleClick("/")}
 							>
 								Home
-							</Link>
+							</NavLink>
 						</li>
 						<li>
-							<Link
-								className={`text-lg ${
-									activeLink === "/aboutus"
+							<NavLink
+								className={({ isActive }) => `text-lg 
+								${
+									isActive
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
-								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+								}
+									
+							}} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
 								to="/aboutus"
 								onClick={() => handleClick("/aboutus")}
 							>
 								About Us
-							</Link>
+							</NavLink>
 						</li>
 						<li>
-							<Link
-								className={`text-lg ${
-									activeLink === "/products"
+							<NavLink
+								className={({ isActive }) => `text-lg 
+								${
+									isActive
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
-								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+								}
+									
+							}} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
 								to="/products"
 								onClick={() => handleClick("/products")}
 							>
 								Products
-							</Link>
+							</NavLink>
 						</li>
 						<li>
-							<Link
-								className={`text-lg ${
-									activeLink === "/blog"
-										? "text-primary underline decoration-2 underline-offset-4 font-bold"
-										: "text-black"
-								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+							<NavLink
+								className={({ isActive }) => `text-lg 
+							${
+								isActive
+									? "text-primary underline decoration-2 underline-offset-4 font-bold"
+									: "text-black"
+							}
+								
+						}} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
 								to="/blog"
 								onClick={() => handleClick("/blog")}
 							>
 								Blog
-							</Link>
+							</NavLink>
 						</li>
 						<li>
-							<Link
-								className={`text-lg ${
-									activeLink === "/contactus"
+							<NavLink
+								className={({ isActive }) => `text-lg 
+								${
+									isActive
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
 										: "text-black"
-								} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+								}
+									
+							}} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
 								to="/contactus"
 								onClick={() => handleClick("/contactus")}
 							>
 								Contact Us
-							</Link>
+							</NavLink>
 						</li>
 					</ul>
 				</div>
