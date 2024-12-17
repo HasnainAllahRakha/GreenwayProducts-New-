@@ -8,8 +8,8 @@ const Blog = () => {
 		<>
 			{/* Top Content Section */}
 			<TopContent
-				headingText={"BLOG"}
-				breadcrumbText={"/Blog"}
+				headingText={"BLOGS"}
+				breadcrumbText={"/Blogs"}
 				backgroundImage={BlogBG}
 			/>
 
