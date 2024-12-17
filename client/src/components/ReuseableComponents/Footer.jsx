@@ -49,7 +49,7 @@ const Footer = () => {
                     to="/contactus"
                     onClick={() => handleClick("/contactus")}
                   >
-                    Contact
+                    Contact Us
                   </Link>
                 </li>
               </ul>
