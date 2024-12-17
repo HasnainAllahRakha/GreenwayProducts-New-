@@ -74,7 +74,7 @@ you to all our visitors for your support!`,
             {heading}
           </h1>
           <p
-            className={`text-text font-regular text-justify normal-case text-lg transition-opacity duration-500 ease-in-out ${
+            className={`text-text font-regular text-justify normal-case sm:text-[20px] transition-opacity duration-500 ease-in-out ${
               isContentVisible ? "opacity-100" : "opacity-0"
             }`}
           >

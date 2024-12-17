@@ -45,7 +45,7 @@ const PremiumCollection = () => {
 				<h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 text-text">
 					DISCOVER OUR PREMIUM COLLECTION
 				</h2>
-				<p className="text-center font-regular text-text mb-8 max-w-full sm:max-w-2xl md:max-w-3xl w-full mx-auto leading-relaxed sm:leading-snug h-auto sm:h-[100px] md:h-[121px] px-4">
+				<p className="text-center font-regular text-text mb-8 max-w-full sm:max-w-2xl md:max-w-3xl w-full mx-auto leading-relaxed sm:leading-snug h-auto sm:h-[100px] md:h-[121px] px-4 sm:text-[20px]">
 					We provide a wide range of cleaning essentials. From mops, bins, and
 					baskets to advanced floor and washroom liquids, our products are
 					crafted to deliver top-notch cleanliness with ease and efficiency.

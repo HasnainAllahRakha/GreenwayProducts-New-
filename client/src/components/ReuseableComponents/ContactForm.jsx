@@ -187,7 +187,7 @@ const ContactForm = () => {
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center lg:text-start mb-4">
               GET FREE QUOTE
             </h2>
-            <p className="text-base sm:text-lg md:text-[20px] text-center lg:text-justify font-regular">
+            <p className="text-base sm:text-[20px] text-center lg:text-justify font-regular">
               We take pride in manufacturing our own high-quality cleaning
               products. Whether you need specific quantities, custom orders, or
               bulk purchases, we're here to cater to your needs. Fill out the form
