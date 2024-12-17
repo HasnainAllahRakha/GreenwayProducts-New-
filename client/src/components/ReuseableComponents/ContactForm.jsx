@@ -138,7 +138,7 @@ const ContactForm = () => {
     <div className="relative">
       {/* Stats Banner */}
       <div
-        className="w-[90%] bg-[#323232] text-white py-4 sm:py-6 rounded-lg top-[-70px] sm:top-[-102px] absolute"
+        className="w-[90%] bg-[#323232] text-white py-4 sm:py-6 rounded-lg top-[-70px] sm:top-[-125px] absolute"
         style={{  left:"5%"}}
       >
         <div className="flex justify-around items-center flex-row w-full px-2 sm:px-4 md:px-8 gap-2 sm:gap-4">
