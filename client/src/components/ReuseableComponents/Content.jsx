@@ -3,7 +3,7 @@ import React from "react";
 const Content = ({ items, image1, image2 }) => {
 	return (
 		<div className="container mx-auto px-12 py-12">
-			<div className="flex flex-col lg:flex-row items-center mb-16 gap-8">
+			<div className="flex flex-col lg:flex-row items-center mb-20 gap-8">
 				<div className="lg:w-1/2 md:h-[500px] sm:h-auto  overflow-hidden rounded-lg shadow-lg flex justify-center">
 					<img
 						src={image1}
