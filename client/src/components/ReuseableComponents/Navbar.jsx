@@ -198,7 +198,7 @@ const Navbar = () => {
 								to="/blog"
 								onClick={() => handleClick("/blog")}
 							>
-								Blog
+								Blogs
 							</NavLink>
 						</li>
 						<li>
