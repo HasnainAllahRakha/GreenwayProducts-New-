@@ -8,13 +8,12 @@ import { FaInstagram } from "react-icons/fa6";
 import { FaLinkedinIn } from "react-icons/fa6";
 
 const Navbar = () => {
-	const [activeLink, setActiveLink] = useState("");
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 	const navigate = useNavigate();
 
 	const handleClick = (link) => {
-		setActiveLink(link);
-		navigate(link); // Navigate to the respective route
+		// navigate(link); // Navigate to the respective route
+		document.activeElement.blur();
 		setIsDropdownOpen(false);
 	};
 
@@ -135,7 +134,7 @@ const Navbar = () => {
 
 				{/* Center menu for larger screens */}
 				<div className="navbar-end hidden lg:flex font-regular text-lg">
-					<ul className="menu menu-horizontal space-x-4 sm:space-x-2 flex-nowrap">
+					<ul className="menu menu-horizontal border-none rounded-none space-x-4 sm:space-x-2 flex-nowrap">
 						{" "}
 						{/* Increased space between nav items */}
 						<li>
@@ -147,7 +146,7 @@ const Navbar = () => {
 											: "text-black"
 									}
 										
-								}} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+								 `}
 								to="/"
 								onClick={() => handleClick("/")}
 							>
@@ -159,11 +158,11 @@ const Navbar = () => {
 								className={({ isActive }) => `text-lg 
 								${
 									isActive
-										? "text-primary underline decoration-2 underline-offset-4 font-bold"
+										? "text-primary underline decoration-2 underline-offset-4 font-bold "
 										: "text-black"
 								}
 									
-							}} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+							 `}
 								to="/aboutus"
 								onClick={() => handleClick("/aboutus")}
 							>
@@ -179,7 +178,7 @@ const Navbar = () => {
 										: "text-black"
 								}
 									
-							}} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+							 `}
 								to="/products"
 								onClick={() => handleClick("/products")}
 							>
@@ -195,11 +194,11 @@ const Navbar = () => {
 									: "text-black"
 							}
 								
-						}} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+						`}
 								to="/blog"
 								onClick={() => handleClick("/blog")}
 							>
-								Blog
+								Blogs
 							</NavLink>
 						</li>
 						<li>
@@ -211,7 +210,7 @@ const Navbar = () => {
 										: "text-black"
 								}
 									
-							}} focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4`}
+							focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4 `}
 								to="/contactus"
 								onClick={() => handleClick("/contactus")}
 							>
