@@ -80,7 +80,7 @@ const ProductCards = ({ categoryId, check }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const productsPerPage = 6; // Number of products to display per page
 
-  // Get current blogs for the page
+  // Get current products for the page
   const indexOfLastProduct = currentPage * productsPerPage;
   const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
 
@@ -91,7 +91,6 @@ const ProductCards = ({ categoryId, check }) => {
 
   // Calculate total pages
   const totalPages = Math.ceil(products.length / productsPerPage);
-
 
   // Handle page change
   const handlePageClick = (pageNumber) => {
@@ -148,12 +147,12 @@ const ProductCards = ({ categoryId, check }) => {
             {isLoading ? (
               <Loader /> // Display Loader while fetching
             ) : products.length > 0 ? (
-              products.map((product, index) => (
+              currentProducts.map((product, index) => (
                 <ProductCard
                   key={index}
                   product={product}
                   handleOpenModal={handleOpenModal}
-                  navigate={navigate} // Pass navigate as a prop
+                  navigate={navigate}
                 />
               ))
             ) : (
