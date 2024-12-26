@@ -172,7 +172,7 @@ const ProductCards = ({ categoryId, check }) => {
       {/* Dynamic Pagination Controls */}
       <div className="flex justify-between items-center mt-8 bg-gray-100 p-4 rounded-md">
         <div className="text-text font-regular pl-4 md:pl-7 text-sm md:text-base">
-          Showing Products {indexOfFirstProduct + 1} to{" "}
+          Showing Products {products.length ? indexOfFirstProduct + 1 : 0} to{" "}
           {Math.min(indexOfLastProduct, products.length)} of {products.length}
         </div>
 
