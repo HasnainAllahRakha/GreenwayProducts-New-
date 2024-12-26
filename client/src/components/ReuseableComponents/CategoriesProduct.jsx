@@ -78,7 +78,7 @@ const ProductCards = ({ categoryId, check }) => {
 
   // State for pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const productsPerPage = 5; // Number of products to display per page
+  const productsPerPage = 6; // Number of products to display per page
 
   // Get current blogs for the page
   const indexOfLastProduct = currentPage * productsPerPage;
