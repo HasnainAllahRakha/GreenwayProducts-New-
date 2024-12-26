@@ -1,6 +1,7 @@
 import React from "react";
 import PakistanOffice from "../../assets/PakistanOffice.png";
 import DubaiOffice from "../../assets/DubaiOffice.png";
+import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
 const ContactLocation = () => {
   return (
@@ -10,7 +11,7 @@ const ContactLocation = () => {
       </h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Pakistan Office */}
-        <div className="flex flex-col items-center w-full">
+        <div className="flex flex-col items-center w-full h-full">
           <div className="w-full aspect-square">
             <img
               src={PakistanOffice}
@@ -18,26 +19,32 @@ const ContactLocation = () => {
               className="w-full h-full object-cover rounded-lg shadow-lg"
             />
           </div>
-          <div className="bg-[#edf8ff] p-4 md:p-6 rounded-lg shadow mt-4 w-full">
+          <div className="bg-[#edf8ff] p-4 md:p-6 rounded-lg shadow mt-4 w-full flex-1">
             <h2 className="text-[20px] md:text-[24px] font-semibold mb-2 inline-block border-b-[2px] border-[#58addc]">
               Pakistan Office
             </h2>
-            <div className="space-y-2">
-              <p className="text-[16px] md:text-[18px] font-medium overflow-hidden text-ellipsis break-words">
-                sales@greenwayproduct.com
-              </p>
-              <p className="text-[16px] md:text-[18px] font-medium">
-                +92 301-1143779
-              </p>
-              <p className="text-[16px] md:text-[18px] font-medium">
-                16 km Raiwind Rd, Kot Araian, Lahore, Punjab
-              </p>
+            <div className="space-y-2 h-full flex flex-col justify-between">
+              <div className="space-y-2">
+                <p className="text-[16px] md:text-[18px] font-medium overflow-hidden text-ellipsis break-words">
+                  sales@greenwayproduct.com
+                </p>
+                <p className="text-[16px] md:text-[18px] font-medium flex items-center">
+                  <FaPhoneAlt className="mr-2 text-[#58addc]" />
+                  <a href="tel:+923011143779">+92 301-1143779</a>
+                </p>
+                <p className="text-[16px] md:text-[18px] font-medium flex items-center">
+                  <FaWhatsapp className="mr-2 text-[#25D366]" />
+                  <a href="tel:+923011143779">+92 301-1143779</a>
+                </p>
+                <p className="text-[16px] md:text-[18px] font-medium">
+                  16 km Raiwind Rd, Kot Araian, Lahore, Punjab
+                </p>
+              </div>
             </div>
           </div>
         </div>
-
         {/* Dubai Office */}
-        <div className="flex flex-col items-center w-full">
+        <div className="flex flex-col items-center w-full h-full">
           <div className="w-full aspect-square">
             <img
               src={DubaiOffice}
@@ -45,20 +52,34 @@ const ContactLocation = () => {
               className="w-full h-full object-cover rounded-lg shadow-lg"
             />
           </div>
-          <div className="bg-[#edf8ff] p-4 md:p-6 rounded-lg shadow mt-4 w-full">
+          <div className="bg-[#edf8ff] p-4 md:p-6 rounded-lg shadow mt-4 w-full flex-1">
             <h2 className="text-[20px] md:text-[24px] font-semibold mb-2 inline-block border-b-[2px] border-[#58addc]">
               Dubai Office
             </h2>
-            <div className="space-y-2">
-              <p className="text-[16px] md:text-[18px] font-medium overflow-hidden text-ellipsis break-words">
-                globalsales@greenwayproduct.com
-              </p>
-              <p className="text-[16px] md:text-[18px] font-medium">
-                +97 1586790935
-              </p>
-              <p className="text-[16px] md:text-[18px] font-medium">
-                Al Fattan Downtown Towers Dubai, UAE
-              </p>
+            <div className="space-y-2 h-full flex flex-col justify-between">
+              <div className="space-y-2">
+                <p className="text-[16px] md:text-[18px] font-medium overflow-hidden text-ellipsis break-words">
+                  globalsales@greenwayproduct.com
+                </p>
+                <p className="text-[16px] md:text-[18px] font-medium flex items-center">
+                  <FaPhoneAlt className="mr-2 text-[#58addc]" />
+                  <a href="tel:+971504575896">+971 50 457 5896</a>
+                </p>
+                <p className="text-[16px] md:text-[18px] font-medium flex items-center">
+                  <FaWhatsapp className="mr-2 text-[#25D366]" />
+                  <a
+                    href="https://wa.me/971586790935"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    +971 58 679 0935
+                  </a>
+                </p>
+                <p className="text-[16px] md:text-[18px] font-medium">
+                  Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba, Dubai,
+                  U.A.E.
+                </p>
+              </div>
             </div>
           </div>
         </div>

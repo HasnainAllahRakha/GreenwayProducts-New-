@@ -66,8 +66,14 @@ const ProductDisplay = () => {
 			}
 
 			const json = await response.json();
-			setCategories(json.data);
-			json.data.forEach((category) => fetchSubCategoryCount(category._id));
+			// Sort categories alphabetically by name
+			const sortedCategories = json.data.sort((a, b) =>
+				(a.name || "").localeCompare(b.name || "")
+			);
+
+			setCategories(sortedCategories);
+
+			sortedCategories.forEach((category) => fetchSubCategoryCount(category._id));
 		} catch (error) {
 			//   console.error("Failed to fetch categories:", error);
 		} finally {
@@ -113,7 +119,7 @@ const ProductDisplay = () => {
 								easy-to-navigate sections. Explore our
 							</p>
 							<p className="text-lg">
-							categories including mops, bins, baskets, and a variety of cleaning liquids
+								categories including mops, bins, baskets, and a variety of cleaning liquids
 								to find the perfect solutions for every corner of your home
 							</p>
 						</div>
