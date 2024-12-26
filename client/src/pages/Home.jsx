@@ -8,52 +8,60 @@ import ContactForm from "../components/ReuseableComponents/ContactForm";
 import absImage from "../assets/abs.jfif";
 import cdeImage from "../assets/cde.jpeg";
 import splashwhite from "../assets/Splash/Splash.svg";
-import mobileSplashWhite from "../assets/Splash/SplashMobile.svg"
+import mobileSplashWhite from "../assets/Splash/SplashMobile.svg";
 
 const items = [
-	{ img: absImage, alt: "Mops", title: "Mops" },
-	{ img: cdeImage, alt: "Wingers Mop Buckets", title: "Wingers Mop Buckets" },
-	{ img: cdeImage, alt: "Brooms", title: "Brooms" },
-	{ img: absImage, alt: "Cleaning Cloths", title: "Cleaning Cloths" },
-	{ img: absImage, alt: "Detergents", title: "Detergents" },
+  { img: absImage, alt: "Mops", title: "Mops" },
+  { img: cdeImage, alt: "Wingers Mop Buckets", title: "Wingers Mop Buckets" },
+  { img: cdeImage, alt: "Brooms", title: "Brooms" },
+  { img: absImage, alt: "Cleaning Cloths", title: "Cleaning Cloths" },
+  { img: absImage, alt: "Detergents", title: "Detergents" },
 ];
 
 const Home = () => {
-	const [showSplash, setShowSplash] = useState(true);
-	const [splashClass, setSplashClass] = useState("splash-visible");
+  const [showSplash, setShowSplash] = useState(false);
+  const [splashClass, setSplashClass] = useState("splash-hidden");
 
-	useEffect(() => {
-		// Start slide-up animation
-		const slideTimer = setTimeout(() => {
-			setSplashClass("splash-hidden");
-		}, 1000);
+  useEffect(() => {
+    // Check if the splash screen has been shown
+    const splashShown = sessionStorage.getItem("splashShown");
 
-		// Remove splash screen completely
-		const removeTimer = setTimeout(() => {
-			setShowSplash(false);
-		}, 1800); // 2000ms + 800ms animation duration
+    if (!splashShown) {
+      setShowSplash(true);
+      setSplashClass("splash-visible");
 
-		return () => {
-			clearTimeout(slideTimer);
-			clearTimeout(removeTimer);
-		};
-	}, []);
+      // Start slide-up animation
+      const slideTimer = setTimeout(() => {
+        setSplashClass("splash-hidden");
+      }, 1000);
 
-	return (
-		<div className="main-container">
-			{/* Main content */}
-			<div className="home-content">
-				<Hero />
-				<Category />
+      // Remove splash screen completely and store session state
+      const removeTimer = setTimeout(() => {
+        setShowSplash(false);
+        sessionStorage.setItem("splashShown", "true");
+      }, 1800);
 
-				<Showcase />
-				<PremiumCollection />
-				<ContactForm />
-				<Catalog items={items} />
-			</div>
+      return () => {
+        clearTimeout(slideTimer);
+        clearTimeout(removeTimer);
+      };
+    }
+  }, []);
 
-			{/* Splash screen */}
-			{showSplash && (
+  return (
+    <div className="main-container">
+      {/* Main content */}
+      <div className="home-content">
+        <Hero />
+        <Category />
+        <Showcase />
+        <PremiumCollection />
+        <ContactForm />
+        <Catalog items={items} />
+      </div>
+
+      {/* Splash screen */}
+      {showSplash && (
         <div className={`splash-container ${splashClass}`}>
           <img
             src={mobileSplashWhite}
@@ -67,8 +75,8 @@ const Home = () => {
           />
         </div>
       )}
-		</div>
-	);
+    </div>
+  );
 };
 
 export default Home;
