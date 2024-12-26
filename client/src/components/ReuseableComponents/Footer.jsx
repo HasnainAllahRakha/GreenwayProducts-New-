@@ -84,9 +84,10 @@ const Footer = () => {
                   >
                     globalsales@greenwayproduct.com
                   </p>
-                  <p className="text-sm md:text-[18px]">+97 1586790935</p>
+                  <p className="text-sm md:text-[18px]">+971 50 457 5896</p>
                   <p className="text-sm md:text-[18px]">
-                    Al Fattan Downtown Towers Dubai, UAE
+                    Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba,
+                    Dubai, U.A.E.
                   </p>
                 </div>
               </div>
