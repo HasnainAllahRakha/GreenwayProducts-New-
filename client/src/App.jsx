@@ -25,6 +25,7 @@ import Category from "./admin/pages/Category.jsx";
 import ScrollToTop from "./ScrollToTop";
 import SingleBlog from "./components/Blog/SingleBlog.jsx";
 import ResetPassword from "./admin/ResetPassword.jsx";
+import NavigateToTop from "./components/ReuseableComponents/NavigateToTop.jsx";
 
 const validPaths = [
 	"/",
@@ -135,7 +136,9 @@ function App() {
 				/>
 
 				<Route path="*" element={<ErrorPage />} />
+
 			</Routes>
+			<NavigateToTop/>
 			{isValidPath && <Footer />}
 		</>
 	);

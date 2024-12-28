@@ -66,8 +66,14 @@ const ProductDisplay = () => {
 			}
 
 			const json = await response.json();
-			setCategories(json.data);
-			json.data.forEach((category) => fetchSubCategoryCount(category._id));
+			// Sort categories alphabetically by name
+			const sortedCategories = json.data.sort((a, b) =>
+				(a.name || "").localeCompare(b.name || "")
+			);
+
+			setCategories(sortedCategories);
+
+			sortedCategories.forEach((category) => fetchSubCategoryCount(category._id));
 		} catch (error) {
 			//   console.error("Failed to fetch categories:", error);
 		} finally {
@@ -108,15 +114,14 @@ const ProductDisplay = () => {
 							OUR CATEGORIES
 						</h1>
 						<div className="font-regular text-text text-center">
-							<p className="text-base">
+							<p className="text-lg">
 								Greenway products categorizes its extensive range into
-								easy-to-navigate sections. Explore our categories
+								easy-to-navigate sections. Explore our
 							</p>
-							<p className="text-base">
-								including mops, bins, baskets, and a variety of cleaning liquids
-								to find the perfect solutions for every
+							<p className="text-lg">
+								categories including mops, bins, baskets, and a variety of cleaning liquids
+								to find the perfect solutions for every corner of your home
 							</p>
-							<p className="text-base">corner of your home.</p>
 						</div>
 					</div>
 				</div>
