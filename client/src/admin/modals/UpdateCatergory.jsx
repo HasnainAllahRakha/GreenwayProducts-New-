@@ -95,7 +95,7 @@ const UpdateCategory = ({ isOpen, onClose, categoryData, fetchCategory }) => {
 		const descriptionChanged = currentDescription !== categoryData?.description;
 
 		const isDescriptionValid =
-			currentDescription?.length >= 10 &&
+			currentDescription?.length >= 1 &&
 			currentDescription?.length <= 500 &&
 			!containsSpecialChars(currentDescription);
 		const isNameValid =

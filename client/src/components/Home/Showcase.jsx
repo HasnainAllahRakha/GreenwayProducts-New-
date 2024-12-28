@@ -25,7 +25,7 @@ const Showcase = () => {
 								PRODUCTS
 							</span>
 						</h1>
-						<p className="text-text text-justify font-regular mb-8 leading-relaxed">
+						<p className="text-text text-justify font-regular mb-8 leading-relaxed sm:text-[20px]">
 							At Greenway Products, we offer a comprehensive selection of house
 							cleaning items. Whether you need mops, bins, baskets, or
 							specialized floor and washroom liquids, our products are designed

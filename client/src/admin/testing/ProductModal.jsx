@@ -387,7 +387,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 									{
 										name: "recommendedUsage",
 										label: "Recommended Usage",
-										validation: { minLength: 1, maxLength: 50 },
+										validation: { minLength: 1, maxLength: 250 },
 									},
 								].map(({ name, label, type = "text", validation }) => (
 									<div key={name} className="mb-4">

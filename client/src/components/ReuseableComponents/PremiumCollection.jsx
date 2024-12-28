@@ -40,18 +40,18 @@ const PremiumCollection = () => {
 	};
 
 	return (
-		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8 mb-[80px]">
+		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8 mb-[30px] md:mb-[63px] ">
 			<div className="max-w-7xl mx-auto">
 				<h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 text-text">
 					DISCOVER OUR PREMIUM COLLECTION
 				</h2>
-				<p className="text-center font-regular text-text mb-8 max-w-full sm:max-w-2xl md:max-w-3xl w-full mx-auto leading-relaxed sm:leading-snug h-auto sm:h-[100px] md:h-[121px] px-4">
+				<p className="text-center font-regular text-text mb-8 max-w-full sm:max-w-2xl md:max-w-3xl w-full mx-auto leading-relaxed sm:leading-snug h-auto sm:h-[100px] md:h-[121px] px-4 sm:text-[20px]">
 					We provide a wide range of cleaning essentials. From mops, bins, and
 					baskets to advanced floor and washroom liquids, our products are
 					crafted to deliver top-notch cleanliness with ease and efficiency.
 				</p>
 
-				<div className="flex justify-center">
+				<div className="flex justify-center mb-[50px] md:mb-[110px]">
 					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mx-auto">
 						{products.slice(0, 6).map((product, index) => (
 							<ProductCard

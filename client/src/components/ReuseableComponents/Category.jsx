@@ -161,7 +161,7 @@ export function Category({ shouldDisplay }) {
 									/>
 								</button>
 							</div>
-							<h3 className="mt-4 sm:mt-7 text-base sm:text-lg font-medium text-center">
+							<h3 className="mt-4 sm:mt-7 text-base sm:text-[20px] font-medium text-center">
 								{item.name}
 							</h3>
 							<h3 className="mt-2 text-base sm:text-sm font-light text-center">
