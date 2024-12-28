@@ -38,7 +38,8 @@ const PhotosTables = () => {
 
 	useEffect(() => {
 		fetchProduct(); // Fetch the product when the component mounts
-	}, []); // Re-fetch the product when the `id` changes
+		console.log("Id is added");
+	}, [id]); // Re-fetch the product when the `id` changes
 
 	if (!product) {
 		return <Loader/>;

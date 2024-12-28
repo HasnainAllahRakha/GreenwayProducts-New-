@@ -27,7 +27,7 @@ const PremiumCollection = () => {
 		};
 
 		fetchProducts();
-	}, [products]);
+	}, []);
 
 	const handleOpenModal = (product) => {
 		setSelectedProduct(product);
