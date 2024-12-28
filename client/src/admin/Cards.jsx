@@ -91,9 +91,9 @@ const Cards = () => {
 		fetchData();
 	}, []);
 
-	if (loading) {
-		return <Loader />;
-	}
+	// if (loading) {
+	// 	return <Loader />;
+	// }
 
 	// console.log("Potentail data is ",data);
 	// console.log("Potentail data is ",data.potentialCustomer);
