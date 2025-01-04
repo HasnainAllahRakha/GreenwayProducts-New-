@@ -23,29 +23,34 @@ export function Category({ shouldDisplay }) {
 	const fetchCategory = async () => {
 		setLoading(true);
 		setError(null);
-
+	  
 		try {
-			const response = await fetch(fetchCategoryUrl, {
-				method: "GET",
-				headers: {
-					"Content-Type": "application/json",
-				},
-			});
-
-			if (!response.ok) {
-				throw new Error(`HTTP error! status: ${response.status}`);
-			}
-
-			const json = await response.json();
-			// console.log("Fetched categories:", json);
-			setCategories(json.data);
+		  const response = await fetch(fetchCategoryUrl, {
+			method: "GET",
+			headers: {
+			  "Content-Type": "application/json",
+			},
+		  });
+	  
+		  if (!response.ok) {
+			throw new Error(`HTTP error! status: ${response.status}`);
+		  }
+	  
+		  const json = await response.json();
+	  
+		  // Sort categories alphabetically by name
+		  const sortedCategories = json.data.sort((a, b) =>
+			a.name.localeCompare(b.name)
+		  );
+	  
+		  setCategories(sortedCategories);
 		} catch (error) {
-			setError("Failed to fetch categories: Server or Internet error.");
-			// console.error("Failed to fetch categories", error);
+		  setError("Failed to fetch categories: Server or Internet error.");
 		} finally {
-			setLoading(false);
+		  setLoading(false);
 		}
-	};
+	  };
+	  
 
 	// Fetch subcategory count for each category
 	const fetchSubCategoryCount = async (categoryId) => {
