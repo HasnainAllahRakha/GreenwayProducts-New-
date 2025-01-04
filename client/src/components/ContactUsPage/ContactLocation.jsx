@@ -66,7 +66,9 @@ const ContactLocation = () => {
                 </p>
                 <p className="text-[16px] md:text-[18px] font-medium flex items-center">
                   <FaPhoneAlt className="mr-2 text-[#58addc]" />
-                  <a href="tel:+971504575896">+971 50 457 5896</a>
+                  {/* <a href="tel:+971504575896">+971 50 457 5896</a> */}
+                  <a href="tel:+971586790935">+971 58 679 0935</a>
+
                 </p>
                 <p className="text-[16px] md:text-[18px] font-medium flex items-center">
                   <FaWhatsapp className="mr-2 text-[#25D366]" />
