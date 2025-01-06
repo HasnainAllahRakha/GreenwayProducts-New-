@@ -9,7 +9,7 @@ const Footer = () => {
       className="bg-grey text-white  font-regular text-center md:text-start"
       style={{ backgroundImage: `url(${footerBg})` }}
     >
-      <div className="container mx-auto px-8 py-12 md:py-20">
+      <div className="container mx-auto px-12 py-12 md:py-20">
         <div className="flex flex-col md:flex-row justify-evenly items-end gap-12">
           <div className="mx-auto md:mx-0">
             <img
@@ -23,7 +23,7 @@ const Footer = () => {
               solutions for all your cleaning needs.
             </p>
           </div>
-          <div className="flex flex-col mx-auto md:flex-row gap-10">
+          <div className="flex flex-col mx-auto md:flex-row gap-10 w-full justify-between">
             <div className="flex-shrink text-sm flex flex-col">
               <h3 className="text-lg mb-4 md:text-[24px] font-bold whitespace-nowrap">
                 Main Menu
@@ -58,7 +58,7 @@ const Footer = () => {
               <h3 className="text-lg mb-4 md:text-[24px] font-bold whitespace-nowrap">
                 Contact Us
               </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:text-[24px]">
+              <div className="grid grid-cols-1 md:grid-cols-2  md:text-[24px]">
                 <div className="space-y-2">
                   <h4 className="font-medium inline-block border-b-2 border-[#58addc] md:mb-1 ">
                     Pakistan Office
@@ -71,7 +71,10 @@ const Footer = () => {
                   </p>
                   <p className="text-sm md:text-[18px]">+92 3011143779</p>
                   <p className="text-sm md:text-[18px]">
-                    16 km Raiwind Rd, Kot Araian, Lahore, Punjab
+                    16 km Raiwind Rd, Kot Araian
+                  </p>
+                  <p className="text-sm md:text-[18px]">
+                    Lahore, Pakistan
                   </p>
                 </div>
                 <div className="space-y-2">
@@ -86,9 +89,9 @@ const Footer = () => {
                   </p>
                   <p className="text-sm md:text-[18px]">+971 50 457 5896</p>
                   <p className="text-sm md:text-[18px]">
-                    Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba,
-                    Dubai, U.A.E.
-                  </p>
+                    Meydan Grandstand, 6th Fl, Meydan Rd
+                  </p><p className="text-sm md:text-[18px]">
+                    Nad Al Sheba, Dubai, U.A.E.                  </p>
                 </div>
               </div>
             </div>
