@@ -126,7 +126,7 @@ export function Category({ shouldDisplay }) {
 	return (
 		<div className="bg-white child_container">
 			<h2
-				className="font-bold uppercase text-center text-gray-800 title"
+				className="uppercase text-center text-gray-800 title"
 				style={{ display: shouldDisplay ? "none" : "block" }}
 			>
 				Our Categories
