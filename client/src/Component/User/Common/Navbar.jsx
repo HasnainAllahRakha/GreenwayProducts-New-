@@ -19,10 +19,10 @@ const Navbar = () => {
 	return (
 		<>
 			<div
-				className="bg-grey w-full h-11 bg-cover bg-center flex items-center justify-between px-12"
+				className="bg-grey w-full h-11 bg-cover bg-center flex items-center justify-between isolate_bars"
 				style={{ backgroundImage: `url(${bgHeader})` }}
 			>
-				<h1 className="font-medium text-sm sm:text-md text-white truncate ml-5">
+				<h1 className="font-medium content text-white truncate">
 					sales@greenwayproduct.com
 				</h1>
 				<div className="flex space-x-2 sm:space-x-4">
@@ -56,13 +56,13 @@ const Navbar = () => {
 				</div>
 			</div>
 
-			<div className="navbar bg-base-100 px-8 lg:px-8 shadow-md">
-				<div className="navbar-start">
-					<NavLink className="text-xl" to="/">
+			<div className="flex items-center w-full bg-base-100 shadow-md isolate_bars justify-between">
+				<div className="flex-start">
+					<NavLink className="" to="/">
 						<img
 							src={footerLogo}
 							alt="Greenway Products"
-							className="h-10 w-auto mx-auto ml-6"
+							className="h-10 w-auto"
 						/>
 					</NavLink>
 				</div>
@@ -132,13 +132,13 @@ const Navbar = () => {
 				</div>
 
 				{/* Center menu for larger screens */}
-				<div className="navbar-end hidden lg:flex font-regular text-lg">
-					<ul className="menu menu-horizontal border-none rounded-none space-x-4 sm:space-x-2 flex-nowrap">
-						{" "}
+				<div className="hidden lg:flex font-regular">
+					<ul className="menu menu-horizontal border-none rounded-none flex-nowrap buttontext p-0 m-0">
+	
 						{/* Increased space between nav items */}
 						<li>
 							<NavLink
-								className={({ isActive }) => `text-lg 
+								className={({ isActive }) => `
 									${
 										isActive
 											? "text-primary underline decoration-2 underline-offset-4 font-bold"
@@ -154,7 +154,7 @@ const Navbar = () => {
 						</li>
 						<li>
 							<NavLink
-								className={({ isActive }) => `text-lg 
+								className={({ isActive }) => `
 								${
 									isActive
 										? "text-primary underline decoration-2 underline-offset-4 font-bold "
@@ -170,7 +170,7 @@ const Navbar = () => {
 						</li>
 						<li>
 							<NavLink
-								className={({ isActive }) => `text-lg 
+								className={({ isActive }) => `
 								${
 									isActive
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
@@ -186,7 +186,7 @@ const Navbar = () => {
 						</li>
 						<li>
 							<NavLink
-								className={({ isActive }) => `text-lg 
+								className={({ isActive }) => ` 
 							${
 								isActive
 									? "text-primary underline decoration-2 underline-offset-4 font-bold"
@@ -202,7 +202,7 @@ const Navbar = () => {
 						</li>
 						<li>
 							<NavLink
-								className={({ isActive }) => `text-lg 
+								className={({ isActive }) => `
 								${
 									isActive
 										? "text-primary underline decoration-2 underline-offset-4 font-bold"
