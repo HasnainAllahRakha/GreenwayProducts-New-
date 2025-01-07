@@ -1,10 +1,14 @@
 import React from "react";
 
+//Common  Components
 import TopContent from "../../Component/User/Common/TopContent";
 import Content from "../../Component/User/Common/Content";
+
+//Exclusive Components 
 import AboutCard from "../../Component/User/About/AboutCard";
 import AboutCustomers from "../../Component/User/About/AboutCustomers";
 
+//Text
 import { aboutUs } from "../../staticText";
 
 //Images

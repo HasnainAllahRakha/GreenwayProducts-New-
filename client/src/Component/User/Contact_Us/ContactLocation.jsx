@@ -1,6 +1,6 @@
 import React from "react";
-import PakistanOffice from "../../assets/PakistanOffice.png";
-import DubaiOffice from "../../assets/DubaiOffice.png";
+import PakistanOffice from "/User/Contact_Us/Location/PakistanOffice.png";
+import DubaiOffice from "/User/Contact_Us/Location/DubaiOffice.png";
 import { FaPhoneAlt, FaWhatsapp, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
 const ContactLocation = () => {

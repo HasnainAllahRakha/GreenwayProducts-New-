@@ -1,11 +1,19 @@
 import React from "react";
-import ContactLocation from "../components/ContactUsPage/ContactLocation";
-import ContactForm from "../components/ReuseableComponents/ContactForm";
-import TopContent from "../../components/ReuseableComponents/TopContent";
-import MobilePhone from "../assets/MobilePhone.png";
-import Content from "../../components/ReuseableComponents/Content";
-import factory3 from "../assets/factory3.JPG";
+
+//Common  Components
+import TopContent from "../../Component/User/Common/TopContent";
+import Content from "../../Component/User/Common/Content";
+import ContactForm from "../../Component/User/Common/ContactForm";
+
+//Exclusive Components 
+import ContactLocation from "../../Component/User/Contact_Us/ContactLocation";
+
+//Text
 import { contactUs } from "../../staticText";
+
+//Images
+import MobilePhone from "/User/Contact_Us/MobilePhone.png";
+import factory3 from "/User/Contact_Us/factory3.JPG";
 
 const ContactUs = () => {
   return (

@@ -5,7 +5,7 @@ import ScrollToTop from "../Component/User/Common/ScrollToTop";
 import Home from "../Pages/User/Home.Page";
 import AboutUs from "../Pages/User/About_Us.Page";
 import Blog from "../Pages/User/Blog.Page";
-// import ContactUs from "../Pages/User/Contact_Us.Page";
+import ContactUs from "../Pages/User/Contact_Us.Page";
 // import Product from "../Pages/User/Product.Page";
 // import ProductDetails from "../Pages/User/ProductDetails.Page";
 // import { Contact} from "lucide-react";
@@ -43,10 +43,10 @@ const router = createBrowserRouter([
         path: "/blog",
         element: <Blog />,
       },
-      // {
-      //   path: "/contactus",
-      //   element: <ContactUs/>
-      // }
+      {
+        path: "/contactus",
+        element: <ContactUs/>
+      }
       // ,
       // {
       //   path: "/products",
