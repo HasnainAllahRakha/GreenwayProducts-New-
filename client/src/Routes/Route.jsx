@@ -1,13 +1,13 @@
 import { createBrowserRouter } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import User from "../Layout/User/User.Layout"
-import ScrollToTop from "../components/Common/ScrollToTop";
+import ScrollToTop from "../Component/User/Common/ScrollToTop";
 import Home from "../Pages/User/Home.Page";
-// import AboutUs from "../pages/AboutUs";
-// import Blog from "../pages/Blog";
-// import ContactUs from "../pages/ContactUs";
-// import Product from "../pages/Product";
-// import ProductDetails from "../pages/ProductDetails";
+// import AboutUs from "../Pages/User/About_Us.Page";
+// import Blog from "../Pages/User/Blog.Page";
+// import ContactUs from "../Pages/User/Contact_Us.Page";
+// import Product from "../Pages/User/Product.Page";
+// import ProductDetails from "../Pages/User/ProductDetails.Page";
 // import { Contact} from "lucide-react";
 
 const router = createBrowserRouter([
