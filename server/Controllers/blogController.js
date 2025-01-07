@@ -21,13 +21,13 @@ exports.createBlog = async (req, res) => {
         .json({ status: false, messsage: "Content is required" });
     }
 
-    // Save the data and image URL to MongoDB
     const blog = new Blog({
       title,
       content,
       author,
     });
 
+    // upload image on db and cloudinary
     const folderName = "Greenway";
 
     // Handle banner image upload
