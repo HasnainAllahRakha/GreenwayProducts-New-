@@ -19,9 +19,9 @@ const Showcase = () => {
         <div className="w-1/2">
           <h2 className="font-regular heading">EXPLORE</h2>
 		  <div className="spaceItems">
-          <h1 className="font-bold heading">
+          <h1 className="heading">
             GREENWAY
-            <p className="bg-primary font-bold text-white inline-block heading px-2 py-2">
+            <p className="bg-primary text-white inline-block heading px-2 py-2">
               PRODUCTS
             </p>
           </h1>
