@@ -1,0 +1,62 @@
+import { createBrowserRouter } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+import User from "../Layout/User/User.Layout"
+import ScrollToTop from "../Component/User/Common/ScrollToTop";
+import Home from "../Pages/User/Home.Page";
+import AboutUs from "../Pages/User/About_Us.Page";
+import Blog from "../Pages/User/Blog.Page";
+import ContactUs from "../Pages/User/Contact_Us.Page";
+// import Product from "../Pages/User/Product.Page";
+// import ProductDetails from "../Pages/User/ProductDetails.Page";
+// import { Contact} from "lucide-react";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: (
+      <>
+        <ScrollToTop />
+        <ToastContainer
+          position="top-center"
+          autoClose={5000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+        />
+        <User/>
+      </>
+    ),
+    children: [
+      {
+        path: "",
+        element: <Home />,
+      },
+      {
+        path: "/aboutus",
+        element: <AboutUs />,
+      },
+      {
+        path: "/blog",
+        element: <Blog />,
+      },
+      {
+        path: "/contactus",
+        element: <ContactUs/>
+      }
+      // ,
+      // {
+      //   path: "/products",
+      //   element:<Product/>
+      // },
+      // {
+      //   path: "/product/:id",
+      //   element:<ProductDetails/>
+      // }
+    ],
+  },
+]);
+export default router;

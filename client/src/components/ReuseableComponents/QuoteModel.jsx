@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import config from "../../config/config";
+import config from "../../Config/config";
 
 const QuoteModal = ({ setIsModalOpen, product }) => {
 	const [successMessage, setSuccessMessage] = useState("");
