@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import Hero1 from "/User/Home/Hero/Hero1.png";
+import Hero1 from "/User/Home/Hero/Hero1.jpg";
 import Hero2 from "/User/Common/Hero2.png";
 import { Link } from "react-router-dom";
 const Hero = () => {
