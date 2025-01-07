@@ -15,6 +15,15 @@
 .button {
   @apply py-3;
 }
+.container_difference{
+  @apply gap-3 md:gap-6 lg:gap-12
+}
+.spaceItems{
+  @apply space-y-5
+}
+.homeCategory{
+  @apply space-y-6
+}
 
 /* Font Configuration */
 .title {

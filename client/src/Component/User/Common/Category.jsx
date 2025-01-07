@@ -124,16 +124,16 @@ export function Category({ shouldDisplay }) {
 	};
 
 	return (
-		<div className="bg-white py-12 px-4 sm:px-6 lg:px-8">
+		<div className="bg-white child_container">
 			<h2
-				className="text-4xl font-bold uppercase text-center mb-4 text-gray-800"
+				className="font-bold uppercase text-center text-gray-800 title"
 				style={{ display: shouldDisplay ? "none" : "block" }}
 			>
 				Our Categories
 			</h2>
 			{loading && <Loader />}
 			{error && <div className="text-red-500 text-center mb-4">{error}</div>}
-			<div className="flex items-center justify-between relative mx-auto lg:mx-15">
+			<div className="flex items-center justify-between relative homeCategory">
 				<button
 					onClick={moveLeft}
 					className="bg-primary w-12 h-12 flex items-center justify-center rounded-full hover:bg-primary transition duration-300 text-white"
@@ -141,11 +141,11 @@ export function Category({ shouldDisplay }) {
 					❮
 				</button>
 
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6 px-8 sm:px-12 md:px-16 lg:px-20 flex-grow mt-6">
+				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 container_difference">
 					{visibleCategories.map((item, index) => (
 						<div
 							key={`${item._id}-${index}`}
-							className="flex flex-col items-center pt-6 transition-all duration-500 ease-out"
+							className="flex flex-col items-center transition-all duration-500 ease-out"
 						>
 							<div className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden">
 								<button
@@ -166,10 +166,11 @@ export function Category({ shouldDisplay }) {
 									/>
 								</button>
 							</div>
-							<h3 className="mt-4 sm:mt-7 text-base sm:text-[20px] font-medium text-center">
+					
+							<h3 className="font-medium content text-center">
 								{item.name}
 							</h3>
-							<h3 className="mt-2 text-base sm:text-sm font-light text-center">
+							<h3 className="font-light text-center content">
 								Sub-Category: {subCategoryCounts[item._id] || 0}
 							</h3>
 						</div>
