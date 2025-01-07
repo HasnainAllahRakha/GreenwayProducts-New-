@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 
 import Hero from "../../Component/User/Home/Hero"
-// import Showcase from "../../components/User/Home/Showcase";
-// import Category from "../../components/Common/User/Category";
+import Category from "../../Component/User/Common/Category"
+// import Showcase from "../../Component/User/Home/Showcase";
+;
 // import PremiumCollection from "../../components/Common/User/PremiumCollection";
 // import ContactForm from "../../components/Common/User/ContactForm";
 // import Catalog from "../../components/Common/User/Catalog";
@@ -42,9 +43,9 @@ const Home = () => {
       {/* Main content */}
       <div className="home-content">
         <Hero/>
-        {/* <Category />
-        <Showcase />
-        <PremiumCollection />
+        <Category />
+        {/* <Showcase /> */}
+        {/* <PremiumCollection />
         <ContactForm />
         <Catalog /> */}
       </div>

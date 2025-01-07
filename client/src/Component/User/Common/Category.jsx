@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { fetchCategoryUrl } from "../../Urls";
-import Loader from "../../Common/Loader"
-import noimage from "../../assets/noimage.png";
+import { fetchCategoryUrl } from "../../../Urls";
+import Loader from "./Loader"
+import noimage from "/Common/noimage.png";
 import { useNavigate } from "react-router-dom";
-import config from "../../config/config";
+import config from "../../../Config/config";
 
 export function Category({ shouldDisplay }) {
 	const navigate = useNavigate();
