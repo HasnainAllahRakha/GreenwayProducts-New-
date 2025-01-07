@@ -7,8 +7,8 @@
   @apply px-7 md:px-14 lg:px-28    py-6 md:py-12 lg:py-24;
 }
 .isolate_bars {
-	@apply px-7 md:px-14 lg:px-28    py-2 md:py-3 lg:py-4;
-  }
+  @apply px-7 md:px-14 lg:px-28    py-2 md:py-3 lg:py-4;
+}
 .child_container {
   @apply px-7 md:px-14 lg:px-28    pt-6 md:pt-12 lg:pt-24;
 }
