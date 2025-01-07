@@ -2,7 +2,7 @@ import React from "react";
 
 //Common  Components
 import TopContent from "../../Component/User/Common/TopContent";
-import Content from "../../Component/User/Common/Content";
+import RightContent from "../../Component/User/Common/RightContent.common";
 import ContactForm from "../../Component/User/Common/ContactForm";
 
 //Exclusive Components 
@@ -23,7 +23,7 @@ const ContactUs = () => {
         headingText="CONTACT US"
         breadcrumbText="/ContactUs"
       />
-      <Content items={contactUs} image1={factory3} />
+      <RightContent items={contactUs} image1={factory3} />
       <ContactForm />
       <ContactLocation />
     </>
