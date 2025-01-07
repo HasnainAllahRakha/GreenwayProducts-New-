@@ -100,7 +100,6 @@ function App() {
 				<Route path="/blog" element={<Blog />} />
 				<Route path="/contactus" element={<ContactUs />} />
 				<Route path="/product/:id" element={<ProductDetails />} />
-				<Route path="/mops" element={<Mops />} />
 				<Route path="/categoryShow/:name" element={<CategoryShow />} />
 
 				{/* Protected auth routes - redirect to admin if already logged in */}
