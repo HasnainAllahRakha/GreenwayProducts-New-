@@ -1,7 +1,7 @@
 import React from "react";
 import { Outlet } from "react-router-dom";
-import Navbar from "../../components/Common/User/Navbar";
-import Footer from "../../components/Common/User/Footer";
+import Navbar from "../../components/User/Common/Navbar";
+import Footer from "../../components/User/Common/Footer";
 
 const Main = () => {
   return (
