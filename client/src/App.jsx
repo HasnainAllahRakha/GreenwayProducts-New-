@@ -3,8 +3,6 @@ import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { fetchUserPermissions } from "./redux/reducers/userRoleSlice.js";
 import { Route, Routes, useLocation, Navigate } from "react-router-dom";
-import Navbar from "./components/ReuseableComponents/Navbar.jsx";
-import Footer from "./components/ReuseableComponents/Footer.jsx";
 import Home from "./pages/Home.jsx";
 import Product from "./pages/Product.jsx";
 import ContactUs from "./pages/ContactUs.jsx";
