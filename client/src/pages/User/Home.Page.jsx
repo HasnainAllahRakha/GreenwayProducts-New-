@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 
 import Hero from "../../Component/User/Home/Hero"
 import Category from "../../Component/User/Common/Category"
-import Showcase from "../../Component/User/Home/Showcase";
+// import Showcase from "../../Component/User/Home/Showcase";
 
 // import PremiumCollection from "../../components/Common/User/PremiumCollection";
 // import ContactForm from "../../components/Common/User/ContactForm";
@@ -44,7 +44,7 @@ const Home = () => {
       <div className="home-content">
         <Hero/>
         <Category />
-        <Showcase />
+        {/* <Showcase /> */}
         {/* <PremiumCollection />
         <ContactForm />
         <Catalog /> */}
