@@ -12,9 +12,9 @@ const Hero = () => {
           BUY TOP QUALITY
           <br />
           CLEANING
-          <span className="bg-primary text-white px-1 mx-1 mt-2 inline-block">
+          <p className="bg-primary text-white px-2 mt-3 py-2 inline-block">
             PRODUCTS
-          </span>
+          </p>
         </>
       ),
       description:
@@ -26,9 +26,9 @@ const Hero = () => {
       heading: (
         <>
           OUR EXHIBITION HIGHLIGHTS TO
-          <span className="bg-primary text-white px-2 mt-2 inline-block">
+          <p className="bg-primary text-white px-2 mt-3 py-2 inline-block">
             GALLERY
-          </span>
+          </p>
         </>
       ),
       description: `Check out highlights from our past exhibition, where 
@@ -63,9 +63,9 @@ you to all our visitors for your support!`,
       style={{ backgroundImage: `url("/User/Home/Hero/Background.svg")` }}
       className=" bg-cover flex items-center isolate_container justify-between"
     >
-      <div className="mx-auto flex flex-col lg:flex-row items-center justify-between">
+      <div className="mx-auto flex flex-col lg:flex-row items-center justify-between container_difference">
         {/* Left side content */}
-        <div className="lg:w-1/2 text-center lg:text-left">
+        <div className="lg:w-1/2 text-center lg:text-left spaceItems">
           <h1
             className={`heading font-medium uppercase  text-text leading-tight transition-opacity duration-500 ease-in-out ${
               isContentVisible ? "opacity-100" : "opacity-0"
@@ -98,7 +98,7 @@ you to all our visitors for your support!`,
           <img
             src={image}
             alt="Cleaning Products"
-            className={`scale-110 w-full h-[500px] object-cover transition-opacity duration-500 ease-in-out ${
+            className={`w-full h-[500px] object-cover transition-opacity duration-500 ease-in-out ${
               isContentVisible ? "opacity-100" : "opacity-0"
             }`}
           />

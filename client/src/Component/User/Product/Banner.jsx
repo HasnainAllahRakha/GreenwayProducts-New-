@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Banner1 from "../../assets/Banner1.png";
+import Banner1 from "/User/Product/Banner/Banner1.png";
 
 const Banner = () => {
   const slides = [

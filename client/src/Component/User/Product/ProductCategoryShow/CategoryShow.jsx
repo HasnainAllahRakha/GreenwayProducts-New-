@@ -1,10 +1,14 @@
 import React, { useState } from "react";
 import { useParams, useLocation } from "react-router-dom";
-import TopContent from "../../ReuseableComponents/TopContent";
-import ProductCategoryShow from "../../../assets/ProductCategoryShow.png";
-import Catalog from "../../ReuseableComponents/Catalog";
-import CategoriesProducts from "../../ReuseableComponents/CategoriesProduct";
-import SubCategory from "../../ReuseableComponents/subCategory";
+
+//Common Component
+import TopContent from "../../Common/TopContent";
+import Catalog from "../../Common/Catalog";
+import CategoriesProducts from "../../Common/CategoriesProduct";
+import SubCategory from "../../Common/subCategory";
+
+//Images
+import ProductCategoryShow from "/User/Product/Category/ProductCategoryShow.png";
 
 const CategoryShow = () => {
   const { name } = useParams();

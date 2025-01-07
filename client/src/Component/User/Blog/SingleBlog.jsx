@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import noimage from "../../assets/noimage.png"; // Import default image
-import config from "../../config/config";
+import noimage from "/Common/noimage.png"; // Import default image
+import config from "../../../config/config";
 
 const SingleBlog = () => {
 	const { blogId } = useParams();
