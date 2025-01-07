@@ -8,8 +8,8 @@ import Blog from "../Pages/User/Blog.Page";
 import ContactUs from "../Pages/User/Contact_Us.Page";
 import Product from "../Pages/User/Product.Page";
 import ProductDetails from "../Pages/User/Product_Details.Page";
-import CategoryShow from "../Component/User/Product/ProductCategoryShow/CategoryShow"
-import SingleBlog from "../Component/User/Blog/SingleBlog"
+// import CategoryShow from "../Component/User/Product/ProductCategoryShow/CategoryShow"
+// import SingleBlog from "../Component/User/Blog/SingleBlog"
 
 const router = createBrowserRouter([
   {
@@ -57,15 +57,15 @@ const router = createBrowserRouter([
         path: "/product/:id",
         element:<ProductDetails/>
       }
-      ,
-      {
-        path:"/categoryShow/:name",
-        element:<CategoryShow />
-      },
-      {
-        path:"/single-blog/:blogId",
-        element:<SingleBlog />
-      }
+      // ,
+      // {
+      //   path:"/categoryShow/:name",
+      //   element:<CategoryShow />
+      // },
+      // {
+      //   path:"/single-blog/:blogId",
+      //   element:<SingleBlog />
+      // }
     ],
    
   },
