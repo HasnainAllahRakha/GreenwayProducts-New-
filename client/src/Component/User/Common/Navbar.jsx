@@ -68,11 +68,11 @@ const Navbar = () => {
 				</div>
 
 				{/* Dropdown button - Moved to the right side */}
-				<div className="ml-auto md:hidden relative">
+				<div className="ml-auto lg:hidden relative">
 					<div
 						tabIndex={0}
 						role="button"
-						className="btn btn-ghost"
+						className="btn btn-ghost p-0 m-0"
 						onClick={() => setIsDropdownOpen(!isDropdownOpen)}
 					>
 						<svg
@@ -97,7 +97,7 @@ const Navbar = () => {
 						className={`menu menu-sm absolute right-0 mt-2 bg-base-100 rounded-box shadow-lg w-52 p-2 transition-all duration-300 ease-in-out z-50 transform ${
 							isDropdownOpen ? "translate-y-0" : "translate-y-[-20px] hidden"
 						}`}
-						style={{ top: "100%", left: "-150px" }}
+						style={{ top: "100%", left: "-170px" }}
 					>
 						<li>
 							<NavLink to="/" onClick={() => handleClick("/")}>
