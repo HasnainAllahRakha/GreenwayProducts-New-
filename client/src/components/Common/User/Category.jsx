@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { fetchCategoryUrl } from "../../Urls";
-import Loader from "./Loader";
+import Loader from "../../Common/Loader"
 import noimage from "../../assets/noimage.png";
 import { useNavigate } from "react-router-dom";
 import config from "../../config/config";
