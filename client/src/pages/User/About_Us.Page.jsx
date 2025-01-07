@@ -13,7 +13,7 @@ import TopContent from "../../Component/User/Common/TopContent";
 // import machine from "../assets/machine.png";
 // import factory1 from "../assets/factory1.JPG";
 // import factory2 from "../assets/factory2.png";
-// import Hero2 from "../assets/Hero2.png";
+import Hero2 from "/User/Common/Hero2.png";
 
 const AboutUs = () => {
 	return (
