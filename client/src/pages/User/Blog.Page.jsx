@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import TopContent from "../../components/ReuseableComponents/TopContent";
-import BlogBG from "../assets/BlogBG.png";
-import AllBlogs from "../components/Blog/AllBlogs";
+import TopContent from "../../Component/User/Common/TopContent";
+import BlogBG from "/User/Blog/BlogBG.png";
+import AllBlogs from "../../Component/User/Blog/AllBlogs";
 
 const Blog = () => {
 	return (

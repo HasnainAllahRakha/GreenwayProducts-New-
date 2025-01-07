@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import noimage from "../../assets/noimage.png";
+import noimage from "/Common/noimage.png";
 
 const BlogCard = ({
 	image = noimage,

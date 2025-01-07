@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import BlogCard from "./BlogCard";
-import Loader from "../ReuseableComponents/Loader";
-import SearchBarBlog from "../ReuseableComponents/SearchBarBlog";
-import { blogsUrl } from "../../Urls";
-import config from "../../config/config";
+import Loader from "../Common/Loader";
+import SearchBarBlog from "./Common/SearchBarBlog";
+import { blogsUrl } from "../../../Urls";
+import config from "../../../Config/config";
 
 const AllBlogs = () => {
   const [blogs, setBlogs] = useState([]);
