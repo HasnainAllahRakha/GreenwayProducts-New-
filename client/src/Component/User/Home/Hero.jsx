@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import Hero1 from "/User/Home/Hero/Hero1.png";
+import Hero1 from "/User/Home/Hero/Hero1.jpg";
 import Hero2 from "/User/Common/Hero2.png";
 import { Link } from "react-router-dom";
 const Hero = () => {
@@ -67,7 +67,7 @@ you to all our visitors for your support!`,
         {/* Left side content */}
         <div className="lg:w-1/2 text-center lg:text-left spaceItems">
           <h1
-            className={`heading font-medium uppercase  text-text leading-tight transition-opacity duration-500 ease-in-out ${
+            className={`title  uppercase  text-text leading-tight transition-opacity duration-500 ease-in-out ${
               isContentVisible ? "opacity-100" : "opacity-0"
             }`}
           >
