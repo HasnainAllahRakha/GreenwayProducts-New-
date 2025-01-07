@@ -1,7 +1,13 @@
 import React, { useState } from "react";
+
+//Common  Components
 import TopContent from "../../Component/User/Common/TopContent";
-import BlogBG from "/User/Blog/BlogBG.png";
+
+//Exclusive Components 
 import AllBlogs from "../../Component/User/Blog/AllBlogs";
+
+//Images
+import BlogBG from "/User/Blog/BlogBG.png";
 
 const Blog = () => {
 	return (
