@@ -1,5 +1,5 @@
 import React from "react";
-import pattern from "../../assets/pattern.png";
+import pattern from "/User/About/AboutCard/pattern.png";
 
 const AboutCard = () => {
 	return (

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { AboutCustomersUrl } from "../../Urls";
-import Loader from "../../components/ReuseableComponents/Loader";
-import config from "../../config/config";
+import { AboutCustomersUrl } from "../../../Urls";
+import Loader from "../../../Component/User/Common/Loader";
+import config from "../../../config/config";
 
 const AboutCustomers = () => {
 	const [currentIndex, setCurrentIndex] = useState(0);

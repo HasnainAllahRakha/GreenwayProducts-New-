@@ -1,18 +1,15 @@
 import React from "react";
 
 import TopContent from "../../Component/User/Common/TopContent";
+import Content from "../../Component/User/Common/Content";
+import AboutCard from "../../Component/User/About/AboutCard";
+import AboutCustomers from "../../Component/User/About/AboutCustomers";
 
-
-// import AboutCard from "../components/AboutPage/AboutCard";
-
-// import AboutCustomers from "../components/AboutPage/AboutCustomers";
-// import Content from "../../components/ReuseableComponents/Content";
-// import { aboutUs } from "../../staticText";
+import { aboutUs } from "../../staticText";
 
 //Images
-// import machine from "../assets/machine.png";
-// import factory1 from "../assets/factory1.JPG";
-// import factory2 from "../assets/factory2.png";
+import machine from "/User/About/machine.png";
+import factory1 from "/User/About/factory1.JPG";
 import Hero2 from "/User/Common/Hero2.png";
 
 const AboutUs = () => {
@@ -23,9 +20,9 @@ const AboutUs = () => {
 				headingText="ABOUT US"
 				breadcrumbText="/AboutUs"
 			/>
-			{/* <Content items={aboutUs} image1={factory1} image2={Hero2} />
+			<Content items={aboutUs} image1={factory1} image2={Hero2} />
 			<AboutCard />
-			<AboutCustomers /> */}
+			<AboutCustomers />
 		</>
 	);
 };
