@@ -1,10 +1,10 @@
 // PremiumCollection.js
 import React, { useState, useEffect } from "react";
-import ProductModal from "../Modals/ProductModal";
-import noImage from "../../assets/noimage.png";
+import ProductModal from "./Modals/ProductModal";
+import noImage from "/Common/noimage.png";
 import { useNavigate } from "react-router-dom";
-import config from "../../config/config";
-import { categoryBasedProduct, subCategoryBasedProduct } from "../../Urls";
+import config from "../../../Config/config";
+import { categoryBasedProduct, subCategoryBasedProduct } from "../../../Urls";
 import Loader from "./Loader";
 
 const ProductCards = ({ categoryId, check }) => {
