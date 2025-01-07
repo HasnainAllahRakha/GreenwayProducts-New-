@@ -1,10 +1,14 @@
 import React, { useState, useEffect, useRef } from "react";
-import Form from "../../assets/Form.png";
-import achievement from "../../assets/achievement.png";
-import smallFactory from "../../assets/smallFactory.png";
-import trust from "../../assets/trust.png";
 import { useForm } from "react-hook-form";
-import config from "../../config/config";
+import config from "../../../Config/config";
+
+
+//Images
+import Form from "/User/Common/ContactForm/Form.png";
+import achievement from "/User/Common/ContactForm/achievement.png";
+import smallFactory from "/User/Common/ContactForm/smallFactory.png";
+import trust from "/User/Common/ContactForm/trust.png";
+
 
 const ContactForm = () => {
   const [successMessage, setSuccessMessage] = useState("");

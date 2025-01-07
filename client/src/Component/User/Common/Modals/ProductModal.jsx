@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import config from "../../../config/config.js";
-import noimage from "../../assets/noimage.png";
+import config from "../../../../Config/config";
+import noimage from "/Common/noimage.png";
 
 import { HiArrowLongRight } from "react-icons/hi2";
 const ProductModal = ({ isOpen, onClose, product }) => {

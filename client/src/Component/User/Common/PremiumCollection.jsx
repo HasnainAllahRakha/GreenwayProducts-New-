@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import config from "../../config/config";
-import ProductModal from "../Modals/ProductModal";
+import config from "../../../Config/config";
+import ProductModal from "./Modals/ProductModal";
 import { useNavigate } from "react-router-dom";
-import noimage from "../../assets/noimage.png";
-import { productsUrl } from "../../Urls";
+import noimage from "/Common/noimage.png";
+import { productsUrl } from "../../../Urls";
 
 const PremiumCollection = () => {
 	const [isModalOpen, setIsModalOpen] = useState(false);

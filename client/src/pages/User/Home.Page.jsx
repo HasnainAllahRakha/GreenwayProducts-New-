@@ -3,10 +3,9 @@ import React, { useState, useEffect } from "react";
 import Hero from "../../Component/User/Home/Hero"
 import Category from "../../Component/User/Common/Category"
 import Showcase from "../../Component/User/Home/Showcase";
-
-// import PremiumCollection from "../../components/Common/User/PremiumCollection";
-// import ContactForm from "../../components/Common/User/ContactForm";
-// import Catalog from "../../components/Common/User/Catalog";
+import PremiumCollection from "../../Component/User/Common/PremiumCollection";
+import ContactForm from "../../Component/User/Common/ContactForm";
+import Catalog from "../../Component/User/Common/Catalog";
 
 const Home = () => {
   const [showSplash, setShowSplash] = useState(false);
@@ -45,9 +44,9 @@ const Home = () => {
         <Hero/>
         <Category />
         <Showcase />
-        {/* <PremiumCollection />
+        <PremiumCollection />
         <ContactForm />
-        <Catalog /> */}
+        <Catalog />
       </div>
 
       {/* Splash screen */}

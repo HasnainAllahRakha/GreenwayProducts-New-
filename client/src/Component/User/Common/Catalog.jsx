@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { toast } from "react-toastify"; // Import toastify
 import "react-toastify/dist/ReactToastify.css"; // Import toastify styles
-import { catalogUrl } from "../../Urls";
+import { catalogUrl } from "../../../Urls";
 
 const Catalog = () => {
 	const [email, setEmail] = useState(""); // State to hold the email input
