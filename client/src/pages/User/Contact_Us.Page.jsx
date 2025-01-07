@@ -1,11 +1,11 @@
 import React from "react";
 import ContactLocation from "../components/ContactUsPage/ContactLocation";
 import ContactForm from "../components/ReuseableComponents/ContactForm";
-import TopContent from "../components/ReuseableComponents/TopContent";
+import TopContent from "../../components/ReuseableComponents/TopContent";
 import MobilePhone from "../assets/MobilePhone.png";
-import Content from "../components/ReuseableComponents/Content";
+import Content from "../../components/ReuseableComponents/Content";
 import factory3 from "../assets/factory3.JPG";
-import { contactUs } from "../staticText";
+import { contactUs } from "../../staticText";
 
 const ContactUs = () => {
   return (
