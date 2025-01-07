@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 
-import Hero from "../../components/User/Home/Hero";
-import Showcase from "../../components/User/Home/Showcase";
-import Category from "../../components/Common/User/Category";
-import PremiumCollection from "../../components/Common/User/PremiumCollection";
-import ContactForm from "../../components/Common/User/ContactForm";
-import Catalog from "../../components/Common/User/Catalog";
+import Hero from "../../Component/User/Home/Hero"
+// import Showcase from "../../components/User/Home/Showcase";
+// import Category from "../../components/Common/User/Category";
+// import PremiumCollection from "../../components/Common/User/PremiumCollection";
+// import ContactForm from "../../components/Common/User/ContactForm";
+// import Catalog from "../../components/Common/User/Catalog";
 
 const Home = () => {
   const [showSplash, setShowSplash] = useState(false);
@@ -41,12 +41,12 @@ const Home = () => {
     <div className="main-container">
       {/* Main content */}
       <div className="home-content">
-        <Hero />
-        <Category />
+        <Hero/>
+        {/* <Category />
         <Showcase />
         <PremiumCollection />
         <ContactForm />
-        <Catalog />
+        <Catalog /> */}
       </div>
 
       {/* Splash screen */}

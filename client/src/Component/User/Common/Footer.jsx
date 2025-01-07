@@ -1,6 +1,6 @@
 import React from "react";
-import footerLogo from "../../assets/footerLogo.svg";
-import footerBg from "../../assets/footerBg.png";
+import footerLogo from "/User/Common/NavigatorLogo.svg";
+import footerBg from "/User/Footer/footerBg.png";
 import { useNavigate, Link } from "react-router-dom";
 
 const Footer = () => {

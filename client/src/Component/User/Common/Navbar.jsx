@@ -1,8 +1,7 @@
 import React, { useState, useRef } from "react";
-import footerLogo from "../../assets/footerLogo.svg";
-import bgHeader from "../../assets/bgHeader.png";
+import footerLogo from "/User/Common/NavigatorLogo.svg";
+import bgHeader from "/User/Navbar/bgHeader.png";
 import { useNavigate, NavLink } from "react-router-dom";
-import SearchBarNew from "../ReuseableComponents/SearchBarNew";
 import { FaFacebookF } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa6";
 import { FaLinkedinIn } from "react-icons/fa6";

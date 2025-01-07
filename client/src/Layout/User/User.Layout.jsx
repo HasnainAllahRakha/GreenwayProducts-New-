@@ -1,9 +1,9 @@
 import React from "react";
 import { Outlet } from "react-router-dom";
-import Navbar from "../../components/User/Common/Navbar";
-import Footer from "../../components/User/Common/Footer";
+import Navbar from "../../Component/User/Common/Navbar";
+import Footer from "../../Component/User/Common/Footer";
 
-const Main = () => {
+const User = () => {
   return (
     <>
       <Navbar />
@@ -13,4 +13,4 @@ const Main = () => {
   );
 };
 
-export default Main;
+export default User;

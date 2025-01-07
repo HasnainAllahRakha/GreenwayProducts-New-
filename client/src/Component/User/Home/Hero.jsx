@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import Hero1 from "../../assets/Hero1.png";
-import Hero2 from "../../assets/Hero2.png";
+import Hero1 from "/User/Home/Hero/Hero1.png";
+import Hero2 from "/User/Home/Hero/Hero2.png";
 import { Link } from "react-router-dom";
 const Hero = () => {
   // Array of content data to switch between
@@ -60,7 +60,7 @@ you to all our visitors for your support!`,
 
   return (
     <div
-      style={{ backgroundImage: `url("/Background.svg")` }}
+      style={{ backgroundImage: `url("/User/Home/Hero/Background.svg")` }}
       className=" bg-cover flex items-center justify-center px-2 py-6 mt-1"
     >
       <div className="mx-auto px-12 flex flex-col lg:flex-row items-center justify-between space-y-8 lg:space-y-10 lg:space-x-10 pb-10">
