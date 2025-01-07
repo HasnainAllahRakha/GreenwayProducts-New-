@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
-import QuoteModal from "../../ReuseableComponents/QuoteModel";
+import QuoteModal from "../../../ReuseableComponents/QuoteModel";
 import { useParams } from "react-router-dom";
-import config from "../../../config/config";
+import config from "../../../../Config/config";
 import noImage from "../../../assets/noimage.png";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import Loader from "../../ReuseableComponents/LoaderAdmin";
+import Loader from "../../../ReuseableComponents/LoaderAdmin";
 
 const PhotosTables = () => {
   const navigate = useNavigate();

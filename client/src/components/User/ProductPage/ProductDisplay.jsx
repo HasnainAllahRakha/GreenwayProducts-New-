@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Loader from "../ReuseableComponents/Loader";
 import noimage from "../../assets/noimage.png";
-import { fetchCategoryUrl } from "../../Urls";
-import config from "../../config/config";
+import { fetchCategoryUrl } from "../../../Urls";
+import config from "../../../config/config";
 import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ name, image, data, subCategoryCount }) => {
