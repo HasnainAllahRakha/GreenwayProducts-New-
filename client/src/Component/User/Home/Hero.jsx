@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Hero1 from "/User/Home/Hero/Hero1.png";
-import Hero2 from "/User/Home/Hero/Hero2.png";
+import Hero2 from "/User/Common/Hero2.png";
 import { Link } from "react-router-dom";
 const Hero = () => {
   // Array of content data to switch between
@@ -61,32 +61,35 @@ you to all our visitors for your support!`,
   return (
     <div
       style={{ backgroundImage: `url("/User/Home/Hero/Background.svg")` }}
-      className=" bg-cover flex items-center justify-center px-2 py-6 mt-1"
+      className=" bg-cover flex items-center isolate_container justify-between"
     >
-      <div className="mx-auto px-12 flex flex-col lg:flex-row items-center justify-between space-y-8 lg:space-y-10 lg:space-x-10 pb-10">
+      <div className="mx-auto flex flex-col lg:flex-row items-center justify-between">
         {/* Left side content */}
-        <div className="lg:w-1/2 space-y-6 text-center lg:text-left">
+        <div className="lg:w-1/2 text-center lg:text-left">
           <h1
-            className={`text-4xl md:text-5xl font-medium uppercase  text-text leading-tight transition-opacity duration-500 ease-in-out ${
+            className={`heading font-medium uppercase  text-text leading-tight transition-opacity duration-500 ease-in-out ${
               isContentVisible ? "opacity-100" : "opacity-0"
             }`}
           >
             {heading}
           </h1>
           <p
-            className={`text-text font-regular text-justify normal-case sm:text-[20px] transition-opacity duration-500 ease-in-out ${
+            className={`text-text font-regular text-justify normal-case content transition-opacity duration-500 ease-in-out ${
               isContentVisible ? "opacity-100" : "opacity-0"
             }`}
           >
             {description}
           </p>
           {/* Button always visible */}
-          <div className="md:flex md:justify-center lg:justify-start">
-            <Link to="/contactus">
-              <button className="bg-primary text-white font-medium py-3 px-6 rounded-md hover:bg-sky-500 transition duration-300">
-                FREE QUOTE
-              </button>
-            </Link>
+          <div className=" w-full">
+            <div className="flex w-5/12">
+              {/* Set desired width here */}
+              <Link to="/contactus" className="w-full" > 
+                <button className=" w-full bg-primary text-white button rounded-md hover:bg-sky-500 transition duration-300">
+                  FREE QUOTE
+                </button>
+              </Link>
+            </div>
           </div>
         </div>
 
