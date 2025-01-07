@@ -3,7 +3,7 @@ import { ToastContainer } from "react-toastify";
 import User from "../Layout/User/User.Layout"
 import ScrollToTop from "../Component/User/Common/ScrollToTop";
 import Home from "../Pages/User/Home.Page";
-// import AboutUs from "../Pages/User/About_Us.Page";
+import AboutUs from "../Pages/User/About_Us.Page";
 // import Blog from "../Pages/User/Blog.Page";
 // import ContactUs from "../Pages/User/Contact_Us.Page";
 // import Product from "../Pages/User/Product.Page";
@@ -35,10 +35,10 @@ const router = createBrowserRouter([
         path: "",
         element: <Home />,
       },
-      // {
-      //   path: "/aboutus",
-      //   element: <AboutUs />,
-      // },
+      {
+        path: "/aboutus",
+        element: <AboutUs />,
+      },
       // {
       //   path: "/blog",
       //   element: <Blog />,
