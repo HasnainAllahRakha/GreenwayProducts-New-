@@ -21,19 +21,22 @@ exports.createBlog = async (req, res) => {
         .json({ status: false, messsage: "Content is required" });
     }
 
-    const localFilePath = path.resolve(req.file.path); // Get local file path
-    const folderName = "Greenway"; // Replace with desired Cloudinary folder name
-
-    // Upload to Cloudinary
-    const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
-
     // Save the data and image URL to MongoDB
     const blog = new Blog({
       title,
       content,
       author,
-      image: cloudinaryUrl,
     });
+
+    const folderName = "Greenway";
+
+    // Handle banner image upload
+    if (req.files && req.files["image"] && req.files["image"][0]) {
+      const bannerFile = req.files["image"][0];
+      const localFilePath = path.resolve(bannerFile.path);
+      const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
+      blog.image = cloudinaryUrl;
+    }
 
     await blog.save();
     res.status(201).json({
@@ -92,11 +95,13 @@ exports.updateBlogbyId = async (req, res) => {
         .json({ success: false, message: "Blog not found" });
     }
 
-    if (req.file) {
-      const localFilePath = path.resolve(req.file.path); // Get local file path
-      const folderName = "Greenway"; // Replace with desired Cloudinary folder name
+    // update image on db and cloudinary
+    const folderName = "Greenway";
 
-      // Upload to Cloudinary
+    // Handle banner image upload
+    if (req.files && req.files["image"] && req.files["image"][0]) {
+      const bannerFile = req.files["image"][0];
+      const localFilePath = path.resolve(bannerFile.path);
       const cloudinaryUrl = await uploadToCloudinary(
         localFilePath,
         folderName,
@@ -153,48 +158,48 @@ exports.deleteBlogById = async (req, res) => {
   }
 };
 
-exports.uploadImage = async (req, res) => {
-  const { id } = req.params;
-  try {
-    // Check if product with the same name or productCode already exists
-    const existingBlog = await Blog.findById(id);
-    if (!existingBlog) {
-      return res.status(400).json({
-        success: false,
-        message: "Blog Not found",
-      });
-    }
+// exports.uploadImage = async (req, res) => {
+//   const { id } = req.params;
+//   try {
+//     // Check if product with the same name or productCode already exists
+//     const existingBlog = await Blog.findById(id);
+//     if (!existingBlog) {
+//       return res.status(400).json({
+//         success: false,
+//         message: "Blog Not found",
+//       });
+//     }
 
-    // Check if images were uploaded
-    if (!req.file) {
-      return res
-        .status(400)
-        .json({ status: false, message: "No image uploaded" });
-    }
+//     // Check if images were uploaded
+//     if (!req.file) {
+//       return res
+//         .status(400)
+//         .json({ status: false, message: "No image uploaded" });
+//     }
 
-    // Delete the existing image file if it exists
-    if (existingBlog.image) {
-      const existingImagePath = path.join(__dirname, "..", existingBlog.image);
-      fs.unlink(existingImagePath, (err) => {
-        if (err) {
-          console.error("Error deleting existing image:", err.message);
-        }
-      });
-    }
+//     // Delete the existing image file if it exists
+//     if (existingBlog.image) {
+//       const existingImagePath = path.join(__dirname, "..", existingBlog.image);
+//       fs.unlink(existingImagePath, (err) => {
+//         if (err) {
+//           console.error("Error deleting existing image:", err.message);
+//         }
+//       });
+//     }
 
-    // Collect image URL
-    const imageUrl = `/uploads/blog_images/${req.file.filename}`;
-    if (existingBlog) {
-      existingBlog.image = imageUrl;
-      await existingBlog.save();
-      res.status(201).json({
-        status: true,
-        message: "Image uploaded Success",
-        data: existingBlog,
-      });
-    }
-  } catch (error) {
-    console.log(error.message);
-    res.status(500).json({ status: false, message: "Internal Server error" });
-  }
-};
+//     // Collect image URL
+//     const imageUrl = `/uploads/blog_images/${req.file.filename}`;
+//     if (existingBlog) {
+//       existingBlog.image = imageUrl;
+//       await existingBlog.save();
+//       res.status(201).json({
+//         status: true,
+//         message: "Image uploaded Success",
+//         data: existingBlog,
+//       });
+//     }
+//   } catch (error) {
+//     console.log(error.message);
+//     res.status(500).json({ status: false, message: "Internal Server error" });
+//   }
+// };
