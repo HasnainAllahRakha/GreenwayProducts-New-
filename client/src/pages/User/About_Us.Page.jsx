@@ -2,7 +2,8 @@ import React from "react";
 
 //Common  Components
 import TopContent from "../../Component/User/Common/TopContent";
-import Content from "../../Component/User/Common/Content";
+import LeftContent from "../../Component/User/Common/LeftContent.common";
+import RightContent from "../../Component/User/Common/RightContent.common";
 
 //Exclusive Components 
 import AboutCard from "../../Component/User/About/AboutCard";
@@ -24,7 +25,8 @@ const AboutUs = () => {
 				headingText="ABOUT US"
 				breadcrumbText="/AboutUs"
 			/>
-			<Content items={aboutUs} image1={factory1} image2={Hero2} />
+			<RightContent items={aboutUs} image1={factory1} />
+			<LeftContent items={aboutUs} image2={Hero2} />
 			<AboutCard />
 			<AboutCustomers />
 		</>
