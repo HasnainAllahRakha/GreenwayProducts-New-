@@ -2,8 +2,8 @@ import React from "react";
 
 //Common  Components
 import TopContent from "../../Component/User/Common/TopContent";
-import LeftContent from "../../Component/User/Common/LeftContent.common";
-import RightContent from "../../Component/User/Common/RightContent.common";
+import LeftContent from "../../Component/User/About/LeftContent.common";
+import RightContent from "../../Component/User/About/RightContent.common";
 
 //Exclusive Components 
 import AboutCard from "../../Component/User/About/AboutCard";

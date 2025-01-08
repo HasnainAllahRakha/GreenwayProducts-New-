@@ -2,7 +2,7 @@ import React from "react";
 
 //Common  Components
 import TopContent from "../../Component/User/Common/TopContent";
-import RightContent from "../../Component/User/Common/RightContent.common";
+import RightContent from "../../Component/User/Contact_Us/RightContent.common";
 import ContactForm from "../../Component/User/Common/ContactForm";
 
 //Exclusive Components 
