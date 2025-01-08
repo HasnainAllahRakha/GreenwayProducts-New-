@@ -3,18 +3,13 @@ import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 
-
 //Common Components
 import Loader from "../../Common/Loader";
 import config from "../../../../Config/config";
 import noImage from "/Common/noimage.png";
 
-
 //Modals
 import QuoteModal from "../../Common/Modals/QuoteModel";
-
-
-
 
 const PhotosTables = () => {
   const navigate = useNavigate();
@@ -56,9 +51,9 @@ const PhotosTables = () => {
   }
 
   return (
-    <div className="container mx-auto px-8 py-8">
-      <nav className="text-sm mb-8">
-        <ol className="list-none p-0 inline-flex">
+    <div className="">
+      <nav className="minicontent child_bars ">
+        <ol className="list-none p-0 hidden md:inline-flex">
           <li className="flex items-center">
             <a className="text-gray-500">
               <Link to="/" className="hover:text-primary">
@@ -108,40 +103,37 @@ const PhotosTables = () => {
             </svg>
           </li>
           <li>
-            <span className="text-gray-900">{product.name}</span>
+            <span className="text-gray-900 text-wrap">{product.name}</span>
           </li>
         </ol>
       </nav>
-      <div className="flex flex-col lg:flex-row max-w-7xl mx-auto py-8 mb-24 ">
-        {/* Three small images */}
-        <div className="grid grid-cols-3 gap-3 lg:grid-cols-1 sm:gap-4 lg:mr-10 mb-4 lg:mb-0 px-4 lg:w-[200px]">
-          {product.images.map((img, index) => (
-            <div
-              key={index}
-              className={`cursor-pointer border-2 ${
-                selectedImage === index ? "border-blue-500" : "border-primary"
-              }`}
-              onClick={() => setSelectedImage(index)}
-            >
-              <img
-                src={`${img}`}
-                alt={`Product Image ${index + 1}`}
-                className="object-contain sm:max-w-[100px] h-auto mx-auto"
-                onError={(e) => {
-                  e.target.src = noImage; // Replace with fallback image if original image fails
-                }}
-              />
-            </div>
-          ))}
-        </div>
 
-        {/* Large image */}
-        <div className="flex-grow mb-6 lg:mb-0">
-          <div className="border-2 border-primary rounded-md p-2">
+      <div className="flex flex-col lg:flex-row w-full child_container justify-between">
+        {/* Three small images */}
+        <div className="flex flex-col-reverse lg:flex-row w-full lg:w-1/2 space-y-6 lg:space-y-0 lg:container_difference">
+          <div className="flex flex-col md:flex-row w-full lg:w-1/3">
+            {product.images.map((img, index) => (
+              <div key={index} onClick={() => setSelectedImage(index)}>
+                <img
+                  src={`${img}`}
+                  alt={`Product Image ${index + 1}`}
+                  className={`object-contain sm:max-w-[100px] h-auto mx-auto cursor-pointer border-2 rounded-md p-2 ${
+                    selectedImage === index ? "border-primary" : ""
+                  }`}
+                  onError={(e) => {
+                    e.target.src = noImage; // Replace with fallback image if original image fails
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Large image */}
+          <div className="w-full lg:w-2/3">
             <img
               src={`${product?.images[selectedImage]}`}
               alt="Image"
-              className="w-full h-[400px] object-contain"
+              className="w-full h-full object-contain"
               onError={(e) => {
                 e.target.src = noImage; // Fallback image when the main image fails to load
               }}
@@ -149,16 +141,20 @@ const PhotosTables = () => {
           </div>
         </div>
 
+
+
+
+
         {/* Product information */}
-        <div className="lg:pl-8 w-full lg:w-2/5">
+        <div className="w-full md:w-1/2 space-y-6  ">
           {" "}
           {/* Adjust width here */}
-          <h1 className="text-[24px] font-medium py-10">{product.name}</h1>
-          <p className="mb-6 text-[18px] leading-8 capitalize font-light">
+          <h1 className="heading  ">{product.name}</h1>
+          <p className="content capitalize ">
             {product.description}
           </p>
           <button
-            className="bg-primary text-white font-medium py-3 px-8 rounded-lg hover:bg-blue-600 transition duration-300 sm:text-[23px] text-[15px]"
+            className="bg-primary text-white font-medium py-3 px-8 rounded-lg hover:bg-sky-500 transition duration-300 sm:text-[23px] text-[15px]"
             onClick={() => setIsModalOpen(true)}
           >
             Get Quote
@@ -166,8 +162,8 @@ const PhotosTables = () => {
         </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="min-w-full bg-white border border-gray-300">
+      <div className="overflow-x-auto child_container">
+        <table className="min-w-full bg-white border border-gray-300 ">
           <tbody className="bg-white divide-y divide-gray-200">
             <tr className="bg-primary border border-gray-300">
               <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">

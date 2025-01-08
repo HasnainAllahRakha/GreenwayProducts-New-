@@ -9,6 +9,9 @@
 .isolate_bars {
   @apply px-7 md:px-10 lg:px-14     py-2 md:py-3 lg:py-4;
 }
+.child_bars {
+  @apply px-7 md:px-10 lg:px-14     pt-2 md:pt-3 lg:pt-4;
+}
 .child_container {
   @apply px-7 md:px-10 lg:px-14     pt-6 md:pt-12 lg:pt-24;
 }
