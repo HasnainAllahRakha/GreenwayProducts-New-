@@ -129,10 +129,10 @@ export function Category({ shouldDisplay }) {
       {loading ? (
         <Loader />
       ) : (
-        <div className="w-full flex  justify-evenly items-center lg:gap-14">
+        <div className="w-full flex justify-between items-center">
           <button
             onClick={handlePrev}
-            className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12 md:mr-8 mr-2"
+            className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
           >
             ❮
           </button>
@@ -140,27 +140,24 @@ export function Category({ shouldDisplay }) {
             <div
               key={`${item._id}-${index}`}
               className="flex flex-col items-center transition-all duration-500 ease-out rounded p-4 justify-center"
-			  
             >
-              
-                <button
-                  onClick={() => {
-                    navigate(`/categoryShow/${item.name}`, {
-                      state: { categoryData: item }, // Pass all data here
-                    });
+              <button
+                onClick={() => {
+                  navigate(`/categoryShow/${item.name}`, {
+                    state: { categoryData: item }, // Pass all data here
+                  });
+                }}
+                className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
+              >
+                <img
+                  src={`${item.image}`}
+                  alt={item.name}
+                  className="object-cover w-full h-full"
+                  onError={(e) => {
+                    e.target.src = noimage;
                   }}
-                  className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
-                >
-                  <img
-                    src={`${item.image}`}
-                    alt={item.name}
-                    className="object-cover w-full h-full"
-                    onError={(e) => {
-                      e.target.src = noimage;
-                    }}
-                  />
-                </button>
-           
+                />
+              </button>
 
               <h3 className="content text-center">{item.name}</h3>
               <h3 className="font-light text-center minicontent">
@@ -170,7 +167,7 @@ export function Category({ shouldDisplay }) {
           ))}
           <button
             onClick={handleNext}
-            className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12 md:ml-8 ml-2"
+            className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
           >
             ❯
           </button>
