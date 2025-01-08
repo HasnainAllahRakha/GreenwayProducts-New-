@@ -41,6 +41,9 @@
 .content {
   @apply text-sm lg:text-base xl:text-lg;
 }
+.minicontent{
+  @apply text-sm lg:text-sm xl:text-base;
+}
 .buttontext {
   @apply text-base lg:text-lg xl:text-xl;
 }
