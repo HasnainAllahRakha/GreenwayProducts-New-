@@ -80,7 +80,7 @@ const AllBlogs = () => {
   };
 
   return (
-    <div className="container mx-auto px-4 py-6">
+    <div className="isolate_container">
       {/* Search Bar */}
       <div className="max-w-[1200px] mx-auto flex justify-end mb-6">
         <SearchBarBlog placeholder="Search for blogs" onSearch={handleSearch} />
@@ -104,8 +104,8 @@ const AllBlogs = () => {
                   />
                 ))
               ) : (
-                <div className="col-span-2 text-center py-8 text-gray-500">
-                  No blogs found
+                <div className="col-span-2 text-center py-8 text-gray-500 capitalize heading" >
+                  No blogs Available
                 </div>
               )}
             </div>
