@@ -18,7 +18,7 @@ const Showcase = () => {
         {/* Product Description */}
         <div className="lg:w-1/2">
           <h2 className="font-regular heading">EXPLORE</h2>
-		  <div className="spaceItems">
+		  <div className="space-y-6">
           <h1 className="heading">
             GREENWAY
             <p className="bg-primary text-white inline-block heading px-2 py-2">
