@@ -125,7 +125,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
   };
 
   return (
-   <div className="isolate_container space-y-6">
+   <div className="child_container space-y-6">
       <h2 className="text-center heading"> SUB CATEGORIES
 	  </h2>
 
