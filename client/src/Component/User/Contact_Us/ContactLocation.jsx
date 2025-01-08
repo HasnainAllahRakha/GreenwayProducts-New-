@@ -30,7 +30,7 @@ const ContactLocation = () => {
             <div className="flex">
             <FaEnvelope className="mr-3 w-5 h-5 text-primary" />
              
-            <a href="mailto:sales@greenwayproduct.com">
+            <a href="mailto:sales@greenwayproduct.com "style={{wordBreak:"break-word"}}>
             sales@greenwayproduct.com
               </a>
               
@@ -88,7 +88,7 @@ const ContactLocation = () => {
             <div className="flex">
             <FaEnvelope className="mr-3 w-5 h-5 text-primary" />
              
-            <a href="mailto:globalsales@greenwayproduct.com">
+            <a href="mailto:globalsales@greenwayproduct.com" style={{wordBreak:"break-word"}}>
                 globalsales@greenwayproduct.com
               </a>
               
