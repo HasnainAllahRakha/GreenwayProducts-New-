@@ -40,8 +40,8 @@ const PremiumCollection = () => {
 	};
 
 	return (
-		<div className="bg-sky-50 isolate_container mb-[30px] md:mb-[63px]">
-			<div className="spaceItems">
+		<div className="bg-sky-50 isolate_container mb-24">
+			<div className="space-y-6">
 				<h2 className="text-center heading">
 					DISCOVER OUR PREMIUM COLLECTION
 				</h2>
