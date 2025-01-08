@@ -162,8 +162,8 @@ export function Category({ shouldDisplay }) {
                 </button>
            
 
-              <h3 className="font-medium content text-center">{item.name}</h3>
-              <h3 className="font-light text-center content">
+              <h3 className="content text-center">{item.name}</h3>
+              <h3 className="font-light text-center minicontent">
                 Sub-Category: {subCategoryCounts[item._id] || 0}
               </h3>
             </div>
