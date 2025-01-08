@@ -8,13 +8,13 @@ const TopContent = ({ backgroundImage, headingText, breadcrumbText }) => {
     >
       <div className="absolute inset-0 bg-[rgba(88,173,220,0.50)]"></div>
 
-      <h1 className="relative z-10 text-white text-[48px] font-medium uppercase">
+      <h1 className="relative z-10 text-white title uppercase">
         {headingText}
       </h1>
 
       <div className="absolute bottom-0 left-0 h-10 md:ml-[100px] xs:ml-[50px] overflow-hidden">
         <div className="bg-white text-gray-600 px-4 py-2 rounded-md text-[20px]">
-          <Link to="/" className="hover:text-primary">
+          <Link to="/" className="hover:text-primary content">
             Home
           </Link>
           {breadcrumbText && (
@@ -22,13 +22,13 @@ const TopContent = ({ backgroundImage, headingText, breadcrumbText }) => {
                {breadcrumbText == "/Products" && (
                 <Link
                 to="/products"
-                className="text-primary hover:text-primary/80"
+                className="text-primary hover:text-primary/80 content"
               >
                 {breadcrumbText}
               </Link>
               )}
               {breadcrumbText !== "/Products" && (
-                <span className="text-primary">{breadcrumbText}</span>
+                <span className="text-primary content">{breadcrumbText}</span>
               )}
             </>
           )}

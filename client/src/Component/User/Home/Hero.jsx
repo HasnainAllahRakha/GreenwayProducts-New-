@@ -67,7 +67,7 @@ you to all our visitors for your support!`,
         {/* Left side content */}
         <div className="lg:w-1/2 text-center lg:text-left spaceItems">
           <h1
-            className={`title font-medium uppercase  text-text leading-tight transition-opacity duration-500 ease-in-out ${
+            className={`title  uppercase  text-text leading-tight transition-opacity duration-500 ease-in-out ${
               isContentVisible ? "opacity-100" : "opacity-0"
             }`}
           >

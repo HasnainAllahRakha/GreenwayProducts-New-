@@ -27,21 +27,22 @@ exports.createCategory = async (req, res) => {
       });
     }
 
-    // const fullPath = `${req.file.destination}/${req.file.filename}`;
-    // const imageURL = path.join(fullPath.substring(fullPath.indexOf("uploads")));
-
-    const localFilePath = path.resolve(req.file.path); // Get local file path
-    const folderName = "Greenway"; // Replace with desired Cloudinary folder name
-
-    // Upload to Cloudinary
-    const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
-
     // const imageURL = `/uploads/product_images/${req.file.filename}`;
     const category = new Category({
       name,
       description,
-      image: cloudinaryUrl,
     });
+
+    // upload image on db and cloudinary
+    const folderName = "Greenway";
+
+    // Handle banner image upload
+    if (req.files && req.files["image"] && req.files["image"][0]) {
+      const bannerFile = req.files["image"][0];
+      const localFilePath = path.resolve(bannerFile.path);
+      const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
+      category.image = cloudinaryUrl;
+    }
 
     await category.save();
     res.status(201).json({ success: true, data: category });
@@ -93,12 +94,13 @@ exports.updateCategory = async (req, res) => {
         .status(404)
         .json({ success: false, message: "Category not found" });
     }
-    //Image Uploading to Cloudinary
-    if (req.file) {
-      const localFilePath = path.resolve(req.file.path); // Get local file path
-      const folderName = "Greenway"; // Replace with desired Cloudinary folder name
+    // update image on db and cloudinary
+    const folderName = "Greenway";
 
-      // Upload to Cloudinary
+    // Handle banner image upload
+    if (req.files && req.files["image"] && req.files["image"][0]) {
+      const bannerFile = req.files["image"][0];
+      const localFilePath = path.resolve(bannerFile.path);
       const cloudinaryUrl = await uploadToCloudinary(
         localFilePath,
         folderName,
