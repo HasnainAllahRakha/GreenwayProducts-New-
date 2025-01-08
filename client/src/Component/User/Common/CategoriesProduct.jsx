@@ -134,7 +134,7 @@ const ProductCards = ({ categoryId, check }) => {
   }
 
   return (
-    <div className="isolate_container space-y-6 ">
+    <div className="child_container space-y-6 ">
       <div className="flex justify-center items-center sm:py-4 py-2 bg-[#edf8ff] w-full p-0">
         <h2 className="heading text-center text-gray-800 uppercase">
           Products
