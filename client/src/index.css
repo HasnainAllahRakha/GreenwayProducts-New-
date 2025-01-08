@@ -15,6 +15,9 @@
 .button {
   @apply py-3;
 }
+.inputfield{
+  @apply py-3 px-3
+}
 .container_difference{
   @apply gap-3 md:gap-6 lg:gap-12
 }
@@ -46,6 +49,9 @@
 }
 .buttontext {
   @apply text-base lg:text-lg xl:text-xl;
+}
+.inputtext{
+  @apply text-base lg:text-lg xl:text-xl
 }
 
 @font-face {

@@ -330,7 +330,7 @@ const ContactForm = () => {
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    className="bg-primary hover:bg-sky-500 text-white py-2 px-6 rounded h-[45px] w-full sm:w-auto lg:w-2/4"
+                    className="bg-primary hover:bg-sky-500 text-white py-2 px-6 rounded h-[45px] w-full sm:w-auto lg:w-2/4 buttontext"
                   >
                     SUBMIT
                   </button>

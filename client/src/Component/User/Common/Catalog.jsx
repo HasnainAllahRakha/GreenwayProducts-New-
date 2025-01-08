@@ -51,8 +51,8 @@ const Catalog = () => {
 	};
 
 	return (
-		<div className="bg-white flex flex-col items-center justify-center p-4 mt-[60px] mb-[60px]">
-			<h1 className="text-[23px] text-text font-bold mb-8 text-center">
+		<div className="bg-white flex flex-col items-center justify-center isolate_container space-y-6">
+			<h1 className="text-center heading">
 				DOWNLOAD OUR CATALOG
 			</h1>
 
@@ -63,7 +63,7 @@ const Catalog = () => {
 				<input
 					type="email"
 					placeholder="Email"
-					className="w-full h-[47.9745px] flex-grow py-2 px-2 border border-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 md:w-1/2 placeholder-black" // Add placeholder-black class
+					className="w-full inputfield flex-grow border border-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 md:w-1/2 placeholder-black" // Add placeholder-black class
 					value={email}
 					onChange={(e) => setEmail(e.target.value)}
 					required
@@ -71,7 +71,7 @@ const Catalog = () => {
 
 				<button
 					type="submit"
-					className="bg-primary border-none button text-white px-6 rounded-md hover:bg-sky-500 transition-colors duration-300 sm:w-auto w-full"
+					className="bg-primary border-none button text-white px-6 rounded-md hover:bg-sky-500 transition-colors duration-300 sm:w-auto w-full buttontext"
 				>
 					SEND ME
 				</button>

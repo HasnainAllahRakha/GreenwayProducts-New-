@@ -85,7 +85,7 @@ you to all our visitors for your support!`,
             <div className="flex w-5/12">
               {/* Set desired width here */}
               <Link to="/contactus" className="w-full" > 
-                <button className=" w-full bg-primary text-white button rounded-md hover:bg-sky-500 transition duration-300">
+                <button className=" w-full buttontext bg-primary text-white button rounded-md hover:bg-sky-500 transition duration-300">
                   FREE QUOTE
                 </button>
               </Link>
