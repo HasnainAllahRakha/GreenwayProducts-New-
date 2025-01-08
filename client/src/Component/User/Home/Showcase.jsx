@@ -7,7 +7,7 @@ const Showcase = () => {
     <div className="bg-white isolate_container">
       <div className="flex flex-col md:flex-row items-center justify-between w-full">
         {/* Product Image */}
-        <div className="flex justify-center w-1/2">
+        <div className="flex justify-center lg:w-1/2">
           <img
             src={ShowcasePng}
             alt="Greenway Cleaning Cart"
@@ -16,7 +16,7 @@ const Showcase = () => {
         </div>
 
         {/* Product Description */}
-        <div className="w-1/2">
+        <div className="lg:w-1/2">
           <h2 className="font-regular heading">EXPLORE</h2>
 		  <div className="spaceItems">
           <h1 className="heading">
