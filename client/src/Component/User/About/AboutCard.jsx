@@ -11,7 +11,7 @@ const AboutCard = () => {
         backgroundSize: "1500px 1500px", // Adjust width and height of the background image
       }}
     >
-      <h2 className=" text-center title">Our Goals</h2>
+      <h2 className=" text-center heading uppercase">Our Goals</h2>
 
       <p className="text-center content">
         Our goal is to foster a cleaner, healthier world for all. We accomplish
