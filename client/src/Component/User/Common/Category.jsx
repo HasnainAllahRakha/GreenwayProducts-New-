@@ -15,10 +15,12 @@ export function Category({ shouldDisplay }) {
   const [subCategoryCounts, setSubCategoryCounts] = useState({});
 
   const updateCategoriesPerPage = () => {
-    if (window.innerWidth <= 640) setCategoriesPerPage(1);
-    else if (window.innerWidth <= 1024) setCategoriesPerPage(2);
-    else setCategoriesPerPage(4);
+	if (window.innerWidth <= 425) setCategoriesPerPage(1);
+	else if (window.innerWidth <= 768) setCategoriesPerPage(2);
+	else if (window.innerWidth <= 1024) setCategoriesPerPage(3);
+	else setCategoriesPerPage(4);
   };
+  
 
   const fetchCategory = async () => {
     setLoading(true);
@@ -147,7 +149,7 @@ export function Category({ shouldDisplay }) {
                     state: { categoryData: item }, // Pass all data here
                   });
                 }}
-                className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
+                className="h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
               >
                 <img
                   src={`${item.image}`}
@@ -165,12 +167,13 @@ export function Category({ shouldDisplay }) {
               </h3>
             </div>
           ))}
-          <button
+		   <button
             onClick={handleNext}
             className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
           >
             ❯
           </button>
+         
         </div>
       )}
     </div>
