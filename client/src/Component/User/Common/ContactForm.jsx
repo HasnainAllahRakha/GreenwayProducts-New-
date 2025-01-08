@@ -184,7 +184,7 @@ const ContactForm = () => {
       </div>
 
       {/* Main Content */}
-      <div className="">
+      <div className="child_container">
         <div className="flex flex-wrap items-center py-[50px] pt-[77px] sm:py-[150px] sm:pt-[250px]" style={{paddingRight:"5%",paddingLeft:"5%"}}>
           {/* Left Column */}
           <div className="w-full lg:w-1/2 pr-0 lg:pr-8 mb-8 lg:mb-0 flex flex-col justify-center">
@@ -332,7 +332,7 @@ const ContactForm = () => {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="bg-primary hover:bg-blue-500 text-white py-2 px-6 rounded h-[45px] w-full sm:w-auto lg:w-2/4"
+                className="bg-primary hover:bg-sky-500 text-white py-2 px-6 rounded h-[45px] w-full sm:w-auto lg:w-2/4"
               >
                 SUBMIT
               </button>

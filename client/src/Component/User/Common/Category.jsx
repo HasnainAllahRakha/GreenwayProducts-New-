@@ -124,7 +124,7 @@ export function Category({ shouldDisplay }) {
 	};
 
 	return (
-		<div className="bg-white child_container">
+		<div className="bg-white child_container homeCategory">
 			<h2
 				className="uppercase text-center text-gray-800 title"
 				style={{ display: shouldDisplay ? "none" : "block" }}
@@ -133,15 +133,16 @@ export function Category({ shouldDisplay }) {
 			</h2>
 			{loading && <Loader />}
 			{error && <div className="text-red-500 text-center mb-4">{error}</div>}
-			<div className="flex items-center justify-between relative homeCategory">
+			<div className="flex items-center justify-between relative">
+				
+
+				<div className="w-full grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 place-content-evenly place-items-center">
 				<button
 					onClick={moveLeft}
 					className="bg-primary w-12 h-12 flex items-center justify-center rounded-full hover:bg-primary transition duration-300 text-white"
 				>
 					❮
 				</button>
-
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 container_difference">
 					{visibleCategories.map((item, index) => (
 						<div
 							key={`${item._id}-${index}`}
@@ -175,14 +176,15 @@ export function Category({ shouldDisplay }) {
 							</h3>
 						</div>
 					))}
-				</div>
-
-				<button
+					<button
 					onClick={moveRight}
 					className="bg-primary w-12 h-12 flex items-center justify-center rounded-full hover:bg-primary transition duration-300 text-white"
 				>
 					❯
 				</button>
+				</div>
+
+				
 			</div>
 		</div>
 	);

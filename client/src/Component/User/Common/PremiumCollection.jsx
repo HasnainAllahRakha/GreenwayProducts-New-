@@ -40,12 +40,12 @@ const PremiumCollection = () => {
 	};
 
 	return (
-		<div className="bg-sky-50 py-12 px-4 sm:px-6 lg:px-8 mb-[30px] md:mb-[63px] ">
-			<div className="max-w-7xl mx-auto">
-				<h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-center mb-4 text-text">
+		<div className="bg-sky-50 isolate_container mb-[30px] md:mb-[63px]">
+			<div className="spaceItems">
+				<h2 className="text-center heading">
 					DISCOVER OUR PREMIUM COLLECTION
 				</h2>
-				<p className="text-center font-regular text-text mb-8 max-w-full sm:max-w-2xl md:max-w-3xl w-full mx-auto leading-relaxed sm:leading-snug h-auto sm:h-[100px] md:h-[121px] px-4 sm:text-[20px]">
+				<p className="text-center content font-regular max-w-full sm:max-w-2xl md:max-w-3xl w-full mx-auto h-auto sm:h-[100px] md:h-[121px]">
 					We provide a wide range of cleaning essentials. From mops, bins, and
 					baskets to advanced floor and washroom liquids, our products are
 					crafted to deliver top-notch cleanliness with ease and efficiency.
