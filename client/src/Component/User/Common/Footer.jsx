@@ -54,8 +54,8 @@ const Footer = () => {
               </ul>
             </div>
           </div>
-          <div className="flex lg:w-3/5 w-full flex-col space-y-6  justify-between items-end">
-            <div className="w-full">
+          <div className="flex lg:w-3/5 w-full flex-col space-y-6  justify-between lg:justify-end items-end">
+            <div className="w-full lg:hidden">
               {" "}
               <div className="flex w-full md:w-7/12 justify-start md:justify-end">
                 <h3 className="heading ">Contact Us</h3>

@@ -141,7 +141,7 @@ const Navbar = () => {
 								className={({ isActive }) => `
 									${
 										isActive
-											? "text-primary underline decoration-2 underline-offset-4 font-bold"
+											? "text-primary  decoration-2  font-bold"
 											: "text-black"
 									}
 										
@@ -157,7 +157,7 @@ const Navbar = () => {
 								className={({ isActive }) => `
 								${
 									isActive
-										? "text-primary underline decoration-2 underline-offset-4 font-bold "
+										? "text-primary  decoration-2  font-bold "
 										: "text-black"
 								}
 									
@@ -173,7 +173,7 @@ const Navbar = () => {
 								className={({ isActive }) => `
 								${
 									isActive
-										? "text-primary underline decoration-2 underline-offset-4 font-bold"
+										? "text-primary  decoration-2  font-bold"
 										: "text-black"
 								}
 									
@@ -189,7 +189,7 @@ const Navbar = () => {
 								className={({ isActive }) => ` 
 							${
 								isActive
-									? "text-primary underline decoration-2 underline-offset-4 font-bold"
+									? "text-primary  decoration-2  font-bold"
 									: "text-black"
 							}
 								
@@ -205,11 +205,11 @@ const Navbar = () => {
 								className={({ isActive }) => `
 								${
 									isActive
-										? "text-primary underline decoration-2 underline-offset-4 font-bold"
+										? "text-primary  decoration-2  font-bold"
 										: "text-black"
 								}
 									
-							focus:text-primary focus:underline focus:decoration-2 focus:underline-offset-4 `}
+							focus:text-primary  focus:decoration-2  `}
 								to="/contactus"
 								onClick={() => handleClick("/contactus")}
 							>
