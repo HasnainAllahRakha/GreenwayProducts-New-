@@ -1,90 +1,131 @@
 import React from "react";
 import PakistanOffice from "/User/Contact_Us/Location/PakistanOffice.png";
 import DubaiOffice from "/User/Contact_Us/Location/DubaiOffice.png";
-import { FaPhoneAlt, FaWhatsapp, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import {
+  FaPhoneAlt,
+  FaWhatsapp,
+  FaEnvelope,
+  FaMapMarkerAlt,
+} from "react-icons/fa";
 
 const ContactLocation = () => {
   return (
-    <div className="container mx-auto px-4 pt-4 pb-10">
-      <h1 className="text-[36px] md:text-[48px] font-bold text-center mb-8">
-        OUR LOCATIONS
-      </h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div className="isolate_container space-y-6">
+      <h1 className="text-center heading">OUR LOCATIONS</h1>
+      <div className="flex container_difference flex-col lg:flex-row ">
         {/* Pakistan Office */}
-        <div className="flex flex-col items-center w-full h-full">
-          <div className="w-full aspect-square">
+        <div className="flex flex-col md:flex-row   items-center w-full lg:w-1/2 justify-between container_difference">
+          <div className="md:w-1/2 h-full">
             <img
               src={PakistanOffice}
               alt="Pakistan Office"
               className="w-full h-full object-cover rounded-lg shadow-lg"
             />
           </div>
-          <div className="bg-[#edf8ff] p-4 md:p-6 rounded-lg shadow mt-4 w-full flex-1">
-            <h2 className="text-[20px] md:text-[24px] font-semibold mb-2 inline-block border-b-[2px] border-[#58addc]">
+          <div className="flex flex-col justify-center space-y-2 md:w-1/2 h-full">
+            <h2 className="subheading2 inline-block border-b-[2px] border-primary text-center md:text-left">
               Pakistan Office
             </h2>
-            <div className="space-y-2 h-full flex flex-col justify-between">
-              <div className="space-y-2">
-                <p className="text-[16px] md:text-[18px] font-medium flex items-center">
-                  <FaEnvelope className="mr-2 text-[#58addc]" />
-                  <a href="mailto:sales@greenwayproduct.com">sales@greenwayproduct.com</a>
-                </p>
-                <p className="text-[16px] md:text-[18px] font-medium flex items-center">
-                  <FaPhoneAlt className="mr-2 text-[#58addc]" />
-                  <a href="tel:+923011143779">+92 301-1143779</a>
-                </p>
-                <p className="text-[16px] md:text-[18px] font-medium flex items-center">
-                  <FaWhatsapp className="mr-2 text-[#25D366]" />
-                  <a href="tel:+923011143779">+92 301-1143779</a>
-                </p>
-                <p className="text-[16px] md:text-[18px] font-medium flex items-center">
-                  <FaMapMarkerAlt className="mr-2 text-[#58addc]" />
-                  16 km Raiwind Rd, Kot Araian, Lahore, Punjab
-                </p>
-              </div>
+            
+            <div className="flex">
+            <FaEnvelope className="mr-3 w-5 h-5 text-primary" />
+             
+            <a href="mailto:sales@greenwayproduct.com "style={{wordBreak:"break-word"}}>
+            sales@greenwayproduct.com
+              </a>
+              
+            </div>
+
+
+
+            <div className="flex">
+            <FaPhoneAlt className="mr-2 w-5 h-5 text-primary" />
+             
+            <a href="tel:+923011143779">+92 301-1143779</a>
+              
+            </div>
+
+            <div className="flex">
+            <FaWhatsapp className="mr-2 w-5 h-5 text-primary" />
+             
+              <a
+                href="https://wa.me/+923011143779"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                +92 301-1143779
+              </a>
+              
+            </div>
+
+
+
+
+
+            <div className="flex">
+              <FaMapMarkerAlt className="mr-4 w-6 h-6 text-primary" />
+              <p className="flex-wrap">
+              16 km Raiwind Rd, Kot Araian, Lahore, Punjab
+              </p>
             </div>
           </div>
         </div>
+
         {/* Dubai Office */}
-        <div className="flex flex-col items-center w-full h-full">
-          <div className="w-full aspect-square">
+        <div className="flex flex-col md:flex-row   items-center w-full lg:w-1/2 justify-between container_difference">
+          <div className="md:w-1/2 h-full">
             <img
               src={DubaiOffice}
               alt="Dubai Office"
               className="w-full h-full object-cover rounded-lg shadow-lg"
             />
           </div>
-          <div className="bg-[#edf8ff] p-4 md:p-6 rounded-lg shadow mt-4 w-full flex-1">
-            <h2 className="text-[20px] md:text-[24px] font-semibold mb-2 inline-block border-b-[2px] border-[#58addc]">
+          <div className="flex flex-col justify-center space-y-2 md:w-1/2 h-full">
+            <h2 className="subheading2 inline-block border-b-[2px] border-primary text-center md:text-left">
               Dubai Office
             </h2>
-            <div className="space-y-2 h-full flex flex-col justify-between">
-              <div className="space-y-2">
-                <p className="text-[16px] md:text-[18px] font-medium flex items-center">
-                  <FaEnvelope className="mr-2 text-[#58addc]" />
-                  <a href="mailto:globalsales@greenwayproduct.com">globalsales@greenwayproduct.com</a>
-                </p>
-                <p className="text-[16px] md:text-[18px] font-medium flex items-center">
-                  <FaPhoneAlt className="mr-2 text-[#58addc]" />
-                  {/* <a href="tel:+971504575896">+971 50 457 5896</a> */}
-                  <a href="tel:+971586790935">+971 58 679 0935</a>
+            
+            <div className="flex">
+            <FaEnvelope className="mr-3 w-5 h-5 text-primary" />
+             
+            <a href="mailto:globalsales@greenwayproduct.com" style={{wordBreak:"break-word"}}>
+                globalsales@greenwayproduct.com
+              </a>
+              
+            </div>
 
-                </p>
-                <p className="text-[16px] md:text-[18px] font-medium flex items-center">
-                  <FaWhatsapp className="mr-2 text-[#25D366]" />
-                  <a
-                    href="https://wa.me/971586790935"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    +971 58 679 0935
-                  </a>
-                </p>
-                <p className="text-[16px] md:text-[18px] font-medium flex items-center">
-                  <FaMapMarkerAlt className="mr-2 text-[#58addc]" />
-                  Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba, Dubai, U.A.E.
-                </p>
-              </div>
+
+
+            <div className="flex">
+            <FaPhoneAlt className="mr-2 w-5 h-5 text-primary" />
+             
+            <a href="tel:+971586790935">+971 58 679 0935</a>
+              
+            </div>
+
+            <div className="flex">
+            <FaWhatsapp className="mr-2 w-5 h-5 text-primary" />
+             
+              <a
+                href="https://wa.me/971586790935"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                +971 58 679 0935
+              </a>
+              
+            </div>
+
+
+
+
+
+            <div className="flex">
+              <FaMapMarkerAlt className="mr-4 w-6 h-6 text-primary" />
+              <p className="flex-wrap">
+                Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba, Dubai,
+                U.A.E.
+              </p>
             </div>
           </div>
         </div>

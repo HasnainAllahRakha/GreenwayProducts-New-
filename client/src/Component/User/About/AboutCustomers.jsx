@@ -65,23 +65,23 @@ const AboutCustomers = () => {
 	};
 
 	return (
-		<div className="container mx-auto p-4">
-			<h2 className="text-center text-2xl font-bold mb-4 mt-10">
+		<div className="isolate_container space-y-6">
+			<h2 className="text-center heading">
 				TRUSTED BY PROFESSIONALS
 			</h2>
 
 			{loading ? (
 				<Loader />
 			) : (
-				<div className="flex justify-center items-center">
+				
+
+					<div className="w-full flex  justify-evenly items-center lg:gap-14">
 					<button
 						onClick={handlePrev}
 						className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12 md:mr-8 mr-2"
 					>
 						❮
 					</button>
-
-					<div className="flex space-x-8 mb-10 items-center lg:gap-14">
 						{logos
 							.slice(currentIndex, currentIndex + cardsToShow)
 							.map((logo) => (
@@ -100,15 +100,16 @@ const AboutCustomers = () => {
 									/>
 								</div>
 							))}
-					</div>
-
-					<button
+							<button
 						onClick={handleNext}
 						className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12 md:ml-8 ml-2"
 					>
 						❯
 					</button>
-				</div>
+					</div>
+
+					
+				
 			)}
 		</div>
 	);

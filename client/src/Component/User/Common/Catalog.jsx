@@ -71,7 +71,7 @@ const Catalog = () => {
 
 				<button
 					type="submit"
-					className="bg-primary border-none font-bold text-white px-6 h-[47.9745px] rounded-md hover:bg-sky-500 transition-colors duration-300 sm:w-auto w-full"
+					className="bg-primary border-none button text-white px-6 rounded-md hover:bg-sky-500 transition-colors duration-300 sm:w-auto w-full"
 				>
 					SEND ME
 				</button>

@@ -65,7 +65,7 @@ you to all our visitors for your support!`,
     >
       <div className="mx-auto flex flex-col lg:flex-row items-center justify-between container_difference">
         {/* Left side content */}
-        <div className="lg:w-1/2 text-center lg:text-left spaceItems">
+        <div className="lg:w-1/2 text-center lg:text-left space-y-6">
           <h1
             className={`title  uppercase  text-text leading-tight transition-opacity duration-500 ease-in-out ${
               isContentVisible ? "opacity-100" : "opacity-0"
