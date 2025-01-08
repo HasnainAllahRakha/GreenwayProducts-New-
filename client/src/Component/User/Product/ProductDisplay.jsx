@@ -110,7 +110,7 @@ const ProductDisplay = () => {
   return (
     <div className="isolate_container  bg-gray-100 flex-col space-y-6">
       <div className="w-full text-center flex-col space-y-6">
-        <h1 className="title">OUR CATEGORIES</h1>
+        <h1 className="heading">OUR CATEGORIES</h1>
 
         <p className="content">
           Greenway products categorizes its extensive range into

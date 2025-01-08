@@ -124,15 +124,15 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
 	};
 
 	return (
-		<div className="bg-white py-12 px-4 sm:px-6 lg:px-8">
+		<div className="isolate_container">
 			<h2
-				className="text-4xl font-bold uppercase text-center mb-4 text-gray-800"
+				className=" uppercase text-center heading text-gray-800"
 				style={{ display: shouldDisplay ? "none" : "block" }}
 			>
 				Sub Categories
 			</h2>
 			{loading && <Loader />}
-			{error && <div className="text-red-500 text-center mb-4">{error}</div>}
+			{error && <div className="text-red-500 text-center ">{error}</div>}
 			<div className="flex items-center justify-between relative mx-auto lg:mx-15">
 				<button
 					onClick={moveLeft}
@@ -163,10 +163,10 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
 										/>
 									</button>
 								</div>
-								<h3 className="mt-4 sm:mt-7 text-base sm:text-lg font-medium text-center">
+								<h3 className="mt-4 sm:mt-7 content text-center">
 									{item.name}
 								</h3>
-								<p className="text-sm text-gray-600">
+								<p className="minicontent text-gray-600">
 									{productCounts[item._id] !== undefined
 										? `Total Products: ${productCounts[item._id]}`
 										: "Loading..."}
@@ -175,7 +175,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
 						))
 					) : (
 						<div className="text-center col-span-full mt-6">
-							<p className="text-lg font-semibold text-gray-600">
+							<p className=" text-gray-600 heading capitalize">
 								No subcategory available
 							</p>
 						</div>

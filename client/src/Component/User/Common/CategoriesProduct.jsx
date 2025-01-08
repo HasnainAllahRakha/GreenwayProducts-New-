@@ -134,15 +134,15 @@ const ProductCards = ({ categoryId, check }) => {
   }
 
   return (
-    <div className="">
+    <div className="isolate_container space-y-6 ">
       <div className="flex justify-center items-center sm:py-4 py-2 bg-[#edf8ff] w-full p-0">
-        <h2 className="sm:text-[46px] text-[23px] font-bold text-center text-gray-800">
+        <h2 className="heading text-center text-gray-800 uppercase">
           Products
         </h2>
       </div>
 
-      <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-center">
+      <div className="w-full ">
+       
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mx-auto">
             {isLoading ? (
               <Loader /> // Display Loader while fetching
@@ -156,12 +156,12 @@ const ProductCards = ({ categoryId, check }) => {
                 />
               ))
             ) : (
-              <div className="text-center text-gray-600 text-lg col-span-3">
+              <div className="text-center text-gray-600 content col-span-3 capitalize">
                 No products available
               </div>
             )}
           </div>
-        </div>
+       
 
         <ProductModal
           isOpen={isModalOpen}
@@ -212,8 +212,8 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
       className="bg-white rounded-lg overflow-hidden transition-shadow duration-300"
       style={{
         boxShadow: isHovered
-          ? "0 10px 15px rgba(0, 0, 0, 0.5)" // Black shadow when hovered
-          : "0 4px 6px rgba(0, 0, 0, 0.5)", // Black shadow in normal state
+          ? "0 6px 14px rgba(0, 0, 0, 0.2)" // Black shadow when hovered
+          : "0 4px 10px rgba(0, 0, 0, 0.1)", // Black shadow in normal state
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -253,17 +253,17 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
       </div>
 
       {/* Product Name and Capacity */}
-      <div className="p-4">
-        <h3 className="text-sm font-medium text-text text-center">
+      <div className="p-4 bg-primary/5 text-text">
+        <h3 className="content text-center">
           {product.name}
         </h3>
-        <div className="text-center mt-2">
+        <div className="text-center mt-2 content">
           {product.capacity ? (
-            <span className="text-sm font-regular text-text block">
+            <span className="  block">
               {product.capacity}
             </span>
           ) : (
-            <span className="text-sm font-regular text-text block"></span>
+            <span className="  block"></span>
           )}
         </div>
       </div>
