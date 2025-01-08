@@ -210,7 +210,7 @@ const ContactForm = () => {
                         !isProductSelected && setIsDropdownOpen(true)
                       }
                       placeholder="Search For A Product"
-                      className="w-full p-2 border border-black rounded bg-white "
+                      className="w-full p-2 border border-black rounded bg-white inputfield"
                       readOnly={isProductSelected} // Prevent typing after selection
                     />
 
@@ -252,7 +252,7 @@ const ContactForm = () => {
                         {...register("fullName", {
                           required: "Full Name is required",
                         })}
-                        className="w-full p-2 border border-black rounded placeholder-black capitalize"
+                        className="w-full inputfield border border-black rounded placeholder-black capitalize"
                       />
                       {errors.fullName && (
                         <p className="text-red-500 text-xs mt-1">
@@ -271,7 +271,7 @@ const ContactForm = () => {
                             message: "Phone number must be 11 digits",
                           },
                         })}
-                        className="w-full p-2 border border-black rounded placeholder-black"
+                        className="w-full inputfield border border-black rounded placeholder-black"
                       />
                       {errors.phoneNumber && (
                         <p className="text-red-500 text-xs mt-1">
@@ -292,7 +292,7 @@ const ContactForm = () => {
                         message: "Invalid email address",
                       },
                     })}
-                    className="w-full p-2 border border-black rounded placeholder-black"
+                    className="w-full inputfield border border-black rounded placeholder-black"
                   />
                   {errors.email && (
                     <p className="text-red-500 text-xs mt-1">
@@ -311,7 +311,7 @@ const ContactForm = () => {
                         message: "Address cannot be more than 75 characters",
                       },
                     })}
-                    className="w-full p-2 border border-black rounded placeholder-black capitalize"
+                    className="w-full inputfield border border-black rounded placeholder-black capitalize"
                   />
                   {errors.address && (
                     <p className="text-red-500 text-xs mt-1">
@@ -324,7 +324,7 @@ const ContactForm = () => {
                     placeholder="Message.."
                     {...register("message")}
                     rows={4}
-                    className="w-full p-2 border border-black rounded placeholder-black normal-case"
+                    className="w-full inputfield border border-black rounded placeholder-black normal-case"
                   />
 
                   {/* Submit Button */}
