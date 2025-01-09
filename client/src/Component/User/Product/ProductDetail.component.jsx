@@ -4,14 +4,14 @@ import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 
 //Common Components
-import Loader from "../../Common/Loader";
-import config from "../../../../Config/config";
+import Loader from "../Common/Loader";
+import config from "../../../Config/config";
 import noImage from "/Common/noimage.png";
 
 //Modals
-import QuoteModal from "../../Common/Modals/QuoteModel";
+import QuoteModal from "../Common/Modals/QuoteModel";
 
-const PhotosTables = () => {
+const ProductDetail = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const [selectedImage, setSelectedImage] = useState(0);
@@ -108,7 +108,7 @@ const PhotosTables = () => {
         </ol>
       </nav>
 
-      <div className="flex flex-col lg:flex-row w-full child_container justify-between">
+      <div className="flex flex-col lg:flex-row w-full child_container justify-between items-center">
         {/* Three small images */}
         <div className="flex flex-col-reverse lg:flex-row w-full lg:w-1/2 space-y-6 lg:space-y-0 lg:container_difference">
           <div className="flex flex-col md:flex-row w-full lg:w-1/3">
@@ -141,20 +141,19 @@ const PhotosTables = () => {
           </div>
         </div>
 
-
-
-
-
         {/* Product information */}
         <div className="w-full md:w-1/2 space-y-6  ">
           {" "}
           {/* Adjust width here */}
           <h1 className="heading  ">{product.name}</h1>
-          <p className="content capitalize ">
-            {product.description}
+          
+          <p className="content">
+            {product.description
+              .toLowerCase()
+              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
           </p>
           <button
-            className="bg-primary text-white font-medium py-3 px-8 rounded-lg hover:bg-sky-500 transition duration-300 sm:text-[23px] text-[15px]"
+            className="bg-primary uppercase text-white  button buttontext px-8 rounded-lg hover:bg-sky-500 transition duration-300"
             onClick={() => setIsModalOpen(true)}
           >
             Get Quote
@@ -166,74 +165,80 @@ const PhotosTables = () => {
         <table className="min-w-full bg-white border border-gray-300 ">
           <tbody className="bg-white divide-y divide-gray-200">
             <tr className="bg-primary border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Product Code
               </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
                 {product.productCode}
               </td>
             </tr>
             <tr className="border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Brand
               </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                {product.brand}
+              <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
+                {product.brand .toLowerCase()
+              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
-            <tr className="bg-[#edf8ff] border border-gray-300 bg-primary">
-              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+            <tr className="border border-gray-300 bg-primary">
+              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Material
               </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                {product.material}
+              <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
+                {product.material .toLowerCase()
+              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
             <tr className="border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Package Quantity
               </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
                 {product.packageQuantity}
               </td>
             </tr>
-            <tr className="bg-[#edf8ff] border border-gray-300 bg-primary">
-              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+            <tr className="border border-gray-300 bg-primary">
+              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Dimension
               </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                {product.dimension}
+              <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
+                {product.dimension .toLowerCase()
+              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
             <tr className="border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Special Feature
               </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                {product.specialFeature}
+              <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
+                {product.specialFeature .toLowerCase()
+              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
-            <tr className="bg-[#edf8ff] border border-gray-300 bg-primary">
-              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+            <tr className=" border border-gray-300 bg-primary">
+              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Recommended Surface
               </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                {product.recommendedSurface}
+              <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
+                {product.recommendedSurface .toLowerCase()
+              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
             <tr className="border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Recommended Usage
               </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
-                {product.recommendedUsage}
+              <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
+                {product.recommendedUsage .toLowerCase()
+              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
             <tr className="bg-primary border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words text-md font-bold border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Colors
               </td>
-              <td className="px-6 py-4 whitespace-normal break-words text-sm border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
                 <div className="flex space-x-2">
                   {/* Parse colors and render each color as a circle */}
                   {product.colors &&
@@ -258,4 +263,4 @@ const PhotosTables = () => {
   );
 };
 
-export default PhotosTables;
+export default ProductDetail;

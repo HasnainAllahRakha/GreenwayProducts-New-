@@ -45,7 +45,7 @@
   @apply text-base lg:text-lg xl:text-2xl font-semibold;
 }
 .content {
-  @apply text-sm lg:text-base xl:text-lg;
+  @apply text-sm lg:text-base xl:text-lg ;
 }
 .minicontent{
   @apply text-sm lg:text-sm xl:text-base;

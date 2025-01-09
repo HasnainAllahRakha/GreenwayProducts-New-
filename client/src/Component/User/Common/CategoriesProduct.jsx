@@ -219,7 +219,7 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image Container */}
-      <div className="flex items-center justify-center sm:h-[300px] h-[250px] relative overflow-hidden">
+      <div className="flex items-center justify-center sm:h-[300px] h-[250px] relative overflow-hidden ">
         <img
           src={`${product.images[0]}`}
           alt={product.name}
@@ -253,7 +253,7 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
       </div>
 
       {/* Product Name and Capacity */}
-      <div className="p-4 bg-primary/5 text-text">
+      <div className="p-4 bg-primary/5 h-full text-text">
         <h3 className="content text-center">
           {product.name}
         </h3>
