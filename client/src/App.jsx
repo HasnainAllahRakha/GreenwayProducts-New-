@@ -2,6 +2,7 @@
 // import { useSelector } from "react-redux";
 // import { useDispatch } from "react-redux";
 // import { fetchUserPermissions } from "./redux/reducers/userRoleSlice.js";
+// import { setUserDataFromLocalStorage } from "./redux/reducers/authSlice.js";
 // import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 // import Home from "./pages/Home.jsx";
 // import Product from "./pages/Product.jsx";
@@ -18,7 +19,6 @@
 // import { ToastContainer } from "react-toastify";
 // import "react-toastify/dist/ReactToastify.css";
 // import Admin from "./pages/Admin.jsx";
-// import { setUserDataFromLocalStorage } from "./redux/reducers/authSlice.js";
 // import Category from "./admin/pages/Category.jsx";
 // import ScrollToTop from "./ScrollToTop";
 // import SingleBlog from "./components/Blog/SingleBlog.jsx";
