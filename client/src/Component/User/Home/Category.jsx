@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { fetchCategoryUrl } from "../../../Urls";
-import Loader from "./Loader";
+import Loader from "../Common/Loader";
 import noimage from "/Common/noimage.png";
 import { useNavigate } from "react-router-dom";
 import config from "../../../Config/config";
@@ -125,7 +125,7 @@ export function Category({ shouldDisplay }) {
   };
 
   return (
-    <div className="isolate_container space-y-6">
+    <div className="child_container space-y-6">
       <h2 className="text-center heading">OUR CATEGORIES</h2>
 
       {loading ? (

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 
 import Hero from "../../Component/User/Home/Hero"
-import Category from "../../Component/User/Common/Category"
+import Category from "../../Component/User/Home/Category"
 import Showcase from "../../Component/User/Home/Showcase";
 import PremiumCollection from "../../Component/User/Common/PremiumCollection";
 import ContactForm from "../../Component/User/Common/ContactForm";
