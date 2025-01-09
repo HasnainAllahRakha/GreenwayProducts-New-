@@ -53,12 +53,12 @@ const Home = () => {
       {showSplash && (
         <div className={`splash-container ${splashClass}`}>
           <img
-            src="./Home/SplashMobile.svg"
+            src="./User/Common/SplashMobile.svg"
             alt="Mobile Splash Screen"
             className="splash-image block lg:hidden" // Show on small screens
           />
           <img
-            src="./Home/splashwhite.png"
+            src="./User/Common/splashwhite.png"
             alt="Desktop Splash Screen"
             className="splash-image hidden lg:block" // Show on large screens
           />
