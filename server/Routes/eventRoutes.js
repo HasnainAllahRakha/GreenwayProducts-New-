@@ -2,6 +2,9 @@ const express = require("express");
 const eventRouter = express.Router();
 const eventController = require("../Controllers/eventController");
 const fileUploadMulter = require("../Middlewares/fileUploadMulter.middleware");
+const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
+const loggerMiddleware = require("../middlewares/logger.middleware");
+const checkPermission = require("../middlewares/permissionMiddleware");
 
 const uploadImages = fileUploadMulter(
   "../tmp", // Upload path
@@ -13,7 +16,14 @@ const uploadImages = fileUploadMulter(
   ])
 );
 // Route to create an event
-eventRouter.post("/create", uploadImages, eventController.createEvent);
+eventRouter.post(
+  "/create",
+  uploadImages,
+  verifyJwt,
+  loggerMiddleware,
+  checkPermission("create", "event"),
+  eventController.createEvent
+);
 
 // Route to get the event
 eventRouter.get("/get-all", eventController.getAllEvents);
