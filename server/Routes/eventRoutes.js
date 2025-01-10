@@ -1,0 +1,29 @@
+const express = require("express");
+const eventRouter = express.Router();
+const eventController = require("../Controllers/eventController");
+const fileUploadMulter = require("../Middlewares/fileUploadMulter.middleware");
+
+const uploadImages = fileUploadMulter(
+  "../tmp", // Upload path
+  25 * 1024 * 1024, // File size limit (25MB)
+  ["jpeg", "jpg", "png"], // Allowed file types
+  (fields = [
+    { name: "banner", maxCount: 1 },
+    { name: "images", maxCount: 3 },
+  ])
+);
+// Route to create an event
+eventRouter.post("/create", uploadImages, eventController.createEvent);
+
+// Route to get the event
+eventRouter.get("/get-all", eventController.getAllEvents);
+// eventRouter.get("/get-by-id/:id", eventController.getEventById);
+eventRouter.get("/get-by-status/:status", eventController.getEventsByStatus);
+
+// Route to update the event
+// eventRouter.put("/update", eventController.updateEvent);
+
+// Route to delete the event
+// eventRouter.delete("/:id", eventController.deleteEvent);
+
+module.exports = eventRouter;

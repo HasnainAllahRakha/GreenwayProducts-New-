@@ -25,18 +25,22 @@ exports.createSubCategory = async (req, res) => {
       });
     }
 
-    const localFilePath = path.resolve(req.file.path); // Get local file path
-    const folderName = "Greenway"; // Replace with desired Cloudinary folder name
-
-    // Upload to Cloudinary
-    const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
-
     const subCategory = new SubCategory({
       name,
       description,
       category,
-      image: cloudinaryUrl,
     });
+
+    // upload image on db and cloudinary
+    const folderName = "Greenway";
+
+    // Handle banner image upload
+    if (req.files && req.files["image"] && req.files["image"][0]) {
+      const bannerFile = req.files["image"][0];
+      const localFilePath = path.resolve(bannerFile.path);
+      const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
+      subCategory.image = cloudinaryUrl;
+    }
 
     await subCategory.save();
     res.status(201).json({ success: true, data: subCategory });
@@ -88,12 +92,14 @@ exports.updateSubCategory = async (req, res) => {
         .status(404)
         .json({ success: false, message: "Sub Category not found" });
     }
-    //Image Uploading to Cloudinary
-    if (req.file) {
-      const localFilePath = path.resolve(req.file.path); // Get local file path
-      const folderName = "Greenway"; // Replace with desired Cloudinary folder name
 
-      // Upload to Cloudinary
+    // update image on db and cloudinary
+    const folderName = "Greenway";
+
+    // Handle banner image upload
+    if (req.files && req.files["image"] && req.files["image"][0]) {
+      const bannerFile = req.files["image"][0];
+      const localFilePath = path.resolve(bannerFile.path);
       const cloudinaryUrl = await uploadToCloudinary(
         localFilePath,
         folderName,
