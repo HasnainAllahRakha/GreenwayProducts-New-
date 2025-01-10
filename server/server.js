@@ -8,7 +8,7 @@ const path = require("path");
 
 // Creating Constants
 const app = express();
-app.use(cors({ origin: ["http://localhost:5173","https://greenwayproducts.nl"] }));
+app.use(cors({ origin: ["http://localhost:5173","https://greenwayproducts.eu"] }));
 
 // Using Express to Handle Json Response
 app.use(express.json());
