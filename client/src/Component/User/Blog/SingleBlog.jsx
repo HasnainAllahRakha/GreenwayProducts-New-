@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
 import noimage from "/Common/noimage.png"; // Import default image
-import config from "../../../config/config";
+import config from "../../../Config/config";
 
 const SingleBlog = () => {
 	const { blogId } = useParams();
