@@ -17,8 +17,8 @@ import CategoryShow from "../Component/User/Product/ProductCategoryShow/Category
 import SingleBlog from "../Component/User/Blog/SingleBlog";
 import ErrorPage from "../Pages/Common/Error404_Page";
 import NavigateToTop from "../Component/User/Common/NavigateToTop";
-import Admin from "../pages/Admin/Admin.Page";
-import Login from "../pages/Admin/Admin.Login";
+import Admin from "../Pages/Admin/Admin.Page";
+import Login from "../Pages/Admin/Admin.Login";
 import ResetPassword from "../Pages/Admin/ResetPassword";
 import Category from "../Pages/Admin/Category";
 import AdminLayout from "../Layout/Admin/Admin.Layout"
