@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Eye, Trash2Icon, Search, EyeIcon, Pen, Flag } from "lucide-react";
 import AddPrivilegeModal from "../../Component/Admin/Common/Modals/AddPrivilageModal";
 import UpdatePrivilegeModal from "../../Component/Admin/Common/Modals/UpdatePrivilegeModal";
-import config from "../../config/config";
+import config from "../../Config/config";
 import { set } from "react-hook-form";
 import { toast } from "react-toastify";
 import Loader from "../../Component/Admin/Common/LoaderAdmin";
