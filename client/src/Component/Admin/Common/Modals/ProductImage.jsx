@@ -1,6 +1,6 @@
 import { Loader } from "lucide-react";
 import { useState } from "react";
-import config from "../../config/config";
+import config from "../../../../Config/config";
 import { ImageIcon, Trash2Icon } from "lucide-react";
 const ProductImage = ({ src, onRemove, path }) => {
 	const [isLoading, setIsLoading] = useState(true);

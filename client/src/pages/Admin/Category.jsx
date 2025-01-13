@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import AddCategory from "../modals/AddCategory";
-import ProductModal from "../testing/ProductModal";
+import ProductModal from "../../admin/testing/ProductModal";
 import AddSubCategory from "../modals/AddSubCategory"; // Import AddSubCategory
 import AddBlog from "../modals/AddBlog";
 

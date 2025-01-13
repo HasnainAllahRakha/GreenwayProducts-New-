@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Trash2Icon } from "lucide-react";
-import config from "../../config/config";
+import config from "../../../../Config/config";
 import { toast } from "react-toastify";
 
 const UpdateCategory = ({ isOpen, onClose, categoryData, fetchCategory }) => {

@@ -1,19 +1,16 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { useForm, Controller } from "react-hook-form";
 import { Shield, X, Save, Lock } from "lucide-react";
 import { toast } from "react-toastify";
-import config from "../../config/config";
+import config from "../../../../Config/config";
 
-const UpdatePrivilegeModal = ({
+const AddPrivilegeModal = ({
 	isOpen,
 	onClose,
-	privilegeData,
 	fetchPrivileges,
-	onUpdate,
+	onAddPrivilage,
 }) => {
-	const initialDataRef = useRef(null);
-
-	const { control, handleSubmit, reset, watch } = useForm({
+	const { control, handleSubmit, reset } = useForm({
 		defaultValues: {
 			role: "",
 			permissions: {
@@ -23,7 +20,7 @@ const UpdatePrivilegeModal = ({
 				SubCategory: {
 					create: false,
 				},
-				Product: {
+				Products: {
 					create: false,
 					update: false,
 					statusChange: false,
@@ -40,57 +37,7 @@ const UpdatePrivilegeModal = ({
 		},
 	});
 
-	const formValues = watch();
-
-	useEffect(() => {
-		if (privilegeData) {
-			const formattedData = {
-				role: privilegeData.role,
-				permissions: {
-					Category: {
-						create: privilegeData.permissions.category?.create || false,
-					},
-					SubCategory: {
-						create: privilegeData.permissions.subCategory?.create || false,
-					},
-					Product: {
-						create: privilegeData.permissions.product?.create || false,
-						update: privilegeData.permissions.product?.update || false,
-						statusChange:
-							privilegeData.permissions.product?.statusChange || false,
-					},
-					Blog: {
-						create: privilegeData.permissions.blog?.create || false,
-						update: privilegeData.permissions.blog?.update || false,
-						statusChange: privilegeData.permissions.blog?.statusChange || false,
-					},
-					Quotations: {
-						statusChange:
-							privilegeData.permissions.quotations?.statusChange || false,
-					},
-				},
-			};
-			reset(formattedData);
-			initialDataRef.current = formattedData;
-		}
-	}, [privilegeData, reset]);
-
-	const isEqual = (obj1, obj2) => {
-		if (obj1 === obj2) return true;
-		if (typeof obj1 !== "object" || typeof obj2 !== "object")
-			return obj1 === obj2;
-		const keys1 = Object.keys(obj1);
-		const keys2 = Object.keys(obj2);
-		if (keys1.length !== keys2.length) return false;
-		return keys1.every((key) => isEqual(obj1[key], obj2[key]));
-	};
-
 	const onSubmit = async (data) => {
-		if (isEqual(data, initialDataRef.current)) {
-			toast.info("No changes detected");
-			return;
-		}
-
 		const toCamelCase = (str) => {
 			return str
 				.replace(/(?:^\w|[A-Z]|\b\w|\s+)/g, (match, index) =>
@@ -111,32 +58,28 @@ const UpdatePrivilegeModal = ({
 		};
 
 		try {
-			const token = localStorage.getItem("token");
-			const response = await fetch(
-				`${config.baseUrl}/api/v1/permission/${privilegeData._id}`,
-				{
-					method: "PATCH",
-					headers: {
-						"Content-Type": "application/json",
-						Authorization: `Bearer ${token}`,
-					},
-					body: JSON.stringify(formattedData),
-				}
-			);
+			const response = await fetch(`${config.baseUrl}/api/v1/permission/create`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${localStorage.getItem("token")}`,
+				},
+				body: JSON.stringify(formattedData),
+			});
 
 			const result = await response.json();
 
-			if (result.success) {
+			if (response.ok) {
 				toast.success(result.message);
+				reset();
 				onClose();
 				fetchPrivileges();
-				onUpdate();
+				onAddPrivilage();
 			} else {
-				toast.error(result.message || "Failed to update privileges");
+				toast.error(result.message);
 			}
 		} catch (error) {
-			console.error("Error updating permission:", error);
-			toast.error("Failed to update privileges");
+			console.error("Error creating permission:", error);
 		}
 	};
 
@@ -164,9 +107,7 @@ const UpdatePrivilegeModal = ({
 				<div className="flex items-center justify-between p-4 border-b border-gray-700">
 					<div className="flex items-center space-x-2">
 						<Shield className="w-6 h-6 text-blue-500" />
-						<h2 className="text-xl font-semibold text-white">
-							Update Privilege
-						</h2>
+						<h2 className="text-xl font-semibold text-white">Add Privilege</h2>
 					</div>
 					<button
 						onClick={onClose}
@@ -200,7 +141,7 @@ const UpdatePrivilegeModal = ({
 					</div>
 
 					<div className="overflow-x-auto">
-						<table className="w-full text-white border-collapse">
+						<table className="w-full text-white border-collapse text-w">
 							<thead>
 								<tr className="bg-gray-800">
 									<th className="p-3 text-left font-medium text-gray-300 border border-gray-700">
@@ -285,7 +226,7 @@ const UpdatePrivilegeModal = ({
 						<button
 							type="button"
 							onClick={onClose}
-							className="px-4 py-2 bg-text text-white rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2"
+							className="px-4 py-2 bg-gray-800 text-white rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2"
 						>
 							<X className="w-4 h-4" />
 							<span>Cancel</span>
@@ -295,7 +236,7 @@ const UpdatePrivilegeModal = ({
 							className="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 flex items-center space-x-2"
 						>
 							<Save className="w-4 h-4" />
-							<span>Update Privileges</span>
+							<span>Save Privileges</span>
 						</button>
 					</div>
 				</form>
@@ -304,4 +245,4 @@ const UpdatePrivilegeModal = ({
 	);
 };
 
-export default UpdatePrivilegeModal;
+export default AddPrivilegeModal;

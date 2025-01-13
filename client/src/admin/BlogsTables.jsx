@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { X } from "lucide-react"; // Using lucide-react for the close icon
-import Loader from "../Component/User/Common/LoaderAdmin";
+import Loader from "../Component/Admin/Common/LoaderAdmin";
 import SearchBarBlog from "../Component/User/Blog/Common/SearchBarBlog"
-import AddBlog from "./modals/AddBlog";
+import AddBlog from "../Component/Admin/Common/Modals/AddBlog";
 import { ChevronDown, Trash2Icon, EyeIcon, Pen } from "lucide-react";
 import noimage from "../assets/noimage.png";
-import UpdateBlogModal from "./modals/UpdateBlogModal";
+import UpdateBlogModal from "../Component/Admin/Common/Modals/UpdateBlogModal";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import config from "../config/config";
 import { toast } from "react-toastify";

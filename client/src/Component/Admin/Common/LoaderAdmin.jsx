@@ -1,5 +1,5 @@
 import React from "react";
-import loaderGif from "../../assets/fordashbordloadergreenway.gif";
+import loaderGif from "/Common/AdminLoader.gif";
 
 const Loader = () => {
 	return (

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
-import Loader from "../Component/User/Common/LoaderAdmin";
+import Loader from "../Component/Admin/Common/LoaderAdmin";
 import SearchBarBlog from "../Component/User/Blog/Common/SearchBarBlog"
 import AddProduct from "../admin/testing/ProductModal";
-import UpdateProductModal from "./modals/UpdateProductModal";
+import UpdateProductModal from "../Component/Admin/Common/Modals/UpdateProductModal";
 import { toast } from "react-toastify";
 
 import { ChevronDown, Trash2Icon, Eye } from "lucide-react";

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import config from "../../config/config";
+import config from "../../../../Config/config";
 
 const ForgetPasswordModal = ({ isOpen, onClose }) => {
     const {

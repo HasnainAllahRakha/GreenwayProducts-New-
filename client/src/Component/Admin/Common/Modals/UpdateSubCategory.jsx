@@ -2,7 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { Trash2Icon } from "lucide-react";
-import config from "../../config/config";
+import config from "../../../../Config/config";
 
 const UpdateSubCategoryModal = ({
 	isOpen,

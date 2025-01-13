@@ -17,12 +17,12 @@ import {
   FileClock,
   LogOut,
 } from "lucide-react";
-import logo from "../assets/Logo/Logo.svg";
-import logosmall from "../assets/logosmall.svg";
+import logo from "/Common/Logo/Logo.svg";
+import logosmall from "/Common/Logo/logosmall.svg";
 import { useSelector, useDispatch } from "react-redux";
-import { logout } from "../redux/reducers/authSlice";
+import { logout } from "../../../redux/reducers/authSlice";
 import { useNavigate } from "react-router-dom"; // Import useNavigate
-import ProfileModal from "./modals/ProfileModal";
+import ProfileModal from "./Modals/ProfileModal";
 
 const NavigationBar = ({ onMenuClick }) => {
   const profileRef = useRef();

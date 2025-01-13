@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import NavigationBar from "../../admin/NavigationBar";
+import NavigationBar from "../../Component/Admin/Common/NavigationBar";
 import Cards from "../../admin/Cards";
 import PotentialTables from "../../admin/PotentialTables";
 import Products from "../../admin/Products";

@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react";
-import Loader from "../Component/User/Common/LoaderAdmin";
+ import React, { useState, useEffect } from "react";
+import Loader from "../Component/Admin/Common/LoaderAdmin";
 import SearchBarBlog from "../Component/User/Blog/Common/SearchBarBlog"
 import noimage from "../assets/noimage.png";
-import AddSubcategory from "../admin/modals/AddSubCategory";
-import AddCategory from "../admin/modals/AddCategory";
-import UpdateCatergory from "../admin/modals/UpdateCatergory";
+import AddSubcategory from "../Component/Admin/Common/Modals/AddSubCategory";
+import AddCategory from "../Component/Admin/Common/Modals/AddCategory";
+import UpdateCatergory from "../Component/Admin/Common/Modals/UpdateCategory";
 import { toast } from "react-toastify";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
@@ -17,7 +17,7 @@ import {
   Eye,
   CornerLeftDown,
 } from "lucide-react";
-import UpdateSubCategory from "./modals/UpdateSubCategory";
+import UpdateSubCategory from "../Component/Admin/Common/Modals/UpdateSubCategory";
 
 const CategoriesTable = () => {
   const [categories, setCategories] = useState([]);
