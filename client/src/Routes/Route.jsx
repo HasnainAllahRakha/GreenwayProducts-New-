@@ -19,6 +19,9 @@ import ErrorPage from "../pages/Common/Error404_Page";
 import NavigateToTop from "../Component/User/Common/NavigateToTop";
 import Admin from "../pages/Admin/Admin.Page";
 import Login from "../pages/Admin/Admin.Login";
+import ResetPassword from "../admin/ResetPassword";
+import Category from "../admin/pages/Category";
+
 const AppRouter = () => {
   const dispatch = useDispatch();
 
@@ -141,9 +144,18 @@ const AppRouter = () => {
           path: "/login",
           element: isAuthenticated ? <Admin /> : <Login />,
         },
+        // {
+        //   path: "/admin/DigitalStationz#898649627268263872368223signUp",
+        //   element: isAuthenticated ? <Admin /> : <Signup />,
+        // },
+
         {
-          path: "/admin/DigitalStationz#898649627268263872368223signUp",
-          element: isAuthenticated ? <Admin /> : <Signup />,
+          path: "/reset-password/:token",
+          element: isAuthenticated ? <Admin /> : <ResetPassword />,
+        },
+        {
+          path: "/admin/category",
+          element: isAuthenticated ? <Category /> : <Login />,
         },
       ],
     },
