@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import AppRouter from "./Routes/Route.jsx";
-import { store } from "./redux/store/store.js";
+import { store } from "./Redux/store/store.js";
 
 import "./index.css";
 
