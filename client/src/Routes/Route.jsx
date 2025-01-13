@@ -21,6 +21,7 @@ import Admin from "../pages/Admin/Admin.Page";
 import Login from "../pages/Admin/Admin.Login";
 import ResetPassword from "../Pages/Admin/ResetPassword";
 import Category from "../Pages/Admin/Category";
+import AdminLayout from "../Layout/Admin/Admin.Layout"
 
 const AppRouter = () => {
   const dispatch = useDispatch();
@@ -131,6 +132,7 @@ const AppRouter = () => {
             draggable
             pauseOnHover
           />
+          <AdminLayout/>
           <NavigateToTop />
           <ScrollToTop />
         </>
