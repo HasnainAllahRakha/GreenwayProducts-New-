@@ -1,6 +1,11 @@
-import { createBrowserRouter } from "react-router-dom";
+import React, { useEffect } from "react";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
+import { setUserDataFromLocalStorage } from "../redux/reducers/authSlice";
 import { ToastContainer } from "react-toastify";
-import User from "../Layout/User/User.Layout"
+import User from "../Layout/User/User.Layout";
 import ScrollToTop from "../Component/User/Common/ScrollToTop";
 import Home from "../Pages/User/Home.Page";
 import AboutUs from "../Pages/User/About_Us.Page";
@@ -12,71 +17,137 @@ import CategoryShow from "../Component/User/Product/ProductCategoryShow/Category
 import SingleBlog from "../Component/User/Blog/SingleBlog";
 import ErrorPage from "../pages/Common/Error404_Page";
 import NavigateToTop from "../Component/User/Common/NavigateToTop";
+import Admin from "../pages/Admin/Admin.Page";
+import Login from "../pages/Admin/Admin.Login";
+const AppRouter = () => {
+  const dispatch = useDispatch();
 
-const router = createBrowserRouter([
-  {
-    path: "/",
-    element: (
-      <>
-       
-        <ToastContainer
-          position="top-center"
-          autoClose={5000}
-          hideProgressBar={false}
-          newestOnTop={false}
-          closeOnClick
-          rtl={false}
-          pauseOnFocusLoss
-          draggable
-          pauseOnHover
-        />
-        <User/>
-        <NavigateToTop/>
-        <ScrollToTop />
-      </>
-    ),
-    children: [
-      {
-        path: "",
-        element: <Home />,
-      },
-      {
-        path: "/aboutus",
-        element: <AboutUs />,
-      },
-      {
-        path: "/blog",
-        element: <Blog />,
-      },
-      {
-        path: "/contactus",
-        element: <ContactUs/>
+  const user = localStorage.getItem("user");
+  const { isAuthenticated } = useSelector((state) => state.auth); // Get authentication status from Redux
+  const { permissions, isLoading, error } = useSelector(
+    (state) => state.userPermissions
+  );
+
+  useEffect(() => {
+    dispatch(setUserDataFromLocalStorage());
+  }, [dispatch]);
+  useEffect(() => {
+    if (isAuthenticated) {
+      dispatch(fetchUserPermissions())
+        .unwrap()
+        .then((permissions) => {
+          // console.log("Successfully fetched user permissions:", permissions);
+        })
+        .catch((error) => {
+          // console.error("Error fetching user permissions:", error);
+        });
+    }
+  }, [dispatch, isAuthenticated]);
+  useEffect(() => {
+    if (isAuthenticated) {
+      // console.log("Current permissions state:", permissions);
+      // console.log("Loading state:", isLoading);
+      if (error) {
+        console.error("Permissions error state:", error);
       }
-      ,
-      {
-        path: "/products",
-        element:<Product/>
-      },
-      {
-        path: "/product/:id",
-        element:<ProductDetails/>
-      }
-      ,
-      {
-        path:"/categoryShow/:name",
-        element:<CategoryShow />
-      },
-      {
-        path:"/single-blog/:blogId",
-        element:<SingleBlog />
-      },
-    ],
-   
-  },
-  {
-     path: "*",
-    element: <ErrorPage />,
-  },
-  
-]);
-export default router;
+    }
+  }, [permissions, isLoading, error, isAuthenticated]);
+
+  const router = createBrowserRouter([
+    {
+      path: "/",
+      element: (
+        <>
+          <ToastContainer
+            position="top-center"
+            autoClose={5000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+          />
+          <User />
+          <NavigateToTop />
+          <ScrollToTop />
+        </>
+      ),
+      children: [
+        {
+          path: "",
+          element: <Home />,
+        },
+        {
+          path: "/aboutus",
+          element: <AboutUs />,
+        },
+        {
+          path: "/blog",
+          element: <Blog />,
+        },
+        {
+          path: "/contactus",
+          element: <ContactUs />,
+        },
+        {
+          path: "/products",
+          element: <Product />,
+        },
+        {
+          path: "/product/:id",
+          element: <ProductDetails />,
+        },
+        {
+          path: "/categoryShow/:name",
+          element: <CategoryShow />,
+        },
+        {
+          path: "/single-blog/:blogId",
+          element: <SingleBlog />,
+        },
+      ],
+    },
+    {
+      path: "*",
+      element: <ErrorPage />,
+    },
+    {
+      path: "/admin",
+      element: (
+        <>
+          <ToastContainer
+            position="top-center"
+            autoClose={5000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+          />
+          <NavigateToTop />
+          <ScrollToTop />
+        </>
+      ),
+      children: [
+        {
+          path: "/",
+          element: isAuthenticated ? <Admin /> : <Login />,
+        },
+        {
+          path: "/login",
+          element: isAuthenticated ? <Admin /> : <Login />,
+        },
+        {
+          path: "/admin/DigitalStationz#898649627268263872368223signUp",
+          element: isAuthenticated ? <Admin /> : <Signup />,
+        },
+      ],
+    },
+  ]);
+  return <RouterProvider router={router} />;
+};
+export default AppRouter;

@@ -5,7 +5,7 @@ import UpdatePrivilegeModal from "./modals/UpdatePrivilegeModal";
 import config from "../config/config";
 import { set } from "react-hook-form";
 import { toast } from "react-toastify";
-import Loader from "../components/ReuseableComponents/LoaderAdmin";
+import Loader from "../Component/User/Common/LoaderAdmin";
 
 const PrivilegeManagement = () => {
 	const [isModalOpen, setIsModalOpen] = useState(false);

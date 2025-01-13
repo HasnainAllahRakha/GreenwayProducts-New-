@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import Loader from "../components/ReuseableComponents/LoaderAdmin";
+import Loader from "../Component/User/Common/LoaderAdmin";
 import { ShoppingCart, Settings, HelpCircle, User, Layers } from "lucide-react";
 import config from "../config/config";
 

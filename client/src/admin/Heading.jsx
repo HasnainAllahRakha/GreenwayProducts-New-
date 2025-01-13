@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Pencil } from "lucide-react";
-import Loader from "../components/ReuseableComponents/LoaderAdmin";
+import Loader from "../Component/User/Common/LoaderAdmin";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";

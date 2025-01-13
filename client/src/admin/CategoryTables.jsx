@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import Loader from "../components/ReuseableComponents/LoaderAdmin";
-import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
+import Loader from "../Component/User/Common/LoaderAdmin";
+import SearchBarBlog from "../Component/User/Blog/Common/SearchBarBlog"
 import noimage from "../assets/noimage.png";
 import AddSubcategory from "../admin/modals/AddSubCategory";
 import AddCategory from "../admin/modals/AddCategory";

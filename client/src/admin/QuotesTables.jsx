@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import Loader from "../components/ReuseableComponents/LoaderAdmin";
-import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
+import Loader from "../Component/User/Common/LoaderAdmin";
+import SearchBarBlog from "../Component/User/Blog/Common/SearchBarBlog"
 import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
 import config from "../config/config";
 import { toast } from "react-toastify";

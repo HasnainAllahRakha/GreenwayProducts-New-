@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import Loader from "../components/ReuseableComponents/LoaderAdmin";
-import SearchBarBlog from "../components/ReuseableComponents/SearchBarBlog";
+import Loader from "../Component/User/Common/LoaderAdmin";
+import SearchBarBlog from "../Component/User/Blog/Common/SearchBarBlog"
 import { ChevronDown, Trash2Icon, Eye, UserPen } from "lucide-react";
 import { userRoles, updateRoles } from "../Urls";
 import config from "../config/config";
