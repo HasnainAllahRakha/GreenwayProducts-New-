@@ -29,6 +29,11 @@ const permissionSchema = new mongoose.Schema(
       quotations: {
         statusChange: { type: Boolean, default: false },
       },
+      event: {
+        create: { type: Boolean, default: false },
+        update: { type: Boolean, default: false },
+        statusChange: { type: Boolean, default: false },
+      },
     },
   },
   { timestamps: true }
