@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { fetchUserPermissions } from "../../../Redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
-import config from "../../../config/config";
+import config from "../../../Config/config";
 
 const Heading = () => {
 	const [heading, setHeading] = useState(null);
