@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { toast } from "react-toastify";
-import config from "../../config/config";
+import config from "../../Config/config";
 // Fetch all subcategories
 const token = localStorage.getItem("token");
 export const fetchSubCategories = createAsyncThunk(
