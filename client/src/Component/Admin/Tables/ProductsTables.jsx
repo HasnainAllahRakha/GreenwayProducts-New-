@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
-import Loader from "../Component/Admin/Common/LoaderAdmin";
-import SearchBarBlog from "../Component/User/Blog/Common/SearchBarBlog"
-import AddProduct from "../admin/testing/ProductModal";
-import UpdateProductModal from "../Component/Admin/Common/Modals/UpdateProductModal";
+import Loader from "../Common/LoaderAdmin";
+import SearchBarBlog from "../../User/Blog/Common/SearchBarBlog"
+import AddProduct from "../Common/Test/ProductModal";
+import UpdateProductModal from "../Common/Modals/UpdateProductModal";
 import { toast } from "react-toastify";
 
 import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
-import config from "../config/config";
-import noimage from "../assets/noimage.png";
+import config from "../../../Config/config";
+import noimage from "/Common/noimage.png";
 
 const ProductsTables = () => {
   const [products, setProducts] = useState([]);

@@ -1,5 +1,5 @@
 import React from 'react'
-import CategoryTables from './CategoryTables'
+import CategoryTables from '../../Component/Admin/Tables/CategoryTables'
 
 const Categories = () => {
   return (

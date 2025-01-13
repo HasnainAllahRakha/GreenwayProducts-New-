@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import { addSubCategory } from "../../redux/reducers/subCategorySlice";
-import { fetchCategories } from "../../redux/reducers/categorySlice";
+import { addSubCategory } from "../../../../Redux/reducers/subCategorySlice";
+import { fetchCategories } from "../../../../Redux/reducers/categorySlice";
 import { Trash2Icon } from "lucide-react";
 
 const AddSubCategory = ({

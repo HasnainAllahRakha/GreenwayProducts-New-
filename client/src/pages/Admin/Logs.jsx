@@ -1,5 +1,5 @@
 import React from "react";
-import LogTable from "./LogsTable";
+import LogTable from "../../Component/Admin/Tables/LogsTable";
 
 const Logs = () => {
 	return (

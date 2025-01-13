@@ -1,5 +1,5 @@
 import React from 'react'
-import ProductsTables from './ProductsTables'
+import ProductsTables from '../../Component/Admin/Tables/ProductsTables'
 
 const Products = () => {
   return (

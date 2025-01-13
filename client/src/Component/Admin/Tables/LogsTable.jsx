@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Eye } from "lucide-react";
-import config from "../config/config";
-import Loader from "../Component/Admin/Common/LoaderAdmin";
+import config from "../../../Config/config";
+import Loader from "../Common/LoaderAdmin";
 
 const LogsTable = () => {
   const [logs, setLogs] = useState([]);

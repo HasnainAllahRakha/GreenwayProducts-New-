@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
-import { addCategory } from "../../redux/reducers/categorySlice";
+import { addCategory } from "../../../../Redux/reducers/categorySlice";
 import "react-toastify/dist/ReactToastify.css";
 import { toast } from "react-toastify";
 import { Trash2Icon } from "lucide-react";

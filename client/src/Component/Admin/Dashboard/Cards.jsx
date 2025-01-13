@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
-import Loader from "../Component/Admin/Common/LoaderAdmin";
+import Loader from "../Common/LoaderAdmin";
 import { ShoppingCart, Settings, HelpCircle, User, Layers } from "lucide-react";
-import config from "../config/config";
+import config from "../../../config/config";
 
 const MetricCard = ({
 	icon: Icon,

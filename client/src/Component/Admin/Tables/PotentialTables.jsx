@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
-import Loader from "../Component/Admin/Common/LoaderAdmin";
-import SearchBarBlog from "../Component/User/Blog/Common/SearchBarBlog"
+import Loader from "../Common/LoaderAdmin";
+import SearchBarBlog from "../../User/Blog/Common/SearchBarBlog"
 import { toast } from "react-toastify";
-import config from "../config/config";
+import config from "../../../Config/config";
 
 const PotentialTables = () => {
   const token = localStorage.getItem("token");

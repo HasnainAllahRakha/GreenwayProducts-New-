@@ -20,7 +20,7 @@ import {
 import logo from "/Common/Logo/Logo.svg";
 import logosmall from "/Common/Logo/logosmall.svg";
 import { useSelector, useDispatch } from "react-redux";
-import { logout } from "../../../redux/reducers/authSlice";
+import { logout } from "../../../Redux/reducers/authSlice";
 import { useNavigate } from "react-router-dom"; // Import useNavigate
 import ProfileModal from "./Modals/ProfileModal";
 

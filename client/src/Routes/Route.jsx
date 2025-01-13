@@ -2,8 +2,8 @@ import React, { useEffect } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
-import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
-import { setUserDataFromLocalStorage } from "../redux/reducers/authSlice";
+import { fetchUserPermissions } from "../Redux/reducers/userRoleSlice";
+import { setUserDataFromLocalStorage } from "../Redux/reducers/authSlice";
 import { ToastContainer } from "react-toastify";
 import User from "../Layout/User/User.Layout";
 import ScrollToTop from "../Component/User/Common/ScrollToTop";
@@ -19,8 +19,8 @@ import ErrorPage from "../pages/Common/Error404_Page";
 import NavigateToTop from "../Component/User/Common/NavigateToTop";
 import Admin from "../pages/Admin/Admin.Page";
 import Login from "../pages/Admin/Admin.Login";
-import ResetPassword from "../admin/ResetPassword";
-import Category from "../admin/pages/Category";
+import ResetPassword from "../Pages/Admin/ResetPassword";
+import Category from "../Pages/Admin/Category";
 
 const AppRouter = () => {
   const dispatch = useDispatch();

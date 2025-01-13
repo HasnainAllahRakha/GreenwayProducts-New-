@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { Pencil } from "lucide-react";
-import Loader from "../Component/Admin/Common/LoaderAdmin";
+import Loader from "../Common/LoaderAdmin";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
+import { fetchUserPermissions } from "../../../Redux/reducers/userRoleSlice";
 import { useSelector } from "react-redux";
-import config from "../config/config";
+import config from "../../../config/config";
 
 const Heading = () => {
 	const [heading, setHeading] = useState(null);

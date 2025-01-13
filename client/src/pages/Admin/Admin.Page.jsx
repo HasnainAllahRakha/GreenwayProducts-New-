@@ -1,15 +1,15 @@
 import React, { useState } from "react";
 import NavigationBar from "../../Component/Admin/Common/NavigationBar";
-import Cards from "../../admin/Cards";
-import PotentialTables from "../../admin/PotentialTables";
-import Products from "../../admin/Products";
-import Categories from "../../admin/Categories";
-import Blogs from "../../admin/Blogs";
-import Quotes from "../../admin/Quotes";
-import UserManagement from "../../admin/UserManagement";
-import Heading from "../../admin/Heading";
-import PrivilegeManagement from "../../admin/PrivilegeManagment";
-import Logs from "../../admin/Logs";
+import Cards from "../../Component/Admin/Dashboard/Cards";
+import PotentialTables from "../../Component/Admin/Tables/PotentialTables";
+import Products from "./Products";
+import Categories from "./Categories";
+import Blogs from "../../Component/Admin/Blogs";
+import Quotes from "./Quotes";
+import UserManagement from "./UserManagement";
+import Heading from "../../Component/Admin/Dashboard/Heading";
+import PrivilegeManagement from "./PrivilegeManagment";
+import Logs from "./Logs";
 import { useSelector } from "react-redux";
 
 const Admin = () => {

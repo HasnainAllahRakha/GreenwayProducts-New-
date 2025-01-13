@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import config from "../../config/config";
+import config from "../../../../Config/config";
 
 const SubCategoryList = ({ categoryId }) => {
 	const [subCategories, setSubCategories] = useState([]);

@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import Loader from "../Component/Admin/Common/LoaderAdmin";
-import SearchBarBlog from "../Component/User/Blog/Common/SearchBarBlog"
-import { fetchUserPermissions } from "../redux/reducers/userRoleSlice";
-import config from "../config/config";
+import Loader from "../Common/LoaderAdmin";
+import SearchBarBlog from "../../User/Blog/Common/SearchBarBlog"
+import { fetchUserPermissions } from "../../../Redux/reducers/userRoleSlice";
+import config from "../../../Config/config";
 import { toast } from "react-toastify";
 import {
 	ChevronDown,

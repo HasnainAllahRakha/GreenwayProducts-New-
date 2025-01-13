@@ -4,11 +4,11 @@ import { useForm } from "react-hook-form";
 import {
 	fetchCategories,
 	fetchCategoryById,
-} from "../../redux/reducers/categorySlice";
-import { fetchSubCategoryById } from "../../redux/reducers/subCategorySlice";
+} from "../../../../Redux/reducers/categorySlice";
+import { fetchSubCategoryById } from "../../../../Redux/reducers/subCategorySlice";
 import { toast } from "react-toastify";
 import { ImageIcon } from "lucide-react";
-import ColorPicker from "../testing/ColorPicker";
+import ColorPicker from "../Test/ColorPicker";
 import config from "../../../../Config/config";
 import { Loader } from "lucide-react";
 import ProductImage from "./ProductImage";

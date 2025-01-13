@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
-import {login} from "../../redux/reducers/authSlice"
+import {login} from "../../Redux/reducers/authSlice"
 import { Link, useNavigate } from "react-router-dom";
 import ForgotPasswordModal from "../../Component/Admin/Common/Modals/ForgotPasswordModal"
 import { toast } from "react-toastify"; // Import toast for notifications

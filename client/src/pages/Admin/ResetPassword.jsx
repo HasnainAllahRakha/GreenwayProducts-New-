@@ -3,8 +3,8 @@ import { useForm } from "react-hook-form";
 import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import Logo from "../assets/Logo/Logo.svg";
-import config from "../config/config";
+import Logo from "/Common/Logo/Logo.svg";
+import config from "../../Config/config";
 
 const ResetPassword = () => {
 	const { token } = useParams();

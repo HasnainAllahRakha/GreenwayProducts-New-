@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import AddCategory from "../modals/AddCategory";
-import ProductModal from "../../admin/testing/ProductModal";
-import AddSubCategory from "../modals/AddSubCategory"; // Import AddSubCategory
-import AddBlog from "../modals/AddBlog";
+import AddCategory from "../../Component/Admin/Common/Modals/AddCategory";
+import ProductModal from "../../Component/Admin/Common/Test/ProductModal";
+import AddSubCategory from "../../Component/Admin/Common/Modals/AddSubCategory"; // Import AddSubCategory
+import AddBlog from "../../Component/Admin/Common/Modals/AddBlog";
 
 const Category = () => {
 	const [isAddCategoryModalOpen, setIsAddCategoryModalOpen] = useState(false);

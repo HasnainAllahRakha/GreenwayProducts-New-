@@ -1,5 +1,5 @@
 import React from 'react'
-import BlogsTables from './BlogsTables'
+import BlogsTables from './Tables/BlogsTables'
 
 const Blogs = () => {
   return (
