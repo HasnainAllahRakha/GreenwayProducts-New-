@@ -137,11 +137,11 @@ const AppRouter = () => {
       ),
       children: [
         {
-          path: "/",
+          path: "",
           element: isAuthenticated ? <Admin /> : <Login />,
         },
         {
-          path: "/login",
+          path: "login",
           element: isAuthenticated ? <Admin /> : <Login />,
         },
         // {
@@ -150,11 +150,11 @@ const AppRouter = () => {
         // },
 
         {
-          path: "/reset-password/:token",
+          path: "reset-password/:token",
           element: isAuthenticated ? <Admin /> : <ResetPassword />,
         },
         {
-          path: "/admin/category",
+          path: "admin/category",
           element: isAuthenticated ? <Category /> : <Login />,
         },
       ],
