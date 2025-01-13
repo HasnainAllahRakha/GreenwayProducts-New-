@@ -15,7 +15,7 @@ import Product from "../Pages/User/Product.Page";
 import ProductDetails from "../Pages/User/Product_Details.Page";
 import CategoryShow from "../Component/User/Product/ProductCategoryShow/CategoryShow";
 import SingleBlog from "../Component/User/Blog/SingleBlog";
-import ErrorPage from "../pages/Common/Error404_Page";
+import ErrorPage from "../Pages/Common/Error404_Page";
 import NavigateToTop from "../Component/User/Common/NavigateToTop";
 import Admin from "../pages/Admin/Admin.Page";
 import Login from "../pages/Admin/Admin.Login";
