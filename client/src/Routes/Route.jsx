@@ -21,7 +21,8 @@ import Admin from "../Pages/Admin/Admin.Page";
 import Login from "../Pages/Admin/Admin.Login";
 import ResetPassword from "../Pages/Admin/ResetPassword";
 import Category from "../Pages/Admin/Category";
-import AdminLayout from "../Layout/Admin/Admin.Layout"
+import AdminLayout from "../Layout/Admin/Admin.Layout";
+import Exhibition from "../Pages/User/Exhibition.Page";
 
 const AppRouter = () => {
   const dispatch = useDispatch();
@@ -100,6 +101,10 @@ const AppRouter = () => {
           element: <Product />,
         },
         {
+          path: "/exhibition",
+          element: <Exhibition />,
+        },
+        {
           path: "/product/:id",
           element: <ProductDetails />,
         },
@@ -132,7 +137,7 @@ const AppRouter = () => {
             draggable
             pauseOnHover
           />
-          <AdminLayout/>
+          <AdminLayout />
           <NavigateToTop />
           <ScrollToTop />
         </>
