@@ -41,7 +41,13 @@ eventRouter.put(
 );
 
 // Route to change event status
-eventRouter.patch("/status-change/:id", eventController.statusChangeOfEvent);
+eventRouter.patch(
+  "/status-change/:id",
+  verifyJwt,
+  loggerMiddleware,
+  checkPermission("statusChange", "event"),
+  eventController.statusChangeOfEvent
+);
 
 // Route to delete the event
 eventRouter.delete(

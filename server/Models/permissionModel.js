@@ -32,6 +32,7 @@ const permissionSchema = new mongoose.Schema(
       event: {
         create: { type: Boolean, default: false },
         update: { type: Boolean, default: false },
+        delete: { type: Boolean, default: false },
         statusChange: { type: Boolean, default: false },
       },
     },
