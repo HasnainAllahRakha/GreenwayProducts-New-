@@ -173,54 +173,54 @@ exports.getEventsByStatus = async (req, res) => {
   }
 };
 
-// // Update the event
-// exports.updateEvent = async (req, res) => {
-//   try {
-//     const {
-//       title,
-//       description,
-//       link,
-//       fromDate,
-//       toDate,
-//       location,
-//       pastEventDetails,
-//     } = req.body;
+// Update the event
+exports.updateEvent = async (req, res) => {
+  try {
+    const {
+      title,
+      description,
+      link,
+      fromDate,
+      toDate,
+      location,
+      pastEventDetails,
+    } = req.body;
 
-//     const event = await Event.findOne();
-//     if (!event) {
-//       return res
-//         .status(404)
-//         .json({ success: false, message: "No event found to update." });
-//     }
+    const event = await Event.findOne();
+    if (!event) {
+      return res
+        .status(404)
+        .json({ success: false, message: "No event found to update." });
+    }
 
-//     if (fromDate && toDate && new Date(fromDate) >= new Date(toDate)) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "fromDate must be earlier than toDate.",
-//       });
-//     }
+    if (fromDate && toDate && new Date(fromDate) >= new Date(toDate)) {
+      return res.status(400).json({
+        success: false,
+        message: "fromDate must be earlier than toDate.",
+      });
+    }
 
-//     // Update fields
-//     if (title) event.title = title;
-//     if (description) event.description = description;
-//     if (link) event.link = link;
-//     if (fromDate) event.fromDate = fromDate;
-//     if (toDate) event.toDate = toDate;
-//     if (location) event.location = location;
-//     if (pastEventDetails) event.pastEventDetails = pastEventDetails;
+    // Update fields
+    if (title) event.title = title;
+    if (description) event.description = description;
+    if (link) event.link = link;
+    if (fromDate) event.fromDate = fromDate;
+    if (toDate) event.toDate = toDate;
+    if (location) event.location = location;
+    if (pastEventDetails) event.pastEventDetails = pastEventDetails;
 
-//     await event.save();
-//     res
-//       .status(200)
-//       .json({ success: true, message: "Event updated successfully.", event });
-//   } catch (error) {
-//     res.status(500).json({
-//       success: false,
-//       message: "Error updating event.",
-//       error: error.message,
-//     });
-//   }
-// };
+    await event.save();
+    res
+      .status(200)
+      .json({ success: true, message: "Event updated successfully.", event });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Error updating event.",
+      error: error.message,
+    });
+  }
+};
 
 // // Delete the event
 // exports.deleteEvent = async (req, res) => {

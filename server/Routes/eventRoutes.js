@@ -31,7 +31,7 @@ eventRouter.get("/get-by-id/:id", eventController.getEventById);
 eventRouter.get("/get-by-status/:status", eventController.getEventsByStatus);
 
 // Route to update the event
-// eventRouter.put("/update", eventController.updateEvent);
+eventRouter.put("/update", eventController.updateEvent);
 
 // Route to delete the event
 // eventRouter.delete("/:id", eventController.deleteEvent);
