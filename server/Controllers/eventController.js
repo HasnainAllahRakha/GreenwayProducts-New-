@@ -106,32 +106,32 @@ exports.getAllEvents = async (req, res) => {
 };
 
 // // Get Event by ID
-// exports.getEventById = async (req, res) => {
-//   try {
-//     const { id } = req.params;
+exports.getEventById = async (req, res) => {
+  try {
+    const { id } = req.params;
 
-//     // Find the event by its ID
-//     const event = await Event.findById(id);
+    // Find the event by its ID
+    const event = await Event.findById(id);
 
-//     if (!event) {
-//       return res.status(404).json({
-//         success: false,
-//         message: "Event not found.",
-//       });
-//     }
+    if (!event) {
+      return res.status(404).json({
+        success: false,
+        message: "Event not found.",
+      });
+    }
 
-//     res.status(200).json({
-//       success: true,
-//       event,
-//     });
-//   } catch (error) {
-//     res.status(500).json({
-//       success: false,
-//       message: "Error fetching the event.",
-//       error: error.message,
-//     });
-//   }
-// };
+    res.status(200).json({
+      success: true,
+      event,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Error fetching the event.",
+      error: error.message,
+    });
+  }
+};
 
 // Get Event by status
 exports.getEventsByStatus = async (req, res) => {

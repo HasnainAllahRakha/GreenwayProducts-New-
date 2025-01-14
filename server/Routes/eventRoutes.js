@@ -27,7 +27,7 @@ eventRouter.post(
 
 // Route to get the event
 eventRouter.get("/get-all", eventController.getAllEvents);
-// eventRouter.get("/get-by-id/:id", eventController.getEventById);
+eventRouter.get("/get-by-id/:id", eventController.getEventById);
 eventRouter.get("/get-by-status/:status", eventController.getEventsByStatus);
 
 // Route to update the event
