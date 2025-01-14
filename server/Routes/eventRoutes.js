@@ -34,6 +34,6 @@ eventRouter.get("/get-by-status/:status", eventController.getEventsByStatus);
 eventRouter.put("/update", eventController.updateEvent);
 
 // Route to delete the event
-// eventRouter.delete("/:id", eventController.deleteEvent);
+eventRouter.delete("/:id", eventController.deleteEvent);
 
 module.exports = eventRouter;
