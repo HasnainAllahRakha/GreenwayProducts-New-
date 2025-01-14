@@ -40,6 +40,9 @@ eventRouter.put(
   eventController.updateEvent
 );
 
+// Route to change event status
+eventRouter.patch("/status-change/:id", eventController.statusChangeOfEvent);
+
 // Route to delete the event
 eventRouter.delete(
   "/:id",

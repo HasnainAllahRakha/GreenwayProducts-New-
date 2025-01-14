@@ -282,3 +282,40 @@ exports.deleteEvent = async (req, res) => {
     });
   }
 };
+
+// Status Change of Event
+exports.statusChangeOfEvent = async (req, res) => {
+  try {
+    const { isActive } = req.body;
+
+    // Create an object with only the fields that are not undefined
+    const updateData = { isActive };
+
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "At least one field is required to update the event",
+      });
+    }
+
+    const updatedEvent = await Event.findByIdAndUpdate(
+      req.params.id,
+      updateData,
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedEvent) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Event not found" });
+    }
+
+    res.status(200).json({ success: true, data: updatedEvent });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Error updating event status",
+      error: error.message,
+    });
+  }
+};
