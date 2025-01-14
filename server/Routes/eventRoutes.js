@@ -5,6 +5,7 @@ const fileUploadMulter = require("../Middlewares/fileUploadMulter.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const checkPermission = require("../middlewares/permissionMiddleware");
+const { verifyRole } = require("../middlewares/verifyRole.middleware");
 
 const uploadImages = fileUploadMulter(
   "../tmp", // Upload path
@@ -31,9 +32,21 @@ eventRouter.get("/get-by-id/:id", eventController.getEventById);
 eventRouter.get("/get-by-status/:status", eventController.getEventsByStatus);
 
 // Route to update the event
-eventRouter.put("/update", eventController.updateEvent);
+eventRouter.put(
+  "/update",
+  verifyJwt,
+  loggerMiddleware,
+  checkPermission("update", "event"),
+  eventController.updateEvent
+);
 
 // Route to delete the event
-eventRouter.delete("/:id", eventController.deleteEvent);
+eventRouter.delete(
+  "/:id",
+  verifyJwt,
+  loggerMiddleware,
+  verifyRole("superAdmin"),
+  eventController.deleteEvent
+);
 
 module.exports = eventRouter;
