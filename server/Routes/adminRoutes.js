@@ -1,9 +1,9 @@
 const express = require("express");
 const adminRouter = express.Router();
-const loggerMiddleware = require("../middlewares/logger.middleware");
+const loggerMiddleware = require("../Middlewares/logger.middleware");
 const adminController = require("../Controllers/adminController");
-const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
-const { verifyRole } = require("../middlewares/verifyRole.middleware");
+const { verifyJwt } = require("../Middlewares/verifyJwt.middleware");
+const { verifyRole } = require("../Middlewares/verifyRole.middleware");
 
 adminRouter.post("/register", loggerMiddleware, adminController.registerAdmin);
 adminRouter.get("/", verifyJwt, adminController.getAllAdmins);

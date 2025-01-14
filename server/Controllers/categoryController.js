@@ -4,7 +4,7 @@ const SubCategory = require("../Models/subCategoryModel");
 const Product = require("../Models/productmodel");
 const fs = require("fs");
 const path = require("path");
-const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
+const uploadToCloudinary = require("../Middlewares/cloudinaryUploader.middleware");
 const { v2: cloudinary } = require("cloudinary");
 const { extractPublicId } = require("cloudinary-build-url");
 

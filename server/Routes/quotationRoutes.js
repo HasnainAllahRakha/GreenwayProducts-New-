@@ -1,11 +1,11 @@
 const express = require("express");
 const quotationRouter = express.Router();
 const quotationController = require("../Controllers/quotationController");
-const loggerMiddleware = require("../middlewares/logger.middleware");
-const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
-const { verifyRole } = require("../middlewares/verifyRole.middleware");
-const checkPermission = require("../middlewares/permissionMiddleware");
-const requestRateLimiter = require("../middlewares/requestRateLimiter.middleware");
+const loggerMiddleware = require("../Middlewares/logger.middleware");
+const { verifyJwt } = require("../Middlewares/verifyJwt.middleware");
+const { verifyRole } = require("../Middlewares/verifyRole.middleware");
+const checkPermission = require("../Middlewares/permissionMiddleware");
+const requestRateLimiter = require("../Middlewares/requestRateLimiter.middleware");
 
 quotationRouter.post(
   "/create",

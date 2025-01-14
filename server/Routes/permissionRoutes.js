@@ -1,9 +1,9 @@
 const express = require("express");
 const permissionRouter = express.Router();
 const permissionController = require("../Controllers/permissionController");
-const loggerMiddleware = require("../middlewares/logger.middleware");
-const { verifyRole } = require("../middlewares/verifyRole.middleware");
-const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
+const loggerMiddleware = require("../Middlewares/logger.middleware");
+const { verifyRole } = require("../Middlewares/verifyRole.middleware");
+const { verifyJwt } = require("../Middlewares/verifyJwt.middleware");
 
 permissionRouter.post(
   "/create",

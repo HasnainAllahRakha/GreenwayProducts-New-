@@ -1,8 +1,8 @@
 const express = require("express");
 const serverLoggerRouter = express.Router();
 const serverLoggerController = require("../Controllers/serverLoggerController");
-const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
-const { verifyRole } = require("../middlewares/verifyRole.middleware");
+const { verifyJwt } = require("../Middlewares/verifyJwt.middleware");
+const { verifyRole } = require("../Middlewares/verifyRole.middleware");
 
 serverLoggerRouter.get(
   "/",

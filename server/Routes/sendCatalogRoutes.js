@@ -2,7 +2,7 @@
 const express = require("express");
 const CatalogRouter = express.Router();
 const PotentialCustomer = require("../Controllers/potentialCustomerController");
-const requestRateLimiter = require("../middlewares/requestRateLimiter.middleware");
+const requestRateLimiter = require("../Middlewares/requestRateLimiter.middleware");
 
 CatalogRouter.post(
   "/send-catalog",

@@ -1,7 +1,7 @@
 const Blog = require("../Models/blogModel");
 const fs = require("fs");
 const path = require("path");
-const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
+const uploadToCloudinary = require("../Middlewares/cloudinaryUploader.middleware");
 const { v2: cloudinary } = require("cloudinary");
 const { extractPublicId } = require("cloudinary-build-url");
 
