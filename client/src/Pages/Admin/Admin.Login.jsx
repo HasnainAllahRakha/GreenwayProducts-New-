@@ -5,6 +5,8 @@ import {login} from "../../Redux/reducers/authSlice"
 import { Link, useNavigate } from "react-router-dom";
 import ForgotPasswordModal from "../../Component/Admin/Common/Modals/ForgotPasswordModal"
 import { toast } from "react-toastify"; // Import toast for notifications
+import BackgroundLogin from '/Common/BackgroundLogin.png'
+import Logo from "/Common/logo.png"
 
 import { Eye, EyeOff } from "lucide-react";
 const Login = () => {
@@ -50,7 +52,7 @@ const Login = () => {
 			{/* Left Side - Gradient Background */}
 			<div
 				style={{
-					backgroundImage: `url("./Common/BackgroundLogin.png")`,
+					backgroundImage: `url(${BackgroundLogin})`,
 					backgroundRepeat: "no-repeat",
 					backgroundSize: "cover",
 				}}
@@ -58,7 +60,7 @@ const Login = () => {
 			>
 				<div className="text-center">
 					<img
-						src="./Common/logo.png"
+						src={Logo}
 						alt="Greenway Products"
 						className="w-64 h-auto mb-4"
 					/>
