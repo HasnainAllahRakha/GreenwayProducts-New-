@@ -51,6 +51,14 @@ const Footer = () => {
                     Contact Us
                   </Link>
                 </li>
+                <li className="flex w-full justify-center md:justify-end lg:justify-start">
+                  <Link
+                    to="/exhibition"
+                    onClick={() => handleClick("/exhibition")}
+                  >
+                    Exhibition
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
