@@ -1,11 +1,11 @@
 const express = require("express");
 const categoryRouter = express.Router();
 const categoryController = require("../Controllers/categoryController");
-const loggerMiddleware = require("../Middlewares/logger.middleware");
-const { verifyJwt } = require("../Middlewares/verifyJwt.middleware");
-const { verifyRole } = require("../Middlewares/verifyRole.middleware");
-const checkPermission = require("../Middlewares/permissionMiddleware");
-const fileUploadMulter = require("../Middlewares/fileUploadMulter.middleware");
+const loggerMiddleware = require("../middlewares/logger.middleware");
+const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
+const { verifyRole } = require("../middlewares/verifyRole.middleware");
+const checkPermission = require("../middlewares/permissionMiddleware");
+const fileUploadMulter = require("../middlewares/fileUploadMulter.middleware");
 
 categoryRouter.post(
   "/create",

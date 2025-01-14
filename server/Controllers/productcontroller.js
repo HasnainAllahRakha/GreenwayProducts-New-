@@ -1,7 +1,7 @@
 // controllers/productController.js
 const Product = require("../Models/productmodel");
 const path = require("path");
-const uploadToCloudinary = require("../Middlewares/cloudinaryUploader.middleware");
+const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
 const cloudinary = require("cloudinary").v2;
 const { extractPublicId } = require("cloudinary-build-url");
 
