@@ -119,21 +119,20 @@ const Navbar = () => {
                 Blog
               </NavLink>
             </li>
-
-            <li>
-              <NavLink
-                to="/contactus"
-                onClick={() => handleClick("/contactus")}
-              >
-                Contact Us
-              </NavLink>
-            </li>
             <li>
               <NavLink
                 to="/exhibition"
                 onClick={() => handleClick("/exhibition")}
               >
                 Exhibition
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/contactus"
+                onClick={() => handleClick("/contactus")}
+              >
+                Contact Us
               </NavLink>
             </li>
           </ul>
@@ -197,22 +196,22 @@ const Navbar = () => {
 								${isActive ? "text-primary  decoration-2  font-bold" : "text-black"}
 									
 							focus:text-primary  focus:decoration-2  `}
-                to="/contactus"
-                onClick={() => handleClick("/contactus")}
+                to="/exhibition"
+                onClick={() => handleClick("/exhibition")}
               >
-                Contact Us
+                Exhibition
               </NavLink>
             </li>
-			<li>
+            <li>
               <NavLink
                 className={({ isActive }) => `
 								${isActive ? "text-primary  decoration-2  font-bold" : "text-black"}
 									
 							focus:text-primary  focus:decoration-2  `}
-                to="/exhibition"
-                onClick={() => handleClick("/exhibition")}
+                to="/contactus"
+                onClick={() => handleClick("/contactus")}
               >
-                Exhibition
+                Contact Us
               </NavLink>
             </li>
           </ul>
