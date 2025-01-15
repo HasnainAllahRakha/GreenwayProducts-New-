@@ -170,7 +170,7 @@ const EventsSection = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [error, setError] = useState(null);
-  const itemsPerPage = 3;
+  const itemsPerPage = 2;
 
   const getEventDetails = async () => {
     try {
@@ -227,7 +227,7 @@ const EventsSection = () => {
 
   return (
     <div className="w-full flex isolate_container bg-primary/20">
-      <div className="w-full flex flex-col lg:flex-row gap-28">
+      <div className="w-full flex flex-col lg:flex-row gap-28 lg:gap-0">
         <div className="w-full lg:w-1/2 space-y-6">
           <div>
             <h1 className="title text-primary">Events Schedule</h1>
@@ -276,7 +276,7 @@ const EventsSection = () => {
                   className="flex flex-row rounded-lg container_difference items-center "
                 >
                   {/* Event Image */}
-                  <div className="w-1/2 lg:w-1/4 h-auto relative">
+                  <div className="w-1/2 h-auto relative">
                     <img
                       loading="lazy"
                       src={`${event.images[0] || "/defaultimage/noimage.png"}`}
@@ -288,16 +288,16 @@ const EventsSection = () => {
                       }}
                     />
                     <div className="w-full absolute bottom-0 left-1/2 transform -translate-x-1/2 bg-primary/40 text-center rounded">
-                      <p className="text-darkGreen">{event.time}</p>
+                      <p className="content">{event.time}</p>
                       {/* <div className="absolute -top-1/2 left-1/2 transform -translate-x-1/2 bg-darkGreen rounded-full flex items-center justify-center text-primary font-bold text-lg border-2 border-primary w-8 h-8">
                         <Clock size={20} />
                       </div> */}
                     </div>
                   </div>
                   {/* Event Details */}
-                  <div className="flex-grow flex flex-col ">
+                  <div className="flex flex-col w-1/2">
                     {/* Date Section */}
-                    <div className="text-darkGreen text-center flex flex-row sm:flex-row justify-center sm:justify-start">
+                    <div className="text-center flex flex-row sm:flex-row justify-center sm:justify-start">
                       <div className="text-left">
                         {" "}
                         {/* Fixed width container for date */}
@@ -322,8 +322,8 @@ const EventsSection = () => {
                     </div>
                     {/* Event Info Section */}
 
-                    <div className="flex-grow">
-                      <h3 className="subheading2 text-gray-800 leading-tight text-center sm:text-left pb-1">
+                    <div className="">
+                      <h3 className="subheading2 text-gray-800 leading-tight text-center sm:text-left">
                         {event.title}
                       </h3>
                       <p className="content text-gray-600 mt-1 text-center sm:text-left pb-1">
