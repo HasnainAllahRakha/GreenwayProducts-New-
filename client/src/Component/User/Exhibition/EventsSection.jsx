@@ -233,7 +233,7 @@ const EventsSection = () => {
             <h1 className="title text-primary">Events Schedule</h1>
           </div>
 
-          <div className="flex flex-col space-y-6 heading">
+          <div className="flex flex-col space-y-12 heading">
             {["Current", "Upcoming", "Past"].map((tab, index) => (
               <button
                 key={index}
@@ -276,7 +276,7 @@ const EventsSection = () => {
                   className="flex flex-row rounded-lg container_difference items-center "
                 >
                   {/* Event Image */}
-                  <div className="w-1/2 h-auto relative">
+                  <div className="w-2/6 h-auto relative">
                     <img
                       loading="lazy"
                       src={`${event.images[0] || "/defaultimage/noimage.png"}`}
@@ -306,13 +306,13 @@ const EventsSection = () => {
                         </h2>
                       </div>
                       <div className="flex flex-col">
-                        <p className="content text-start text-black">
+                        <p className="heading text-start text-black">
                           {new Date(event.schedule?.fromDate).toLocaleString(
                             "default",
                             { month: "short" }
                           )}
                         </p>
-                        <p className="content text-black">
+                        <p className="heading text-black">
                           {new Date(event.schedule?.fromDate).toLocaleString(
                             "default",
                             { weekday: "long" }
