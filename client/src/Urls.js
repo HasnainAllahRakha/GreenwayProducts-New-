@@ -1,5 +1,7 @@
 //Base Url
 export let baseUrl = "https://greenway-backend.onrender.com";
+//Url to fetch exhibition
+export let exhibitionsGet = `${baseUrl}/api/v1/event/get-all`
 //Url to fetch category
 export let fetchCategoryUrl = `${baseUrl}/api/v1/category`;
 //Url to fetch Products that are active
@@ -25,3 +27,4 @@ export let subCategoryProductCount =
 export let userRoles = "/api/v1/permission/";
 //Url to update role
 export let updateRoles = "/api/v1/admin/update-role/";
+
