@@ -5,7 +5,7 @@ import { ChevronDown, Trash2Icon, Eye, UserPen } from "lucide-react";
 import { userRoles, updateRoles } from "../../../Urls";
 import config from "../../../Config/config";
 import { toast } from "react-toastify";
-import AddAdmin from "../Common/Modals/AddAdmin";
+import AddUser from "../Common/Modals/AddAdmin";
 const UserTable = () => {
 	const token = localStorage.getItem("token");
 	const [users, setUsers] = useState([]);
@@ -19,8 +19,9 @@ const UserTable = () => {
 	const [roles, setRoles] = useState([]);
 	const [errorMessage, setErrorMessage] = useState("");
 	const [disableUpdateButton, setDisableUpdateButton] = useState(true);
-	
+	const [isUserAddModalOpen, setIsUserAddModalOpen] = useState(false);
 	const usersPerPage = 10;
+
 
 	const fetchUsers = async () => {
 		try {
@@ -127,6 +128,13 @@ const UserTable = () => {
 			day: "numeric",
 		});
 	};
+	const openAddUserModal = () => {
+		setIsUserAddModalOpen(true);
+	};
+	const closeAddUserModal = () => {
+		setIsUserAddModalOpen(false);
+	};
+
 
 	const openPrivilegeModal = (user) => {
 		setSelectedUser(user);
@@ -182,7 +190,7 @@ const UserTable = () => {
 					/>
 					
 						<button
-							onClick={AddAdmin}
+							onClick={openAddUserModal}
 							className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors"
 						>
 							+ Create User
@@ -278,6 +286,17 @@ const UserTable = () => {
 			</div>
 
 			{/* User Details Modal */}
+			{isUserAddModalOpen && (
+				<AddUser
+					isOpen={isUserAddModalOpen}
+					onClose={closeAddUserModal}
+					onAddUser={() => {
+						fetchUsers(); // Refresh blog list
+						closeAddUserModal();
+					}}
+				/>
+			)}
+
 			{isModalOpen && (
 				<div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
 					<div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">

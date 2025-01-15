@@ -1,248 +1,282 @@
-import React from "react";
-import { useForm, Controller } from "react-hook-form";
-import { Shield, X, Save, Lock } from "lucide-react";
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { Shield, X, Save, Eye, EyeOff } from "lucide-react";
 import { toast } from "react-toastify";
-import config from "../../../../Config/config";
 
-const AddAdminModal = ({
-	isOpen,
-	onClose,
-	fetchAdmins,
-	onAddPrivilage,
-}) => {
-	const { control, handleSubmit, reset } = useForm({
-		defaultValues: {
-			role: "",
-			permissions: {
-				Category: {
-					create: false,
-				},
-				SubCategory: {
-					create: false,
-				},
-				Products: {
-					create: false,
-					update: false,
-					statusChange: false,
-				},
-				Blog: {
-					create: false,
-					update: false,
-					statusChange: false,
-				},
-				Quotations: {
-					statusChange: false,
-				},
-			},
-		},
-	});
+const AddAdminModal = ({ isOpen, onClose, onAddUser }) => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm({
+    defaultValues: {
+      username: "",
+      fullName: "",
+      email: "",
+      password: "",
+      contactNumber: "",
+      address: "",
+      gender: "",
+      dateOfBirth: "",
+    },
+  });
 
-	const onSubmit = async (data) => {
-		const toCamelCase = (str) => {
-			return str
-				.replace(/(?:^\w|[A-Z]|\b\w|\s+)/g, (match, index) =>
-					index === 0 ? match.toLowerCase() : match.toUpperCase()
-				)
-				.replace(/\s+/g, "");
-		};
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-		const formattedData = {
-			role: data.role,
-			permissions: Object.entries(data.permissions).reduce(
-				(acc, [key, value]) => {
-					acc[toCamelCase(key)] = value;
-					return acc;
-				},
-				{}
-			),
-		};
+  const onSubmit = async (data) => {
+    setLoading(true);
+    try {
+      await onAddUser(data);
+      toast.success("Admin added successfully!");
+      reset();
+      onClose();
+    } catch (error) {
+      toast.error(`Failed to add admin: ${error.message}`);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-		try {
-			const response = await fetch(`${config.baseUrl}/api/v1/user/create`, {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-					Authorization: `Bearer ${localStorage.getItem("token")}`,
-				},
-				body: JSON.stringify(formattedData),
-			});
+  if (!isOpen) return null;
 
-			const result = await response.json();
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+      <div className="bg-gray-900 rounded-lg w-full max-w-3xl shadow-xl">
+        <div className="flex items-center justify-between p-4 border-b border-gray-700">
+          <div className="flex items-center space-x-2">
+            <Shield className="w-6 h-6 text-blue-500" />
+            <h2 className="text-xl font-semibold text-white">Add Admin</h2>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-gray-400 hover:text-white transition-colors"
+          >
+            <X className="w-6 h-6" />
+          </button>
+        </div>
 
-			if (response.ok) {
-				toast.success(result.message);
-				reset();
-				onClose();
-				fetchAdmins();
-				onAddPrivilage();
-			} else {
-				toast.error(result.message);
-			}
-		} catch (error) {
-			console.error("Error creating permission:", error);
-		}
-	};
+        <form onSubmit={handleSubmit(onSubmit)} className="p-4 space-y-6">
+          <div className="space-y-4">
+            <div className="flex gap-5 w-full">
+              <FormInput
+                label="Username"
+                id="username"
+                placeholder="Username"
+                register={register("username", {
+                  required: "Username is required",
+                  validate: (value) =>
+                    value === value.toLowerCase() ||
+                    "Username must be lowercase",
+                })}
+                error={errors.username}
+              />
 
-	if (!isOpen) return null;
+              <FormInput
+                label="Full Name"
+                id="fullName"
+                placeholder="Full Name"
+                register={register("fullName", {
+                  required: "Full name is required",
+                })}
+                error={errors.fullName}
+              />
+            </div>
 
-	const hasStatusChange = (permissionName) => {
-		return ["Product", "Blog", "Quotations"].includes(permissionName);
-	};
+			<div className="flex gap-5 w-full">
+            <FormInput
+              label="Email Address"
+              id="email"
+              type="email"
+              placeholder="Email Address"
+              register={register("email", { required: "Email is required" })}
+              error={errors.email}
+            />
 
-	const hasUpdate = (permissionName) => {
-		return !["Category", "SubCategory", "Quotations"].includes(permissionName);
-	};
+            <PasswordInput
+              label="Password"
+              id="password"
+              placeholder="Password"
+              showPassword={showPassword}
+              toggleShowPassword={() => setShowPassword(!showPassword)}
+              register={register("password", {
+                required: "Password is required",
+                minLength: {
+                  value: 8,
+                  message: "Password must be at least 8 characters",
+                },
+                pattern: {
+                  value: /^(?=.*[A-Z])(?=.*[!@#$%^&*])(?=.*\d).{8,}$/,
+                  message:
+                    "Password must contain an uppercase letter, a special character, and a digit",
+                },
+              })}
+              error={errors.password}
+            />
+</div>
+<div className="flex gap-5 w-full">
+            <FormInput
+              label="Phone Number"
+              id="contactNumber"
+              type="tel"
+              placeholder="Phone Number"
+              register={register("contactNumber", {
+                required: "Phone number is required",
+                pattern: {
+                  value: /^[0-9]{11}$/,
+                  message: "Phone number must be exactly 11 digits",
+                },
+              })}
+              error={errors.contactNumber}
+            />
 
-	const permissionNames = [
-		"Category",
-		"SubCategory",
-		"Product",
-		"Blog",
-		"Quotations",
-	];
+            <FormInput
+              label="Address"
+              id="address"
+              placeholder="Address"
+              register={register("address", {
+                required: "Address is required",
+              })}
+              error={errors.address}
+            />
+</div>
+<div className="flex gap-5 w-full">
+            <SelectInput
+              label="Gender"
+              id="gender"
+              options={[
+                { value: "", label: "Select Gender", disabled: true },
+                { value: "Male", label: "Male" },
+                { value: "Female", label: "Female" },
+              ]}
+              register={register("gender", { required: "Gender is required" })}
+              error={errors.gender}
+            />
 
-	return (
-		<div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-			<div className="bg-gray-900 rounded-lg w-full max-w-3xl shadow-xl">
-				<div className="flex items-center justify-between p-4 border-b border-gray-700">
-					<div className="flex items-center space-x-2">
-						<Shield className="w-6 h-6 text-blue-500" />
-						<h2 className="text-xl font-semibold text-white">Add Admin</h2>
-					</div>
-					<button
-						onClick={onClose}
-						className="text-gray-400 hover:text-white transition-colors"
-					>
-						<X className="w-6 h-6" />
-					</button>
-				</div>
-
-				<form onSubmit={handleSubmit(onSubmit)} className="p-4 space-y-6">
-					<div className="space-y-2">
-						<div className="flex items-center space-x-2">
-							<Lock className="w-4 h-4 text-gray-400" />
-							<label htmlFor="role" className="text-sm font-medium text-white">
-								Role Name
-							</label>
-						</div>
-						<Controller
-							name="role"
-							control={control}
-							rules={{ required: true }}
-							render={({ field }) => (
-								<input
-									{...field}
-									type="text"
-									className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-									placeholder="Enter role name"
-								/>
-							)}
-						/>
-					</div>
-
-					<div className="overflow-x-auto">
-						<table className="w-full text-white border-collapse text-w">
-							<thead>
-								<tr className="bg-gray-800">
-									<th className="p-3 text-left font-medium text-gray-300 border border-gray-700">
-										Permission
-									</th>
-									<th className="p-3 text-center font-medium text-gray-300 border border-gray-700">
-										Create
-									</th>
-									<th className="p-3 text-center font-medium text-gray-300 border border-gray-700">
-										Update
-									</th>
-									<th className="p-3 text-center font-medium text-gray-300 border border-gray-700">
-										Status Change
-									</th>
-								</tr>
-							</thead>
-							<tbody>
-								{permissionNames.map((perm) => (
-									<tr key={perm} className="hover:bg-gray-800">
-										<td className="p-3 border border-gray-700">{perm}</td>
-										<td className="p-3 border border-gray-700 text-center">
-											{perm !== "Quotations" ? (
-												<Controller
-													name={`permissions.${perm}.create`}
-													control={control}
-													render={({ field }) => (
-														<input
-															type="checkbox"
-															checked={field.value}
-															onChange={(e) => field.onChange(e.target.checked)}
-															className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-gray-900"
-														/>
-													)}
-												/>
-											) : (
-												<span className="text-gray-500">—</span>
-											)}
-										</td>
-										<td className="p-3 border border-gray-700 text-center">
-											{hasUpdate(perm) ? (
-												<Controller
-													name={`permissions.${perm}.update`}
-													control={control}
-													render={({ field }) => (
-														<input
-															type="checkbox"
-															checked={field.value}
-															onChange={(e) => field.onChange(e.target.checked)}
-															className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-gray-900"
-														/>
-													)}
-												/>
-											) : (
-												<span className="text-gray-500">—</span>
-											)}
-										</td>
-										<td className="p-3 border border-gray-700 text-center">
-											{hasStatusChange(perm) ? (
-												<Controller
-													name={`permissions.${perm}.statusChange`}
-													control={control}
-													render={({ field }) => (
-														<input
-															type="checkbox"
-															checked={field.value}
-															onChange={(e) => field.onChange(e.target.checked)}
-															className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-gray-900"
-														/>
-													)}
-												/>
-											) : (
-												<span className="text-gray-500">—</span>
-											)}
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-
-					<div className="flex justify-end space-x-3">
-						<button
-							type="button"
-							onClick={onClose}
-							className="px-4 py-2 bg-gray-800 text-white rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2"
-						>
-							<X className="w-4 h-4" />
-							<span>Cancel</span>
-						</button>
-						<button
-							type="submit"
-							className="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 flex items-center space-x-2"
-						>
-							<Save className="w-4 h-4" />
-							<span>Save Admins</span>
-						</button>
-					</div>
-				</form>
+            <FormInput
+              label="Date of Birth"
+              id="dateOfBirth"
+              type="date"
+              register={register("dateOfBirth", {
+                required: "Date of birth is required",
+                validate: (value) => {
+                  const dob = new Date(value);
+                  const age = new Date().getFullYear() - dob.getFullYear();
+                  return age >= 18 || "You must be at least 18 years old";
+                },
+              })}
+              error={errors.dateOfBirth}
+            />
 			</div>
-		</div>
-	);
+          </div>
+
+          <div className="flex justify-end space-x-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 bg-gray-800 text-white rounded-md hover:bg-gray-700"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
+              disabled={loading}
+            >
+              {loading ? "Adding..." : "Add Admin"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
 };
+
+const FormInput = ({
+  label,
+  id,
+  type = "text",
+  placeholder,
+  register,
+  error,
+}) => (
+  <div className="w-full">
+    <label htmlFor={id} className="block text-sm font-bold mb-2 text-white">
+      {label}
+    </label>
+    <input
+      id={id}
+      type={type}
+      placeholder={placeholder}
+      className={`text-sm w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 ${
+        error ? "border-red-500" : "border-gray-300"
+      }`}
+      {...register}
+    />
+    {error && <span className="text-red-500 text-sm">{error.message}</span>}
+  </div>
+);
+
+const PasswordInput = ({
+  label,
+  id,
+  placeholder,
+  showPassword,
+  toggleShowPassword,
+  register,
+  error,
+}) => (
+  <div className="w-full">
+    <label htmlFor={id} className="block text-sm font-bold mb-2 text-white">
+      {label}
+    </label>
+    <div className="relative">
+      <input
+        id={id}
+        type={showPassword ? "text" : "password"}
+        placeholder={placeholder}
+        className={`text-sm w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 ${
+          error ? "border-red-500" : "border-gray-300"
+        }`}
+        {...register}
+      />
+      <button
+        type="button"
+        onClick={toggleShowPassword}
+        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+      >
+        {showPassword ? (
+          <EyeOff className="w-5 h-5" />
+        ) : (
+          <Eye className="w-5 h-5" />
+        )}
+      </button>
+    </div>
+    {error && <span className="text-red-500 text-sm">{error.message}</span>}
+  </div>
+);
+
+const SelectInput = ({ label, id, options, register, error }) => (
+  <div className="w-full">
+    <label htmlFor={id} className="block text-sm font-bold mb-2 text-white">
+      {label}
+    </label>
+    <select
+      id={id}
+      className={`text-sm w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 ${
+        error ? "border-red-500" : "border-gray-300"
+      }`}
+      {...register}
+    >
+      {options.map(({ value, label, disabled }) => (
+        <option key={value} value={value} disabled={disabled}>
+          {label}
+        </option>
+      ))}
+    </select>
+    {error && <span className="text-red-500 text-sm">{error.message}</span>}
+  </div>
+);
 
 export default AddAdminModal;

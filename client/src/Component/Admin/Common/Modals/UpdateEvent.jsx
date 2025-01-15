@@ -171,7 +171,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 						body: formData,
 						headers: {
 							Authorization: `Bearer ${token}`,
-						},
+						},	
 					}
 				);
 
