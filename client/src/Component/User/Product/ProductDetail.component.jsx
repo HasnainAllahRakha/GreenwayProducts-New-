@@ -142,12 +142,12 @@ const ProductDetail = () => {
         </div>
 
         {/* Product information */}
-        <div className="w-full md:w-1/2 space-y-6  ">
+        <div className="w-full lg:w-1/2 space-y-6  ">
           {" "}
           {/* Adjust width here */}
           <h1 className="heading  ">{product.name}</h1>
           
-          <p className="content">
+          <p className="content ">
             {product.description
               .toLowerCase()
               .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
