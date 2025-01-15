@@ -5,7 +5,7 @@ import { ChevronDown, Trash2Icon, Eye, UserPen } from "lucide-react";
 import { userRoles, updateRoles } from "../../../Urls";
 import config from "../../../Config/config";
 import { toast } from "react-toastify";
-
+import AddAdmin from "../Common/Modals/AddAdmin";
 const UserTable = () => {
 	const token = localStorage.getItem("token");
 	const [users, setUsers] = useState([]);
@@ -19,6 +19,7 @@ const UserTable = () => {
 	const [roles, setRoles] = useState([]);
 	const [errorMessage, setErrorMessage] = useState("");
 	const [disableUpdateButton, setDisableUpdateButton] = useState(true);
+	
 	const usersPerPage = 10;
 
 	const fetchUsers = async () => {
@@ -179,6 +180,14 @@ const UserTable = () => {
 						placeholder="Search users..."
 						onSearch={handleSearch}
 					/>
+					
+						<button
+							onClick={AddAdmin}
+							className="px-4 py-2 bg-orange-50 text-orange-500 rounded-lg hover:bg-orange-100 transition-colors"
+						>
+							+ Create User
+						</button>
+					
 				</div>
 			</div>
 

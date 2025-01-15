@@ -1,4 +1,4 @@
-const uploadToCloudinary = require("../Middlewares/cloudinaryUploader.middleware");
+const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
 const Event = require("../Models/eventModel");
 const path = require("path");
 
