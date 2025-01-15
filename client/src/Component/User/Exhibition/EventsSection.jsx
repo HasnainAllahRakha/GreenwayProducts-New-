@@ -10,7 +10,7 @@ const EventsSection = () => {
       title: "Tech Conference 2025",
       description1: "A premier event for tech enthusiasts.",
       location: "San Francisco, CA",
-      bannerImage: "https://via.placeholder.com/600x300",
+      bannerImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX5vnHdn0pL9uBJQRDMTqVEBux0hrUsUbYHQ&s",
       images: [
         "https://via.placeholder.com/300x200",
         "https://via.placeholder.com/300x200",
@@ -227,7 +227,7 @@ const EventsSection = () => {
 
   return (
     <div className="w-full flex isolate_container bg-primary/20">
-      <div className="w-full flex flex-col lg:flex-row container_difference">
+      <div className="w-full flex flex-col lg:flex-row gap-28">
         <div className="w-full lg:w-1/2 space-y-6">
           <div>
             <h1 className="title text-primary">Events Schedule</h1>
@@ -268,26 +268,26 @@ const EventsSection = () => {
         </div>
 
         <div className="w-full flex flex-col lg:w-1/2">
-          <div className="grid grid-cols-1 lg:grid-rows-1 gap-28">
+          <div className="grid grid-rows-1 gap-28">
             {paginatedEvents.length > 0 ? (
               paginatedEvents.map((event) => (
                 <div
                   key={event._id}
-                  className="flex flex-col lg:flex-row bg-bgGray rounded-lg container_difference"
+                  className="flex flex-row rounded-lg container_difference items-center "
                 >
                   {/* Event Image */}
-                  <div className="w-full lg:w-1/4 h-auto relative">
+                  <div className="w-1/2 lg:w-1/4 h-auto relative">
                     <img
                       loading="lazy"
                       src={`${event.images[0] || "/defaultimage/noimage.png"}`}
                       alt={event.title}
-                      className="w-full h-auto object-cover"
+                      className="w-full h-auto rounded-lg"
                       onError={(e) => {
                         e.target.onerror = null;
                         e.target.src = "/Common/noimage.png";
                       }}
                     />
-                    <div className="w-full absolute bottom-[-14px] left-1/2 transform -translate-x-1/2 bg-primary/40 text-center rounded">
+                    <div className="w-full absolute bottom-0 left-1/2 transform -translate-x-1/2 bg-primary/40 text-center rounded">
                       <p className="text-darkGreen">{event.time}</p>
                       {/* <div className="absolute -top-1/2 left-1/2 transform -translate-x-1/2 bg-darkGreen rounded-full flex items-center justify-center text-primary font-bold text-lg border-2 border-primary w-8 h-8">
                         <Clock size={20} />
@@ -297,7 +297,7 @@ const EventsSection = () => {
                   {/* Event Details */}
                   <div className="flex-grow flex flex-col ">
                     {/* Date Section */}
-                    <div className="text-darkGreen text-center flex flex-row sm:flex-row justify-center sm:justify-start mb-4 sm:mb-0 sm:w-[200px]">
+                    <div className="text-darkGreen text-center flex flex-row sm:flex-row justify-center sm:justify-start">
                       <div className="text-left">
                         {" "}
                         {/* Fixed width container for date */}
@@ -306,13 +306,13 @@ const EventsSection = () => {
                         </h2>
                       </div>
                       <div className="flex flex-col">
-                        <p className="content font-semibold text-start text-black">
+                        <p className="content text-start text-black">
                           {new Date(event.schedule?.fromDate).toLocaleString(
                             "default",
                             { month: "short" }
                           )}
                         </p>
-                        <p className="content text-black font-semibold">
+                        <p className="content text-black">
                           {new Date(event.schedule?.fromDate).toLocaleString(
                             "default",
                             { weekday: "long" }
@@ -323,7 +323,7 @@ const EventsSection = () => {
                     {/* Event Info Section */}
 
                     <div className="flex-grow">
-                      <h3 className="text-base font-semibold text-gray-800 leading-tight text-center sm:text-left pb-1">
+                      <h3 className="subheading2 text-gray-800 leading-tight text-center sm:text-left pb-1">
                         {event.title}
                       </h3>
                       <p className="content text-gray-600 mt-1 text-center sm:text-left pb-1">
@@ -340,7 +340,7 @@ const EventsSection = () => {
                         }}
                         className="text-primary content font-medium flex items-center mt-2 justify-center sm:justify-start hover:text-lightGreen transition-colors"
                       >
-                        <p className="underline">Show More</p>
+                        <p className="content underline">Show More</p>
                         <span className="no-underline">→</span>
                       </button>
                     </div>
