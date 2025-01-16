@@ -72,7 +72,7 @@ const ForgetPasswordModal = ({ isOpen, onClose }) => {
                 <div className="p-6">
                     {/* Logo */}
                     <div className="flex justify-center mb-6">
-                        <img src="./Common/Logo.svg" alt="Logo" className="w-[150px] h-auto" />
+                        <img src="/Common/Logo/Logo.svg" alt="Logo" className="w-[150px] h-auto" />
                     </div>
 
                     {/* Title */}
