@@ -1,5 +1,7 @@
 //Base Url
 export let baseUrl = "https://greenway-backend.onrender.com";
+//Url to add user via admin
+export let addUser = "/api/v1/admin/register";
 //Url to fetch exhibition
 export let exhibitionsGet = `${baseUrl}/api/v1/event/get-all`
 //Url to fetch category

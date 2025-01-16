@@ -2,8 +2,12 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Shield, X, Save, Eye, EyeOff } from "lucide-react";
 import { toast } from "react-toastify";
+import  {addUser} from "../../../../Urls"
+import config from "../../../../Config/config"
+
 
 const AddAdminModal = ({ isOpen, onClose, onAddUser }) => {
+  const token = localStorage.getItem("token");
   const {
     register,
     handleSubmit,
@@ -25,10 +29,27 @@ const AddAdminModal = ({ isOpen, onClose, onAddUser }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  const addUser = async (userData) => {
+    const response = await fetch(`${config.baseUrl}/api/v1/admin/register`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(userData),
+    });
+  
+    if (!response.ok) {
+      throw new Error("Failed to add user");
+    }
+  
+    return response.json();
+  };
+
   const onSubmit = async (data) => {
     setLoading(true);
     try {
-      await onAddUser(data);
+      await addUser(data);
       toast.success("Admin added successfully!");
       reset();
       onClose();
@@ -84,91 +105,93 @@ const AddAdminModal = ({ isOpen, onClose, onAddUser }) => {
               />
             </div>
 
-			<div className="flex gap-5 w-full">
-            <FormInput
-              label="Email Address"
-              id="email"
-              type="email"
-              placeholder="Email Address"
-              register={register("email", { required: "Email is required" })}
-              error={errors.email}
-            />
+            <div className="flex gap-5 w-full">
+              <FormInput
+                label="Email Address"
+                id="email"
+                type="email"
+                placeholder="Email Address"
+                register={register("email", { required: "Email is required" })}
+                error={errors.email}
+              />
 
-            <PasswordInput
-              label="Password"
-              id="password"
-              placeholder="Password"
-              showPassword={showPassword}
-              toggleShowPassword={() => setShowPassword(!showPassword)}
-              register={register("password", {
-                required: "Password is required",
-                minLength: {
-                  value: 8,
-                  message: "Password must be at least 8 characters",
-                },
-                pattern: {
-                  value: /^(?=.*[A-Z])(?=.*[!@#$%^&*])(?=.*\d).{8,}$/,
-                  message:
-                    "Password must contain an uppercase letter, a special character, and a digit",
-                },
-              })}
-              error={errors.password}
-            />
-</div>
-<div className="flex gap-5 w-full">
-            <FormInput
-              label="Phone Number"
-              id="contactNumber"
-              type="tel"
-              placeholder="Phone Number"
-              register={register("contactNumber", {
-                required: "Phone number is required",
-                pattern: {
-                  value: /^[0-9]{11}$/,
-                  message: "Phone number must be exactly 11 digits",
-                },
-              })}
-              error={errors.contactNumber}
-            />
+              <PasswordInput
+                label="Password"
+                id="password"
+                placeholder="Password"
+                showPassword={showPassword}
+                toggleShowPassword={() => setShowPassword(!showPassword)}
+                register={register("password", {
+                  required: "Password is required",
+                  minLength: {
+                    value: 8,
+                    message: "Password must be at least 8 characters",
+                  },
+                  pattern: {
+                    value: /^(?=.*[A-Z])(?=.*[!@#$%^&*])(?=.*\d).{8,}$/,
+                    message:
+                      "Password must contain an uppercase letter, a special character, and a digit",
+                  },
+                })}
+                error={errors.password}
+              />
+            </div>
+            <div className="flex gap-5 w-full">
+              <FormInput
+                label="Phone Number"
+                id="contactNumber"
+                type="tel"
+                placeholder="Phone Number"
+                register={register("contactNumber", {
+                  required: "Phone number is required",
+                  pattern: {
+                    value: /^[0-9]{11}$/,
+                    message: "Phone number must be exactly 11 digits",
+                  },
+                })}
+                error={errors.contactNumber}
+              />
 
-            <FormInput
-              label="Address"
-              id="address"
-              placeholder="Address"
-              register={register("address", {
-                required: "Address is required",
-              })}
-              error={errors.address}
-            />
-</div>
-<div className="flex gap-5 w-full">
-            <SelectInput
-              label="Gender"
-              id="gender"
-              options={[
-                { value: "", label: "Select Gender", disabled: true },
-                { value: "Male", label: "Male" },
-                { value: "Female", label: "Female" },
-              ]}
-              register={register("gender", { required: "Gender is required" })}
-              error={errors.gender}
-            />
+              <FormInput
+                label="Address"
+                id="address"
+                placeholder="Address"
+                register={register("address", {
+                  required: "Address is required",
+                })}
+                error={errors.address}
+              />
+            </div>
+            <div className="flex gap-5 w-full">
+              <SelectInput
+                label="Gender"
+                id="gender"
+                options={[
+                  { value: "", label: "Select Gender", disabled: true },
+                  { value: "Male", label: "Male" },
+                  { value: "Female", label: "Female" },
+                ]}
+                register={register("gender", {
+                  required: "Gender is required",
+                })}
+                error={errors.gender}
+              />
 
-            <FormInput
-              label="Date of Birth"
-              id="dateOfBirth"
-              type="date"
-              register={register("dateOfBirth", {
-                required: "Date of birth is required",
-                validate: (value) => {
-                  const dob = new Date(value);
-                  const age = new Date().getFullYear() - dob.getFullYear();
-                  return age >= 18 || "You must be at least 18 years old";
-                },
-              })}
-              error={errors.dateOfBirth}
-            />
-			</div>
+              <FormInput
+                label="Date of Birth"
+                id="dateOfBirth"
+                type="date"
+                register={register("dateOfBirth", {
+                  required: "Date of birth is required",
+                  validate: (value) => {
+                    const dob = new Date(value);
+                    const age = new Date().getFullYear() - dob.getFullYear();
+                    return age >= 18 || "You must be at least 18 years old";
+                  },
+                })}
+                error={errors.dateOfBirth}
+              />
+            </div>
           </div>
 
           <div className="flex justify-end space-x-3">

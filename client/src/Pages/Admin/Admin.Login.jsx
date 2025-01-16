@@ -6,7 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import ForgotPasswordModal from "../../Component/Admin/Common/Modals/ForgotPasswordModal"
 import { toast } from "react-toastify"; // Import toast for notifications
 import BackgroundLogin from '/Common/BackgroundLogin.png'
-import Logo from "/Common/logo.png"
+
 
 import { Eye, EyeOff } from "lucide-react";
 const Login = () => {
@@ -60,7 +60,7 @@ const Login = () => {
 			>
 				<div className="text-center">
 					<img
-						src={Logo}
+						src="/Common/Logo/Logo.svg"
 						alt="Greenway Products"
 						className="w-64 h-auto mb-4"
 					/>
