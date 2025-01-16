@@ -39,8 +39,8 @@ const ProfileModal = ({
     } // Special validation for phone number
 
     if (field === "contactNumber") {
-      if (value.length !== 11) {
-        return "Phone number must be exactly 11 digits";
+      if (value.length !== 15) {
+        return "Phone number must be exactly 15 digits";
       } // Check if it contains only numbers
       if (!/^\d+$/.test(value)) {
         return "Phone number must contain only digits";
