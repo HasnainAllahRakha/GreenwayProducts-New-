@@ -1,7 +1,7 @@
 const express = require("express");
 const eventRouter = express.Router();
 const eventController = require("../Controllers/eventController");
-const fileUploadMulter = require("../Middlewares/fileUploadMulter.middleware");
+const fileUploadMulter = require("../middlewares/fileUploadMulter.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const checkPermission = require("../middlewares/permissionMiddleware");

@@ -16,6 +16,10 @@ const serverLoggerRouter = require("./serverLoggerRoutes");
 const partnerLogoRouter = require("./partnerLogoRoutes");
 const permissionRouter = require("./permissionRoutes");
 
+
+//Event Route
+const eventRouter = require("./eventRoutes");
+
 router.use("/api/v1/product", productRouter);
 router.use("/api/v1/category", categoryRouter);
 router.use("/api/v1/admin", adminRouter);
@@ -30,5 +34,7 @@ router.use("/api/v1/count", countRouter);
 router.use("/api/v1/server-logger", serverLoggerRouter);
 router.use("/api/v1/partner-logo", partnerLogoRouter);
 router.use("/api/v1/permission", permissionRouter);
+router.use("/api/v1/event", eventRouter);
+
 
 module.exports = router;

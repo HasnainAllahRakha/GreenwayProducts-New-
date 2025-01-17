@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
-import config from "../../config/config";
+import config from "../../Config/config";
 
 // Async thunk for login
 

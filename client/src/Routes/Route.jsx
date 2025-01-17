@@ -15,13 +15,14 @@ import Product from "../Pages/User/Product.Page";
 import ProductDetails from "../Pages/User/Product_Details.Page";
 import CategoryShow from "../Component/User/Product/ProductCategoryShow/CategoryShow";
 import SingleBlog from "../Component/User/Blog/SingleBlog";
-import ErrorPage from "../pages/Common/Error404_Page";
+import ErrorPage from "../Pages/Common/Error404_Page";
 import NavigateToTop from "../Component/User/Common/NavigateToTop";
-import Admin from "../pages/Admin/Admin.Page";
-import Login from "../pages/Admin/Admin.Login";
+import Admin from "../Pages/Admin/Admin.Page";
+import Login from "../Pages/Admin/Admin.Login";
 import ResetPassword from "../Pages/Admin/ResetPassword";
 import Category from "../Pages/Admin/Category";
-import AdminLayout from "../Layout/Admin/Admin.Layout"
+import AdminLayout from "../Layout/Admin/Admin.Layout";
+import Exhibition from "../Pages/User/Exhibition.Page";
 
 const AppRouter = () => {
   const dispatch = useDispatch();
@@ -100,6 +101,10 @@ const AppRouter = () => {
           element: <Product />,
         },
         {
+          path: "/exhibition",
+          element: <Exhibition />,
+        },
+        {
           path: "/product/:id",
           element: <ProductDetails />,
         },
@@ -132,7 +137,7 @@ const AppRouter = () => {
             draggable
             pauseOnHover
           />
-          <AdminLayout/>
+          <AdminLayout />
           <NavigateToTop />
           <ScrollToTop />
         </>

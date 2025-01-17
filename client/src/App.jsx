@@ -1,29 +1,29 @@
 import React, { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
-import { fetchUserPermissions } from "./redux/reducers/userRoleSlice.js";
-import { setUserDataFromLocalStorage } from "./redux/reducers/authSlice.js";
+import { fetchUserPermissions } from "./Redux/reducers/userRoleSlice.js";
+import { setUserDataFromLocalStorage } from "./Redux/reducers/authSlice.js";
 import { Route, Routes, useLocation, Navigate } from "react-router-dom";
-import Home from "./pages/Home.jsx";
-import Product from "./pages/Product.jsx";
-import ContactUs from "./pages/ContactUs.jsx";
-import Blog from "./pages/Blog.jsx";
-import AboutUs from "./pages/AboutUs.jsx";
-import ProductDetails from "./pages/ProductDetails.jsx";
-// import Logs from "./admin/Logs.jsx";
-import Mops from "./pages/Mops.jsx";
-import ErrorPage from "./pages/ErrorPage.jsx";
-import CategoryShow from "./components/ProductPage/ProductCategoryShow/CategoryShow.jsx";
-import Login from "./admin/Login.jsx";
+import Home from "./Pages/Home.jsx";
+import Product from "./Pages/Product.jsx";
+import ContactUs from "./Pages/ContactUs.jsx";
+import Blog from "./Pages/Blog.jsx";
+import AboutUs from "./Pages/AboutUs.jsx";
+import ProductDetails from "./Pages/User/Product_Details.Page";
+// import Logs from "./Admin/Logs.jsx";
+import Mops from "./Pages/Mops.jsx";
+import ErrorPage from "./Pages/ErrorPage.jsx";
+import CategoryShow from "./Components/ProductPage/ProductCategoryShow/CategoryShow.jsx";
+import Login from "./Admin/Login.jsx";
 import Signup from "./admin/Signup.jsx";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import Admin from "./pages/Admin.jsx";
-import Category from "./admin/pages/Category.jsx";
+import Admin from "./Pages/Admin.jsx";
+import Category from "./Admin/Pages/Category.jsx";
 import ScrollToTop from "./ScrollToTop";
-import SingleBlog from "./components/Blog/SingleBlog.jsx";
-import ResetPassword from "./admin/ResetPassword.jsx";
-import NavigateToTop from "./components/ReuseableComponents/NavigateToTop.jsx";
+import SingleBlog from "./Components/Blog/SingleBlog.jsx";
+import ResetPassword from "./Admin/ResetPassword.jsx";
+import NavigateToTop from "./Components/ReuseableComponents/NavigateToTop.jsx";
 
 const validPaths = [
   "/",
@@ -100,35 +100,35 @@ function App() {
         <Route path="/product/:id" element={<ProductDetails />} />
         <Route path="/categoryShow/:name" element={<CategoryShow />} />
 
-        {/* Protected auth routes - redirect to admin if already logged in */}
+        {/* Protected auth routes - redirect to Admin if already logged in */}
         <Route
-          path="/admin/login"
-          element={isAuthenticated ? <Navigate to="/admin" /> : <Login />}
+          path="/Admin/login"
+          element={isAuthenticated ? <Navigate to="/Admin" /> : <Login />}
         />
         <Route
-          path="/admin/DigitalStationz#898649627268263872368223signUp"
-          element={isAuthenticated ? <Navigate to="/admin" /> : <Signup />}
+          path="/Admin/DigitalStationz#898649627268263872368223signUp"
+          element={isAuthenticated ? <Navigate to="/Admin" /> : <Signup />}
         />
         <Route
           path="/reset-password/:token"
           element={
-            isAuthenticated ? <Navigate to="/admin" /> : <ResetPassword />
+            isAuthenticated ? <Navigate to="/Admin" /> : <ResetPassword />
           }
         />
 
-        {/* Protected admin routes - redirect to login if not authenticated */}
+        {/* Protected Admin routes - redirect to login if not authenticated */}
         <Route
-          path="/admin"
-          element={isAuthenticated ? <Admin /> : <Navigate to="/admin/login" />}
+          path="/Admin"
+          element={isAuthenticated ? <Admin /> : <Navigate to="/Admin/login" />}
         />
         {/* <Route
-					path="/admin/logs/hidden/14082002"
-					element={isAuthenticated ? <Logs /> : <Navigate to="/admin/login" />}
+					path="/Admin/logs/hidden/14082002"
+					element={isAuthenticated ? <Logs /> : <Navigate to="/Admin/login" />}
 				/> */}
         <Route
-          path="/admin/category"
+          path="/Admin/category"
           element={
-            isAuthenticated ? <Category /> : <Navigate to="/admin/login" />
+            isAuthenticated ? <Category /> : <Navigate to="/Admin/login" />
           }
         />
 

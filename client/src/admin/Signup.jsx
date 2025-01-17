@@ -366,4 +366,12 @@
 //   );
 // };
 
-// export default Signup;
+// // export default Signup;
+
+
+
+// <form onSubmit={handleSubmit(onSubmit)} className="p-4 space-y-6">
+
+
+           
+//           </form>
