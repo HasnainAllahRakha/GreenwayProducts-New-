@@ -8,7 +8,7 @@ const checkPermission = require("../middlewares/permissionMiddleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
 
 const uploadImages = fileUploadMulter(
-  "../tmp", // Upload path
+  "../uploads", // Upload path
   25 * 1024 * 1024, // File size limit (25MB)
   ["jpeg", "jpg", "png"], // Allowed file types
   (fields = [
