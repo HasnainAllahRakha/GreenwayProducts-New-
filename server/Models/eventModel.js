@@ -46,6 +46,10 @@ const EventSchema = new mongoose.Schema(
       enum: ["current", "upcoming", "past"],
       default: "upcoming",
     },
+    isActive: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );
