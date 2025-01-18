@@ -33,7 +33,7 @@ eventRouter.get("/get-by-status/:status", eventController.getEventsByStatus);
 
 // Route to update the event
 eventRouter.put(
-  "/update",
+  "/update/:id",
   verifyJwt,
   loggerMiddleware,
   checkPermission("update", "event"),
