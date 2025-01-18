@@ -30,6 +30,10 @@ const AddPrivilegeModal = ({
 					update: false,
 					statusChange: false,
 				},
+				Exhibition: {
+					create: false,
+					update: false,
+				},
 				Quotations: {
 					statusChange: false,
 				},
@@ -99,6 +103,7 @@ const AddPrivilegeModal = ({
 		"Product",
 		"Blog",
 		"Quotations",
+		"Exhibition"
 	];
 
 	return (

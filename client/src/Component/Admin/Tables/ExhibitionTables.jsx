@@ -11,6 +11,7 @@ import { fetchUserPermissions } from "../../../Redux/reducers/userRoleSlice";
 import config from "../../../Config/config";
 import { toast } from "react-toastify";
 import Exhibition from "../../../Pages/Admin/Exhibition";
+import UpdateEventForm from "../Common/Modals/UpdateEventForm";
 
 // ImageModal Component
 const ImageModal = ({ imageUrl, onClose }) => {
@@ -59,6 +60,7 @@ const ExhibitionTables = () => {
 
   const fetchexhibitions = async () => {
     try {
+
       const response = await fetch(`${config.baseUrl}/api/v1/event/get-all`, {
         method: "GET",
         headers: {
@@ -554,8 +556,12 @@ const ExhibitionTables = () => {
                 : "No data"}
             </div>
 			<div className="mb-4">
-              <strong>Time:</strong>{" "}
+              <strong>Time:</strong>
               {selectedexhibition?.time || "No data"}
+            </div>
+			<div className="mb-4">
+              <strong>Status:</strong>
+              {selectedexhibition?.status || "No data"}
             </div>
 			<div className="mb-4">
               <strong>Description1:</strong>
@@ -598,13 +604,13 @@ const ExhibitionTables = () => {
           isOpen={isexhibitionAddModalOpen}
           onClose={closeAddexhibitionModal}
           onAddexhibition={() => {
-            //fetchexhibitions(); // Refresh exhibition list
+            fetchexhibitions();
             closeAddexhibitionModal();
           }}
         />
       )}
       {isUpdateexhibitionModalOpen && (
-        <UpdateexhibitionModal
+        <UpdateEventForm
           isOpen={isUpdateexhibitionModalOpen}
           onClose={closeUpdateModal}
           exhibitionData={selectedexhibition} // Pass selected exhibition data to modal
