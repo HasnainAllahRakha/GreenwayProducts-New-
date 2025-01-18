@@ -10,6 +10,7 @@ import UserManagement from "./UserManagement";
 import Heading from "../../Component/Admin/Dashboard/Heading";
 import PrivilegeManagement from "./PrivilegeManagment";
 import Logs from "./Logs";
+import Exhibition from "./Exhibition";
 import { useSelector } from "react-redux";
 
 const Admin = () => {
@@ -40,10 +41,14 @@ const Admin = () => {
         return <Blogs />;
       case "quotes":
         return <Quotes />;
+      case "exhibitions":
+        return <Exhibition />;
       case "user-management":
         return permissions.role === "superAdmin" ? <UserManagement /> : null;
       case "privilege":
-        return permissions.role === "superAdmin" ? <PrivilegeManagement /> : null;
+        return permissions.role === "superAdmin" ? (
+          <PrivilegeManagement />
+        ) : null;
       case "logs":
         return permissions.role === "superAdmin" ? <Logs /> : null;
       default:

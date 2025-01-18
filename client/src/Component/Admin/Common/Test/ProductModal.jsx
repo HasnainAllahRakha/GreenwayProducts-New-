@@ -106,6 +106,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 	const handleSecondModalSubmit = useCallback(
 		async (data) => {
 			const formData = new FormData();
+			//console.log("Data is ",data);
 
 			// Append other form data
 			Object.entries(data).forEach(([key, value]) => {
@@ -123,6 +124,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
 			// Append images
 			images.forEach((img) => formData.append("images", img.file));
 
+			//console.log("Form data is",formData)
 			try {
 				const response = await fetch(
 					`${config.baseUrl}/api/v1/product/create`,
