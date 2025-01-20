@@ -180,19 +180,21 @@ exports.updateEvent = async (req, res) => {
   try {
     const {
       title,
-      description,
+      description1,
+      description2,
+      description3,
       link,
+      location,
       fromDate,
       toDate,
-      location,
-      pastEventDetails,
+      time,
     } = req.body;
 
-    const event = await Event.findOne();
+    const event = await Event.findById(req.params.id);
     if (!event) {
       return res
         .status(404)
-        .json({ success: false, message: "No event found to update." });
+        .json({ success: false, message: "Event not found." });
     }
 
     if (fromDate && toDate && new Date(fromDate) >= new Date(toDate)) {
@@ -202,19 +204,28 @@ exports.updateEvent = async (req, res) => {
       });
     }
 
-    // Update fields
+    // Update fields if they exist in request
     if (title) event.title = title;
-    if (description) event.description = description;
+    if (description1) event.description1 = description1;
+    if (description2) event.description2 = description2;
+    if (description3) event.description3 = description3;
     if (link) event.link = link;
-    if (fromDate) event.fromDate = fromDate;
-    if (toDate) event.toDate = toDate;
     if (location) event.location = location;
-    if (pastEventDetails) event.pastEventDetails = pastEventDetails;
+    if (fromDate || toDate) {
+      event.schedule = {
+        ...event.schedule,
+        ...(fromDate && { fromDate }),
+        ...(toDate && { toDate }),
+      };
+    }
+    if (time) event.time = time;
 
     await event.save();
-    res
-      .status(200)
-      .json({ success: true, message: "Event updated successfully.", event });
+    res.status(200).json({
+      success: true,
+      message: "Event updated successfully.",
+      data: event,
+    });
   } catch (error) {
     res.status(500).json({
       success: false,
