@@ -140,7 +140,7 @@ const Navbar = () => {
 
         {/* Center menu for larger screens */}
         <div className="hidden lg:flex font-regular">
-          <ul className="menu menu-horizontal border-none rounded-none flex-nowrap buttontext p-0 m-0">
+          <ul className="menu menu-horizontal border-none rounded-none flex-nowrap buttontext p-0 m-0 space-x-5">
             {/* Increased space between nav items */}
             <li>
               <NavLink

@@ -159,7 +159,7 @@ const PrivilegeManagement = () => {
                 <th className="pb-4 font-medium">Category</th>
                 <th className="pb-4 font-medium">Sub-Category</th>
                 <th className="pb-4 font-medium">Products</th>
-                <th className="pb-4 font-medium">Exhibition</th>
+                <th className="pb-4 font-medium">Event</th>
                 <th className="pb-4 font-medium">Status</th>
               </tr>
             </thead>
@@ -178,7 +178,7 @@ const PrivilegeManagement = () => {
                     { name: "Category", key: "category" },
                     { name: "Sub-Category", key: "subCategory" },
                     { name: "Products", key: "product" },
-					{ name: "Exhibitions", key: "exhibition" },
+                    { name: "Event", key: "event" },
                   ].map((entity) => (
                     <td key={entity.name} className="py-4">
                       {Object.keys(privilege.permissions[entity.key] || {})

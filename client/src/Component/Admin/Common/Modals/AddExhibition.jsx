@@ -3,7 +3,7 @@ import { toast } from "react-toastify";
 import TimeSelection from "./TimeSelection";
 import { X } from "lucide-react";
 import config from "../../../../Config/config";
-const EventForm = ({ isOpen, onClose, children }) => {
+const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
   if (!isOpen) return null;
   const [formData, setFormData] = useState({
     title: "",
@@ -84,8 +84,8 @@ const EventForm = ({ isOpen, onClose, children }) => {
       // For all other fields, use the original special character check
       if (specialCharsRegex.test(value)) {
         newErrors[name] = "Special characters are not allowed";
-      } else if (value.length > 50) {
-        newErrors[name] = "Maximum 50 characters allowed";
+      } else if (value.length > 500) {
+        newErrors[name] = "Maximum 500 characters allowed";
       } else {
         delete newErrors[name];
       }
@@ -218,6 +218,8 @@ const EventForm = ({ isOpen, onClose, children }) => {
         timeFrom: "",
         timeTo: "",
       });
+
+      onAddexhibition();
     } catch (error) {
       toast.update(loadingToast, {
         render: "Failed to create event",
