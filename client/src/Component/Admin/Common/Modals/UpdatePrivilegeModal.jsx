@@ -33,6 +33,10 @@ const UpdatePrivilegeModal = ({
 					update: false,
 					statusChange: false,
 				},
+				Exhibition: {
+					create: false,
+					update: false,
+				},
 				Quotations: {
 					statusChange: false,
 				},
@@ -63,6 +67,10 @@ const UpdatePrivilegeModal = ({
 						create: privilegeData.permissions.blog?.create || false,
 						update: privilegeData.permissions.blog?.update || false,
 						statusChange: privilegeData.permissions.blog?.statusChange || false,
+					},
+					Exhibition: {
+						create: privilegeData.permissions.blog?.create || false,
+						update: privilegeData.permissions.blog?.update || false,
 					},
 					Quotations: {
 						statusChange:
@@ -156,6 +164,7 @@ const UpdatePrivilegeModal = ({
 		"Product",
 		"Blog",
 		"Quotations",
+		"Exhibition"
 	];
 
 	return (

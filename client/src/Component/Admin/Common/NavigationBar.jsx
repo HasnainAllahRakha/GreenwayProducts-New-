@@ -16,6 +16,7 @@ import {
   Layers,
   FileClock,
   LogOut,
+  Images
 } from "lucide-react";
 import logo from "/Common/Logo/Logo.svg";
 import logosmall from "/Common/Logo/logosmall.svg";
@@ -60,6 +61,11 @@ const NavigationBar = ({ onMenuClick }) => {
       title: "Quotes",
       icon: <HelpCircle className="w-5 h-5" />,
       key: "quotes",
+    },
+    {
+      title: "Exhibition",
+      icon: <Images className="w-5 h-5" />,
+      key: "exhibitions",
     },
     // Only include these items if the role is "superAdmin"
     ...(permissions.role === "superAdmin"

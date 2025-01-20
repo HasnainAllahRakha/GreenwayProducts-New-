@@ -166,6 +166,33 @@ const AppRouter = () => {
         },
       ],
     },
+    {
+      path: "/",
+      element: (
+        <>
+          <ToastContainer
+            position="top-center"
+            autoClose={5000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+          />
+          <NavigateToTop />
+          <AdminLayout />
+          <ScrollToTop />
+        </>
+      ),
+      children: [
+        {
+          path: "reset-password/:token",
+          element: isAuthenticated ? <Admin /> : <ResetPassword />,
+        },
+      ],
+    },
   ]);
   return <RouterProvider router={router} />;
 };
