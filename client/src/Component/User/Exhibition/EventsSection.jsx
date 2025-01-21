@@ -123,7 +123,7 @@ const EventsSection = () => {
                   <div className="w-2/6 h-auto relative">
                     <img
                       loading="lazy"
-                      src={`${event.images[0] || "/defaultimage/noimage.png"}`}
+                      src={`${event.bannerImage || "/defaultimage/noimage.png"}`}
                       alt={event.title}
                       className="w-full h-auto rounded-lg"
                       onError={(e) => {
