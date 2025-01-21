@@ -378,7 +378,7 @@ const EventsSection = () => {
                 </button>
 
                 {/* Pagination Logic */}
-                {[...Array(totalPages)].map((_, index) => {
+                {/* {[...Array(totalPages)].map((_, index) => {
                   if (
                     index === 0 ||
                     index === totalPages - 1 ||
@@ -414,7 +414,7 @@ const EventsSection = () => {
                   }
 
                   return null;
-                })}
+                })} */}
 
                 {/* Next Button */}
                 <button
