@@ -16,7 +16,8 @@ import {
   Layers,
   FileClock,
   LogOut,
-  Images
+  Images,
+  NotepadText
 } from "lucide-react";
 import logo from "/Common/Logo/Logo.svg";
 import logosmall from "/Common/Logo/logosmall.svg";
@@ -56,7 +57,7 @@ const NavigationBar = ({ onMenuClick }) => {
       icon: <ShoppingCart className="w-5 h-5" />,
       key: "products",
     },
-    { title: "Blogs", icon: <Rss className="w-5 h-5" />, key: "blogs" },
+    { title: "Blogs", icon: <NotepadText className="w-5 h-5" />, key: "blogs" },
     {
       title: "Quotes",
       icon: <HelpCircle className="w-5 h-5" />,
