@@ -5,162 +5,6 @@ import { exhibitionsGet } from "../../../Urls";
 import UserEventModal from "../Common/Modals/UserEventModal";
 
 const EventsSection = () => {
-  const dummyEvents = [
-    {
-      title: "Tech Conference 2025",
-      description1: "A premier event for tech enthusiasts.",
-      location: "San Francisco, CA",
-      bannerImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX5vnHdn0pL9uBJQRDMTqVEBux0hrUsUbYHQ&s",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-15",
-        toDate: "2025-03-17",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-    {
-      title: "Startup Pitch Night",
-      description1: "Pitch your startup idea to top investors.",
-      location: "New York, NY",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-20",
-        toDate: "2025-03-20",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-    {
-      title: "AI Workshop",
-      description1: "Learn the basics of AI and Machine Learning.",
-      location: "Austin, TX",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-10",
-        toDate: "2025-03-12",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-    {
-      title: "Design Thinking Bootcamp",
-      description1: "A hands-on workshop for creative problem-solving.",
-      location: "Los Angeles, CA",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-05",
-        toDate: "2025-03-06",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-    {
-      title: "Health & Wellness Expo",
-      description1: "Discover the latest in health and wellness.",
-      location: "Seattle, WA",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-18",
-        toDate: "2025-03-19",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-    {
-      title: "Green Energy Summit",
-      description1: "Explore renewable energy innovations.",
-      location: "Denver, CO",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-22",
-        toDate: "2025-03-23",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-    {
-      title: "Blockchain Hackathon",
-      description1: "A weekend of blockchain innovation.",
-      location: "Chicago, IL",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-25",
-        toDate: "2025-03-27",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-
-    // 7 "upcoming" events
-
-    {
-      title: "Future of Finance Summit",
-      description1: "The latest trends in finance and fintech.",
-      location: "Miami, FL",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-04-10",
-        toDate: "2025-04-12",
-      },
-      time: "10:00-4:00 pm",
-      status: "upcoming",
-    },
-
-    // Add 6 more "upcoming" events...
-
-    // 7 "past" events
-
-    {
-      title: "Winter Sports Expo",
-      description1: "Gear up for the winter season.",
-      location: "Salt Lake City, UT",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2024-12-10",
-        toDate: "2024-12-12",
-      },
-      time: "10:00-4:00 pm",
-      status: "past",
-    },
-
-    // Add 6 more "past" events...
-  ];
 
   const [selectedTab, setSelectedTab] = useState("Current");
   const [events, setEvents] = useState([]);
@@ -207,7 +51,7 @@ const EventsSection = () => {
   }, []);
 
   useEffect(() => {
-    const filtered = dummyEvents.filter(
+    const filtered = events.filter(
       (event) => event.status === selectedTab.toLowerCase()
     );
     setFilteredEvents(filtered);
@@ -279,7 +123,7 @@ const EventsSection = () => {
                   <div className="w-2/6 h-auto relative">
                     <img
                       loading="lazy"
-                      src={`${event.images[0] || "/defaultimage/noimage.png"}`}
+                      src={`${event.bannerImage || "/defaultimage/noimage.png"}`}
                       alt={event.title}
                       className="w-full h-auto rounded-lg"
                       onError={(e) => {

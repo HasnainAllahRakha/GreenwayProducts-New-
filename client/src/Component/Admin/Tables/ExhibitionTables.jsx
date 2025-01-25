@@ -138,7 +138,7 @@ const ExhibitionTables = () => {
 
     try {
       const response = await fetch(
-        `${config.baseUrl}/api/v1/event/${exhibitionId}`,
+        `${config.baseUrl}/api/v1/event/status-change/${exhibitionId}`,
         {
           method: "PATCH",
           headers: {
@@ -265,6 +265,46 @@ const ExhibitionTables = () => {
       toast.error(error.message || "Failed to delete category");
     }
   };
+
+  const updateExhibitionStatus = async (blogId, isActive) => {
+		// Convert boolean to string to match Postman format
+		const isActiveString = String(isActive);
+
+		// console.log("Updating blog status with:", {
+		// 	blogId,
+		// 	isActive: isActiveString, // Now sending "true" or "false" as string
+		// });
+
+		try {
+			const response = await fetch(`${config.baseUrl}/api/v1/blog/${blogId}`, {
+				method: "PATCH",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${token}`,
+				},
+				body: JSON.stringify({
+					isActive: isActiveString, // Send as string instead of boolean
+				}),
+			});
+
+			// console.log(
+			// 	"Request body:",
+			// 	JSON.stringify({ isActive: isActiveString })
+			// );
+
+			if (!response.ok) {
+				throw new Error("Failed to update blog status");
+			}
+
+			const data = await response.json();
+			// console.log("Response data:", data);
+
+			// Call the callback to update the UI
+			fetchBlog();
+		} catch (error) {
+			console.error("Error updating blog status:", error);
+		}
+	};
 
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
