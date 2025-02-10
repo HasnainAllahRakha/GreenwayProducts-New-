@@ -89,7 +89,7 @@ const Footer = () => {
                 <p className="content" style={{ wordBreak: "break-word" }}>
                   globalsales@greenwayproduct.com
                 </p>
-                <p className="content">+971 50 457 5896</p>
+                <p className="content">+971 58 679 0935</p>
                 <p className="content">Meydan Grandstand, 6th Fl, Meydan Rd</p>
                 <p className="content">Nad Al Sheba, Dubai, U.A.E. </p>
               </div>
