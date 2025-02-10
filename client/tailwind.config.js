@@ -14,6 +14,7 @@ export default {
 				text: "#323232",
 				grey: "#323232",
 				admin: "#e6eef1",
+				borderBlue: "#58ADDC"
 			},
 			backgroundImage: {
 				"header-image": "url('/assets/bgHeader.png')", // Custom background image

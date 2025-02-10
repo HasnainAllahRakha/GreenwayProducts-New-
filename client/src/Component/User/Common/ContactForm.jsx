@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import config from "../../../Config/config";
 
 //Images
-import Form from "/User/Common/ContactForm/Form.png";
+import Form from "/User/Common/ContactForm/Form.svg";
 import achievement from "/User/Common/ContactForm/achievement.png";
 import smallFactory from "/User/Common/ContactForm/smallFactory.png";
 import trust from "/User/Common/ContactForm/trust.png";
@@ -139,50 +139,11 @@ const ContactForm = () => {
     >
       <div className="relative">
         {/* Stats Banner */}
-        <div
-          className="w-[90%] bg-[#323232] text-white py-4 sm:py-6 rounded-lg top-[-65px] sm:top-[-125px] absolute"
-          style={{ left: "5%" }}
-        >
-          <div className="flex justify-around items-center flex-row w-full px-2 sm:px-4 md:px-8 gap-2 sm:gap-4">
-            {[
-              {
-                title: ["STATE-OF-THE-ART", "PRODUCTION"],
-                icon: smallFactory,
-              },
-              { title: ["TRUSTED BY", "THOUSANDS"], icon: achievement },
-              {
-                title: ["QUALITY ASSURANCE", "GUARANTEED"],
-                icon: trust,
-              },
-            ].map((item, index) => (
-              <div
-                key={index}
-                className="text-center flex flex-col items-center min-w-[80px] sm:min-w-fit"
-              >
-                <div className="w-8 h-8 xs:w-10 xs:h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 mx-auto mb-1 sm:mb-2">
-                  <img
-                    src={item.icon}
-                    alt=""
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="space-y-0.5">
-                  {item.title.map((line, i) => (
-                    <p key={i} className="content leading-tight">
-                      {line}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Main Content */}
-        <div className="px-7 md:px-10 lg:px-14 py-[50px] pt-[77px] lg:py-[80px] lg:pt-[150px]">
-          <div className="flex flex-col lg:flex-row items-center container_difference">
+        <div className="isolate_bars">
+          <div className="flex flex-col lg:flex-row items-center gap-3 container_difference">
             {/* Left Column */}
-            <div className="w-full lg:w-1/2 flex flex-col justify-center space-y-6">
+            <div className="w-full lg:w-1/2 flex flex-col justify-center space-y-6 text-white">
               <h2 className="heading text-center lg:text-start">
                 GET FREE QUOTE
               </h2>
@@ -198,7 +159,7 @@ const ContactForm = () => {
 
             {/* Right Column - Form */}
             <div className="w-full lg:w-1/2">
-              <div className="bg-white p-4 sm:p-6 rounded-lg shadow-lg">
+              <div className="bg-white/15  p-4 sm:p-6 rounded-xl shadow-lg border-[1.07px] border-borderBlue">
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                   {/* Product Search */}
                   <div className="relative" ref={dropdownRef}>
@@ -210,7 +171,7 @@ const ContactForm = () => {
                         !isProductSelected && setIsDropdownOpen(true)
                       }
                       placeholder="Search For A Product"
-                      className="w-full p-2 border border-black rounded bg-white inputfield"
+                      className="w-full p-2 border border-[#828282] rounded bg-white inputfield"
                       readOnly={isProductSelected} // Prevent typing after selection
                     />
 
@@ -248,11 +209,11 @@ const ContactForm = () => {
                     <div className="w-full sm:w-1/2">
                       <input
                         type="text"
-                        placeholder="Full Name"
+                        placeholder="Full Name*"
                         {...register("fullName", {
                           required: "Full Name is required",
                         })}
-                        className="w-full inputfield border border-black rounded placeholder-black capitalize"
+                        className="w-full inputfield border border-[#828282] rounded capitalize"
                       />
                       {errors.fullName && (
                         <p className="text-red-500 text-xs mt-1">
@@ -263,7 +224,7 @@ const ContactForm = () => {
                     <div className="w-full sm:w-1/2">
                       <input
                         type="tel"
-                        placeholder="Phone No"
+                        placeholder="Phone Number*"
                         {...register("phoneNumber", {
                           required: "Phone Number is required",
                           pattern: {
@@ -271,7 +232,7 @@ const ContactForm = () => {
                             message: "Phone number must be 11 digits",
                           },
                         })}
-                        className="w-full inputfield border border-black rounded placeholder-black"
+                        className="w-full inputfield border border-[#828282] rounded"
                       />
                       {errors.phoneNumber && (
                         <p className="text-red-500 text-xs mt-1">
@@ -284,7 +245,7 @@ const ContactForm = () => {
                   {/* Email */}
                   <input
                     type="email"
-                    placeholder="Email"
+                    placeholder="Email*"
                     {...register("email", {
                       required: "Email is required",
                       pattern: {
@@ -292,7 +253,7 @@ const ContactForm = () => {
                         message: "Invalid email address",
                       },
                     })}
-                    className="w-full inputfield border border-black rounded placeholder-black"
+                    className="w-full inputfield border border-[#828282] rounded"
                   />
                   {errors.email && (
                     <p className="text-red-500 text-xs mt-1">
@@ -303,7 +264,7 @@ const ContactForm = () => {
                   {/* Address */}
                   <input
                     type="text"
-                    placeholder="Address"
+                    placeholder="Address*"
                     {...register("address", {
                       required: "Address is required",
                       maxLength: {
@@ -311,7 +272,7 @@ const ContactForm = () => {
                         message: "Address cannot be more than 75 characters",
                       },
                     })}
-                    className="w-full inputfield border border-black rounded placeholder-black capitalize"
+                    className="w-full inputfield border border-[#828282] rounded capitalize"
                   />
                   {errors.address && (
                     <p className="text-red-500 text-xs mt-1">
@@ -321,16 +282,16 @@ const ContactForm = () => {
 
                   {/* Message */}
                   <textarea
-                    placeholder="Message.."
+                    placeholder="Your Message.."
                     {...register("message")}
                     rows={4}
-                    className="w-full inputfield border border-black rounded placeholder-black normal-case"
+                    className="w-full inputfield border border-[#828282] rounded  normal-case"
                   />
 
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    className="bg-primary hover:bg-sky-500 text-white py-2 px-6 rounded h-[45px] w-full sm:w-auto lg:w-2/4 buttontext"
+                    className="button-gradient text-white py-2 px-6 rounded h-[45px] w-full sm:w-auto lg:w-2/4 buttontext"
                   >
                     SUBMIT
                   </button>
