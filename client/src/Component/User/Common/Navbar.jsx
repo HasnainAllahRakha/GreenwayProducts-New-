@@ -22,24 +22,24 @@ const Navbar = () => {
   const filteredMenuItems = menuItems.filter((item) => item !== activeItem);
 
   return (
-    <nav className="w-full bg-white shadow-md flex flex-wrap md:flex-nowrap relative">
+    <nav className="w-full bg-white shadow-md flex flex-wrap lg:flex-nowrap relative">
       {/* Logo Section */}
-      <div className="bg-gray-900 isolate_bars shadow-[10px_0_10px_-2px_rgba(0,0,0,0.2)] w-full md:w-auto">
-        <NavLink to="/" className="flex justify-center md:justify-start">
-          <img src={footerLogo} alt="Greenway Products" className="h-auto w-48 md:w-72" />
+      <div className="bg-gray-900 isolate_bars shadow-[10px_0_10px_-2px_rgba(0,0,0,0.2)] w-full lg:w-auto">
+        <NavLink to="/" className="flex justify-center lg:justify-start">
+          <img src={footerLogo} alt="Greenway Products" className="h-auto w-48 lg:w-72" />
         </NavLink>
       </div>
 
       {/* Mobile Menu Button */}
       <button 
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-        className="md:hidden absolute right-4 top-4 p-2 text-gray-600 hover:text-gray-900"
+        className="lg:hidden absolute right-4 top-4 p-2 text-gray-600 hover:text-gray-900"
       >
         {isDropdownOpen ? <X size={24} /> : "☰"}
       </button>
 
       {/* Desktop Menu */}
-      <ul className="hidden md:flex space-x-6 font-medium text-gray-800 w-full items-end isolate_bars uppercase minicontent font-light">
+      <ul className="hidden lg:flex space-x-6 font-medium text-gray-800 w-full items-end isolate_bars uppercase minicontent font-light">
         {filteredMenuItems.map((item) => (
           <li key={item.name}>
             <NavLink
@@ -55,7 +55,7 @@ const Navbar = () => {
       </ul>
 
       {/* Active Page + Social Icons - Desktop */}
-      <div className="hidden md:flex items-end isolate_bars">
+      <div className="hidden lg:flex items-end isolate_bars">
         <div className="items-center flex space-x-12">
           <span className="text-gray-400 font-light subheading2 uppercase">
             {activePage}
@@ -75,9 +75,9 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Mobile/Tablet Menu Dropdown */}
       {isDropdownOpen && (
-        <div className="md:hidden w-full bg-white shadow-lg">
+        <div className="lg:hidden w-full bg-white shadow-lg">
           <ul className="py-4">
             {filteredMenuItems.map((item) => (
               <li key={item.name} className="border-b border-gray-100 last:border-none">
@@ -93,7 +93,7 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-          {/* Mobile Social Icons */}
+          {/* Mobile/Tablet Social Icons */}
           <div className="flex justify-center space-x-6 py-4 border-t border-gray-100">
             <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="p-2 bg-gray-900 text-white rounded-full">
               <FaLinkedinIn />
