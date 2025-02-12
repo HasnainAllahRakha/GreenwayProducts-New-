@@ -51,14 +51,14 @@ const Catalog = () => {
 	};
 
 	return (
-		<div className="bg-white flex flex-col items-center justify-center isolate_container space-y-6">
+		<div className="flex flex-col items-center justify-center isolate_container space-y-6 bg-background">
 			<h1 className="text-center heading">
 				DOWNLOAD OUR CATALOG
 			</h1>
 
 			<form
 				onSubmit={handleSubmit}
-				className="w-full max-w-lg flex flex-col sm:flex-row gap-4"
+				className="w-full max-w-2xl flex flex-col sm:flex-row gap-4"
 			>
 				<input
 					type="email"
@@ -71,7 +71,7 @@ const Catalog = () => {
 
 				<button
 					type="submit"
-					className="bg-primary border-none button text-white px-6 rounded-md hover:bg-sky-500 transition-colors duration-300 sm:w-auto w-full buttontext"
+					className="button-gradient border-none button text-white px-6 rounded-md transition-colors duration-300 sm:w-auto w-full buttontext"
 				>
 					SEND ME
 				</button>

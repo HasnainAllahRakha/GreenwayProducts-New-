@@ -47,6 +47,9 @@
 .content {
   @apply text-sm lg:text-base xl:text-lg ;
 }
+.contentNoHeight {
+  @apply text-[14px] lg:text-[16px] xl:text-[18px];
+}
 .minicontent{
   @apply text-sm lg:text-sm xl:text-base;
 }
