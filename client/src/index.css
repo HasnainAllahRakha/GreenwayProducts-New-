@@ -61,36 +61,43 @@
 }
 
 @font-face {
-  font-family: "Regular";
-  src: local("GothamLight"),
-    url("/Fonts/GothamLight.ttf") format("truetype");
+  font-family: "TextaLight";
+  src: local("TextaLight"),
+    url("/Fonts/TextaLight.ttf") format("truetype");
 }
 @font-face {
-  font-family: "Medium";
-  src: local("GothamMedium"),
-    url("/Fonts/GothamMedium.ttf") format("truetype");
+  font-family: "TextaMedium";
+  src: local("TextaMedium"),
+    url("/Fonts/TextaMedium.ttf") format("truetype");
 }
 @font-face {
-  font-family: "Bold";
-  src: local("GothamBold"),
-    url("/Fonts/GothamBold.ttf") format("truetype");
+  font-family: "TextaBold";
+  src: local("TextaBold"),
+    url("/Fonts/TextaBold.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: "Gotham";
-  src: url("/Fonts/Gotham-Regular.ttf") format("truetype");
+  font-family: "TextaRegular";
+  src: url("/Fonts/TextaRegular.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
-  font-family: "Gotham";
-  src: url("/Fonts/Gotham-Bold.ttf") format("truetype");
+  font-family: "Texta";
+  src: url("/Fonts/Textalt.ttf") format("truetype");
   font-weight: bold;
   font-style: normal;
 }
 .text-stroke-3 {
   -webkit-text-stroke: 3px black;
+}
+
+
+@layer{
+  body{
+    @apply font-regular;
+  }
 }
 
 @keyframes appear {
