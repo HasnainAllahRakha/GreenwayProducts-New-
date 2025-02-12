@@ -1,5 +1,5 @@
 import React from "react";
-import ShowcasePng from "/User/Home/Showcase/Showcase.png";
+import ShowcasePng from "/User/Home/Showcase/Showcase.gif";
 import { Link } from "react-router-dom";
 
 const Showcase = () => {

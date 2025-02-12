@@ -67,7 +67,7 @@ const PremiumCollection = () => {
         </div>
         <div className="flex justify-center">
           <button
-            type="submit"
+            onClick={() => navigate("/products")}
             className="button-gradient text-white py-2 px-6 rounded h-[45px] w-auto buttontext mt-8"
           >
             SEE ALL PRODUCTS
