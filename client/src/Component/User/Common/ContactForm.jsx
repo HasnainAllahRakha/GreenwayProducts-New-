@@ -128,15 +128,14 @@ const ContactForm = () => {
   };
 
   return (
-    <div
-      className=""
-      style={{
-        backgroundImage: `url(${Form})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      }}
-    >
+    <div className="relative">
+      <video
+        autoPlay
+        muted
+        loop
+        className="absolute inset-0 w-full h-full object-cover -z-20"
+        src="/Common/Hero_bg.mp4"
+      />
       <div className="relative">
         {/* Stats Banner */}
         {/* Main Content */}
