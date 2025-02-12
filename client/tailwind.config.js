@@ -15,6 +15,7 @@ export default {
 				grey: "#323232",
 				admin: "#e6eef1",
 				borderBlue: "#58ADDC",
+				footercolor: "#2f5d76",
 				background:"#F4F5F5"
 			},
 			backgroundImage: {

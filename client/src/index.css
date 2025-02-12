@@ -33,19 +33,19 @@
 
 /* Font Configuration */
 .title {
-  @apply text-3xl lg:text-5xl xl:text-7xl font-semibold;
+  @apply text-3xl lg:text-5xl xl:text-7xl ;
 }
 .heading {
-  @apply text-xl lg:text-3xl xl:text-5xl font-semibold;
+  @apply text-xl lg:text-3xl xl:text-5xl ;
 }
 .subheading1 {
-  @apply text-lg lg:text-2xl xl:text-4xl font-semibold;
+  @apply text-lg lg:text-2xl xl:text-4xl ;
 }
 .subheading2 {
-  @apply text-base lg:text-xl xl:text-3xl font-semibold;
+  @apply text-base lg:text-xl xl:text-3xl ;
 }
 .subheading3 {
-  @apply text-base lg:text-lg xl:text-2xl font-semibold;
+  @apply text-base lg:text-lg xl:text-2xl ;
 }
 .content {
   @apply text-sm lg:text-base xl:text-lg ;

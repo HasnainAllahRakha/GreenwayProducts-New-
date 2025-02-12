@@ -6,7 +6,7 @@ import { useNavigate, Link } from "react-router-dom";
 const Footer = () => {
   return (
     <footer
-      className="bg-grey text-white  font-regular"
+      className="bg-footercolor text-white  font-regular"
       style={{ backgroundImage: `url(${footerBg})` }}
     >
       <div className="isolate_container ">
@@ -98,7 +98,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="bg-primary isolate_bars">
+      <div className="bg-gray-800 isolate_bars">
         <div className="flex flex-col lg:flex-row justify-between items-center">
           <p className="content">&copy; 2024 Greenway. All Rights Reserved.</p>
           <p className="content">Powered by Digital Stationz</p>
