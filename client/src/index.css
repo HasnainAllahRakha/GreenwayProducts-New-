@@ -33,15 +33,18 @@
 
 /* Font Configuration */
 .title {
-  @apply text-xl lg:text-3xl xl:text-5xl font-semibold;
+  @apply text-3xl lg:text-5xl xl:text-7xl font-semibold;
 }
 .heading {
+  @apply text-xl lg:text-3xl xl:text-5xl font-semibold;
+}
+.subheading1 {
   @apply text-lg lg:text-2xl xl:text-4xl font-semibold;
 }
-.subheading {
+.subheading2 {
   @apply text-base lg:text-xl xl:text-3xl font-semibold;
 }
-.subheading2 {
+.subheading3 {
   @apply text-base lg:text-lg xl:text-2xl font-semibold;
 }
 .content {
