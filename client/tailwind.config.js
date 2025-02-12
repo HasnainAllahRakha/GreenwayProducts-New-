@@ -4,9 +4,9 @@ export default {
 	theme: {
 		extend: {
 			fontFamily: {
-				regular: ["Regular"], // Using your GothamLight font
-				medium: ["Medium"], // Using your GothamMedium font
-				bold: ["Bold"], // Using your GothamBold font
+				regular: ["TextaRegular"], // Using your GothamLight font
+				medium: ["TextaMedium"], // Using your GothamMedium font
+				bold: ["TextaBold"], // Using your GothamBold font
 			},
 			colors: {
 				primary: "#58addc",
@@ -14,6 +14,7 @@ export default {
 				text: "#323232",
 				grey: "#323232",
 				admin: "#e6eef1",
+				darkgray:'#3b3b3b',
 				borderBlue: "#58ADDC"
 			},
 			backgroundImage: {
