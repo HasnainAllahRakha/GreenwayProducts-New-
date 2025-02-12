@@ -191,6 +191,14 @@
 
 
 .button-gradient {
-    background: linear-gradient(180deg, #58ADDC 20.91%, #2F5D76 117.81%);
-  }
-  
+  background: linear-gradient(180deg, #58ADDC 16.5%, #2F5D76 100%);
+}
+
+/* .reverse-button-gradient {
+  background: linear-gradient(180deg, #2F5D76 100%, #58ADDC 16.5%);
+} */
+
+/* Apply the reverse gradient when hovered */
+.hover\:reverse-button-gradient:hover {
+  background: linear-gradient(360deg, #58ADDC 16.5%, #2F5D76 100%) !important;
+}

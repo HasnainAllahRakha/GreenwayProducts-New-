@@ -290,7 +290,7 @@ const ContactForm = () => {
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    className="button-gradient text-white py-2 px-6 rounded h-[45px] w-full sm:w-auto lg:w-2/4 buttontext"
+                    className="button-gradient text-white py-2 px-6 rounded h-[45px] w-full sm:w-auto lg:w-2/4 buttontext  hover:reverse-button-gradient transition-all duration-300"
                   >
                     SUBMIT
                   </button>

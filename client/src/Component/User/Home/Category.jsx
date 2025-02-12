@@ -134,7 +134,7 @@ export function Category({ shouldDisplay }) {
         <div className="w-full flex justify-between items-center">
           <button
             onClick={handlePrev}
-            className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
+            className=" button-gradient hover:reverse-button-gradient font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
           >
             ❮
           </button>
@@ -169,7 +169,7 @@ export function Category({ shouldDisplay }) {
           ))}
 		   <button
             onClick={handleNext}
-            className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
+            className=" button-gradient hover:reverse-button-gradient transition-all duration-300 font-bold py-2 px-4 rounded-full text-white w-12 h-12"
           >
             ❯
           </button>

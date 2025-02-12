@@ -43,32 +43,22 @@ const PremiumCollection = () => {
   return (
     <div className="bg-background isolate_container">
       <div className="space-y-6">
-        {/* <h2 className="text-center heading">
-					DISCOVER OUR PREMIUM COLLECTION
-				</h2>
-				<p className="text-center content font-regular max-w-full sm:max-w-2xl md:max-w-3xl w-full mx-auto h-auto sm:h-[100px] md:h-[121px]">
-					We provide a wide range of cleaning essentials. From mops, bins, and
-					baskets to advanced floor and washroom liquids, our products are
-					crafted to deliver top-notch cleanliness with ease and efficiency.
-				</p> */}
-
-        <div className="flex justify-center">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-7">
-            {products.slice(0, 6).map((product, index) => (
-              <ProductCard
-                key={index}
-                product={product}
-                handleOpenModal={handleOpenModal}
-                navigate={navigate}
-                baseUrl={config.baseUrl}
-              />
-            ))}
-          </div>
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-7">
+          {products.slice(0, 6).map((product, index) => (
+            <ProductCard
+              key={index}
+              product={product}
+              handleOpenModal={handleOpenModal}
+              navigate={navigate}
+              baseUrl={config.baseUrl}
+            />
+          ))}
         </div>
+
         <div className="flex justify-center">
           <button
             onClick={() => navigate("/products")}
-            className="button-gradient text-white py-2 px-6 rounded h-[45px] w-auto buttontext mt-8"
+            className="button-gradient text-white py-2 px-6 rounded h-[45px] w-auto buttontext mt-8  hover:reverse-button-gradient transition-all duration-300"
           >
             SEE ALL PRODUCTS
           </button>
@@ -109,7 +99,7 @@ const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="flex items-center justify-center sm:h-[300px] h-[250px] relative overflow-hidden">
+      <div className="flex items-center justify-center sm:h-[400px] h-[350px] relative overflow-hidden">
         {/* Product Image */}
         <img
           src={getImageSource()}
