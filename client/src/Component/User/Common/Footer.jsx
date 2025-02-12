@@ -30,7 +30,7 @@ const Footer = () => {
                 <h3 className=" whitespace-nowrap subheading">Main Menu</h3>
                 <li className="flex w-full justify-center md:justify-end lg:justify-start ">
                   <Link to="/aboutus" onClick={() => handleClick("/aboutus")}>
-                    About Us
+                    About
                   </Link>
                 </li>
                 <li className="flex w-full justify-center md:justify-end lg:justify-start">
@@ -56,7 +56,7 @@ const Footer = () => {
                     to="/contactus"
                     onClick={() => handleClick("/contactus")}
                   >
-                    Contact Us
+                    Contact
                   </Link>
                 </li>
               </ul>
