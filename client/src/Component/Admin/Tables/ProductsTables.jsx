@@ -488,13 +488,13 @@ const ProductsTables = () => {
                   />
                   <button
                     onClick={handlePrev}
-                    className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-primary text-white p-2 rounded-full"
+                    className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full"
                   >
                     ❮
                   </button>
                   <button
                     onClick={handleNext}
-                    className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-primary text-white p-2 rounded-full"
+                    className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full"
                   >
                     ❯
                   </button>
@@ -503,7 +503,7 @@ const ProductsTables = () => {
                       <div
                         key={index}
                         className={`h-2 w-2 rounded-full mx-1 cursor-pointer ${
-                          currentIndex === index ? "bg-primary" : "bg-gray-300"
+                          currentIndex === index ? "bg-gray-800" : "bg-gray-300"
                         }`}
                         onClick={() => setCurrentIndex(index)}
                       />
@@ -614,7 +614,7 @@ const ProductsTables = () => {
               {permissions.permissions.product?.update && (
                 <button
                   onClick={() => openUpdateModal()} // Open modal on click
-                  className="px-4 py-2 bg-primary text-white rounded hover:bg-opacity-80 transition-colors"
+                  className="px-4 py-2 bg-gray-800 text-white rounded hover:bg-opacity-80 transition-colors"
                 >
                   Update
                 </button>

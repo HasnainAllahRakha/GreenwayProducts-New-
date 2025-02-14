@@ -205,7 +205,7 @@ const QuoteModal = ({ setIsModalOpen, product }) => {
 								<div className="flex flex-col justify-center items-center">
 									<button
 										type="submit"
-										className="bg-primary text-white py-2 px-6 rounded lg:w-2/4"
+										className="bg-primary text-white py-2 px-6 rounded lg:w-2/4 button-gradient buttontext hover:reverse-button-gradient transition-all duration-300"
 									>
 										SUBMIT
 									</button>

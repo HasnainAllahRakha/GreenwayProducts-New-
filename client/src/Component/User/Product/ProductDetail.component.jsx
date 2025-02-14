@@ -56,7 +56,7 @@ const ProductDetail = () => {
         <ol className="list-none p-0 hidden md:inline-flex">
           <li className="flex items-center">
             <a className="text-gray-500">
-              <Link to="/" className="hover:text-primary">
+              <Link to="/" className="hover:text-gray-800">
                 Home
               </Link>
             </a>
@@ -70,7 +70,7 @@ const ProductDetail = () => {
           </li>
           <li className="flex items-center">
             <a className="text-gray-500">
-              <Link to="/products" className="hover:text-primary">
+              <Link to="/products" className="hover:text-gray-800">
                 Products
               </Link>
             </a>
@@ -108,17 +108,17 @@ const ProductDetail = () => {
         </ol>
       </nav>
 
-      <div className="flex flex-col lg:flex-row w-full child_container justify-between items-center">
+      <div className="flex flex-col lg:flex-row w-full child_container justify-between items-center ">
         {/* Three small images */}
         <div className="flex flex-col-reverse lg:flex-row w-full lg:w-1/2 space-y-6 lg:space-y-0 lg:container_difference">
-          <div className="flex flex-col md:flex-row w-full lg:w-1/3">
+          <div className="flex flex-col md:flex-row w-full lg:w-1/5">
             {product.images.map((img, index) => (
               <div key={index} onClick={() => setSelectedImage(index)}>
                 <img
                   src={`${img}`}
                   alt={`Product Image ${index + 1}`}
                   className={`object-contain sm:max-w-[100px] h-auto mx-auto cursor-pointer border-2 rounded-md p-2 ${
-                    selectedImage === index ? "border-primary" : ""
+                    selectedImage === index ? "border-gray-800" : ""
                   }`}
                   onError={(e) => {
                     e.target.src = noImage; // Replace with fallback image if original image fails
@@ -129,7 +129,7 @@ const ProductDetail = () => {
           </div>
 
           {/* Large image */}
-          <div className="w-full lg:w-2/3">
+          <div className="w-full  flex items-center justify-center">
             <img
               src={`${product?.images[selectedImage]}`}
               alt="Image"
@@ -142,7 +142,7 @@ const ProductDetail = () => {
         </div>
 
         {/* Product information */}
-        <div className="w-full lg:w-1/2 space-y-6  ">
+        <div className="w-full lg:w-3/5 space-y-6  ">
           {" "}
           {/* Adjust width here */}
           <h1 className="heading  font-black">{product.name}</h1>
@@ -164,7 +164,7 @@ const ProductDetail = () => {
       <div className="overflow-x-auto child_container">
         <table className="min-w-full bg-white border border-gray-300 ">
           <tbody className="bg-white divide-y divide-gray-200">
-            <tr className="bg-primary border border-gray-300">
+            <tr className="bg-gray-800 border border-gray-300 text-white">
               <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Product Code
               </td>
@@ -181,7 +181,7 @@ const ProductDetail = () => {
               .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
-            <tr className="border border-gray-300 bg-primary">
+            <tr className="border border-gray-300 bg-gray-800 text-white">
               <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Material
               </td>
@@ -198,7 +198,7 @@ const ProductDetail = () => {
                 {product.packageQuantity}
               </td>
             </tr>
-            <tr className="border border-gray-300 bg-primary">
+            <tr className="border border-gray-300 bg-gray-800 text-white">
               <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Dimension
               </td>
@@ -216,7 +216,7 @@ const ProductDetail = () => {
               .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
-            <tr className=" border border-gray-300 bg-primary">
+            <tr className=" border border-gray-300 bg-gray-800 text-white">
               <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Recommended Surface
               </td>
@@ -234,7 +234,7 @@ const ProductDetail = () => {
               .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
-            <tr className="bg-primary border border-gray-300">
+            <tr className="bg-gray-800 border border-gray-300 text-white">
               <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
                 Colors
               </td>

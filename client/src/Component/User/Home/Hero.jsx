@@ -74,11 +74,11 @@ const Hero = () => {
               <p className="content w-2/5 text-lg transition-opacity duration-700 ease-in-out delay-300">
                 {item.description}
               </p>
-              <Link to="/contactus">
-                <button className="bg-gray-800 rounded-sm text-white py-2 px-6 hover:bg-gray-300 hover:text-gray-800 transition duration-300">
+              {/* <Link to="/contactus">
+                <button className="bg-primary text-white py-2 px-6 rounded w-64 button button-gradient buttontext hover:reverse-button-gradient transition-all duration-300">
                   {item.buttonText}
                 </button>
-              </Link>
+              </Link> */}
             </div>
           </div>
         ))}
