@@ -7,6 +7,7 @@ export default {
 				regular: ["TextaRegular"], // Using your GothamLight font
 				medium: ["TextaMedium"], // Using your GothamMedium font
 				bold: ["TextaBold"], // Using your GothamBold font
+				black: ["TextaBlack"], // Using your GothamBold font
 			},
 			colors: {
 				primary: "#58addc",

@@ -66,7 +66,7 @@ const AboutCustomers = () => {
 
 	return (
 		<div className="isolate_container space-y-6">
-			<h2 className="text-center heading">
+			<h2 className="text-center heading font-black">
 				TRUSTED BY PROFESSIONALS
 			</h2>
 

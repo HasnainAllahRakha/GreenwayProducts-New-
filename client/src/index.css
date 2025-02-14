@@ -48,13 +48,13 @@
   @apply text-base lg:text-lg xl:text-2xl ;
 }
 .content {
-  @apply text-sm lg:text-base xl:text-lg ;
+  @apply text-base lg:text-lg xl:text-xl ;
 }
 .contentNoHeight {
   @apply text-[14px] lg:text-[16px] xl:text-[18px];
 }
 .minicontent{
-  @apply text-sm lg:text-sm xl:text-base;
+  @apply text-sm lg:text-base xl:text-lg;
 }
 .buttontext {
   @apply text-base lg:text-lg xl:text-xl;
@@ -77,6 +77,11 @@
   font-family: "TextaBold";
   src: local("TextaBold"),
     url("/Fonts/TextaBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "TextaBlack";
+  src: local("TextaBlack"),
+    url("/Fonts/TextaBlack.ttf") format("truetype");
 }
 
 @font-face {
