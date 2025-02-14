@@ -126,7 +126,7 @@ export function Category({ shouldDisplay }) {
 
   return (
     <div className="child_container space-y-6">
-      <h2 className="text-center heading">OUR CATEGORIES</h2>
+      <h2 className="text-center heading font-black">OUR CATEGORIES</h2>
 
       {loading ? (
         <Loader />

@@ -18,7 +18,7 @@ const ProductCard = ({ name, image, data, subCategoryCount }) => {
         });
       }}
     >
-      <div className="w-full h-full bg-white rounded-lg shadow-md overflow-hidden flex flex-col justify-center items-center group transition-colors duration-300 relative cursor-pointer">
+      <div className="w-full h-full bg-white rounded-lg shadow-xl overflow-hidden flex flex-col justify-center items-center group transition-colors duration-300 relative cursor-pointer">
         <div className="overflow-hidden flex justify-center items-center">
           <img
             src={imgError ? noimage : image}
@@ -28,7 +28,7 @@ const ProductCard = ({ name, image, data, subCategoryCount }) => {
           />
         </div>
 
-        <div className="absolute inset-0 flex justify-center items-center bg-[rgba(88,173,220,0.72)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <div className="absolute inset-0 flex justify-center items-center bg-[rgba(0,0,0,0.30)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <h3 className="text-white heading">{name}</h3>
         </div>
 
@@ -108,15 +108,21 @@ const ProductDisplay = () => {
   }
 
   return (
-    <div className="isolate_container  bg-gray-100 flex-col space-y-6">
-      <div className="w-full text-center flex-col space-y-6">
-        <h1 className="heading">OUR CATEGORIES</h1>
+    <div className="child_container  bg-gray-100 flex-col space-y-6">
+      <div className="w-full text-center flex-col space-y-6 items-center justify-center">
+        <h1 className="heading font-black">OUR CATEGORIES</h1>
 
-        <p className="content">
+        <p className="content ">
+          <p>
           Greenway products categorizes its extensive range into
           easy-to-navigate sections. Explore our categories including mops,
+          </p>
+          <p>
           bins, baskets, and a variety of cleaning liquids to find the perfect
           solutions for every corner of your home
+          </p>
+          
+         
         </p>
       </div>
 

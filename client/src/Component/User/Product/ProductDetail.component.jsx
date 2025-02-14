@@ -145,7 +145,7 @@ const ProductDetail = () => {
         <div className="w-full lg:w-1/2 space-y-6  ">
           {" "}
           {/* Adjust width here */}
-          <h1 className="heading  ">{product.name}</h1>
+          <h1 className="heading  font-black">{product.name}</h1>
           
           <p className="content ">
             {product.description
@@ -153,7 +153,7 @@ const ProductDetail = () => {
               .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
           </p>
           <button
-            className="bg-primary uppercase text-white  button buttontext px-8 rounded-lg hover:bg-sky-500 transition duration-300"
+            className="button-gradient uppercase text-white  button buttontext px-8 rounded-lg hover:reverse-button-gradient transition duration-300"
             onClick={() => setIsModalOpen(true)}
           >
             Get Quote

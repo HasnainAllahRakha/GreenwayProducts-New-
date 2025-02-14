@@ -3,7 +3,7 @@ import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { Clock } from "lucide-react";
 import { exhibitionsGet } from "../../../Urls";
 import UserEventModal from "../Common/Modals/UserEventModal";
-
+import noimg from "/User/Common/noevent.png"
 const EventsSection = () => {
 
   const [selectedTab, setSelectedTab] = useState("Current");
@@ -70,11 +70,11 @@ const EventsSection = () => {
   };
 
   return (
-    <div className="w-full flex isolate_container bg-primary/20">
+    <div className="w-full flex isolate_container bg-background">
       <div className="w-full flex flex-col lg:flex-row gap-28 lg:gap-0">
         <div className="w-full lg:w-1/2 space-y-6">
           <div>
-            <h1 className="title text-primary">Events Schedule</h1>
+            <h1 className="heading font-black text-gray-800">Events Schedule</h1>
           </div>
 
           <div className="flex flex-col space-y-12 heading">
@@ -84,10 +84,10 @@ const EventsSection = () => {
                 className={`group w-full lg:w-1/2 button buttontext px-3 rounded flex items-center transition
                   ${
                     selectedTab === tab
-                      ? "bg-primary text-white"
-                      : "bg-white text-primary"
+                      ? "bg-gray-800 text-white"
+                      : "bg-white text-gray-800"
                   }
-                  hover:bg-primary hover:text-white`}
+                  hover:bg-gray-800 hover:text-white`}
                 onClick={() => setSelectedTab(tab)}
               >
                 <span className="flex-grow text-left">{`0${
@@ -99,8 +99,8 @@ const EventsSection = () => {
                       className={`h-[1px] mt-[0.5px] transition-all duration-500
               ${
                 selectedTab === tab
-                  ? "w-16 bg-primary group-hover:w-16"
-                  : "w-8 bg-primary group-hover:w-16 group-hover:bg-white"
+                  ? "w-16 bg-gray-800 group-hover:w-16"
+                  : "w-8 bg-gray-800 group-hover:w-16 group-hover:bg-white"
               }`}
                     ></span>
                     <ArrowForwardIosIcon />
@@ -120,10 +120,10 @@ const EventsSection = () => {
                   className="flex flex-row rounded-lg container_difference items-center "
                 >
                   {/* Event Image */}
-                  <div className="w-2/6 h-auto relative">
+                  <div className="w-2/3 h-auto relative">
                     <img
                       loading="lazy"
-                      src={`${event.bannerImage || "/defaultimage/noimage.png"}`}
+                      src={`${event.bannerImage || noimg}`}
                       alt={event.title}
                       className="w-full h-auto rounded-lg"
                       onError={(e) => {
@@ -131,9 +131,9 @@ const EventsSection = () => {
                         e.target.src = "/Common/noimage.png";
                       }}
                     />
-                    <div className="w-full absolute bottom-0 left-1/2 transform -translate-x-1/2 bg-primary/40 text-center rounded">
-                      <p className="content">{event.time}</p>
-                      {/* <div className="absolute -top-1/2 left-1/2 transform -translate-x-1/2 bg-darkGreen rounded-full flex items-center justify-center text-primary font-bold text-lg border-2 border-primary w-8 h-8">
+                    <div className="w-full absolute bottom-0 left-1/2 transform -translate-x-1/2 bg-gray-800 text-center rounded">
+                      <p className="content text-white">{event.time}</p>
+                      {/* <div className="absolute -top-1/2 left-1/2 transform -translate-x-1/2 bg-darkGreen rounded-full flex items-center justify-center text-gray-800 font-bold text-lg border-2 border-gray-800 w-8 h-8">
                         <Clock size={20} />
                       </div> */}
                     </div>
@@ -142,10 +142,10 @@ const EventsSection = () => {
                   <div className="flex flex-col w-1/2">
                     {/* Date Section */}
                     <div className="text-center flex flex-row sm:flex-row justify-center sm:justify-start">
-                      <div className="text-left">
+                      <div className="text-left flex ">
                         {" "}
                         {/* Fixed width container for date */}
-                        <h2 className="heading leading-none">
+                        <h2 className="text-[100px] leading-none h-full align-bottom  ">
                           {formatDateNumber(event.schedule?.fromDate)}
                         </h2>
                       </div>
@@ -170,7 +170,7 @@ const EventsSection = () => {
                       <h3 className="subheading2 text-gray-800 leading-tight text-center sm:text-left">
                         {event.title}
                       </h3>
-                      <p className="content text-gray-600 mt-1 text-center sm:text-left pb-1">
+                      <p className="content text-gray-800 mt-1 text-center sm:text-left pb-1">
                         {event.location.length > 40
                           ? `${event.location.substring(0, 40)}...`
                           : event.location}
@@ -182,7 +182,7 @@ const EventsSection = () => {
                           setSelectedEvent(event); // Set the selected event
                           setIsModalOpen(true); // Open the modal
                         }}
-                        className="text-primary content font-medium flex items-center mt-2 justify-center sm:justify-start hover:text-lightGreen transition-colors"
+                        className="text-gray-800 content font-medium flex items-center mt-2 justify-center sm:justify-start hover:text-lightGreen transition-colors"
                       >
                         <p className="content underline">Show More</p>
                         <span className="no-underline">→</span>
@@ -194,9 +194,9 @@ const EventsSection = () => {
             ) : (
               <div className="flex items-center justify-center">
                 <img
-                  src="/exhibitionsimages/noEvent.svg"
+                  src={noimg}
                   alt="No Events"
-                  className="w-full h-auto"
+                  className=" h-auto"
                 />
               </div>
             )}
@@ -212,8 +212,8 @@ const EventsSection = () => {
                 <button
                   className={`py-2 px-3 rounded mr-2 text-sm border-[1px] border-black ${
                     currentPage === 1
-                      ? "bg-white text-primary cursor-not-allowed opacity-50"
-                      : "bg-primary text-white"
+                      ? "bg-white text-gray-800 cursor-not-allowed opacity-50"
+                      : "bg-gray-800 text-white"
                   }`}
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage((prev) => prev - 1)}
@@ -233,8 +233,8 @@ const EventsSection = () => {
                         key={index}
                         className={`py-2 px-3 rounded mr-2 text-sm border-[1px] border-black ${
                           currentPage === index + 1
-                            ? "bg-primary text-white"
-                            : "bg-white text-primary"
+                            ? "bg-gray-800 text-white"
+                            : "bg-white text-gray-800"
                         }`}
                         onClick={() => setCurrentPage(index + 1)}
                       >
@@ -264,8 +264,8 @@ const EventsSection = () => {
                 <button
                   className={`py-2 px-3 rounded text-sm border-[1px] border-black ${
                     currentPage === totalPages
-                      ? "bg-white text-primary cursor-not-allowed opacity-50"
-                      : "bg-primary text-white"
+                      ? "bg-white text-gray-800 cursor-not-allowed opacity-50"
+                      : "bg-gray-800 text-white"
                   }`}
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage((prev) => prev + 1)}

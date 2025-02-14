@@ -1,6 +1,6 @@
 import React from "react";
 import TopContent from "../../Component/User/Common/TopContent";
-import Exhibitionbg from "/User/Blog/BlogBG.png";
+import Exhibitionbg from "/User/Exhibition/Exhibition.jpg";
 import TextSection from "../../Component/User/Exhibition/TextSection";
 import EventsSection from "../../Component/User/Exhibition/EventsSection";
 

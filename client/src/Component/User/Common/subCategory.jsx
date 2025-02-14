@@ -126,7 +126,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
 
   return (
    <div className="child_container space-y-6">
-      <h2 className="text-center heading"> SUB CATEGORIES
+      <h2 className="text-center heading font-black"> SUB CATEGORIES
 	  </h2>
 
       {loading ? (
@@ -135,7 +135,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
         <div className="w-full flex justify-between items-center">
           <button
             onClick={moveLeft}
-            className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
+            className="button-gradient hover:reverse-button-gradient font-bold py-2 px-4 rounded-full  transition duration-300 text-white w-12 h-12"
           >
             ❮
           </button>
@@ -173,7 +173,7 @@ export function SubCategory({ shouldDisplay, categoryId, onSubCategoryClick }) {
           ))}
 		   <button
             onClick={moveRight}
-            className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
+            className="button-gradient hover:reverse-button-gradient font-bold py-2 px-4 rounded-full  transition duration-300 text-white w-12 h-12"
           >
             ❯
           </button>

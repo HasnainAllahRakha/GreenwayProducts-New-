@@ -52,7 +52,7 @@ const Catalog = () => {
 
   return (
     <div className="flex flex-col items-center justify-center isolate_container space-y-6 bg-background">
-      <h1 className="text-center heading">DOWNLOAD OUR CATALOG</h1>
+      <h1 className="text-center heading font-black">DOWNLOAD OUR CATALOG</h1>
 
       <form
         onSubmit={handleSubmit}

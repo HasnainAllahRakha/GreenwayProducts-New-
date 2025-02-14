@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 const Showcase = () => {
   return (
     <div
-      className="bg-white isolate_container"
+      className="bg-white child_container"
       style={{
         background:
           "linear-gradient(-10deg, rgba(244, 245, 245, 1) 40%, transparent 0%)",
@@ -23,16 +23,16 @@ const Showcase = () => {
         </div>
 
         {/* Product Description */}
-        <div className="lg:w-1/2">
-          <h2 className="heading">EXPLORE</h2>
+        <div className="lg:w-1/2 ">
+          <h2 className="heading font-black">EXPLORE</h2>
           <div className="space-y-10">
-            <h1 className="heading">
+            <h1 className="heading font-black">
               GREENWAY
               <p className="text-black inline-block heading px-2 py-2">
                 PRODUCTS
               </p>
             </h1>
-            <p className="text-justify contentNoHeight leading-loose max-w-sm">
+            <p className="text-justify contentNoHeight leading-loose ">
               At Greenway Products, we offer a comprehensive selection of house
               cleaning items. Whether you need mops, bins, baskets, or
               specialized floor and washroom liquids, our products are designed

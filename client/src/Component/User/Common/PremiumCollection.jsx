@@ -93,7 +93,7 @@ const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
 
   return (
     <div
-      className={`bg-[#d9d9d9] overflow-hidden shadow-md transition-shadow duration-300 ${
+      className={`bg-[#f7f7f7] rounded-lg overflow-hidden transition-shadow duration-300 ${
         isHovered ? "shadow-lg" : "shadow-md"
       }`}
       onMouseEnter={() => setIsHovered(true)}
@@ -113,39 +113,38 @@ const ProductCard = ({ product, handleOpenModal, navigate, baseUrl }) => {
         <img
           src="/User/Home/PremiumCollection/bg.svg"
           alt="Overlay Effect"
-          className="absolute bottom-0 left-0 w-full object-contain z-10 pointer-events-none"
+          className="absolute -bottom-24  left-0 w-full object-contain z-10 pointer-events-none"
         />
         {/* Hover Effect */}
         {isHovered && (
-          <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center shadow-2xl shadow-black z-20">
+          <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center">
             <button
               onClick={() => navigate("/contactus")}
-              className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300"
+              className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:reverse-button-gradient hover:text-white transition duration-300"
             >
               GET QUOTE
             </button>
             <button
               onClick={() => handleOpenModal(product)}
-              className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300"
+              className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:reverse-button-gradient hover:text-white transition duration-300"
             >
               QUICK VIEW
             </button>
           </div>
         )}
       </div>
-      <div
-        className={`content pl-2 pr-2 pb-2 bg-white text-text ${
-          isHovered ? "shadow-inner-top" : ""
-        }`}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-        <h3 className="text-[16px] text-start">
-          {product.name || "Untitled Product"}
+       {/* Product Name and Capacity */}
+       <div className="p-4 bg-white h-full text-gray-800">
+        <h3 className="content text-center">
+          {product.name}
         </h3>
-        <div className="text-center">
-          {product.capacity && (
-            <span className="text-text">{product.capacity}</span>
+        <div className="text-center mt-2 content">
+          {product.capacity ? (
+            <span className="  block">
+              {product.capacity}
+            </span>
+          ) : (
+            <span className="  block"></span>
           )}
         </div>
       </div>
