@@ -143,7 +143,7 @@ const ContactForm = () => {
           <div className="flex flex-col lg:flex-row items-center gap-3 container_difference">
             {/* Left Column */}
             <div className="w-full lg:w-1/2 flex flex-col justify-center space-y-6 text-white">
-              <h2 className="heading text-center lg:text-start">
+              <h2 className="heading text-center lg:text-start font-black">
                 GET FREE QUOTE
               </h2>
               <p className="content lg:text-justify">
