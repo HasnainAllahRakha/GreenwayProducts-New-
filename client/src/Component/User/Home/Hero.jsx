@@ -51,7 +51,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <div className="relative w-full h-[650px] overflow-hidden bg-cover bg-center flex items-center justify-center">
+    <div className="relative w-full h-[300px] md:h-[650px] overflow-hidden bg-cover bg-center flex items-center justify-center">
       <div className="relative w-full h-full">
         {contentData.map((item, index) => (
           <div
@@ -68,10 +68,10 @@ const Hero = () => {
             <div className={`absolute transition-opacity duration-700 ease-in-out  transform flex w-full h-full flex-col justify-start bg-black bg-opacity-30 space-y-6 text-white p-10 ${
               index === currentIndex ? "opacity-100 scale-100" : "opacity-0 scale-95 "
             }`}>        
-              <h1 className="title font-bold capitalize w-2/3 text-4xl transition-all duration-700 ease-in-out delay-300">
+              <h1 className="title font-bold capitalize w-full md:w-2/3 text-4xl transition-all duration-700 ease-in-out delay-300">
                 {item.heading}
               </h1>
-              <p className="content w-2/5 text-lg transition-opacity duration-700 ease-in-out delay-300">
+              <p className="content w-full md:w-2/5 text-lg transition-opacity duration-700 ease-in-out delay-300">
                 {item.description}
               </p>
               {/* <Link to="/contactus">
@@ -83,7 +83,7 @@ const Hero = () => {
           </div>
         ))}
 
-        <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 flex space-x-0.5 w-full justify-between">
+        <div className="hidden absolute bottom-0 left-1/2 transform -translate-x-1/2 md:flex space-x-0.5 w-full justify-between">
           {contentData.map((item, index) => (
             <button
               key={index}
