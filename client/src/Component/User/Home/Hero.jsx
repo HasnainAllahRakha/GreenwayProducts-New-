@@ -89,7 +89,7 @@ const Hero = () => {
               key={index}
               onClick={() => setCurrentIndex(index)}
               className={`w-1/4 h-[80px] px-4 text-gray-800 transition-colors duration-300 font-semibold capitalize ${
-                index === currentIndex ? "bg-gray-800 text-white scale-105" : "bg-white"
+                index === currentIndex ? "bg-gray-800 text-white " : "bg-white"
               }`}
             >
               {item.navigator}
