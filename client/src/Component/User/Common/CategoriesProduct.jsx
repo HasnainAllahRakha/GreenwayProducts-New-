@@ -135,7 +135,7 @@ const ProductCards = ({ categoryId, check }) => {
 
   return (
     <div className="isolate_container space-y-6 ">
-      <div className="flex justify-center items-center sm:py-4 py-2 bg-[#edf8ff] w-full p-0">
+      <div className="flex justify-center items-center sm:py-4 py-2 bg-[#f7f7f7] rounded-xl w-full p-0">
         <h2 className="heading font-black text-center text-gray-800 uppercase">
           Products
         </h2>
@@ -219,7 +219,7 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image Container */}
-      <div className="flex items-center justify-center sm:h-[300px] h-[250px] relative overflow-hidden  ">
+      <div className="flex items-center justify-center sm:h-[400px] h-[350px] relative overflow-hidden  ">
         <img
           src={`${product.images[0]}`}
           alt={product.name}

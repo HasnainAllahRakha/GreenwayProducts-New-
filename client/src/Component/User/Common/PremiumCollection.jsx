@@ -42,7 +42,7 @@ const PremiumCollection = () => {
 
   return (
     <div className="bg-background isolate_container">
-      <div className="space-y-6">
+      <div className="space-y-6 ">
         <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-7">
           {products.slice(0, 6).map((product, index) => (
             <ProductCard

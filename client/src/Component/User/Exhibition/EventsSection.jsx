@@ -70,15 +70,15 @@ const EventsSection = () => {
   };
 
   return (
-    <div className="w-full flex isolate_container bg-background">
-      <div className="w-full flex flex-col lg:flex-row gap-28 lg:gap-0">
-        <div className="w-full lg:w-1/2 space-y-6">
+    <div className="w-full flex-col isolate_container bg-background">
+      <div className="w-full flex flex-col lg:flex-row gap-28 lg:gap-0 justify-center items-center">
+        <div className="w-full lg:w-1/2  flex-col space-y-12  ">
           <div>
-            <h1 className="heading font-black text-gray-800">Events Schedule</h1>
+            <h1 className="heading font-black text-gray-800 text-center ">Events Schedule</h1>
           </div>
 
-          <div className="flex flex-col space-y-12 heading">
-            {["Current", "Upcoming", "Past"].map((tab, index) => (
+          <div className="flex flex-col md:flex-row lg:flex-col gap-3  lg:space-y-12 heading items-center justify-center">
+            {[ "Past","Current", "Upcoming",].map((tab, index) => (
               <button
                 key={index}
                 className={`group w-full lg:w-1/2 button buttontext px-3 rounded flex items-center transition
@@ -90,9 +90,10 @@ const EventsSection = () => {
                   hover:bg-gray-800 hover:text-white`}
                 onClick={() => setSelectedTab(tab)}
               >
-                <span className="flex-grow text-left">{`0${
-                  index + 1
-                } ${tab}`}</span>
+                <span className="flex-grow text-left flex space-x-6 pl-6">
+                  <p>{`0${index+1}`}</p>
+                  <p>{tab}</p>
+                  </span>
                 <div className="w-24 flex justify-start items-center">
                   <span className="flex items-center">
                     <span
@@ -117,15 +118,15 @@ const EventsSection = () => {
               paginatedEvents.map((event) => (
                 <div
                   key={event._id}
-                  className="flex flex-row rounded-lg container_difference items-center "
+                  className="flex flex-col md:flex-row  rounded-lg container_difference items-center "
                 >
                   {/* Event Image */}
-                  <div className="w-2/3 h-auto relative">
+                  <div className="w-56 h-56  relative">
                     <img
                       loading="lazy"
                       src={`${event.bannerImage || noimg}`}
                       alt={event.title}
-                      className="w-full h-auto rounded-lg"
+                      className="  object-cover "
                       onError={(e) => {
                         e.target.onerror = null;
                         e.target.src = "/Common/noimage.png";
@@ -139,24 +140,24 @@ const EventsSection = () => {
                     </div>
                   </div>
                   {/* Event Details */}
-                  <div className="flex flex-col w-1/2">
+                  <div className="flex flex-col w-full  md:w-1/2">
                     {/* Date Section */}
-                    <div className="text-center flex flex-row sm:flex-row justify-center sm:justify-start">
+                    <div className="text-left flex flex-row sm:flex-row items-center justify-center sm:justify-start space-x-3">
                       <div className="text-left flex ">
                         {" "}
                         {/* Fixed width container for date */}
-                        <h2 className="text-[100px] leading-none h-full align-bottom  ">
+                        <h2 className="title leading-none h-full align-bottom  text-footercolor">
                           {formatDateNumber(event.schedule?.fromDate)}
                         </h2>
                       </div>
                       <div className="flex flex-col">
-                        <p className="heading text-start text-black">
+                        <p className="subheading3  font-semibold text-start text-black">
                           {new Date(event.schedule?.fromDate).toLocaleString(
                             "default",
                             { month: "short" }
                           )}
                         </p>
-                        <p className="heading text-black">
+                        <p className="subheading3 font-semibold text-black">
                           {new Date(event.schedule?.fromDate).toLocaleString(
                             "default",
                             { weekday: "long" }
@@ -167,10 +168,10 @@ const EventsSection = () => {
                     {/* Event Info Section */}
 
                     <div className="">
-                      <h3 className="subheading2 text-gray-800 leading-tight text-center sm:text-left">
+                      <h3 className="subheading3 font-semibold text-gray-800 leading-tight text-left sm:text-left">
                         {event.title}
                       </h3>
-                      <p className="content text-gray-800 mt-1 text-center sm:text-left pb-1">
+                      <p className="content text-gray-800 mt-1 text-left sm:text-left pb-1">
                         {event.location.length > 40
                           ? `${event.location.substring(0, 40)}...`
                           : event.location}
@@ -201,7 +202,11 @@ const EventsSection = () => {
               </div>
             )}
           </div>
-          <div>
+          
+        </div>
+         
+      </div>
+      <div>
             <div
               className={`mt-20 flex justify-end sm:mr-[80px] ${
                 filteredEvents.length === 0 ? "invisible" : ""
@@ -275,8 +280,6 @@ const EventsSection = () => {
               </div>
             </div>
           </div>
-        </div>
-      </div>
       <UserEventModal
         event={selectedEvent}
         isOpen={isModalOpen}

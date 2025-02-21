@@ -85,7 +85,7 @@ const AppRouter = () => {
           element: <Home />,
         },
         {
-          path: "/aboutus",
+          path: "/about",
           element: <AboutUs />,
         },
         {
@@ -93,7 +93,7 @@ const AppRouter = () => {
           element: <Blog />,
         },
         {
-          path: "/contactus",
+          path: "/contact",
           element: <ContactUs />,
         },
         {

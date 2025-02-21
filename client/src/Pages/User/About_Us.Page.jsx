@@ -22,7 +22,7 @@ const AboutUs = () => {
 		<>
 			<TopContent
 				backgroundImage={machine}
-				headingText="ABOUT US"
+				headingText="ABOUT"
 				breadcrumbText="/AboutUs"
 			/>
 			<RightContent items={aboutUs} image1={factory1} />

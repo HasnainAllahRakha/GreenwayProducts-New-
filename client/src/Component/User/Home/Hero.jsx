@@ -51,7 +51,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <div className="relative w-full h-[300px] md:h-[650px] overflow-hidden bg-cover bg-center flex items-center justify-center">
+    <div className="relative w-full h-[300px] md:h-[450px] lg:h-[650px] overflow-hidden bg-cover bg-center flex items-center justify-center">
       <div className="relative w-full h-full">
         {contentData.map((item, index) => (
           <div
