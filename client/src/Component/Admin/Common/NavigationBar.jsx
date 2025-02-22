@@ -242,7 +242,7 @@ const NavigationBar = ({ onMenuClick }) => {
               >
                 <Menu className="w-6 h-6" />
               </button>
-              <span className="text-xl font-bold">Welcome!</span>
+              <span className="subheading1 font-bold">Welcome!</span>
             </div>
 
             <div className="flex items-center gap-4">
@@ -251,10 +251,10 @@ const NavigationBar = ({ onMenuClick }) => {
                   className="flex items-center gap-2 p-2 rounded-lg hover:bg-primary"
                   onClick={handleProfileClick}
                 >
-                  <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white">
+                  <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white content">
                     {user?.username?.charAt(0).toUpperCase() || "U"}
                   </div>
-                  <span className="hidden md:inline pr-8 truncate max-w-[15ch] overflow-hidden whitespace-nowrap">
+                  <span className="hidden md:inline pr-8 truncate max-w-[15ch] overflow-hidden whitespace-nowrap content">
                     {user?.username || "User Name"}
                   </span>
                 </button>
@@ -267,7 +267,7 @@ const NavigationBar = ({ onMenuClick }) => {
                     {navMenuItems.map((item, index) => (
                       <button
                         key={index}
-                        className="flex items-center gap-2 px-4 py-2 hover:bg-primary w-full"
+                        className="flex items-center gap-2 px-4 py-2 hover:bg-primary w-full content"
                         onClick={item.onClick}
                       >
                         {item.icon}
