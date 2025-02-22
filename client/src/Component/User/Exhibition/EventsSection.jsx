@@ -113,7 +113,7 @@ const EventsSection = () => {
         </div>
 
         <div className="w-full flex flex-col lg:w-1/2">
-          <div className="grid grid-rows-1 gap-28">
+          <div className="grid grid-rows-1 gap-16">
             {paginatedEvents.length > 0 ? (
               paginatedEvents.map((event) => (
                 <div
