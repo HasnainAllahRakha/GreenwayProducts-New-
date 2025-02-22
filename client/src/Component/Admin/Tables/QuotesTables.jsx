@@ -456,11 +456,11 @@ const QuotesTables = () => {
 									</p>
 								</div>
 								<div className="mb-4">
-									<strong>Requested Product</strong>
-									<div>Name: {productData?.data?.name || "N/A"}</div>
-									<div>Code: {productData?.data?.productCode || "N/A"}</div>
+									<strong >Requested Product:</strong>
+									<div><strong> Name:</strong> {productData?.data?.name || "N/A"}</div>
+									<div><strong> Code: </strong>{productData?.data?.productCode || "N/A"}</div>
 									<div className="flex items-center">
-										<span>Status: </span>
+										<span> <strong>Status: </strong></span>
 										<div
 											className={`w-2.5 h-2.5 rounded-full ml-2 mr-1 ${
 												productData?.data?.isActive
@@ -473,7 +473,7 @@ const QuotesTables = () => {
 										</span>
 									</div>
 									<div>
-										Category: {productData?.data?.category?.name || "N/A"}
+									<strong>Category:</strong> {productData?.data?.category?.name || "N/A"}
 									</div>
 								</div>
 							</>

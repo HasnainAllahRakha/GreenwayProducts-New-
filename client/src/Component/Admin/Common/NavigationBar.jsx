@@ -212,7 +212,7 @@ const NavigationBar = ({ onMenuClick }) => {
       ))}
     </div>
     <div className="flex-grow flex flex-col justify-end items-center pb-4 text-white font-thin">
-      <div className="text-center">GWP_AD_V1.0</div>
+      <div className="text-center">DSZ.GP.AP.1.00</div>
       <div className="text-center">Powered By Digital Stationz</div>
     </div>
   </aside>

@@ -303,8 +303,8 @@ const ExhibitionTables = () => {
 
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
+      <div className="flex justify-between items-center mb-6 content">
+        <h2 className="subheading2 font-semibold text-gray-700">
           Exhibitions
         </h2>
 
@@ -397,15 +397,12 @@ const ExhibitionTables = () => {
         <div className="w-full overflow-x-auto">
           <table className="w-full text-sm sm:text-base table-auto">
             <thead>
-              <tr className="text-center text-gray-500 border-b text-[12px]">
-                <th className="pb-4 font-medium">Image</th>
-                <th className="pb-4 font-medium">Title</th>
-                <th className="pb-4 font-medium">Link</th>
-                <th className="pb-4 font-medium">Location</th>
-                <th className="pb-4 font-medium">Time</th>
-                <th className="pb-4 font-medium">Date</th>
-
-                <th className="pb-4 font-medium">
+              <tr className="text-left text-gray-500 border-b content ">
+                <th className="pb-4 font-semibold">Image</th>
+                <th className="pb-4 font-semibold pl-16">Title</th>
+                <th className="pb-4 font-semibold">Date</th>
+               
+                <th className="pb-4 font-semibold">
                   <div className="flex items-center justify-center space-x-2">
                     Status
                     <div className="relative inline-block px-1">
@@ -463,14 +460,14 @@ const ExhibitionTables = () => {
                   </div>
                 </th>
 
-                <th className="pb-4 font-medium">Actions</th>
+                <th className="pb-4 font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody>
               {currentexhibitions.map((exhibition) => (
                 <tr
                 key={exhibition.id}
-                className="border-b text-center border-gray-100 text-[12px]"
+                className="border-b text-left border-gray-100 content"
                 >
                   {/* {alert("exhibition: ", exhibition)} */}
                   <td className="py-4 text-gray-600 w-16 px-2">
@@ -488,20 +485,16 @@ const ExhibitionTables = () => {
                       }}
                     />
                   </td>
-                  <td className="py-4 text-gray-600 font-semibold">
+                  <td className="py-4 text-gray-600  pl-16">
                     {exhibition.title}
                   </td>
-                  <td className="py-4 px-2 text-gray-600 max-w-px truncate overflow-hidden whitespace-nowrap">
-                    {exhibition.link}
-                  </td>
-                  <td className="py-4 text-gray-600"> {exhibition.location}</td>
-                  <td className="py-4 text-gray-600"> {exhibition.time}</td>
                   <td className="py-4 text-gray-600">
                     {`${formatDate(
                       exhibition.schedule.fromDate
                     )} - ${formatDate(exhibition.schedule.toDate)}`}
                   </td>
 
+                  
                   <td className="py-4">
                     <div className="flex items-center justify-center">
                       <div className="flex items-center">
