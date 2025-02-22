@@ -67,6 +67,10 @@ const ExhibitionTables = () => {
         },
       });
 
+      // alert("response: ", response)
+
+
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -128,13 +132,7 @@ const ExhibitionTables = () => {
 
   //For updating exhibition status
   const updateexhibitionstatus = async (exhibitionId, isActive) => {
-    // Convert boolean to string to match Postman format
     const isActiveString = String(isActive);
-
-    // console.log("Updating exhibition status with:", {
-    // 	exhibitionId,
-    // 	isActive: isActiveString, // Now sending "true" or "false" as string
-    // });
 
     try {
       const response = await fetch(
@@ -146,25 +144,18 @@ const ExhibitionTables = () => {
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({
-            isActive: isActiveString, // Send as string instead of boolean
+            isActive: isActiveString,
           }),
         }
       );
-
-      // console.log(
-      // 	"Request body:",
-      // 	JSON.stringify({ isActive: isActiveString })
-      // );
 
       if (!response.ok) {
         throw new Error("Failed to update exhibition status");
       }
 
       const data = await response.json();
-      // console.log("Response data:", data);
-
-      // Call the callback to update the UI
-      fetchexhibitions();
+      // Fetch exhibitions again to update the state with the latest data
+      fetchexhibitions(); // Fetch updated exhibitions after successful update
     } catch (error) {
       console.error("Error updating exhibition status:", error);
     }
@@ -224,6 +215,10 @@ const ExhibitionTables = () => {
   };
 
   const openUpdateModal = (exhibition) => {
+    // console.log("exhibitions: ", exhibition)
+    // console.log("exhibitions: ")
+    // alert("open modal")
+
     setSelectedexhibition(exhibition); // Set the selected exhibition data
     // console.log(exhibition.content);
     setIsUpdateexhibitionModalOpen(true); // Open the update modal
@@ -474,9 +469,10 @@ const ExhibitionTables = () => {
             <tbody>
               {currentexhibitions.map((exhibition) => (
                 <tr
-                  key={exhibition.id}
-                  className="border-b text-center border-gray-100 text-[12px]"
+                key={exhibition.id}
+                className="border-b text-center border-gray-100 text-[12px]"
                 >
+                  {/* {alert("exhibition: ", exhibition)} */}
                   <td className="py-4 text-gray-600 w-16 px-2">
                     <img
                       src={
@@ -577,7 +573,7 @@ const ExhibitionTables = () => {
                       <button
                         onClick={() => openUpdateModal(exhibition)} // Pass exhibition data to openUpdateModal
                         className="px-3 py-1 text-primary hover:bg-primary hover:text-white rounded transition-colors"
-                      >
+                        >
                         <Pen className="w-5 h-5" />
                       </button>
                     )}
@@ -720,6 +716,7 @@ const ExhibitionTables = () => {
           onClose={closeUpdateModal}
           exhibitionData={selectedexhibition} // Pass selected exhibition data to modal
           fetchexhibitions={fetchexhibitions} // Pass the fetchexhibitions function to modal
+          onRefresh={fetchexhibitions} // Pass the refresh function
         />
       )}
     </div>
