@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaLinkedinIn,FaYoutube,FaTiktok } from "react-icons/fa";
 import { X } from "lucide-react";
 import footerLogo from "/User/Common/NavigatorLogo.svg";
 
@@ -10,10 +10,10 @@ const Navbar = () => {
 
   const menuItems = [
     { name: "Home", path: "/" },
-    { name: "About", path: "/aboutus" },
+    { name: "About", path: "/about" },
     { name: "Products", path: "/products" },
     { name: "Blog", path: "/blog" },
-    { name: "Contact", path: "/contactus" },
+    { name: "Contact", path: "/contact" },
     { name: "Exhibition", path: "/exhibition" },
   ];
 
@@ -33,7 +33,7 @@ const Navbar = () => {
       {/* Mobile Menu Button */}
       <button 
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-        className="lg:hidden absolute right-4 top-4 p-2 text-gray-600 hover:text-gray-900"
+        className="lg:hidden absolute right-4 top-4 p-2 text-white hover:text-white"
       >
         {isDropdownOpen ? <X size={24} /> : "☰"}
       </button>
@@ -62,14 +62,23 @@ const Navbar = () => {
           </span>
           <div className="border-l h-6 border-gray-400"></div>
           <div className="flex space-x-4">
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full">
-              <FaLinkedinIn className="scale-100" />
-            </a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full">
+          <a href="https://facebook.com" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
               <FaFacebookF />
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full">
+            <a href="https://www.tiktok.com/@greenwayproductspk" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaTiktok />
+            </a>
+            <a href="https://www.linkedin.com/company/greenway-products-1/" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaLinkedinIn />
+            </a>
+          
+           
+            <a href="https://www.instagram.com/greenwayproductspakistan/" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
               <FaInstagram />
+            </a>
+              
+            <a href="https://www.youtube.com/@greenwayproducts1414/" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaYoutube />
             </a>
           </div>
         </div>
@@ -95,14 +104,23 @@ const Navbar = () => {
           </ul>
           {/* Mobile/Tablet Social Icons */}
           <div className="flex justify-center space-x-6 py-4 border-t border-gray-100">
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="p-2 bg-gray-900 text-white rounded-full">
-              <FaLinkedinIn />
-            </a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="p-2 bg-gray-900 text-white rounded-full">
+          <a href="https://facebook.com" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
               <FaFacebookF />
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="p-2 bg-gray-900 text-white rounded-full">
+            <a href="https://www.tiktok.com/@greenwayproductspk" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaTiktok />
+            </a>
+            <a href="https://www.linkedin.com/company/greenway-products-1/" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaLinkedinIn />
+            </a>
+          
+           
+            <a href="https://www.instagram.com/greenwayproductspakistan/" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
               <FaInstagram />
+            </a>
+              
+            <a href="https://www.youtube.com/@greenwayproducts1414/" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaYoutube />
             </a>
           </div>
         </div>
