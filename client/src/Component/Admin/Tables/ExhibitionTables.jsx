@@ -42,8 +42,8 @@ const ExhibitionTables = () => {
   const [selectedImage, setSelectedImage] = useState(null); // New state for modal
   const [isexhibitionAddModalOpen, setIsexhibitionAddModalOpen] =
     useState(false);
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [statusFilter2, setStatusFilter2] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [statusFilter2, setStatusFilter2] = useState("All");
   const [showStatusDropdown, setShowStatusDropdown] = useState(false);
   const [showStatusDropdown2, setShowStatusDropdown2] = useState(false);
   const [selectedexhibition, setSelectedexhibition] = useState(null);
@@ -165,11 +165,11 @@ const ExhibitionTables = () => {
     .filter((exhibition) => {
       // Check status filter
       const matchesStatus =
-        statusFilter === "all" || exhibition.status == statusFilter;
+        statusFilter === "All" || exhibition.status == statusFilter;
 
       // Check active filter
       const matchesActive =
-        statusFilter2 === "all" || exhibition.isActive == statusFilter2;
+        statusFilter2 === "All" || exhibition.isActive == statusFilter2;
 
       // Return true if both conditions are satisfied
       return matchesStatus && matchesActive;
@@ -331,7 +331,7 @@ const ExhibitionTables = () => {
                   <div
                     className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
                     onClick={() => {
-                      setStatusFilter("all");
+                      setStatusFilter("All");
                       setShowStatusDropdown(false);
                       setCurrentPage(1);
                     }}
@@ -372,7 +372,7 @@ const ExhibitionTables = () => {
               )}
             </div>
           </div>
-          <div className="bg-orange-50 p-2 rounded-lg border-2 border-orange-200">
+          <div className="bg-orange-50 p-2 rounded-lg border-2 border-orange-200 capitalize">
             <p>{statusFilter}</p>
           </div>
 
@@ -402,7 +402,7 @@ const ExhibitionTables = () => {
                 <th className="pb-4 font-semibold pl-16">Title</th>
                 <th className="pb-4 font-semibold">Date</th>
                
-                <th className="pb-4 font-semibold">
+                <th className="pb-4 font-semibold text-center">
                   <div className="flex items-center justify-center space-x-2">
                     Status
                     <div className="relative inline-block px-1">
@@ -460,7 +460,7 @@ const ExhibitionTables = () => {
                   </div>
                 </th>
 
-                <th className="pb-4 font-semibold">Actions</th>
+                <th className="pb-4 font-semibold text-center">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -485,17 +485,17 @@ const ExhibitionTables = () => {
                       }}
                     />
                   </td>
-                  <td className="py-4 text-gray-600  pl-16">
+                  <td className="py-4 text-gray-600 truncate text-wrap max-w-xs pl-16">
                     {exhibition.title}
                   </td>
-                  <td className="py-4 text-gray-600">
+                  <td className="py-4 text-gray-600 text-wrap max-w-sm " >
                     {`${formatDate(
                       exhibition.schedule.fromDate
-                    )} - ${formatDate(exhibition.schedule.toDate)}`}
+                    )} `}
                   </td>
 
                   
-                  <td className="py-4">
+                  <td className="py-4 text-center">
                     <div className="flex items-center justify-center">
                       <div className="flex items-center">
                         <div
@@ -543,7 +543,7 @@ const ExhibitionTables = () => {
                     </div>
                   </td>
 
-                  <td className="py-4">
+                  <td className="py-4 text-center">
                     <button
                       onClick={() => openModal(exhibition)}
                       className="px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2" // Add a right margin here
@@ -612,8 +612,8 @@ const ExhibitionTables = () => {
 
       {isModalOpen && (
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
-            <h2 className="text-xl font-semibold mb-4">exhibition Details</h2>
+          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto content scrollbar-hide">
+            <h2 className="subheading2 font-semibold mb-4">Exhibition Details</h2>
 
             {/* Display Product Images Carousel */}
             <div className="mb-4 relative">
@@ -655,20 +655,20 @@ const ExhibitionTables = () => {
               <strong>Time: </strong>
               {selectedexhibition?.time || "No data"}
             </div>
-            <div className="mb-4">
+            <div className="mb-4 capitalize">
               <strong>Status: </strong>
               {selectedexhibition?.status || "No data"}
             </div>
             <div className="mb-4">
-              <strong>Description1: </strong>
+              <strong>Description 1: </strong>
               {selectedexhibition?.description1 || "No data"}
             </div>
             <div className="mb-4">
-              <strong>Description2: </strong>
+              <strong>Description 2: </strong>
               {selectedexhibition?.description2 || "No data"}
             </div>
             <div className="mb-4">
-              <strong>Description2: </strong>
+              <strong>Description 3: </strong>
               {selectedexhibition?.description3 || "No data"}
             </div>
 

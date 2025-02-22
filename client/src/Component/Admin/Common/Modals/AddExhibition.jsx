@@ -261,7 +261,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
                     name="title"
                     value={formData.title}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-gray-700 focus:outline-none focus:ring-2 "
+                    className="w-full px-3 py-2 bg-gray-700  "
                     placeholder="Enter event title"
                   />
                   {errors.title && (
@@ -277,7 +277,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
                     name="description1"
                     value={formData.description1}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border bg-gray-700 focus:outline-none focus:ring-2 "
+                    className="w-full px-3 py-2 border bg-gray-700  "
                     placeholder="Enter event description"
                   />
                   {errors.description1 && (
@@ -294,7 +294,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
                     name="description2"
                     value={formData.description2}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border bg-gray-700 focus:outline-none focus:ring-2 "
+                    className="w-full px-3 py-2 border bg-gray-700  "
                     placeholder="Enter event description"
                   />
                   {errors.description2 && (
@@ -311,7 +311,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
                     name="description3"
                     value={formData.description3}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border bg-gray-700 focus:outline-none focus:ring-2 "
+                    className="w-full px-3 py-2 border bg-gray-700  "
                     placeholder="Enter event description"
                   />
                   {errors.description3 && (
@@ -328,7 +328,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
                     name="link"
                     value={formData.link}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-gray-700 focus:outline-none focus:ring-2 "
+                    className="w-full px-3 py-2 bg-gray-700  "
                     placeholder="https://example.com"
                   />
                   {errors.link && (
@@ -345,7 +345,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
                     name="location"
                     value={formData.location}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border bg-gray-700 focus:outline-none focus:ring-2 "
+                    className="w-full px-3 py-2 border bg-gray-700  "
                     placeholder="Enter event location"
                   />
                   {errors.location && (
@@ -364,7 +364,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
                       value={formData.fromDate}
                       onChange={handleChange}
                       min={minDate}
-                      className="w-full px-3 py-2 bg-gray-700 focus:outline-none focus:ring-2 "
+                      className="w-full px-3 py-2 bg-gray-700  "
                     />
                   </div>
 
@@ -384,7 +384,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
                               .split("T")[0]
                           : minDate
                       }
-                      className="w-full px-3 py-2 bg-gray-700 focus:outline-none focus:ring-2 "
+                      className="w-full px-3 py-2 bg-gray-700  "
                     />
                   </div>
                 </div>
