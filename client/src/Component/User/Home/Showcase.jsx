@@ -42,7 +42,7 @@ const Showcase = () => {
             <div className=" w-full">
               <div className="flex w-5/12">
                 {/* Set desired width here */}
-                <Link to="/contactus" className="w-full">
+                <Link to="/contact" className="w-full">
                   <button className=" buttontext button-gradient w-full text-white button rounded-md  hover:reverse-button-gradient transition-all duration-300">
                     FREE QUOTE
                   </button>

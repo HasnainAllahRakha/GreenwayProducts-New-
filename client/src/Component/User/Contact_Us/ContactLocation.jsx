@@ -23,7 +23,7 @@ const ContactLocation = () => {
             />
           </div>
           <div className="flex flex-col justify-center space-y-2 md:w-1/2 h-full">
-            <h2 className="subheading2 font-black inline-block border-b-[2px] border-primary text-center md:text-left">
+            <h2 className="subheading2 font-black inline-block border-b-[3px] border-primary text-center md:text-left">
               Pakistan Office
             </h2>
             
@@ -63,11 +63,12 @@ const ContactLocation = () => {
 
 
             <div className="flex">
-              <FaMapMarkerAlt className="mr-4 w-6 h-6 text-primary" />
+              <FaMapMarkerAlt className="mr-4 w-5 h-6 text-primary" />
               <p className="flex-wrap">
               16 km Raiwind Rd, Kot Araian, Lahore, Punjab
               </p>
             </div>
+            
           </div>
         </div>
 
@@ -81,7 +82,7 @@ const ContactLocation = () => {
             />
           </div>
           <div className="flex flex-col justify-center space-y-2 md:w-1/2 h-full">
-            <h2 className="subheading2 font-black inline-block border-b-[2px] border-primary text-center md:text-left">
+            <h2 className="subheading2 font-black inline-block border-b-[3px] border-primary text-center md:text-left">
               Dubai Office
             </h2>
             
