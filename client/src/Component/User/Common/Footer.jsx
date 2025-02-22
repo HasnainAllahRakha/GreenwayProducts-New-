@@ -40,7 +40,7 @@ const Footer = () => {
               <h4 className="subheading1 inline-block border-b-2 border-primary md:mb-1 ">
                 Main Menu
               </h4>
-              <Link to="/aboutus" onClick={() => handleClick("/aboutus")}>
+              <Link to="/about" onClick={() => handleClick("/aboutus")}>
                 About
               </Link>
               <Link to="/products" onClick={() => handleClick("/products")}>
