@@ -181,15 +181,15 @@ const NavigationBar = ({ onMenuClick }) => {
                   />
                   <div className="flex items-center gap-3 z-10 w-full">
                     {item.icon}
-                    <span className="content">{item.title}</span>
+                    <span className="minicontent">{item.title}</span>
                   </div>
                 </button>
               ))}
             </div>
           </div>
           <div className="mt-auto text-center pb-1">
-            <div className="font-thin content text-white">GWP_AD_V1.0</div>
-            <div className=" text-white font-thin content">
+            <div className="font-thin minicontent text-white">GWP_AD_V1.0</div>
+            <div className=" text-white font-thin minicontent">
               Powered By Digital Stationz
             </div>
           </div>
@@ -215,7 +215,7 @@ const NavigationBar = ({ onMenuClick }) => {
               />
               <div className="flex items-center gap-3 z-10 w-full">
                 {item.icon}
-                <span className="content">{item.title}</span>
+                <span className="minicontent">{item.title}</span>
               </div>
             </button>
           ))}
