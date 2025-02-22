@@ -156,7 +156,7 @@ const NavigationBar = ({ onMenuClick }) => {
         >
           <div>
             <div className="flex justify-between items-center mb-6">
-              <span className="text-[20px] font-bold text-white">Menu</span>
+              <span className="content font-bold text-white">Menu</span>
               <button
                 onClick={() => setIsSidebarOpen(false)}
                 className="p-2 rounded-lg hover:bg-grey"
@@ -181,15 +181,15 @@ const NavigationBar = ({ onMenuClick }) => {
                   />
                   <div className="flex items-center gap-3 z-10 w-full">
                     {item.icon}
-                    <span className="text-[11px]">{item.title}</span>
+                    <span className="content">{item.title}</span>
                   </div>
                 </button>
               ))}
             </div>
           </div>
           <div className="mt-auto text-center pb-1">
-            <div className="font-thin text-[10px] text-white">GWP_AD_V1.0</div>
-            <div className="text-sm text-white font-thin text-[10px]">
+            <div className="font-thin content text-white">GWP_AD_V1.0</div>
+            <div className=" text-white font-thin content">
               Powered By Digital Stationz
             </div>
           </div>
@@ -215,17 +215,17 @@ const NavigationBar = ({ onMenuClick }) => {
               />
               <div className="flex items-center gap-3 z-10 w-full">
                 {item.icon}
-                <span className="text-[13px]">{item.title}</span>
+                <span className="content">{item.title}</span>
               </div>
             </button>
           ))}
         </div>
 
         <div className="flex-grow flex flex-col justify-end items-center pb-4">
-          <div className="text-center font-thin text-[12px] text-white">
+          <div className="text-center font-thin content text-white">
             GWP_AD_V1.0
           </div>
-          <div className="text-center text-[12px] text-white font-thin">
+          <div className="text-center  text-white font-thin">
             Powered By Digital Stationz
           </div>
         </div>
