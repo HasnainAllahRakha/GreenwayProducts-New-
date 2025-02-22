@@ -110,7 +110,7 @@ const ProductDetail = () => {
         </nav>
         <div className="flex flex-col md:flex-row gap-24 ">
           {/* Three small images */}
-          <div className=" flex flex-col-reverse lg:flex-row w-full lg:w-1/2 space-y-6 lg:space-y-0 gap-24">
+          <div className=" flex flex-col-reverse lg:flex-row w-full lg:w-3/5 space-y-6 lg:space-y-0 gap-24">
             <div className="hidden md:flex flex-col md:flex-row w-full lg:w-1/5">
               {product.images.map((img, index) => (
                 <div key={index} onClick={() => setSelectedImage(index)}>
@@ -142,11 +142,11 @@ const ProductDetail = () => {
           </div>
 
           {/* Product information */}
-          <div className="w-full lg:w-3/5 space-y-24  ">
+          <div className="w-full lg:w-2/5 space-y-24  ">
             {" "}
             {/* Adjust width here */}
             <div className="space-y-6">
-            <h1 className="subheading1  font-black text-justify">{product.name}</h1>
+            <h1 className="subheading1   text-justify">{product.name}</h1>
             <p className="content text-justify">
               {product.description
                 .toLowerCase()
