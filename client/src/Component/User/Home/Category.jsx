@@ -149,7 +149,7 @@ export function Category({ shouldDisplay }) {
                     state: { categoryData: item }, // Pass all data here
                   });
                 }}
-                className="h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
+                className="h-48 rounded-full w-48 border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
               >
                 <img
                   src={`${item.image}`}
