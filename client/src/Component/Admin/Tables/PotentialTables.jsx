@@ -142,7 +142,7 @@ const PotentialTables = () => {
                   <td className="py-4 text-gray-600 capitalize text-left">
                     {customer.source}
                   </td>
-                  <td className="py-4 text-gray-600">{customer.visitCount}</td>
+                  <td className="py-4 text-gray-600">{customer.visitCount}</td> 
                 </tr>
               ))}
             </tbody>
@@ -151,7 +151,7 @@ const PotentialTables = () => {
       )}
 
       {/* Pagination */}
-      <div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
+      <div className="flex justify-between items-center mt-4 font-semibold content">
         <div className="text-gray-500">
           Showing {indexOfFirstCustomer + 1} to{" "}
           {Math.min(indexOfLastCustomer, filteredPotentialCustomers.length)} of{" "}
