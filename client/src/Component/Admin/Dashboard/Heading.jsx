@@ -125,7 +125,7 @@ const Heading = () => {
 					<div className="marquee-container content overflow-hidden whitespace-nowrap flex-1 mr-4">
 						<div className="marquee content inline-block w-full">
 							{serverError ? (
-								<div className="bg-black content text-red-500 font-bold">
+								<div className="bg-black content text-red-500 font-semibold">
 									"Network issue / error 505"
 								</div>
 							) : (

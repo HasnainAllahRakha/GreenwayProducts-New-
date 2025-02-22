@@ -263,17 +263,14 @@ const ProductsTables = () => {
         <Loader />
       ) : (
         <div className="w-full overflow-x-auto">
-          <table className="w-full text-sm sm:text-base table-auto">
+          <table className="w-full content table-auto">
             <thead>
-              <tr className="text-center text-gray-500 border-b text-[12px]">
-                <th className="pb-4 font-medium">Product Code</th>
-                <th className="pb-4 font-medium">Name</th>
-                <th className="pb-4 font-medium">Description</th>
-                <th className="pb-4 font-medium">Brand</th>
-                <th className="pb-4 font-medium">Material</th>
-                <th className="pb-4 font-medium">Quantity</th>
-
-                <th className="pb-4 font-medium">
+              <tr className="text-center text-gray-500 border-b content">
+                <th className="pb-4 font-semibold text-left">Product Code</th>
+                <th className="pb-4 font-semibold text-left">Name</th>
+                
+                <th className="pb-4 font-semibold">Quantity</th>
+                <th className="pb-4 font-semibold">
                   <div className="flex items-center justify-center space-x-2">
                     Status
                     <div className="relative inline-block px-1">
@@ -333,33 +330,26 @@ const ProductsTables = () => {
                   </div>
                 </th>
 
-                <th className="pb-4 font-medium">Actions</th>
+                <th className="pb-4 font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody>
               {currentProducts.map((product) => (
                 <tr
                   key={product.id}
-                  className="border-b text-center border-gray-100 text-[12px]"
+                  className="border-b text-left border-gray-100 content"
                 >
-                  <td className="py-4 text-gray-600 font-semibold">
+                  <td className="py-4 text-gray-600 ">
                     {product?.productCode}
                   </td>
                   <td className="py-4 text-gray-600 px-2">{product?.name}</td>
-                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap px-2">
-                    {product?.description}
-                  </td>
-                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">
-                    {product?.brand}
-                  </td>
-                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">
-                    {product?.material}
-                  </td>
-                  <td className="py-4 text-gray-600">
+                 
+                  
+                  <td className="py-4 text-gray-600 text-center">
                     {product?.packageQuantity}
                   </td>
 
-                  <td className="py-4">
+                  <td className="py-4 text-center">
                     <div className="flex items-center justify-center">
                       <div className="flex items-center">
                         <div
@@ -405,7 +395,7 @@ const ProductsTables = () => {
                     </div>
                   </td>
 
-                  <td className="py-4">
+                  <td className="py-4 text-center">
                     <button
                       onClick={() => openModal(product)}
                       className="px-3 py-1 mx-1 text-orange-500  hover:text-white rounded hover:bg-orange-600 transition-colors"
@@ -438,7 +428,7 @@ const ProductsTables = () => {
         </div>
       )}
 
-      <div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
+      <div className="flex justify-between items-center mt-4 font-semibold content">
         <div className="text-gray-500">
           Showing {indexOfFirstProduct + 1} to{" "}
           {Math.min(indexOfLastProduct, filteredProducts.length)} of{" "}
@@ -470,9 +460,9 @@ const ProductsTables = () => {
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
-            <h2 className="text-xl font-semibold mb-4">Product Details</h2>
+        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50 scrollbar-hide ">
+          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto scrollbar-hide content">
+            <h2 className="subheading1 font-semibold mb-4 ">Product Details</h2>
 
             {/* Display Product Images Carousel */}
             <div className="mb-4 relative">
