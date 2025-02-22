@@ -121,11 +121,13 @@ const ContactLocation = () => {
 
 
 
+           
+
+            
             <div className="flex">
-              <FaMapMarkerAlt className="mr-4 w-6 h-6 text-primary" />
+              <FaMapMarkerAlt className="mr-4 w-5 lg:w-6 h-6 text-primary" />
               <p className="flex-wrap">
-                Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba, Dubai,
-                U.A.E.
+              Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba
               </p>
             </div>
           </div>

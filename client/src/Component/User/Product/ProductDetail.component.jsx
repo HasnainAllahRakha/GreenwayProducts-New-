@@ -162,7 +162,7 @@ const ProductDetail = () => {
           </div>
         </div>
       </div>
-      <div className="overflow-x-auto child_container">
+      <div className="overflow-x-auto isolate_container">
         <table className="min-w-full bg-white border border-gray-300 ">
           <tbody className="bg-white divide-y divide-gray-200">
             <tr className="bg-gray-800 border border-gray-300 text-white">
