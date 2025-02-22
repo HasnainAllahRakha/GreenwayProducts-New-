@@ -16,7 +16,7 @@ export function Category({ shouldDisplay }) {
 
   const updateCategoriesPerPage = () => {
 	if (window.innerWidth <= 425) setCategoriesPerPage(1);
-	else if (window.innerWidth <= 768) setCategoriesPerPage(2);
+	else if (window.innerWidth <= 768) setCategoriesPerPage(1);
 	else if (window.innerWidth <= 1024) setCategoriesPerPage(3);
 	else setCategoriesPerPage(4);
   };
