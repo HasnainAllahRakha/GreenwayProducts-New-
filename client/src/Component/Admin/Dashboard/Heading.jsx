@@ -149,7 +149,7 @@ const Heading = () => {
 			{isModalOpen && (
 				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
 					<div className="bg-white p-6 rounded-lg w-[90%] max-w-[500px]">
-						<h2 className="subheading1 font-bold mb-4">Edit Heading</h2>
+						<h2 className="subheading3 font-bold mb-4">Edit Heading</h2>
 						<input
 							type="text"
 							value={newHeading}
