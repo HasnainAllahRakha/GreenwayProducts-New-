@@ -241,8 +241,8 @@ const BlogsTables = () => {
 
 	return (
 		<div className="p-6 bg-white rounded-xl shadow-sm">
-			<div className="flex justify-between items-center mb-6">
-				<h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
+			<div className="flex justify-between items-center mb-6 content">
+				<h2 className="subheading2 font-semibold text-gray-700">
 					Blogs
 				</h2>
 				<div className="flex items-center gap-2">
@@ -267,14 +267,14 @@ const BlogsTables = () => {
 				<div className="w-full overflow-x-auto">
 					<table className="w-full text-sm sm:text-base table-auto">
 						<thead>
-							<tr className="text-center text-gray-500 border-b text-[12px]">
-								<th className="pb-4 font-medium">Image</th>
-								<th className="pb-4 font-medium">Title</th>
-								<th className="pb-4 font-medium">Content</th>
-								<th className="pb-4 font-medium">Author</th>
-								<th className="pb-4 font-medium">Created At</th>
+							<tr className="text-left text-gray-500 border-b content ">
+								<th className="pb-4 font-semibold">Image</th>
+								<th className="pb-4 font-semibold pl-16">Title</th>
+								
+								
+								<th className="pb-4 font-semibold">Created At</th>
 
-								<th className="pb-4 font-medium">
+								<th className="pb-4 font-semibold text-center">
 									<div className="flex items-center justify-center space-x-2">
 										Status
 										<div className="relative inline-block px-1">
@@ -332,16 +332,16 @@ const BlogsTables = () => {
 									</div>
 								</th>
 
-								<th className="pb-4 font-medium">Actions</th>
+								<th className="pb-4 font-semibold text-center">Actions</th>
 							</tr>
 						</thead>
 						<tbody>
 							{currentBlogs.map((blog) => (
 								<tr
 									key={blog.id}
-									className="border-b text-center border-gray-100 text-[12px]"
+									className="border-b text-center border-gray-100 content"
 								>
-									<td className="py-4 text-gray-600 w-16 px-2">
+									<td className="py-4 text-gray-600 w-16 px-2 text-left">
 										<img
 											src={blog?.image ? `${blog.image}` : noimage}
 											alt={blog.title || "No image"}
@@ -352,20 +352,15 @@ const BlogsTables = () => {
 											}}
 										/>
 									</td>
-									<td className="py-4 text-gray-600 font-semibold">
+									<td className="py-4 text-gray-600  pl-16 text-left">
 										{blog.title}
 									</td>
-									<td className="py-4 px-2 text-gray-600 max-w-px truncate overflow-hidden whitespace-nowrap">
-										{blog.content}
-									</td>
-									<td className="py-4 text-gray-600">
-										{blog.author?.fullName}
-									</td>
-									<td className="py-4 text-gray-600">
+								
+									<td className="py-4 text-gray-600 text-left">
 										{formatDate(blog.createdAt)}
 									</td>
 
-									<td className="py-4">
+									<td className="py-4 ">
 										<div className="flex items-center justify-center">
 											<div className="flex items-center">
 												<div
@@ -447,7 +442,7 @@ const BlogsTables = () => {
 			)}
 
 			{/* Pagination */}
-			<div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
+			<div className="flex justify-between items-center mt-4 content font-semibold">
 				<div className="text-gray-500">
 					Showing {indexOfFirstBlog + 1} to{" "}
 					{Math.min(indexOfLastBlog, filteredBlogs.length)} of{" "}
