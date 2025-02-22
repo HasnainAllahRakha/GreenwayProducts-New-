@@ -164,6 +164,7 @@ const ContactForm = () => {
                   <div className="relative" ref={dropdownRef}>
                     <input
                       type="text"
+                      required
                       value={selectedProduct}
                       onChange={handleSearch}
                       onClick={() =>

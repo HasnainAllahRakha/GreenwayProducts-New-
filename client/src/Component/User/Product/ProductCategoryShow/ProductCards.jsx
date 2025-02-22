@@ -186,7 +186,7 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
 						<button
 							onClick={() => {
 								// console.log("Navigating to /contactus");
-								navigate("/contactus"); // Use navigate here
+								navigate("/contact"); // Use navigate here
 							}}
 							className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300"
 						>

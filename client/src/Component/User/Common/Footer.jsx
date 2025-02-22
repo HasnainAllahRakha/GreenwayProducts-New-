@@ -46,7 +46,7 @@ const Footer = () => {
               <Link to="/products" onClick={() => handleClick("/products")}>
                 Products
               </Link>
-              <Link to="/blog" onClick={() => handleClick("/blog")}>
+              <Link to="/blogs" onClick={() => handleClick("/blog")}>
                 Blogs
               </Link>
               <Link to="/exhibition" onClick={() => handleClick("/exhibition")}>
