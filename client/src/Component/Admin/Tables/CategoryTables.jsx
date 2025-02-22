@@ -326,7 +326,7 @@ const CategoriesTable = () => {
                 <th className="pb-4 font-semibold ">Created At</th>
                 <th className="pb-4 font-semibold ">Updated At</th>
                 <th className="pb-4 font-semibold text-center">Actions</th>
-                <th className="pb-4 font-semibold text-center">SubCategory</th>
+                <th className="pb-4 font-semibold text-center">Sub Category</th>
               </tr>
             </thead>
             <tbody>
@@ -387,7 +387,7 @@ const CategoriesTable = () => {
                                 openSubCategoryModal(category);
                                 //setActiveDropdown(null);
                               }}
-                              className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors flex items-center gap-1"
+                              className="px-3 py-1 bg-primary text-white rounded hover:bg-primary/80 transition-colors flex items-center gap-1"
                             >
                               <CornerLeftDown className="w-4 h-4" />{" "}
                               {/* Removed mt-2 */}
@@ -397,7 +397,7 @@ const CategoriesTable = () => {
                         <button
                           type="button"
                           onClick={() => handleDropdownClick(category._id)}
-                          className="px-2 py-1 bg-primary border rounded-md shadow-sm text-white"
+                          className="px-2 py-2 bg-primary border rounded-md shadow-sm text-white"
                         >
                           {activeDropdown === category._id ? (
                             <ChevronDown className="w-4 h-4" />
@@ -418,7 +418,7 @@ const CategoriesTable = () => {
                           style={{ maxHeight: "400px" }}
                         >
                           <h3 className="subheading3 font-medium mb-2 text-primary flex items-center ">
-                            <span className="mr-2">Subcategories</span>
+                            <span className="mr-2">Sub Categories</span>
 
                             <span className="bg-primary/10 text-primary px-2 py-0.5 rounded-full subheading3">
                               {subCategories.length}
@@ -511,7 +511,7 @@ const CategoriesTable = () => {
                             <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
                               <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto content">
                                 <h2 className="subheading2 font-semibold mb-4">
-                                  Subcategory Details
+                                  Sub Category Details
                                 </h2>
                                 <div className="mb-4 relative">
                                   {selectedSubCategory?.image?.length ? (
