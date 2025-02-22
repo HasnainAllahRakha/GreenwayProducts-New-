@@ -146,7 +146,7 @@ const ProductDetail = () => {
             {" "}
             {/* Adjust width here */}
             <div className="space-y-6">
-            <h1 className="subheading1   text-justify">{product.name}</h1>
+            <h1 className="subheading1   text-left">{product.name}</h1>
             <p className="content text-justify">
               {product.description
                 .toLowerCase()
