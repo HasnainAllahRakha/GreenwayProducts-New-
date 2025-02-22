@@ -3,7 +3,7 @@ import { toast } from "react-toastify";
 import TimeSelection from "./TimeSelection";
 import { X } from "lucide-react";
 import config from "../../../../Config/config";
-const UpdateEventForm = ({ isOpen, onClose, exhibitionData }) => {
+const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
   const [formData, setFormData] = useState({
     title: "",
     description1: "",
@@ -363,6 +363,10 @@ const UpdateEventForm = ({ isOpen, onClose, exhibitionData }) => {
       await updateEvent(formDataToSubmit);
       toast.success("Event updated successfully!");
       onClose(); // Close modal on success
+      // Call the refresh function passed as a prop
+      if (onRefresh) {
+        onRefresh(); // Trigger refresh
+      }
     } catch (error) {
       toast.error("Failed to update event");
     } finally {
