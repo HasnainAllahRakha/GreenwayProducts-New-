@@ -178,11 +178,23 @@ exports.getEventsByStatus = async (req, res) => {
 // Update the event
 exports.updateEvent = async (req, res) => {
   try {
-    const { title, description1, description2, description3, link, location, fromDate, toDate, time } = req.body;
+    const {
+      title,
+      description1,
+      description2,
+      description3,
+      link,
+      location,
+      fromDate,
+      toDate,
+      time,
+    } = req.body;
 
     const event = await Event.findById(req.params.id);
     if (!event) {
-      return res.status(404).json({ success: false, message: "Event not found." });
+      return res
+        .status(404)
+        .json({ success: false, message: "Event not found." });
     }
 
     if (fromDate && toDate && new Date(fromDate) >= new Date(toDate)) {
@@ -192,7 +204,7 @@ exports.updateEvent = async (req, res) => {
       });
     }
 
-    // Update event fields
+    // Update fields if they exist in request
     if (title) event.title = title;
     if (description1) event.description1 = description1;
     if (description2) event.description2 = description2;
@@ -208,15 +220,6 @@ exports.updateEvent = async (req, res) => {
     }
     if (time) event.time = time;
 
-    // Handle file uploads
-    if (req.files?.banner) {
-      event.banner = req.files.banner[0].path; // Store file path or URL
-    }
-
-    if (req.files?.images) {
-      event.images = req.files.images.map((file) => file.path);
-    }
-
     await event.save();
     res.status(200).json({
       success: true,
@@ -231,7 +234,6 @@ exports.updateEvent = async (req, res) => {
     });
   }
 };
-
 
 // Delete the event
 exports.deleteEvent = async (req, res) => {
