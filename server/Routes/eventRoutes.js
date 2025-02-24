@@ -42,7 +42,7 @@ eventRouter.put(
     (fileSizeLimit = 25 * 1024 * 1024), // 25 MB
     (allowedFileTypes = ["jpeg", "jpg", "png", "gif", "pdf", "txt"]),
     (fields = [
-      { name: "banner", maxCount: 1 },
+      { name: "bannerImage", maxCount: 1 },
       { name: "images", maxCount: 4 },
     ])
   ),
