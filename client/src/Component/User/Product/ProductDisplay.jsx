@@ -18,7 +18,7 @@ const ProductCard = ({ name, image, data, subCategoryCount }) => {
         });
       }}
     >
-      <div className="w-full h-full bg-white rounded-lg shadow-xl overflow-hidden flex flex-col justify-center items-center group transition-colors duration-300 relative cursor-pointer">
+      <div className="w-full h-[400px] bg-white rounded-lg shadow-xl overflow-hidden flex flex-col justify-center items-center group transition-colors duration-300 relative cursor-pointer">
         <div className="overflow-hidden flex justify-center items-center">
           <img
             src={imgError ? noimage : image}
