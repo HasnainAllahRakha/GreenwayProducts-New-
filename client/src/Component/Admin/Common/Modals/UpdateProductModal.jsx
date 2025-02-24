@@ -687,7 +687,7 @@ const UpdateProductModal = ({
 									<textarea
 										{...register("description", {
 											required: "Description is required",
-											minLength: 10,
+											minLength: 1,
 											maxLength: 400,
 										})}
 										className="w-full p-2 bg-gray-700 rounded border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors duration-200"

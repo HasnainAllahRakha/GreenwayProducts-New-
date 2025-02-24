@@ -37,6 +37,15 @@ eventRouter.put(
   verifyJwt,
   loggerMiddleware,
   checkPermission("update", "event"),
+  fileUploadMulter(
+    (uploadPath = "../tmp"),
+    (fileSizeLimit = 25 * 1024 * 1024), // 25 MB
+    (allowedFileTypes = ["jpeg", "jpg", "png", "gif", "pdf", "txt"]),
+    (fields = [
+      { name: "bannerImage", maxCount: 1 },
+      { name: "images", maxCount: 4 },
+    ])
+  ),
   eventController.updateEvent
 );
 
