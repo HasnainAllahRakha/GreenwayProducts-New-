@@ -368,7 +368,7 @@ const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
         onRefresh(); // Trigger refresh
       }
     } catch (error) {
-      toast.error("Failed to update event");
+      toast.error(`${error}`);
     } finally {
       setIsSubmitting(false);
     }

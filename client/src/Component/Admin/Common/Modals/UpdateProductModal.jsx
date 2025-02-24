@@ -7,7 +7,7 @@ import {
 } from "../../../../Redux/reducers/categorySlice";
 import { fetchSubCategoryById } from "../../../../Redux/reducers/subCategorySlice";
 import { toast } from "react-toastify";
-import { ImageIcon } from "lucide-react";
+import { ImageIcon,Plus } from "lucide-react";
 import ColorPicker from "../Test/ColorPicker";
 import config from "../../../../Config/config";
 import { Loader } from "lucide-react";
@@ -134,7 +134,7 @@ const UpdateProductModal = ({
 						}
 					} catch (error) {
 						console.error("Error fetching subcategories:", error);
-						toast.error("Failed to fetch subcategories");
+						toast.error(`${error}`);
 					}
 				}
 			}
@@ -252,7 +252,7 @@ const UpdateProductModal = ({
 					images: product.images || [],
 				}));
 			} else {
-				toast.error("Failed to fetch updated product data");
+				toast.error(`${error}`);
 			}
 		} catch (error) {
 			toast.error(
@@ -435,11 +435,11 @@ const UpdateProductModal = ({
 				if (data.success) {
 					setSubCategories(data.data);
 				} else {
-					toast.error("Failed to fetch subcategories");
+					toast.error(`${error}`);
 				}
 			} catch (error) {
 				console.error("Error fetching subcategories:", error);
-				toast.error("Failed to fetch subcategories");
+				toast.error(`${error}`);
 			} finally {
 				setIsLoading(false);
 			}
@@ -591,11 +591,21 @@ const UpdateProductModal = ({
 									{existingImages.length < MAX_IMAGES && (
 										<label className="cursor-pointer block">
 											<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex flex-col items-center justify-center gap-2 hover:border-blue-500 transition-colors duration-200">
-												<div className="flex flex-col justify-center items-center">
-													<span className="text-3xl text-blue-400">+</span>
-													<span className="text-sm text-blue-400">
-														Image must be JPG, JPEG , PNG
-													</span>
+												<div className="flex justify-center items-center">
+												<span className="text-sm text-blue-400 flex-col justify-center items-center">
+                    <Plus />{" "}
+                  </span>
+                  <div className="flex flex-col ">
+                    <span className="text-sm text-blue-400">
+                      {`Format: (JPG, JPEG , PNG)`}
+                    </span>
+                    <span className="text-sm text-blue-400">
+                      {` Size:     (3 MB) `}
+                    </span>
+                    <span className="text-sm text-blue-400">
+                      {`Dimension:(1000 x 1500)px.`}
+                    </span>
+                  </div>
 												</div>
 												<input
 													type="file"

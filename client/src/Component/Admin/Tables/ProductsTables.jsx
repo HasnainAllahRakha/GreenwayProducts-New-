@@ -176,7 +176,7 @@ const ProductsTables = () => {
       toast.success("Product deleted successfully");
     } catch (error) {
       console.error("Error deleting product:", error);
-      toast.error("Failed to delete product");
+      toast.error(`${error}`);
     }
   };
   const handleNext = () => {
