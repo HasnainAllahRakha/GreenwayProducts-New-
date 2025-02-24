@@ -161,7 +161,7 @@ const AddBlog = ({ isOpen, onClose, onAddBlog }) => {
                         {` Size: 3 MB `}
                       </span>
                       <span className="text-sm text-blue-400">
-                        {`Dimension: 1000Px x 1500Px.`}
+                        {`Dimension: 1000 x 1500 px.`}
                       </span>
                     </div>
                   </div>
