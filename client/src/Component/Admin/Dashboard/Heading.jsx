@@ -10,6 +10,7 @@ import config from "../../../Config/config";
 const Heading = () => {
 	const [heading, setHeading] = useState(null);
 	const [loading, setLoading] = useState(true);
+	const [hasChanged, setHasChanged] = useState(false);
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [newHeading, setNewHeading] = useState("");
 	const [isUpdating, setIsUpdating] = useState(false);
@@ -90,26 +91,36 @@ const Heading = () => {
 		fetchHeading();
 	}, []);
 
-	const handleInputChange = (e) => {
+	useEffect(() => {
+		if (isModalOpen && heading?.heading) {
+		  setNewHeading(heading.heading);
+		  setHasChanged(false);
+		}
+	  }, [isModalOpen, heading]);
+
+	  const handleInputChange = (e) => {
 		const value = e.target.value;
 		setNewHeading(value);
-
+	
+		// Check if the new value is different from the current heading
+		setHasChanged(value !== heading?.heading);
+	
 		if (!value.trim()) {
-			setErrorMessage("This field cannot be empty.");
-			setIsInvalid(true);
+		  setErrorMessage("This field cannot be empty.");
+		  setIsInvalid(true);
 		} else if (/[<>=`&%$;'[\]{}<>]/.test(value)) {
-			setErrorMessage(
-				"Special characters like <, >, =, `, &, %, $, etc., are not allowed."
-			);
-			setIsInvalid(true);
+		  setErrorMessage(
+			"Special characters like <, >, =, `, &, %, $, etc., are not allowed."
+		  );
+		  setIsInvalid(true);
 		} else if (value.length > 255) {
-			setErrorMessage("Please don't enter more than 255 characters.");
-			setIsInvalid(true);
+		  setErrorMessage("Please don't enter more than 255 characters.");
+		  setIsInvalid(true);
 		} else {
-			setErrorMessage("");
-			setIsInvalid(false);
+		  setErrorMessage("");
+		  setIsInvalid(false);
 		}
-	};
+	  };
 
 	return (
 		<>
