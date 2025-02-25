@@ -268,9 +268,8 @@ const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
         `${config.baseUrl}/api/v1/event/update/${exhibitionData._id}`,
         {
           method: "PUT",
-          body: JSON.stringify(jsonData), // Convert JSON object to a string
+          body: formData, // Convert JSON object to a string
           headers: {
-            "Content-Type": "application/json", // Set JSON Content-Type
             Authorization: `Bearer ${token}`,
           },
         }
@@ -297,10 +296,10 @@ const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!isFormValid()) return;
-  
+
     // Create a new FormData object for changed fields only
     const formDataToSubmit = new FormData();
-  
+
     // Get original data for comparison
     const originalData = {
       title: exhibitionData.title || "",
@@ -314,7 +313,7 @@ const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
       timeFrom: exhibitionData.time?.split("-")[0] || "",
       timeTo: exhibitionData.time?.split("-")[1] || "",
     };
-  
+
     // Compare and append only changed fields
     Object.entries(formData).forEach(([key, value]) => {
       // Handle banner image separately
@@ -324,41 +323,41 @@ const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
         }
         return;
       }
-  
+
       // Skip status field
       if (key === "status") return;
-  
+
       // Skip bannerImagePreview field
       if (key === "bannerImagePreview") return;
-  
+
       // For all other fields, compare with original data
       const originalValue = originalData[key];
       const currentValue = value?.toString().trim() || "";
       const originalValueTrimmed = originalValue?.toString().trim() || "";
-  
+
       if (currentValue !== originalValueTrimmed) {
         formDataToSubmit.append(key, currentValue);
       }
     });
-  
+
     // Handle merging timeFrom and timeTo fields
     const timeFrom = formDataToSubmit.get("timeFrom") || originalData.timeFrom;
     const timeTo = formDataToSubmit.get("timeTo") || originalData.timeTo;
-  
+
     if (timeFrom || timeTo) {
       const combinedTime = `${timeFrom}-${timeTo}`;
       formDataToSubmit.set("time", combinedTime);
       formDataToSubmit.delete("timeFrom");
       formDataToSubmit.delete("timeTo");
     }
-  
+
     console.log("Final FormData content:");
     for (const pair of formDataToSubmit.entries()) {
       console.log(`${pair[0]}: ${pair[1]}`);
     }
-  
+
     setIsSubmitting(true);
-  
+
     try {
       await updateEvent(formDataToSubmit);
       toast.success("Event updated successfully!");
@@ -373,7 +372,6 @@ const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
       setIsSubmitting(false);
     }
   };
-  
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
@@ -596,7 +594,6 @@ const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
                           }
                           className="absolute bottom-2 right-2 bg-gray-800 text-white p-1 rounded-full cursor-not-allowed opacity-50"
                           aria-label="Edit Image"
-                          disabled
                         >
                           ✏️
                         </button>
@@ -606,14 +603,14 @@ const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
                         <span className="text-white text-3xl font-bold">+</span>
                       </div>
                     )}
-                    {/* <input
+                    <input
                       type="file"
                       id="fileInput"
                       name="bannerImage"
                       onChange={handleFileChange}
                       accept=".jpg,.jpeg,.png"
                       className="absolute inset-0 opacity-0 cursor-pointer"
-                    /> */}
+                    />
                   </div>
                   {imageError && (
                     <p className="text-red-500 text-sm">{imageError}</p>
