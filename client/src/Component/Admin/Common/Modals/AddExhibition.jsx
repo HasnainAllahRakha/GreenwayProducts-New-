@@ -41,18 +41,15 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
       formData.delete("timeFrom"); // Optional: Remove timeFrom
       formData.delete("timeTo"); // Optional: Remove timeTo
     }
-    console.log("Form data is",formData);
+    console.log("Form data is", formData);
     try {
-      const response = await fetch(
-        `${config.baseUrl}/api/v1/event/create`,
-        {
-          method: "POST",
-          body: formData,
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await fetch(`${config.baseUrl}/api/v1/event/create`, {
+        method: "POST",
+        body: formData,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       if (!response.ok) {
         throw new Error("Failed to create event");
@@ -261,7 +258,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
                     name="title"
                     value={formData.title}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-gray-700  "
+                    className="w-full px-3 py-2 bg-gray-700  border"
                     placeholder="Enter event title"
                   />
                   {errors.title && (
@@ -328,7 +325,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
                     name="link"
                     value={formData.link}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-gray-700  "
+                    className="w-full px-3 py-2 bg-gray-700 border "
                     placeholder="https://example.com"
                   />
                   {errors.link && (
@@ -364,7 +361,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
                       value={formData.fromDate}
                       onChange={handleChange}
                       min={minDate}
-                      className="w-full px-3 py-2 bg-gray-700  "
+                      className="w-full px-3 py-2 bg-gray-700  border"
                     />
                   </div>
 
@@ -384,7 +381,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
                               .split("T")[0]
                           : minDate
                       }
-                      className="w-full px-3 py-2 bg-gray-700  "
+                      className="w-full px-3 py-2 bg-gray-700  border"
                     />
                   </div>
                 </div>

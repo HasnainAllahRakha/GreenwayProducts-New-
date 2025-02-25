@@ -70,14 +70,17 @@ const Footer = () => {
             {/* Dubai Office */}
             <div className="flex-col space-y-4 flex">
               <h4 className="subheading1 inline-block border-b-2 border-primary md:mb-1">
-                Dubai Office
+                UAE Office
               </h4>
               <p className="content" style={{ wordBreak: "break-word" }}>
                 globalsales@greenwayproduct.com
               </p>
               <p className="content">+971 58 679 0935</p>
-              <p className="content">Meydan Grandstand, 6th Fl, Meydan Rd</p>
-              <p className="content">Nad Al Sheba, Dubai, U.A.E. </p>
+
+              <p className="content">
+                Meydan Grandstand, 6th Floor, Meydan Road,
+              </p>
+              <p className="content">Nad Al Sheba, Dubai</p>
             </div>
           </div>
         </div>
