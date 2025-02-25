@@ -1,6 +1,6 @@
- import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Loader from "../Common/LoaderAdmin";
-import SearchBarBlog from "../../User/Blog/Common/SearchBarBlog"
+import SearchBarBlog from "../../User/Blog/Common/SearchBarBlog";
 import noimage from "/Common/noimage.png";
 import AddSubcategory from "../Common/Modals/AddSubCategory";
 import AddCategory from "../Common/Modals/AddCategory";
@@ -298,9 +298,7 @@ const CategoriesTable = () => {
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="subheading2 font-semibold text-gray-700">
-          Categories
-        </h2>
+        <h2 className="subheading2 font-semibold text-gray-700">Categories</h2>
         <div className="flex items-center gap-2">
           <SearchBarBlog placeholder="Search by name" onSearch={handleSearch} />
           {permissions.permissions?.category?.create && (
@@ -323,7 +321,7 @@ const CategoriesTable = () => {
               <tr className="text-left text-gray-500 border-b content">
                 <th className="pb-4 font-semibold">Image</th>
                 <th className="pb-4 font-semibold pl-16">Name</th>
-               
+
                 <th className="pb-4 font-semibold ">Created At</th>
                 <th className="pb-4 font-semibold ">Updated At</th>
                 <th className="pb-4 font-semibold text-center">Actions</th>
@@ -346,8 +344,10 @@ const CategoriesTable = () => {
                         }}
                       />
                     </td>
-                    <td className="py-4 text-gray-600 px-2 pl-16">{category.name}</td>
-                    
+                    <td className="py-4 text-gray-600 px-2 pl-16">
+                      {category.name}
+                    </td>
+
                     <td className="py-4 text-gray-600 ">
                       {formatDate(category.createdAt)}
                     </td>
@@ -436,9 +436,11 @@ const CategoriesTable = () => {
                                   <th className="py-1.5">Image</th>
 
                                   <th className="py-1.5  pl-16">Name</th>
-                                  
+
                                   <th className="py-1.5">Created At</th>
-                                  <th className="py-1.5 text-center">Actions</th>
+                                  <th className="py-1.5 text-center">
+                                    Actions
+                                  </th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -464,7 +466,7 @@ const CategoriesTable = () => {
                                     <td className="py-1.5 text-gray-600 pl-16">
                                       {subCategory.name}
                                     </td>
-                                   
+
                                     <td className="py-1.5 text-gray-600">
                                       {formatDate(subCategory.createdAt)}
                                     </td>
@@ -529,11 +531,11 @@ const CategoriesTable = () => {
                                   )}
                                 </div>
                                 <div className="mb-4">
-                                  <strong>Title:</strong>{" "}
+                                  <strong>Title: </strong>
                                   {selectedSubCategory?.name || "No data"}
                                 </div>
                                 <div className="mb-4 break-words">
-                                  <strong>Description:</strong>
+                                  <strong>Description: </strong>
                                   {selectedSubCategory?.description ||
                                     "No data"}
                                 </div>
