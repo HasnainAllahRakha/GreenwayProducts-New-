@@ -96,7 +96,7 @@ const UpdateCategory = ({ isOpen, onClose, categoryData, fetchCategory }) => {
 
     const isDescriptionValid =
       currentDescription?.length >= 1 &&
-      currentDescription?.length <= 500 &&
+      currentDescription?.length <= 80 &&
       !containsSpecialChars(currentDescription);
     const isNameValid =
       currentName?.length > 0 &&
@@ -272,7 +272,7 @@ const UpdateCategory = ({ isOpen, onClose, categoryData, fetchCategory }) => {
                   </p>
                 )}
                 <p className="mt-1 text-sm text-gray-400">
-                  {currentDescription?.length || 0}/500 characters
+                  {currentDescription?.length || 0}/80 characters
                 </p>
               </div>
 

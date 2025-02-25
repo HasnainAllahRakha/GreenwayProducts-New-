@@ -197,7 +197,7 @@ const AddCategory = ({ isOpen, onClose, onAddCategory }) => {
                 </p>
               )}
               <p className="mt-1 text-sm text-gray-400">
-                {currentDescription?.length || 0}/500 characters
+                {currentDescription?.length || 0}/80 characters
               </p>
             </div>
 
