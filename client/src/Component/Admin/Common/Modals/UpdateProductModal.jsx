@@ -17,12 +17,7 @@ const MAX_IMAGES = 3;
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
 
-const UpdateProductModal = ({
-  isOpen,
-  onClose,
-  productData: initialProductData,
-  onUpdate,
-}) => {
+const UpdateProductModal = ({ isOpen, onClose, productData, onUpdate }) => {
   const dispatch = useDispatch();
   const [formChanges, setFormChanges] = useState({
     firstForm: false,
@@ -34,7 +29,7 @@ const UpdateProductModal = ({
   const [currentCategoryId, setCurrentCategoryId] = useState(null);
   const [currentSubCategoryId, setCurrentSubCategoryId] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [productData, setProductData] = useState(initialProductData);
+  // const [productData, setProductData] = useState(productData);
   const [error, setError] = useState(null);
   const [existingImages, setExistingImages] = useState([]);
   const [uploadedImages, setUploadedImages] = useState([]);
@@ -59,7 +54,7 @@ const UpdateProductModal = ({
   } = useForm();
 
   const formValues = watch();
-  console.log("Product Data", initialProductData);
+  // console.log("Product Data", initialProductData);
   useEffect(() => {
     if (isOpen) {
       dispatch(fetchCategories());
@@ -236,7 +231,7 @@ const UpdateProductModal = ({
   const fetchProductData = useCallback(async () => {
     try {
       const response = await fetch(
-        `${config.baseUrl}/api/v1/product/${initialProductData._id}`
+        `${config.baseUrl}/api/v1/product/${productData._id}`
       );
       const data = await response.json();
 
@@ -259,7 +254,7 @@ const UpdateProductModal = ({
         "An error occurred while fetching product data: " + error.message
       );
     }
-  }, [initialProductData._id]);
+  }, [productData._id]);
 
   const validateImage = (file) => {
     if (!file) return "Please select an image";
@@ -814,9 +809,9 @@ const UpdateProductModal = ({
                   type="submit"
                   disabled={!formChanges.firstForm && !formChanges.secondForm}
                   className={`px-4 py-2 text-white rounded transition-colors duration-200 focus:outline-none focus:ring-2 ${
-                    !formChanges.firstForm && !formChanges.secondForm
+                    formChanges.firstForm && formChanges.secondForm
                       ? "bg-blue-600 hover:bg-blue-700"
-                      : "bg-gray-600 cursor-not-allowed"
+                      : "bg-blue-600 hover:bg-blue-700"
                   }`}
                 >
                   Update Product
