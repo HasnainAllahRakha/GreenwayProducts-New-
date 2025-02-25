@@ -104,7 +104,7 @@ const AllBlogs = () => {
                   />
                 ))
               ) : (
-                <div className="col-span-2 text-center py-8 text-gray-500 capitalize heading" >
+                <div className="col-span-2 text-center py-8 text-gray-500 capitalize heading font-black" >
                   No blogs Available
                 </div>
               )}

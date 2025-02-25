@@ -33,10 +33,11 @@ const UpdatePrivilegeModal = ({
 					update: false,
 					statusChange: false,
 				},
-				Exhibition: {
+				Event: {
 					create: false,
 					update: false,
-				},
+					statusChange: false,
+				  },
 				Quotations: {
 					statusChange: false,
 				},
@@ -68,9 +69,10 @@ const UpdatePrivilegeModal = ({
 						update: privilegeData.permissions.blog?.update || false,
 						statusChange: privilegeData.permissions.blog?.statusChange || false,
 					},
-					Exhibition: {
-						create: privilegeData.permissions.blog?.create || false,
-						update: privilegeData.permissions.blog?.update || false,
+					Event: {
+						create: privilegeData.permissions.event?.create || false,
+						update: privilegeData.permissions.event?.update || false,
+						statusChange: privilegeData.permissions.event?.statusChange || false,
 					},
 					Quotations: {
 						statusChange:
@@ -144,14 +146,14 @@ const UpdatePrivilegeModal = ({
 			}
 		} catch (error) {
 			console.error("Error updating permission:", error);
-			toast.error("Failed to update privileges");
+			toast.error(`${error}`);
 		}
 	};
 
 	if (!isOpen) return null;
 
 	const hasStatusChange = (permissionName) => {
-		return ["Product", "Blog", "Quotations"].includes(permissionName);
+		return ["Product", "Blog", "Quotations","Event"].includes(permissionName);
 	};
 
 	const hasUpdate = (permissionName) => {
@@ -164,7 +166,7 @@ const UpdatePrivilegeModal = ({
 		"Product",
 		"Blog",
 		"Quotations",
-		"Exhibition"
+		"Event"
 	];
 
 	return (

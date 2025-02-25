@@ -3,164 +3,8 @@ import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { Clock } from "lucide-react";
 import { exhibitionsGet } from "../../../Urls";
 import UserEventModal from "../Common/Modals/UserEventModal";
-
+import noimg from "/User/Common/noevent.png"
 const EventsSection = () => {
-  const dummyEvents = [
-    {
-      title: "Tech Conference 2025",
-      description1: "A premier event for tech enthusiasts.",
-      location: "San Francisco, CA",
-      bannerImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX5vnHdn0pL9uBJQRDMTqVEBux0hrUsUbYHQ&s",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-15",
-        toDate: "2025-03-17",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-    {
-      title: "Startup Pitch Night",
-      description1: "Pitch your startup idea to top investors.",
-      location: "New York, NY",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-20",
-        toDate: "2025-03-20",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-    {
-      title: "AI Workshop",
-      description1: "Learn the basics of AI and Machine Learning.",
-      location: "Austin, TX",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-10",
-        toDate: "2025-03-12",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-    {
-      title: "Design Thinking Bootcamp",
-      description1: "A hands-on workshop for creative problem-solving.",
-      location: "Los Angeles, CA",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-05",
-        toDate: "2025-03-06",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-    {
-      title: "Health & Wellness Expo",
-      description1: "Discover the latest in health and wellness.",
-      location: "Seattle, WA",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-18",
-        toDate: "2025-03-19",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-    {
-      title: "Green Energy Summit",
-      description1: "Explore renewable energy innovations.",
-      location: "Denver, CO",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-22",
-        toDate: "2025-03-23",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-    {
-      title: "Blockchain Hackathon",
-      description1: "A weekend of blockchain innovation.",
-      location: "Chicago, IL",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-03-25",
-        toDate: "2025-03-27",
-      },
-      time: "10:00-4:00 pm",
-      status: "current",
-    },
-
-    // 7 "upcoming" events
-
-    {
-      title: "Future of Finance Summit",
-      description1: "The latest trends in finance and fintech.",
-      location: "Miami, FL",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2025-04-10",
-        toDate: "2025-04-12",
-      },
-      time: "10:00-4:00 pm",
-      status: "upcoming",
-    },
-
-    // Add 6 more "upcoming" events...
-
-    // 7 "past" events
-
-    {
-      title: "Winter Sports Expo",
-      description1: "Gear up for the winter season.",
-      location: "Salt Lake City, UT",
-      bannerImage: "https://via.placeholder.com/600x300",
-      images: [
-        "https://via.placeholder.com/300x200",
-        "https://via.placeholder.com/300x200",
-      ],
-      schedule: {
-        fromDate: "2024-12-10",
-        toDate: "2024-12-12",
-      },
-      time: "10:00-4:00 pm",
-      status: "past",
-    },
-
-    // Add 6 more "past" events...
-  ];
 
   const [selectedTab, setSelectedTab] = useState("Current");
   const [events, setEvents] = useState([]);
@@ -207,7 +51,7 @@ const EventsSection = () => {
   }, []);
 
   useEffect(() => {
-    const filtered = dummyEvents.filter(
+    const filtered = events.filter(
       (event) => event.status === selectedTab.toLowerCase()
     );
     setFilteredEvents(filtered);
@@ -226,37 +70,38 @@ const EventsSection = () => {
   };
 
   return (
-    <div className="w-full flex isolate_container bg-primary/20">
-      <div className="w-full flex flex-col lg:flex-row gap-28 lg:gap-0">
-        <div className="w-full lg:w-1/2 space-y-6">
+    <div className="w-full flex-col isolate_container bg-background">
+      <div className="w-full flex flex-col lg:flex-row gap-28 lg:gap-0 justify-center items-center">
+        <div className="w-full lg:w-1/2  flex-col space-y-12  ">
           <div>
-            <h1 className="title text-primary">Events Schedule</h1>
+            <h1 className="heading font-black text-gray-800 text-center ">Events Schedule</h1>
           </div>
 
-          <div className="flex flex-col space-y-12 heading">
-            {["Current", "Upcoming", "Past"].map((tab, index) => (
+          <div className="flex flex-col md:flex-row lg:flex-col gap-3  lg:space-y-12 heading items-center justify-center">
+            {[ "Past","Current", "Upcoming",].map((tab, index) => (
               <button
                 key={index}
                 className={`group w-full lg:w-1/2 button buttontext px-3 rounded flex items-center transition
                   ${
                     selectedTab === tab
-                      ? "bg-primary text-white"
-                      : "bg-white text-primary"
+                      ? "bg-gray-800 text-white"
+                      : "bg-white text-gray-800"
                   }
-                  hover:bg-primary hover:text-white`}
+                  hover:bg-gray-800 hover:text-white`}
                 onClick={() => setSelectedTab(tab)}
               >
-                <span className="flex-grow text-left">{`0${
-                  index + 1
-                } ${tab}`}</span>
+                <span className="flex-grow text-left flex space-x-6 pl-6">
+                  <p>{`0${index+1}`}</p>
+                  <p>{tab}</p>
+                  </span>
                 <div className="w-24 flex justify-start items-center">
                   <span className="flex items-center">
                     <span
                       className={`h-[1px] mt-[0.5px] transition-all duration-500
               ${
                 selectedTab === tab
-                  ? "w-16 bg-primary group-hover:w-16"
-                  : "w-8 bg-primary group-hover:w-16 group-hover:bg-white"
+                  ? "w-16 bg-gray-800 group-hover:w-16"
+                  : "w-8 bg-gray-800 group-hover:w-16 group-hover:bg-white"
               }`}
                     ></span>
                     <ArrowForwardIosIcon />
@@ -268,51 +113,51 @@ const EventsSection = () => {
         </div>
 
         <div className="w-full flex flex-col lg:w-1/2">
-          <div className="grid grid-rows-1 gap-28">
+          <div className="grid grid-rows-1 gap-16">
             {paginatedEvents.length > 0 ? (
               paginatedEvents.map((event) => (
                 <div
                   key={event._id}
-                  className="flex flex-row rounded-lg container_difference items-center "
+                  className="flex flex-col md:flex-row  rounded-lg container_difference items-center "
                 >
                   {/* Event Image */}
-                  <div className="w-2/6 h-auto relative">
+                  <div className="w-56 h-56  relative">
                     <img
                       loading="lazy"
-                      src={`${event.images[0] || "/defaultimage/noimage.png"}`}
+                      src={`${event.bannerImage || noimg}`}
                       alt={event.title}
-                      className="w-full h-auto rounded-lg"
+                      className="  object-cover "
                       onError={(e) => {
                         e.target.onerror = null;
                         e.target.src = "/Common/noimage.png";
                       }}
                     />
-                    <div className="w-full absolute bottom-0 left-1/2 transform -translate-x-1/2 bg-primary/40 text-center rounded">
-                      <p className="content">{event.time}</p>
-                      {/* <div className="absolute -top-1/2 left-1/2 transform -translate-x-1/2 bg-darkGreen rounded-full flex items-center justify-center text-primary font-bold text-lg border-2 border-primary w-8 h-8">
+                    <div className="w-full absolute bottom-0 left-1/2 transform -translate-x-1/2 bg-gray-800 text-center rounded">
+                      <p className="content text-white">{event.time}</p>
+                      {/* <div className="absolute -top-1/2 left-1/2 transform -translate-x-1/2 bg-darkGreen rounded-full flex items-center justify-center text-gray-800 font-bold text-lg border-2 border-gray-800 w-8 h-8">
                         <Clock size={20} />
                       </div> */}
                     </div>
                   </div>
                   {/* Event Details */}
-                  <div className="flex flex-col w-1/2">
+                  <div className="flex flex-col w-full  md:w-1/2">
                     {/* Date Section */}
-                    <div className="text-center flex flex-row sm:flex-row justify-center sm:justify-start">
-                      <div className="text-left">
+                    <div className="text-left flex flex-row sm:flex-row items-center justify-center sm:justify-start space-x-3">
+                      <div className="text-left flex ">
                         {" "}
                         {/* Fixed width container for date */}
-                        <h2 className="heading leading-none">
+                        <h2 className="title leading-none h-full align-bottom  text-footercolor">
                           {formatDateNumber(event.schedule?.fromDate)}
                         </h2>
                       </div>
                       <div className="flex flex-col">
-                        <p className="heading text-start text-black">
+                        <p className="subheading3  font-semibold text-start text-black">
                           {new Date(event.schedule?.fromDate).toLocaleString(
                             "default",
                             { month: "short" }
                           )}
                         </p>
-                        <p className="heading text-black">
+                        <p className="subheading3 font-semibold text-black">
                           {new Date(event.schedule?.fromDate).toLocaleString(
                             "default",
                             { weekday: "long" }
@@ -323,10 +168,10 @@ const EventsSection = () => {
                     {/* Event Info Section */}
 
                     <div className="">
-                      <h3 className="subheading2 text-gray-800 leading-tight text-center sm:text-left">
+                      <h3 className="subheading3 font-semibold text-gray-800 leading-tight text-left sm:text-left">
                         {event.title}
                       </h3>
-                      <p className="content text-gray-600 mt-1 text-center sm:text-left pb-1">
+                      <p className="content text-gray-800 mt-1 text-left sm:text-left pb-1">
                         {event.location.length > 40
                           ? `${event.location.substring(0, 40)}...`
                           : event.location}
@@ -338,7 +183,7 @@ const EventsSection = () => {
                           setSelectedEvent(event); // Set the selected event
                           setIsModalOpen(true); // Open the modal
                         }}
-                        className="text-primary content font-medium flex items-center mt-2 justify-center sm:justify-start hover:text-lightGreen transition-colors"
+                        className="text-gray-800 content font-medium flex items-center mt-2 justify-center sm:justify-start hover:text-lightGreen transition-colors"
                       >
                         <p className="content underline">Show More</p>
                         <span className="no-underline">→</span>
@@ -350,14 +195,18 @@ const EventsSection = () => {
             ) : (
               <div className="flex items-center justify-center">
                 <img
-                  src="/exhibitionsimages/noEvent.svg"
+                  src={noimg}
                   alt="No Events"
-                  className="w-full h-auto"
+                  className=" h-auto"
                 />
               </div>
             )}
           </div>
-          <div>
+          
+        </div>
+         
+      </div>
+      <div>
             <div
               className={`mt-20 flex justify-end sm:mr-[80px] ${
                 filteredEvents.length === 0 ? "invisible" : ""
@@ -368,8 +217,8 @@ const EventsSection = () => {
                 <button
                   className={`py-2 px-3 rounded mr-2 text-sm border-[1px] border-black ${
                     currentPage === 1
-                      ? "bg-white text-primary cursor-not-allowed opacity-50"
-                      : "bg-primary text-white"
+                      ? "bg-white text-gray-800 cursor-not-allowed opacity-50"
+                      : "bg-gray-800 text-white"
                   }`}
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage((prev) => prev - 1)}
@@ -378,7 +227,7 @@ const EventsSection = () => {
                 </button>
 
                 {/* Pagination Logic */}
-                {[...Array(totalPages)].map((_, index) => {
+                {/* {[...Array(totalPages)].map((_, index) => {
                   if (
                     index === 0 ||
                     index === totalPages - 1 ||
@@ -389,8 +238,8 @@ const EventsSection = () => {
                         key={index}
                         className={`py-2 px-3 rounded mr-2 text-sm border-[1px] border-black ${
                           currentPage === index + 1
-                            ? "bg-primary text-white"
-                            : "bg-white text-primary"
+                            ? "bg-gray-800 text-white"
+                            : "bg-white text-gray-800"
                         }`}
                         onClick={() => setCurrentPage(index + 1)}
                       >
@@ -414,14 +263,14 @@ const EventsSection = () => {
                   }
 
                   return null;
-                })}
+                })} */}
 
                 {/* Next Button */}
                 <button
                   className={`py-2 px-3 rounded text-sm border-[1px] border-black ${
                     currentPage === totalPages
-                      ? "bg-white text-primary cursor-not-allowed opacity-50"
-                      : "bg-primary text-white"
+                      ? "bg-white text-gray-800 cursor-not-allowed opacity-50"
+                      : "bg-gray-800 text-white"
                   }`}
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage((prev) => prev + 1)}
@@ -431,8 +280,6 @@ const EventsSection = () => {
               </div>
             </div>
           </div>
-        </div>
-      </div>
       <UserEventModal
         event={selectedEvent}
         isOpen={isModalOpen}

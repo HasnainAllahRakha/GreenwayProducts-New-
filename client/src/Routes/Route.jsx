@@ -85,15 +85,15 @@ const AppRouter = () => {
           element: <Home />,
         },
         {
-          path: "/aboutus",
+          path: "/about",
           element: <AboutUs />,
         },
         {
-          path: "/blog",
+          path: "/blogs",
           element: <Blog />,
         },
         {
-          path: "/contactus",
+          path: "/contact",
           element: <ContactUs />,
         },
         {
@@ -138,7 +138,8 @@ const AppRouter = () => {
             pauseOnHover
           />
           <AdminLayout />
-          <NavigateToTop />
+          {/* Conditionally render NavigateToTop based on the current path */}
+          {window.location.pathname !== "/admin/login" && <NavigateToTop />}
           <ScrollToTop />
         </>
       ),
@@ -155,7 +156,6 @@ const AppRouter = () => {
         //   path: "/admin/DigitalStationz#898649627268263872368223signUp",
         //   element: isAuthenticated ? <Admin /> : <Signup />,
         // },
-
         {
           path: "reset-password/:token",
           element: isAuthenticated ? <Admin /> : <ResetPassword />,

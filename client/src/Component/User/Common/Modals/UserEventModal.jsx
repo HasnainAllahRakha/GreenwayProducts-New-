@@ -21,7 +21,7 @@ const UserEventModal = ({ event, isOpen, onClose }) => {
           onClick={onClose}
           className="absolute right-4 top-4 z-10 p-2 rounded-full bg-white shadow-lg hover:bg-gray-100 transition-colors"
         >
-          <X className="w-6 h-6 text-primary" />
+          <X className="w-6 h-6 text-gray-800" />
         </button>
 
         {/* Image Section - Fixed height */}
@@ -55,7 +55,7 @@ const UserEventModal = ({ event, isOpen, onClose }) => {
                 className={`inline-block px-4 py-2 rounded-full content w-fit
                 ${
                   event.status === "current"
-                    ? "bg-primary/20 text-primary"
+                    ? "bg-gray-800/20 text-gray-800"
                     : event.status === "upcoming"
                     ? "bg-logoGreen text-white"
                     : "bg-grayText text-white"
@@ -67,17 +67,17 @@ const UserEventModal = ({ event, isOpen, onClose }) => {
 
             {/* Date and Location */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex items-center space-x-3 text-primary content">
+              <div className="flex items-center space-x-3 text-gray-800 content">
                 <Calendar className="w-5 h-5 flex-shrink-0" />
                 <span className="text-gray-500">
                   {formatDate(event.schedule?.fromDate)} - {formatDate(event.schedule?.toDate)}
                 </span>
               </div>
-              <div className="flex items-center space-x-3 text-primary">
+              <div className="flex items-center space-x-3 text-gray-800">
                 <MapPin className="w-5 h-5 flex-shrink-0" />
                 <span className="text-gray-500">{event.location}</span>
               </div>
-              <div className="flex items-center space-x-3 text-primary">
+              <div className="flex items-center space-x-3 text-gray-800">
                 <Clock className="w-5 h-5 flex-shrink-0" />
            
                 <span className="text-gray-500">{event.time}</span>
@@ -85,21 +85,21 @@ const UserEventModal = ({ event, isOpen, onClose }) => {
             </div>
 
             {/* Link */}
-            <div className="flex items-center space-x-3 text-primary">
+            <div className="flex items-center space-x-3 text-gray-800">
               <Link className="w-5 h-5 flex-shrink-0" />
               <a
                 href={event.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-500 hover:text-primary break-all content"
+                className="text-gray-500 hover:text-gray-800 break-all content"
               >
                 {event.link}
               </a>
             </div>
 
             {/* Description */}
-            <div className="bg-primary/20 rounded-lg p-4">
-              <h3 className="subheading2 text-primary mb-2">
+            <div className="bg-gray-800/20 rounded-lg p-4">
+              <h3 className="subheading2 text-gray-800 mb-2">
                 About Event
               </h3>
               <div className="space-y-4 content">
@@ -118,7 +118,7 @@ const UserEventModal = ({ event, isOpen, onClose }) => {
             {/* Additional Details */}
             {event.additionalDetails && (
               <div className="bg-limeGreen rounded-lg p-4">
-                <h3 className="text-lg font-semibold text-primary mb-2">
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">
                   Additional Information
                 </h3>
                 <p className="text-grayText">{event.additionalDetails}</p>

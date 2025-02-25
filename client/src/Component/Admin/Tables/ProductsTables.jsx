@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import Loader from "../Common/LoaderAdmin";
-import SearchBarBlog from "../../User/Blog/Common/SearchBarBlog"
+import SearchBarBlog from "../../User/Blog/Common/SearchBarBlog";
 import AddProduct from "../Common/Test/ProductModal";
 import UpdateProductModal from "../Common/Modals/UpdateProductModal";
 import { toast } from "react-toastify";
 
-import { ChevronDown, Trash2Icon, Eye } from "lucide-react";
+import { ChevronDown, Trash2Icon, Eye, Pen } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import config from "../../../Config/config";
 import noimage from "/Common/noimage.png";
@@ -176,7 +176,7 @@ const ProductsTables = () => {
       toast.success("Product deleted successfully");
     } catch (error) {
       console.error("Error deleting product:", error);
-      toast.error("Failed to delete product");
+      toast.error(`${error}`);
     }
   };
   const handleNext = () => {
@@ -239,10 +239,8 @@ const ProductsTables = () => {
 
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
-          Products
-        </h2>
+      <div className="flex justify-between items-center mb-6 content">
+        <h2 className="subheading2 font-semibold text-gray-700">Products</h2>
         <div className="flex items-center gap-2">
           <SearchBarBlog
             placeholder="Search by name/code"
@@ -263,17 +261,14 @@ const ProductsTables = () => {
         <Loader />
       ) : (
         <div className="w-full overflow-x-auto">
-          <table className="w-full text-sm sm:text-base table-auto">
+          <table className="w-full content table-auto">
             <thead>
-              <tr className="text-center text-gray-500 border-b text-[12px]">
-                <th className="pb-4 font-medium">Product Code</th>
-                <th className="pb-4 font-medium">Name</th>
-                <th className="pb-4 font-medium">Description</th>
-                <th className="pb-4 font-medium">Brand</th>
-                <th className="pb-4 font-medium">Material</th>
-                <th className="pb-4 font-medium">Quantity</th>
+              <tr className="text-center text-gray-500 border-b content">
+                <th className="pb-4 font-semibold text-left">Product Code</th>
+                <th className="pb-4 font-semibold text-left">Name</th>
 
-                <th className="pb-4 font-medium">
+                <th className="pb-4 font-semibold">Quantity</th>
+                <th className="pb-4 font-semibold">
                   <div className="flex items-center justify-center space-x-2">
                     Status
                     <div className="relative inline-block px-1">
@@ -333,33 +328,25 @@ const ProductsTables = () => {
                   </div>
                 </th>
 
-                <th className="pb-4 font-medium">Actions</th>
+                <th className="pb-4 font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody>
               {currentProducts.map((product) => (
                 <tr
                   key={product.id}
-                  className="border-b text-center border-gray-100 text-[12px]"
+                  className="border-b text-left border-gray-100 content"
                 >
-                  <td className="py-4 text-gray-600 font-semibold">
+                  <td className="py-4 text-gray-600 ">
                     {product?.productCode}
                   </td>
                   <td className="py-4 text-gray-600 px-2">{product?.name}</td>
-                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap px-2">
-                    {product?.description}
-                  </td>
-                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">
-                    {product?.brand}
-                  </td>
-                  <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">
-                    {product?.material}
-                  </td>
-                  <td className="py-4 text-gray-600">
+
+                  <td className="py-4 text-gray-600 text-center">
                     {product?.packageQuantity}
                   </td>
 
-                  <td className="py-4">
+                  <td className="py-4 text-center">
                     <div className="flex items-center justify-center">
                       <div className="flex items-center">
                         <div
@@ -405,7 +392,7 @@ const ProductsTables = () => {
                     </div>
                   </td>
 
-                  <td className="py-4">
+                  <td className="py-4 text-center">
                     <button
                       onClick={() => openModal(product)}
                       className="px-3 py-1 mx-1 text-orange-500  hover:text-white rounded hover:bg-orange-600 transition-colors"
@@ -430,6 +417,14 @@ const ProductsTables = () => {
                     ) : (
                       ""
                     )}
+                    {permissions.permissions.product?.update && (
+                      <button
+                        onClick={() => handleEditClick(product)} // Open modal on click
+                        className="px-3 py-1 text-blue-500 hover:text-white rounded hover:bg-blue-600 transition-colors"
+                      >
+                        <Pen className="w-5 h-5" />
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -438,7 +433,7 @@ const ProductsTables = () => {
         </div>
       )}
 
-      <div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
+      <div className="flex justify-between items-center mt-4 font-semibold content">
         <div className="text-gray-500">
           Showing {indexOfFirstProduct + 1} to{" "}
           {Math.min(indexOfLastProduct, filteredProducts.length)} of{" "}
@@ -470,9 +465,9 @@ const ProductsTables = () => {
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
-            <h2 className="text-xl font-semibold mb-4">Product Details</h2>
+        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50 scrollbar-hide ">
+          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto scrollbar-hide content">
+            <h2 className="subheading1 font-semibold mb-4 ">Product Details</h2>
 
             {/* Display Product Images Carousel */}
             <div className="mb-4 relative">
@@ -488,13 +483,13 @@ const ProductsTables = () => {
                   />
                   <button
                     onClick={handlePrev}
-                    className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-primary text-white p-2 rounded-full"
+                    className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full"
                   >
                     ❮
                   </button>
                   <button
                     onClick={handleNext}
-                    className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-primary text-white p-2 rounded-full"
+                    className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full"
                   >
                     ❯
                   </button>
@@ -503,7 +498,7 @@ const ProductsTables = () => {
                       <div
                         key={index}
                         className={`h-2 w-2 rounded-full mx-1 cursor-pointer ${
-                          currentIndex === index ? "bg-primary" : "bg-gray-300"
+                          currentIndex === index ? "bg-gray-800" : "bg-gray-300"
                         }`}
                         onClick={() => setCurrentIndex(index)}
                       />
@@ -611,14 +606,6 @@ const ProductsTables = () => {
               >
                 Close
               </button>
-              {permissions.permissions.product?.update && (
-                <button
-                  onClick={() => openUpdateModal()} // Open modal on click
-                  className="px-4 py-2 bg-primary text-white rounded hover:bg-opacity-80 transition-colors"
-                >
-                  Update
-                </button>
-              )}
             </div>
           </div>
         </div>

@@ -10,6 +10,7 @@ import config from "../../../Config/config";
 const Heading = () => {
 	const [heading, setHeading] = useState(null);
 	const [loading, setLoading] = useState(true);
+	const [hasChanged, setHasChanged] = useState(false);
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [newHeading, setNewHeading] = useState("");
 	const [isUpdating, setIsUpdating] = useState(false);
@@ -90,26 +91,36 @@ const Heading = () => {
 		fetchHeading();
 	}, []);
 
-	const handleInputChange = (e) => {
+	useEffect(() => {
+		if (isModalOpen && heading?.heading) {
+		  setNewHeading(heading.heading);
+		  setHasChanged(false);
+		}
+	  }, [isModalOpen, heading]);
+
+	  const handleInputChange = (e) => {
 		const value = e.target.value;
 		setNewHeading(value);
-
+	
+		// Check if the new value is different from the current heading
+		setHasChanged(value !== heading?.heading);
+	
 		if (!value.trim()) {
-			setErrorMessage("This field cannot be empty.");
-			setIsInvalid(true);
+		  setErrorMessage("This field cannot be empty.");
+		  setIsInvalid(true);
 		} else if (/[<>=`&%$;'[\]{}<>]/.test(value)) {
-			setErrorMessage(
-				"Special characters like <, >, =, `, &, %, $, etc., are not allowed."
-			);
-			setIsInvalid(true);
+		  setErrorMessage(
+			"Special characters like <, >, =, `, &, %, $, etc., are not allowed."
+		  );
+		  setIsInvalid(true);
 		} else if (value.length > 255) {
-			setErrorMessage("Please don't enter more than 255 characters.");
-			setIsInvalid(true);
+		  setErrorMessage("Please don't enter more than 255 characters.");
+		  setIsInvalid(true);
 		} else {
-			setErrorMessage("");
-			setIsInvalid(false);
+		  setErrorMessage("");
+		  setIsInvalid(false);
 		}
-	};
+	  };
 
 	return (
 		<>
@@ -118,14 +129,14 @@ const Heading = () => {
 			) : (
 				<div className="bg-grey text-white flex justify-between items-center p-4 rounded-lg mt-2 mx-auto">
 					{/* ALERT Label */}
-					<div className="flex-shrink-0 bg-gray-700 p-2 rounded-lg font-bold mr-4">
+					<div className="flex-shrink-0 subheading3 bg-gray-700 p-2 rounded-lg font-bold mr-4">
 						ALERT
 					</div>
 
-					<div className="marquee-container overflow-hidden whitespace-nowrap flex-1 mr-4">
-						<div className="marquee inline-block w-full">
+					<div className="marquee-container content overflow-hidden whitespace-nowrap flex-1 mr-4">
+						<div className="marquee content inline-block w-full">
 							{serverError ? (
-								<div className="bg-black text-red-500 font-bold">
+								<div className="bg-black content text-red-500 font-semibold">
 									"Network issue / error 505"
 								</div>
 							) : (
@@ -149,7 +160,7 @@ const Heading = () => {
 			{isModalOpen && (
 				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
 					<div className="bg-white p-6 rounded-lg w-[90%] max-w-[500px]">
-						<h2 className="text-xl font-bold mb-4">Edit Heading</h2>
+						<h2 className="subheading3 font-bold mb-4">Edit Heading</h2>
 						<input
 							type="text"
 							value={newHeading}
@@ -160,7 +171,7 @@ const Heading = () => {
 						{errorMessage && (
 							<p className="text-red-500 text-sm mb-2">{errorMessage}</p>
 						)}
-						<div className="flex justify-end space-x-2">
+						<div className="flex content justify-end space-x-2">
 							<button
 								className="bg-gray-500 text-white px-4 py-2 rounded-lg"
 								onClick={() => setIsModalOpen(false)}

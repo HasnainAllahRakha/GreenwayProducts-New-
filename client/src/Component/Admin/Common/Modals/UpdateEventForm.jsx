@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import TimeSelection from "./TimeSelection";
 import { X } from "lucide-react";
-const UpdateEventForm = ({ isOpen, onClose,exhibitionData }) => {
+import config from "../../../../Config/config";
+const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
   const [formData, setFormData] = useState({
     title: "",
     description1: "",
@@ -12,7 +13,7 @@ const UpdateEventForm = ({ isOpen, onClose,exhibitionData }) => {
     location: "",
     fromDate: "",
     toDate: "",
-    banner: null,
+    bannerImage: null,
     timeFrom: "",
     timeTo: "",
   });
@@ -23,6 +24,7 @@ const UpdateEventForm = ({ isOpen, onClose,exhibitionData }) => {
   const [selectedImage, setSelectedImage] = React.useState(null);
   const [isModified, setIsModified] = useState(false);
   const formatDate = (isoDate) => isoDate.split("T")[0];
+  const token = localStorage.getItem("token");
 
   // Convert time to comparable format (24-hour)
   const convertTo24Hour = (hour, minute, period) => {
@@ -32,17 +34,16 @@ const UpdateEventForm = ({ isOpen, onClose,exhibitionData }) => {
     if (period === "AM" && hr === 12) hr = 0;
     return `${hr.toString().padStart(2, "0")}:${minute}`;
   };
-console.log("Event data is",exhibitionData)
+  //console.log("Event data is", exhibitionData);
   // Add this new function to compare original and current form data
   const compareFormData = (current, original) => {
     if (!original) return false;
 
-    let hasChanges = false;
-
-    // Compare all fields except bannerImage and status
     const fieldsToCompare = [
       "title",
-      "description",
+      "description1",
+      "description2",
+      "description3",
       "link",
       "location",
       "fromDate",
@@ -51,23 +52,33 @@ console.log("Event data is",exhibitionData)
       "timeTo",
     ];
 
-    for (const field of fieldsToCompare) {
-      const currentValue = String(current[field] || "").trim();
-      const originalValue = String(original[field] || "").trim();
+    // Create clean version of values for comparison
+    const cleanValue = (val) => (val || "").toString().trim();
 
-      if (currentValue !== originalValue) {
-        hasChanges = true;
-        break;
+    for (const field of fieldsToCompare) {
+      const currentClean = cleanValue(current[field]);
+      const originalClean = cleanValue(original[field]);
+
+      if (currentClean !== originalClean) {
+        return true;
       }
     }
 
-    // Check for banner image changes
+    // Separate check for banner image
     if (current.bannerImage instanceof File) {
-      hasChanges = true;
+      return true;
     }
 
-    return hasChanges;
+    return false;
   };
+  useEffect(() => {
+    return () => {
+      // Cleanup image URL when component unmounts
+      if (formData.bannerImagePreview) {
+        URL.revokeObjectURL(formData.bannerImagePreview);
+      }
+    };
+  }, []);
 
   const specialCharsRegex = /[<>\/\{\}\[\]\(\)\$%@\|`~]/;
   const tomorrow = new Date();
@@ -92,8 +103,8 @@ console.log("Event data is",exhibitionData)
       // For all other fields, use the original special character check
       if (specialCharsRegex.test(value)) {
         newErrors[name] = "Special characters are not allowed";
-      } else if (value.length > 50) {
-        newErrors[name] = "Maximum 50 characters allowed";
+      } else if (value.length > 500) {
+        newErrors[name] = "Maximum 500 characters allowed";
       } else {
         delete newErrors[name];
       }
@@ -105,12 +116,14 @@ console.log("Event data is",exhibitionData)
   useEffect(() => {
     if (exhibitionData) {
       const [timeFrom, timeTo] = exhibitionData.time
-        ? exhibitionData.time.split(" - ")
+        ? exhibitionData.time.split("-")
         : ["", ""];
 
       setFormData({
         title: exhibitionData.title || "",
-        description: exhibitionData.description || "",
+        description1: exhibitionData.description1 || "",
+        description2: exhibitionData.description2 || "",
+        description3: exhibitionData.description3 || "",
         link: exhibitionData.link || "",
         location: exhibitionData.location || "",
         fromDate: formatDate(exhibitionData.schedule?.fromDate) || "",
@@ -118,7 +131,12 @@ console.log("Event data is",exhibitionData)
         timeFrom: timeFrom || "",
         timeTo: timeTo || "",
         status: exhibitionData.status || "",
+        bannerImage: exhibitionData.bannerImage || [],
       });
+
+      //   console.log("Form data after time change is",formData)
+      //   console.log("From time",timeFrom)
+      //   console.log("To time",timeTo)
     }
   }, [exhibitionData]);
 
@@ -137,8 +155,14 @@ console.log("Event data is",exhibitionData)
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
+      // Create URL for preview
+      const imageUrl = URL.createObjectURL(file);
       setFormData((prev) => {
-        const updatedData = { ...prev, bannerImage: file };
+        const updatedData = {
+          ...prev,
+          bannerImage: file,
+          bannerImagePreview: imageUrl, // Add this for preview
+        };
         setIsModified(compareFormData(updatedData, exhibitionData));
         return updatedData;
       });
@@ -148,15 +172,51 @@ console.log("Event data is",exhibitionData)
     // Basic field validation
     const requiredFields = [
       "title",
-      "description",
+      "description1",
+      "description2",
+      "description3",
       "link",
       "location",
       "fromDate",
       "toDate",
+      "bannerImage",
     ];
-    const hasAllRequiredFields = requiredFields.every(
-      (field) => formData[field] && formData[field].trim() !== ""
-    );
+
+    const hasAllRequiredFields = requiredFields.every((field) => {
+      const value = formData[field];
+      return value && (typeof value === "string" ? value.trim() !== "" : true);
+    });
+
+    // Get original dates
+    const originalFromDate = exhibitionData?.schedule?.fromDate?.split("T")[0];
+    const originalToDate = exhibitionData?.schedule?.toDate?.split("T")[0];
+
+    // Only validate dates against today if they were changed
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (formData.fromDate !== originalFromDate) {
+      const fromDate = new Date(formData.fromDate);
+      if (fromDate < today) {
+        return false;
+      }
+    }
+
+    if (formData.toDate !== originalToDate) {
+      const toDate = new Date(formData.toDate);
+      if (toDate < today) {
+        return false;
+      }
+    }
+
+    // Always validate that toDate is not before fromDate
+    if (formData.fromDate && formData.toDate) {
+      const fromDate = new Date(formData.fromDate);
+      const toDate = new Date(formData.toDate);
+      if (toDate < fromDate) {
+        return false;
+      }
+    }
 
     // Time validation
     const validateTime = (time) => {
@@ -167,19 +227,20 @@ console.log("Event data is",exhibitionData)
       return !isNaN(hours) && !isNaN(minutes) && ["AM", "PM"].includes(period);
     };
 
-    const isTimeValid =
+    const hasValidTimes =
       validateTime(formData.timeFrom) && validateTime(formData.timeTo);
 
     // Validate time range if dates are the same
-    let isTimeRangeValid = true;
-    if (formData.fromDate === formData.toDate && isTimeValid) {
+    if (formData.fromDate === formData.toDate && hasValidTimes) {
       const fromTime = convertTo24Hour(
         ...formData.timeFrom.replace(/(AM|PM)/, " $1").split(/[:\ ]/)
       );
       const toTime = convertTo24Hour(
         ...formData.timeTo.replace(/(AM|PM)/, " $1").split(/[:\ ]/)
       );
-      isTimeRangeValid = fromTime < toTime;
+      if (fromTime >= toTime) {
+        return false;
+      }
     }
 
     // Link validation
@@ -187,35 +248,126 @@ console.log("Event data is",exhibitionData)
 
     return (
       hasAllRequiredFields &&
-      isTimeValid &&
-      isTimeRangeValid &&
+      hasValidTimes &&
       isLinkValid &&
       Object.keys(errors).length === 0
     );
+  };
+
+  const updateEvent = async (formData) => {
+    console.log("Inside updateEvent");
+    console.log("Hardcoded ID:", "678b882c21a09a3212546f5b");
+    console.log("FormData object:", formData);
+
+    // Convert formData object to a plain JSON object
+    const jsonData = Object.fromEntries(formData.entries());
+    console.log("JSON data:", jsonData);
+
+    try {
+      const response = await fetch(
+        `${config.baseUrl}/api/v1/event/update/${exhibitionData._id}`,
+        {
+          method: "PUT",
+          body: formData, // Convert JSON object to a string
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      console.log("Fetch response:", response);
+
+      if (!response.ok) {
+        const errorDetails = await response.text();
+        console.error("Server error:", errorDetails);
+        throw new Error("Failed to update event");
+      }
+
+      const data = await response.json();
+      console.log("Response data:", data);
+      return data;
+    } catch (error) {
+      console.error("Error during fetch:", error);
+      toast.error("Error updating event");
+      throw error;
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!isFormValid()) return;
 
+    // Create a new FormData object for changed fields only
     const formDataToSubmit = new FormData();
-    for (const [key, value] of Object.entries(formData)) {
-      if (value instanceof File) {
-        formDataToSubmit.append(key, value); // Append the file if it's a file
-      } else {
-        formDataToSubmit.append(key, value);
+
+    // Get original data for comparison
+    const originalData = {
+      title: exhibitionData.title || "",
+      description1: exhibitionData.description1 || "",
+      description2: exhibitionData.description2 || "",
+      description3: exhibitionData.description3 || "",
+      link: exhibitionData.link || "",
+      location: exhibitionData.location || "",
+      fromDate: formatDate(exhibitionData.schedule?.fromDate) || "",
+      toDate: formatDate(exhibitionData.schedule?.toDate) || "",
+      timeFrom: exhibitionData.time?.split("-")[0] || "",
+      timeTo: exhibitionData.time?.split("-")[1] || "",
+    };
+
+    // Compare and append only changed fields
+    Object.entries(formData).forEach(([key, value]) => {
+      // Handle banner image separately
+      if (key === "bannerImage") {
+        if (value instanceof File) {
+          formDataToSubmit.append(key, value);
+        }
+        return;
       }
+
+      // Skip status field
+      if (key === "status") return;
+
+      // Skip bannerImagePreview field
+      if (key === "bannerImagePreview") return;
+
+      // For all other fields, compare with original data
+      const originalValue = originalData[key];
+      const currentValue = value?.toString().trim() || "";
+      const originalValueTrimmed = originalValue?.toString().trim() || "";
+
+      if (currentValue !== originalValueTrimmed) {
+        formDataToSubmit.append(key, currentValue);
+      }
+    });
+
+    // Handle merging timeFrom and timeTo fields
+    const timeFrom = formDataToSubmit.get("timeFrom") || originalData.timeFrom;
+    const timeTo = formDataToSubmit.get("timeTo") || originalData.timeTo;
+
+    if (timeFrom || timeTo) {
+      const combinedTime = `${timeFrom}-${timeTo}`;
+      formDataToSubmit.set("time", combinedTime);
+      formDataToSubmit.delete("timeFrom");
+      formDataToSubmit.delete("timeTo");
+    }
+
+    console.log("Final FormData content:");
+    for (const pair of formDataToSubmit.entries()) {
+      console.log(`${pair[0]}: ${pair[1]}`);
     }
 
     setIsSubmitting(true);
-    const loadingToast = toast.loading("Submitting...");
 
     try {
       await updateEvent(formDataToSubmit);
       toast.success("Event updated successfully!");
       onClose(); // Close modal on success
+      // Call the refresh function passed as a prop
+      if (onRefresh) {
+        onRefresh(); // Trigger refresh
+      }
     } catch (error) {
-      toast.error("Failed to update event");
+      toast.error(`${error}`);
     } finally {
       setIsSubmitting(false);
     }
@@ -247,9 +399,7 @@ console.log("Event data is",exhibitionData)
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
-                  <label className="block text-white font-medium">
-                    Title
-                  </label>
+                  <label className="block text-white font-medium">Title</label>
                   <input
                     type="text"
                     name="title"
@@ -265,24 +415,58 @@ console.log("Event data is",exhibitionData)
 
                 <div className="space-y-2">
                   <label className="block text-white font-medium">
-                    Description
+                    Description1
                   </label>
                   <textarea
-                    name="description"
-                    value={formData.description}
+                    name="description1"
+                    value={formData.description1}
                     onChange={handleChange}
                     className="w-full px-3 py-2 border adminFieldInput focus:outline-none focus:ring-2 "
                     placeholder="Enter event description"
                   />
-                  {errors.description && (
-                    <p className="text-red-500 text-sm">{errors.description}</p>
+                  {errors.description1 && (
+                    <p className="text-red-500 text-sm">
+                      {errors.description1}
+                    </p>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  <label className="block text-white font-medium">
+                    Description2
+                  </label>
+                  <textarea
+                    name="description2"
+                    value={formData.description2}
+                    onChange={handleChange}
+                    className="w-full px-3 py-2 border adminFieldInput focus:outline-none focus:ring-2 "
+                    placeholder="Enter event description"
+                  />
+                  {errors.description2 && (
+                    <p className="text-red-500 text-sm">
+                      {errors.description2}
+                    </p>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  <label className="block text-white font-medium">
+                    Description3
+                  </label>
+                  <textarea
+                    name="description3"
+                    value={formData.description3}
+                    onChange={handleChange}
+                    className="w-full px-3 py-2 border adminFieldInput focus:outline-none focus:ring-2 "
+                    placeholder="Enter event description"
+                  />
+                  {errors.description3 && (
+                    <p className="text-red-500 text-sm">
+                      {errors.description3}
+                    </p>
                   )}
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-white font-medium">
-                    Link
-                  </label>
+                  <label className="block text-white font-medium">Link</label>
                   <input
                     type="text"
                     name="link"
@@ -323,7 +507,7 @@ console.log("Event data is",exhibitionData)
                       name="fromDate"
                       value={formData.fromDate}
                       onChange={handleChange}
-                      min={minDate}
+                      //min={minDate}
                       className="w-full px-3 py-2 adminFieldInput focus:outline-none focus:ring-2 "
                     />
                   </div>
@@ -394,10 +578,12 @@ console.log("Event data is",exhibitionData)
                     Banner Image (Format allowed: PNG, JPG, JPEG)
                   </label>
                   <div className="relative group w-40 h-40 border-2 border-dashed flex items-center justify-center rounded-lg overflow-hidden">
-                    {selectedImage ? (
+                    {formData.bannerImage ? (
                       <>
                         <img
-                          src={selectedImage}
+                          src={
+                            formData.bannerImagePreview || formData.bannerImage
+                          }
                           alt="Selected"
                           className="w-full h-full object-cover"
                         />
@@ -406,7 +592,7 @@ console.log("Event data is",exhibitionData)
                           onClick={() =>
                             document.getElementById("fileInput").click()
                           }
-                          className="absolute bottom-2 right-2 bg-gray-800 text-white p-1 rounded-full "
+                          className="absolute bottom-2 right-2 bg-gray-800 text-white p-1 rounded-full cursor-not-allowed opacity-50"
                           aria-label="Edit Image"
                         >
                           ✏️
@@ -414,9 +600,7 @@ console.log("Event data is",exhibitionData)
                       </>
                     ) : (
                       <div className="flex items-center justify-center w-full h-full">
-                        <span className="text-white text-3xl font-bold">
-                          +
-                        </span>
+                        <span className="text-white text-3xl font-bold">+</span>
                       </div>
                     )}
                     <input
@@ -441,7 +625,7 @@ console.log("Event data is",exhibitionData)
                       ? "bg-gray-400 cursor-not-allowed"
                       : isSubmitting
                       ? "bg-blue-500 cursor-wait"
-                      : "bg-gray-800"
+                      : "bg-primary"
                   }`}
                 >
                   {isSubmitting ? "Submitting..." : "Update Event"}

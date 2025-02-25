@@ -10,8 +10,8 @@ import {
 
 const ContactLocation = () => {
   return (
-    <div className="isolate_container space-y-6">
-      <h1 className="text-center heading">OUR LOCATIONS</h1>
+    <div className="isolate_container space-y-24">
+      <h1 className="text-center heading font-black">OUR LOCATIONS</h1>
       <div className="flex container_difference flex-col lg:flex-row ">
         {/* Pakistan Office */}
         <div className="flex flex-col md:flex-row   items-center w-full lg:w-1/2 justify-between container_difference">
@@ -23,7 +23,7 @@ const ContactLocation = () => {
             />
           </div>
           <div className="flex flex-col justify-center space-y-2 md:w-1/2 h-full">
-            <h2 className="subheading2 inline-block border-b-[2px] border-primary text-center md:text-left">
+            <h2 className="subheading2 font-black inline-block border-b-[3px] border-primary text-center md:text-left">
               Pakistan Office
             </h2>
             
@@ -63,11 +63,12 @@ const ContactLocation = () => {
 
 
             <div className="flex">
-              <FaMapMarkerAlt className="mr-4 w-6 h-6 text-primary" />
+              <FaMapMarkerAlt className="mr-4 w-5 h-6 text-primary" />
               <p className="flex-wrap">
               16 km Raiwind Rd, Kot Araian, Lahore, Punjab
               </p>
             </div>
+            
           </div>
         </div>
 
@@ -81,8 +82,8 @@ const ContactLocation = () => {
             />
           </div>
           <div className="flex flex-col justify-center space-y-2 md:w-1/2 h-full">
-            <h2 className="subheading2 inline-block border-b-[2px] border-primary text-center md:text-left">
-              Dubai Office
+            <h2 className="subheading2 font-black inline-block border-b-[3px] border-primary text-center md:text-left">
+              UAE Office
             </h2>
             
             <div className="flex">
@@ -120,11 +121,13 @@ const ContactLocation = () => {
 
 
 
+           
+
+            
             <div className="flex">
-              <FaMapMarkerAlt className="mr-4 w-6 h-6 text-primary" />
+              <FaMapMarkerAlt className="mr-4 w-5 lg:w-6 h-6 text-primary" />
               <p className="flex-wrap">
-                Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba, Dubai,
-                U.A.E.
+              Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba, Dubai
               </p>
             </div>
           </div>

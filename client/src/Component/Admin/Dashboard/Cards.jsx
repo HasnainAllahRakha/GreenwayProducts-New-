@@ -17,43 +17,43 @@ const MetricCard = ({
 	return (
 		<div className="bg-white rounded-xl p-4 shadow-sm w-full max-w-xs md:max-w-sm lg:max-w-md">
 			<div className="flex flex-col">
-				<div className="flex items-center justify-between mb-3">
+				<div className="flex items-center  mb-3">
 					<div className={`${bgColor} rounded-lg p-2.5`}>
 						<Icon className="w-5 h-5 text-white" />
 					</div>
-					<h3 className="text-slate-600 text-base">{title}</h3>
+					<h3 className="text-slate-600 subheading3 text-left pl-4">{title}</h3>
 				</div>
 
 				{error ? (
-					<p className="text-red-500 text-base">{error}</p>
+					<p className="text-red-500 subheading2">{error}</p>
 				) : (
 					<>
 						<div className="mb-2 flex justify-end">
-							<p className="text-2xl font-bold text-slate-800">
+							<p className="subheading2 font-bold text-slate-800">
 								{value ?? "null"}
 							</p>
 						</div>
-						<div className="flex items-center justify-between">
+						<div className="flex items-center justify-between content">
 							{active !== undefined && (
-								<div className="flex items-center gap-1 text-green-500 text-sm">
+								<div className="flex items-center gap-1 text-green-500 ">
 									<div className="w-2 h-2 rounded-full bg-green-500" />
 									Active: {active}
 								</div>
 							)}
 							{inactive !== undefined && (
-								<div className="flex items-center gap-1 text-red-500 text-sm">
+								<div className="flex items-center gap-1 text-red-500 ">
 									<div className="w-2 h-2 rounded-full bg-red-500" />
 									Inactive: {inactive}
 								</div>
 							)}
 							{completed !== undefined && (
-								<div className="flex items-center gap-1 text-green-500 text-sm">
+								<div className="flex items-center gap-1 text-green-500">
 									<div className="w-2 h-2 rounded-full bg-green-500" />
 									Completed: {completed}
 								</div>
 							)}
 							{pending !== undefined && (
-								<div className="flex items-center gap-1 text-yellow-500 text-sm">
+								<div className="flex items-center gap-1 text-yellow-500 ">
 									<div className="w-2 h-2 rounded-full bg-yellow-500" />
 									Pending: {pending}
 								</div>

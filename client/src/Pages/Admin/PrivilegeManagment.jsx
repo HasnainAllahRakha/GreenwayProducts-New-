@@ -121,8 +121,8 @@ const PrivilegeManagement = () => {
   };
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
+      <div className="flex justify-between items-center mb-6 content">
+        <h2 className="subheading2 font-semibold text-gray-700">
           Role Privileges
         </h2>
         <div className="flex items-center gap-2">
@@ -150,26 +150,26 @@ const PrivilegeManagement = () => {
         <Loader />
       ) : (
         <div className="w-full overflow-x-auto">
-          <table className="w-full text-sm sm:text-base table-auto">
+          <table className="w-full content table-auto">
             <thead>
-              <tr className="text-center text-gray-500 border-b text-[12px]">
-                <th className="pb-4 font-medium">Role</th>
-                <th className="pb-4 font-medium">Blog</th>
-                <th className="pb-4 font-medium">Quotes</th>
-                <th className="pb-4 font-medium">Category</th>
-                <th className="pb-4 font-medium">Sub-Category</th>
-                <th className="pb-4 font-medium">Products</th>
-                <th className="pb-4 font-medium">Exhibition</th>
-                <th className="pb-4 font-medium">Status</th>
+              <tr className="text-center text-gray-500 border-b content ">
+                <th className="pb-4 font-semibold text-left">Role</th>
+                <th className="pb-4 font-semibold">Blog</th>
+                <th className="pb-4 font-semibold">Quotes</th>
+                <th className="pb-4 font-semibold">Category</th>
+                <th className="pb-4 font-semibold">Sub-Category</th>
+                <th className="pb-4 font-semibold">Products</th>
+                <th className="pb-4 font-semibold">Event</th>
+                <th className="pb-4 font-semibold ">Status</th>
               </tr>
             </thead>
             <tbody>
               {currentPrivileges.map((privilege) => (
                 <tr
                   key={privilege._id}
-                  className="border-b text-center border-gray-100 text-[12px]"
+                  className="border-b text-center border-gray-100 content"
                 >
-                  <td className="py-4 text-gray-600 font-semibold">
+                  <td className="py-4 text-gray-600 text-left">
                     {privilege.role}
                   </td>
                   {[
@@ -178,7 +178,7 @@ const PrivilegeManagement = () => {
                     { name: "Category", key: "category" },
                     { name: "Sub-Category", key: "subCategory" },
                     { name: "Products", key: "product" },
-					{ name: "Exhibitions", key: "exhibition" },
+                    { name: "Event", key: "event" },
                   ].map((entity) => (
                     <td key={entity.name} className="py-4">
                       {Object.keys(privilege.permissions[entity.key] || {})
@@ -233,7 +233,7 @@ const PrivilegeManagement = () => {
         </div>
       )}
 
-      <div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
+      <div className="flex justify-between items-center mt-4 content font-semibold">
         <div className="text-gray-500">
           Showing {indexOfFirstItem + 1} to{" "}
           {Math.min(indexOfLastItem, filteredPrivileges.length)} of{" "}

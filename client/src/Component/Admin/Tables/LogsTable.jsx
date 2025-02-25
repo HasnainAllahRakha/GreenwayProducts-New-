@@ -97,39 +97,41 @@ const LogsTable = () => {
     if (!log) return null;
 
     return (
-      <tr key={log._id} className="border-b border-gray-100 text-[12px]">
-        <td className="py-4 text-gray-600 truncate border-r">
+      <tr key={log._id} className="border-b border-gray-100 content">
+          <td className="py-4 text-gray-600 truncate ">
+          {log.username || "-"}
+        </td>
+        <td className="py-4 text-gray-600 truncate ">
           {log.method || "-"}
         </td>
-        <td className="py-4 text-gray-600 truncate border-r">
+        <td className="py-4 text-gray-600 truncate ">
           {log.route
             ? log.route.length > 10
               ? `${log.route.slice(0, 10)}...`
               : log.route
             : "-"}
         </td>
-        <td className="py-4 text-gray-600 truncate border-r">
+        <td className="py-4 text-gray-600 truncate ">
           {log.user
             ? log.user.length > 10
               ? `${log.user.slice(0, 10)}...`
               : log.user
             : "-"}
         </td>
-        <td className="py-4 text-gray-600 truncate border-r">
-          {log.ip || "-"}
-        </td>
-        <td className="py-4 text-gray-600 truncate border-r">
-          {log.username || "-"}
-        </td>
-        <td className="py-4 text-gray-600 truncate border-r">
+        <td className="py-4 text-gray-600 truncate ">
           {formatDate(log.timestamp)?.length > 10
             ? `${formatDate(log.timestamp).slice(0, 10)}...`
             : formatDate(log.timestamp) || "-"}
         </td>
-        <td className="py-4 text-gray-600 truncate border-r">
+        <td className="py-4 text-gray-600 truncate text-center">
+          {log.ip || "-"}
+        </td>
+      
+       
+        <td className="py-4 text-gray-600 truncate text-center">
           {log.statusCode || "-"}
         </td>
-        <td className="py-4">
+        <td className="py-4 text-center">
           <button
             onClick={() => openModal(log)}
             className="px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2"
@@ -142,9 +144,9 @@ const LogsTable = () => {
   };
 
   return (
-    <div className="p-6 bg-white rounded-xl shadow-sm">
+    <div className="p-6 bg-white rounded-xl shadow-sm content">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
+        <h2 className="subheading2 font-semibold text-gray-700">
           Server Logs
         </h2>
         {/* Add search input if needed */}
@@ -154,17 +156,19 @@ const LogsTable = () => {
         <Loader />
       ) : (
         <div className="w-full overflow-x-auto">
-          <table className="w-full min-w-[900px] text-sm sm:text-base table-auto">
+          <table className="w-full min-w-[900px] content table-auto">
             <thead>
-              <tr className="text-left text-gray-500 border-b text-[12px]">
-                <th className="pb-4 font-medium">Method</th>
-                <th className="pb-4 font-medium">Route</th>
-                <th className="pb-4 font-medium">User Agent</th>
-                <th className="pb-4 font-medium">IP Address</th>
-                <th className="pb-4 font-medium">UserName</th>
-                <th className="pb-4 font-medium">Timestamp</th>
-                <th className="pb-4 font-medium">Status Code</th>
-                <th className="pb-4 font-medium">Actions</th>
+              <tr className="text-left text-gray-500 border-b content">
+              <th className="pb-4 font-semibold">User Name</th>
+                <th className="pb-4 font-semibold">Method</th>
+                <th className="pb-4 font-semibold">Route</th>
+                <th className="pb-4 font-semibold">User Agent</th>
+                <th className="pb-4 font-semibold">Timestamp</th>
+                <th className="pb-4 font-semibold text-center">IP Address</th>
+               
+              
+                <th className="pb-4 font-semibold text-center">Status Code</th>
+                <th className="pb-4 font-semibold text-center">Actions</th>
               </tr>
             </thead>
             <tbody>{logs.map(renderTableRow)}</tbody>
@@ -172,7 +176,7 @@ const LogsTable = () => {
         </div>
       )}
 
-      <div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
+      <div className="flex justify-between items-center mt-4 content font-semibold">
         <div className="text-gray-500">
           {loading ? (
             ""
@@ -215,8 +219,8 @@ const LogsTable = () => {
 
       {isModalOpen && selectedUser && (
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
-            <h2 className="text-xl font-semibold mb-4">User Details</h2>
+          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto content">
+            <h2 className="subheading2  font-semibold mb-4">User Details</h2>
             <div className="mb-4">
               <strong>Method:</strong> {selectedUser.method || "-"}
             </div>
@@ -227,19 +231,21 @@ const LogsTable = () => {
               <strong>User Agent:</strong> {selectedUser.user || "-"}
             </div>
             <div className="mb-4">
-              <strong>Username:</strong> {selectedUser.username || "-"}
+              <strong>User Name:</strong> {selectedUser.username || "-"}
             </div>
             <div className="mb-4">
               <strong>Timestamp:</strong>{" "}
               {formatDate(selectedUser.timestamp) || "-"}
             </div>
+            <div className="flex justify-end gap-2">
             <button
               onClick={closeModal}
-              className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+              className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition-colors"
               type="button" // Add explicit button type
             >
               Close
             </button>
+            </div>
           </div>
         </div>
       )}

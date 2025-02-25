@@ -175,7 +175,7 @@ const ProfileModal = ({
     isProfileModalOpen && (
       <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
         <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md sm:max-w-sm lg:max-w-lg overflow-y-auto max-h-full">
-          <h2 className="text-lg lg:text-xl font-bold mb-4 text-center">
+          <h2 className="subheading1 font-bold mb-4 text-center">
             User Profile
           </h2>
           <div className="flex flex-col gap-4">
@@ -189,13 +189,13 @@ const ProfileModal = ({
               { label: "Dob", field: "dateOfBirth" },
             ].map(({ label, field }) => (
               <div key={field}>
-                <label className="block text-gray-700 text-sm lg:text-base">
+                <label className="block text-gray-700 content">
                   {label}
                 </label>
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
-                    className={`border rounded-md p-2 w-full text-sm lg:text-base ${
+                    className={`border rounded-md p-2 w-full content ${
                       !["email", "contactNumber", "address"].includes(field)
                         ? "bg-gray-100 text-gray-600 cursor-default"
                         : errors[field]

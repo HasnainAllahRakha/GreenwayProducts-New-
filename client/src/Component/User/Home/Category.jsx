@@ -16,7 +16,7 @@ export function Category({ shouldDisplay }) {
 
   const updateCategoriesPerPage = () => {
 	if (window.innerWidth <= 425) setCategoriesPerPage(1);
-	else if (window.innerWidth <= 768) setCategoriesPerPage(2);
+	else if (window.innerWidth <= 768) setCategoriesPerPage(1);
 	else if (window.innerWidth <= 1024) setCategoriesPerPage(3);
 	else setCategoriesPerPage(4);
   };
@@ -126,7 +126,7 @@ export function Category({ shouldDisplay }) {
 
   return (
     <div className="child_container space-y-6">
-      <h2 className="text-center heading">OUR CATEGORIES</h2>
+      <h2 className="text-center heading font-black">OUR CATEGORIES</h2>
 
       {loading ? (
         <Loader />
@@ -134,7 +134,7 @@ export function Category({ shouldDisplay }) {
         <div className="w-full flex justify-between items-center">
           <button
             onClick={handlePrev}
-            className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
+            className=" button-gradient hover:reverse-button-gradient font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
           >
             ❮
           </button>
@@ -149,7 +149,7 @@ export function Category({ shouldDisplay }) {
                     state: { categoryData: item }, // Pass all data here
                   });
                 }}
-                className="h-48 rounded-full border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
+                className="h-48 rounded-full w-48 border-2 border-gray flex items-center justify-center bg-gray-100 overflow-hidden focus:outline-none"
               >
                 <img
                   src={`${item.image}`}
@@ -169,7 +169,7 @@ export function Category({ shouldDisplay }) {
           ))}
 		   <button
             onClick={handleNext}
-            className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
+            className=" button-gradient hover:reverse-button-gradient transition-all duration-300 font-bold py-2 px-4 rounded-full text-white w-12 h-12"
           >
             ❯
           </button>

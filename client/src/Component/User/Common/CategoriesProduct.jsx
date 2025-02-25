@@ -134,9 +134,9 @@ const ProductCards = ({ categoryId, check }) => {
   }
 
   return (
-    <div className="child_container space-y-6 ">
-      <div className="flex justify-center items-center sm:py-4 py-2 bg-[#edf8ff] w-full p-0">
-        <h2 className="heading text-center text-gray-800 uppercase">
+    <div className="isolate_container space-y-6 ">
+      <div className="flex justify-center items-center sm:py-4 py-2 bg-[#f7f7f7] rounded-xl w-full p-0">
+        <h2 className="heading font-black text-center text-gray-800 uppercase">
           Products
         </h2>
       </div>
@@ -209,7 +209,7 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
 
   return (
     <div
-      className="bg-white rounded-lg overflow-hidden transition-shadow duration-300"
+      className="bg-[#f7f7f7] rounded-lg overflow-hidden transition-shadow duration-300"
       style={{
         boxShadow: isHovered
           ? "0 6px 14px rgba(0, 0, 0, 0.2)" // Black shadow when hovered
@@ -219,7 +219,7 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image Container */}
-      <div className="flex items-center justify-center sm:h-[300px] h-[250px] relative overflow-hidden ">
+      <div className="flex items-center justify-center sm:h-[400px] h-[350px] relative overflow-hidden  ">
         <img
           src={`${product.images[0]}`}
           alt={product.name}
@@ -228,6 +228,12 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
           } w-full h-full object-contain`}
           onError={(e) => (e.target.src = noImage)}
         />
+         {/* Overlay Image */}
+         <img
+          src="/User/Home/PremiumCollection/bg.svg"
+          alt="Overlay Effect"
+          className="absolute -bottom-24  left-0 w-full object-contain z-10 pointer-events-none"
+        />
 
         {/* Overlay and Buttons on Hover */}
         {isHovered && (
@@ -235,16 +241,16 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
             <button
               onClick={() => {
                 // console.log("Navigating to /contactus");
-                navigate("/contactus"); // Use navigate here
+                navigate("/contact"); // Use navigate here
               }}
-              className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:bg-primary hover:text-white transition duration-300"
+              className="bg-white text-text rounded-md font-medium py-2 px-4 mb-2 w-48 hover:reverse-button-gradient hover:text-white transition duration-300"
             >
               GET QUOTE
             </button>
 
             <button
               onClick={() => handleOpenModal(product)} // Open modal here
-              className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:bg-primary hover:text-white transition duration-300"
+              className="bg-white text-text font-medium py-2 px-4 rounded-md w-48 hover:reverse-button-gradient hover:text-white transition duration-300"
             >
               QUICK VIEW
             </button>
@@ -253,7 +259,7 @@ const ProductCard = ({ product, handleOpenModal, navigate }) => {
       </div>
 
       {/* Product Name and Capacity */}
-      <div className="p-4 bg-primary/5 h-full text-text">
+      <div className="p-4 bg-white h-full text-gray-800">
         <h3 className="content text-center">
           {product.name}
         </h3>

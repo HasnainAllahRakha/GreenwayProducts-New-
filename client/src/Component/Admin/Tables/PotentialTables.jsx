@@ -99,7 +99,7 @@ const PotentialTables = () => {
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
+        <h2 className="subheading2 font-semibold text-gray-700">
           Potential Customers
         </h2>
         <div className="flex items-center gap-2 mr-0">
@@ -116,31 +116,33 @@ const PotentialTables = () => {
         <Loader />
       ) : (
         <div className="w-full overflow-x-auto">
-          <table className="w-full text-sm sm:text-base table-auto">
+          <table className="w-full content table-auto">
             <thead>
-              <tr className="text-center text-gray-500 border-b text-[12px]">
-                <th className="pb-4 font-medium text-left">Email</th>
-                <th className="pb-4 font-medium">Engaged At</th>
-                <th className="pb-4 font-medium">Visit Count</th>
-                <th className="pb-4 font-medium">Source</th>
+              <tr className="text-center text-gray-500 border-b ">
+                <th className="pb-4 font-semibold text-left">Email</th>
+                <th className="pb-4 font-semibold text-left">Engaged At</th>
+               
+                <th className="pb-4 font-semibold text-left">Source</th>
+                <th className="pb-4 font-semibold ">Visit Count</th>
               </tr>
             </thead>
             <tbody>
               {currentPotentialCustomers.map((customer) => (
                 <tr
                   key={customer._id}
-                  className="border-b text-center border-gray-100 text-[12px]"
+                  className="border-b text-center border-gray-100 content"
                 >
                   <td className="py-4 text-gray-600 text-left">
                     {customer.email}
                   </td>
-                  <td className="py-4 text-gray-600">
+                  <td className="py-4 text-gray-600 text-left">
                     {formatDate(customer.createdAt)}
                   </td>
-                  <td className="py-4 text-gray-600">{customer.visitCount}</td>
-                  <td className="py-4 text-gray-600 capitalize">
+                 
+                  <td className="py-4 text-gray-600 capitalize text-left">
                     {customer.source}
                   </td>
+                  <td className="py-4 text-gray-600">{customer.visitCount}</td> 
                 </tr>
               ))}
             </tbody>
@@ -149,7 +151,7 @@ const PotentialTables = () => {
       )}
 
       {/* Pagination */}
-      <div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
+      <div className="flex justify-between items-center mt-4 font-semibold content">
         <div className="text-gray-500">
           Showing {indexOfFirstCustomer + 1} to{" "}
           {Math.min(indexOfLastCustomer, filteredPotentialCustomers.length)} of{" "}

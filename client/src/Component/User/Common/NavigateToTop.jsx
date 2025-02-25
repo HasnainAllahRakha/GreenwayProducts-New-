@@ -42,7 +42,7 @@ const NavigateToTop = () => {
     <div className="fixed bottom-20 right-8 z-50">
       <button
         onClick={handleScroll}
-        className="bg-primary text-white p-3 rounded-full shadow-lg hover:bg-primary transition"
+        className="bg-gray-800 text-white p-3 rounded-full shadow-xl hover:bg-gray-700 transition"
         aria-label={isAtTop ? <ArrowDownCircleIcon /> : <ArrowUpCircleIcon />}
       >
         {isAtTop ? (

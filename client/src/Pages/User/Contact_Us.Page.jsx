@@ -20,7 +20,7 @@ const ContactUs = () => {
     <>
       <TopContent
         backgroundImage={MobilePhone}
-        headingText="CONTACT US"
+        headingText="CONTACT"
         breadcrumbText="/ContactUs"
       />
       <RightContent items={contactUs} image1={factory3} />

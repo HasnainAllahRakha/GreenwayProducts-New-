@@ -3,7 +3,7 @@ import { toast } from "react-toastify";
 import TimeSelection from "./TimeSelection";
 import { X } from "lucide-react";
 import config from "../../../../Config/config";
-const EventForm = ({ isOpen, onClose, children }) => {
+const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
   if (!isOpen) return null;
   const [formData, setFormData] = useState({
     title: "",
@@ -41,18 +41,15 @@ const EventForm = ({ isOpen, onClose, children }) => {
       formData.delete("timeFrom"); // Optional: Remove timeFrom
       formData.delete("timeTo"); // Optional: Remove timeTo
     }
-    console.log("Form data is",formData);
+    console.log("Form data is", formData);
     try {
-      const response = await fetch(
-        `${config.baseUrl}/api/v1/event/create`,
-        {
-          method: "POST",
-          body: formData,
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await fetch(`${config.baseUrl}/api/v1/event/create`, {
+        method: "POST",
+        body: formData,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       if (!response.ok) {
         throw new Error("Failed to create event");
@@ -84,8 +81,8 @@ const EventForm = ({ isOpen, onClose, children }) => {
       // For all other fields, use the original special character check
       if (specialCharsRegex.test(value)) {
         newErrors[name] = "Special characters are not allowed";
-      } else if (value.length > 50) {
-        newErrors[name] = "Maximum 50 characters allowed";
+      } else if (value.length > 500) {
+        newErrors[name] = "Maximum 500 characters allowed";
       } else {
         delete newErrors[name];
       }
@@ -218,6 +215,8 @@ const EventForm = ({ isOpen, onClose, children }) => {
         timeFrom: "",
         timeTo: "",
       });
+
+      onAddexhibition();
     } catch (error) {
       toast.update(loadingToast, {
         render: "Failed to create event",
@@ -259,7 +258,7 @@ const EventForm = ({ isOpen, onClose, children }) => {
                     name="title"
                     value={formData.title}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-gray-700 focus:outline-none focus:ring-2 "
+                    className="w-full px-3 py-2 bg-gray-700 text-white border"
                     placeholder="Enter event title"
                   />
                   {errors.title && (
@@ -275,7 +274,7 @@ const EventForm = ({ isOpen, onClose, children }) => {
                     name="description1"
                     value={formData.description1}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border bg-gray-700 focus:outline-none focus:ring-2 "
+                    className="w-full px-3 py-2 border bg-gray-700 text-white "
                     placeholder="Enter event description"
                   />
                   {errors.description1 && (
@@ -292,7 +291,7 @@ const EventForm = ({ isOpen, onClose, children }) => {
                     name="description2"
                     value={formData.description2}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border bg-gray-700 focus:outline-none focus:ring-2 "
+                    className="w-full px-3 py-2 border bg-gray-700 text-white"
                     placeholder="Enter event description"
                   />
                   {errors.description2 && (
@@ -309,7 +308,7 @@ const EventForm = ({ isOpen, onClose, children }) => {
                     name="description3"
                     value={formData.description3}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border bg-gray-700 focus:outline-none focus:ring-2 "
+                    className="w-full px-3 py-2 border bg-gray-700  text-white"
                     placeholder="Enter event description"
                   />
                   {errors.description3 && (
@@ -326,7 +325,7 @@ const EventForm = ({ isOpen, onClose, children }) => {
                     name="link"
                     value={formData.link}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-gray-700 focus:outline-none focus:ring-2 "
+                    className="w-full px-3 py-2 bg-gray-700 border text-white"
                     placeholder="https://example.com"
                   />
                   {errors.link && (
@@ -343,7 +342,7 @@ const EventForm = ({ isOpen, onClose, children }) => {
                     name="location"
                     value={formData.location}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border bg-gray-700 focus:outline-none focus:ring-2 "
+                    className="w-full px-3 py-2 border bg-gray-700  text-white"
                     placeholder="Enter event location"
                   />
                   {errors.location && (
@@ -362,7 +361,7 @@ const EventForm = ({ isOpen, onClose, children }) => {
                       value={formData.fromDate}
                       onChange={handleChange}
                       min={minDate}
-                      className="w-full px-3 py-2 bg-gray-700 focus:outline-none focus:ring-2 "
+                      className="w-full px-3 py-2 bg-gray-700  border text-white"
                     />
                   </div>
 
@@ -382,7 +381,7 @@ const EventForm = ({ isOpen, onClose, children }) => {
                               .split("T")[0]
                           : minDate
                       }
-                      className="w-full px-3 py-2 bg-gray-700 focus:outline-none focus:ring-2 "
+                      className="w-full px-3 py-2 bg-gray-700  border text-white"
                     />
                   </div>
                 </div>

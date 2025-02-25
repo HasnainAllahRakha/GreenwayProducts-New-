@@ -1,223 +1,164 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { FaFacebookF, FaInstagram, FaLinkedinIn,FaYoutube,FaTiktok } from "react-icons/fa";
+import { X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import footerLogo from "/User/Common/NavigatorLogo.svg";
-import bgHeader from "/User/Navbar/bgHeader.png";
-import { useNavigate, NavLink } from "react-router-dom";
-import { FaFacebookF } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa6";
-import { FaLinkedinIn } from "react-icons/fa6";
 
 const Navbar = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const navigate = useNavigate();
+  const location = useLocation();
 
-  const handleClick = (link) => {
-    // navigate(link); // Navigate to the respective route
-    document.activeElement.blur();
-    setIsDropdownOpen(false);
-  };
+  const menuItems = [
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+    { name: "Products", path: "/products" },
+    { name: "Blogs", path: "/blogs" },
+    { name: "Contact", path: "/contact" },
+    { name: "Exhibition", path: "/exhibition" },
+  ];
+
+  const activeItem = menuItems.find((item) => item.path === location.pathname);
+  const activePage = activeItem ? activeItem.name : "Home";
+  const filteredMenuItems = menuItems.filter((item) => item !== activeItem);
 
   return (
-    <>
-      <div
-        className="bg-grey w-full h-11 bg-cover bg-center flex items-center justify-between isolate_bars"
-        style={{ backgroundImage: `url(${bgHeader})` }}
+    <nav className="w-full h-[80px]  shadow-md flex flex-wrap lg:flex-nowrap relative">
+      {/* Logo Section */}
+      <div className="bg-gray-900 isolate_bars shadow-[10px_0_10px_-2px_rgba(0,0,0,0.2)] w-full lg:w-72 ">
+        <NavLink to="/" className="flex justify-center lg:justify-start">
+          <motion.img 
+            src={footerLogo} 
+            alt="Greenway Products" 
+            className="w-48 lg:w-72"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+          />
+        </NavLink>
+      </div>
+
+      {/* Mobile Menu Button */}
+      <button 
+        onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+        className="lg:hidden absolute right-4 top-4 p-2 text-white transition-transform duration-300"
       >
-        <h1 className="font-medium content text-white truncate">
-          sales@greenwayproduct.com
-        </h1>
-        <div className="flex space-x-2 sm:space-x-4">
-          <a
-            href="https://www.instagram.com/greenwayproductspakistan"
-            target="_blank"
-            rel="noreferrer"
+        {isDropdownOpen ? <X size={24} /> : "☰"}
+      </button>
+<div className="isolate_bars bg-gray-800 md:bg-white flex items-center w-full justify-between">
+      {/* Desktop Menu */}
+      <ul className="hidden lg:flex space-x-6 font-medium text-gray-800 w-full items-end  uppercase minicontent font-light">
+        {filteredMenuItems.map((item) => (
+          <motion.li 
+            key={item.name} 
+            whileHover={{ scale: 1.1 }}
+            transition={{ type: "spring", stiffness: 300 }}
           >
-            <div className="flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
-              <FaInstagram />
-            </div>
-          </a>
-          <a
-            href="https://www.facebook.com/profile.php?id=100089571507582&sk=about"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <div className="flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
-              <FaFacebookF />
-            </div>
-          </a>
-          <a
-            href="https://www.linkedin.com/company/greenwayproductspakistan/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <div className="flex justify-center items-center h-6 w-6 sm:h-8 sm:w-8 bg-white rounded-full p-1 transition-transform duration-300 hover:scale-110">
-              <FaLinkedinIn />
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <div className="flex items-center w-full bg-base-100 shadow-md isolate_bars justify-between">
-        <div className="flex-start">
-          <NavLink className="" to="/">
-            <img
-              src={footerLogo}
-              alt="Greenway Products"
-              className="h-10 w-auto"
-            />
-          </NavLink>
-        </div>
-
-        {/* Dropdown button - Moved to the right side */}
-        <div className="ml-auto lg:hidden relative">
-          <div
-            tabIndex={0}
-            role="button"
-            className="btn btn-ghost p-0 m-0"
-            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+            <NavLink
+              to={item.path}
+              className={({ isActive }) =>
+                isActive ? "text-black font-bold" : "hover:text-gray-500 transition-colors duration-300"
+              }
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h8m-8 6h16"
-              />
-            </svg>
+              {item.name}
+            </NavLink>
+          </motion.li>
+        ))}
+      </ul>
+
+      {/* Active Page + Social Icons - Desktop */}
+      <motion.div 
+        className="hidden lg:flex items-end "
+        initial={{ opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <div className="items-center flex space-x-12">
+          <span className="text-gray-400 font-light subheading2 uppercase">
+            {activePage}
+          </span>
+          <div className="border-l h-6 border-gray-400"></div>
+          <div className="flex space-x-4">
+          <a href="https://facebook.com" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaFacebookF />
+            </a>
+            <a href="https://www.tiktok.com/@greenwayproductspk" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaTiktok />
+            </a>
+           <a href=" https://www.linkedin.com/company/greenway-products-1/" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaLinkedinIn />
+            </a>
+            <a href="https://www.instagram.com/greenwayproductspakistan/" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaInstagram />
+            </a>
+            <a href="https://www.youtube.com/@greenwayproducts1414/ " target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaYoutube />
+            </a>
+           
+           
           </div>
+        </div>
+      </motion.div>
 
-          {/* Dropdown menu for mobile view */}
-          <ul
-            tabIndex={0}
-            className={`menu menu-sm absolute right-0 mt-2 bg-base-100 rounded-box shadow-lg w-52 p-2 transition-all duration-300 ease-in-out z-50 transform ${
-              isDropdownOpen ? "translate-y-0" : "translate-y-[-20px] hidden"
-            }`}
-            style={{ top: "100%", left: "-170px" }}
+ {/* Mobile/Tablet Menu Dropdown */}
+ <AnimatePresence>
+        {isDropdownOpen && (
+          <motion.div 
+            className="lg:hidden w-full bg-white shadow-lg absolute top-full left-0 z-40"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
           >
-            <li>
-              <NavLink to="/" onClick={() => handleClick("/")}>
-                Home
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/aboutus" onClick={() => handleClick("/aboutus")}>
-                About Us
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/products" onClick={() => handleClick("/products")}>
-                Products
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/blog" onClick={() => handleClick("/blog")}>
-                Blog
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/exhibition"
-                onClick={() => handleClick("/exhibition")}
-              >
-                Exhibition
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/contactus"
-                onClick={() => handleClick("/contactus")}
-              >
-                Contact Us
-              </NavLink>
-            </li>
-          </ul>
-        </div>
+            <ul className="py-4">
+              {filteredMenuItems.map((item) => (
+                <motion.li 
+                  key={item.name} 
+                  className="border-b border-gray-100 last:border-none"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
+                  <NavLink
+                    to={item.path}
+                    onClick={() => setIsDropdownOpen(false)}
+                    className={({ isActive }) =>
+                      `block px-6 py-3 transition-colors duration-300 ${
+                        isActive ? "text-black font-bold bg-gray-50" : "text-gray-600 hover:bg-gray-50"
+                      }`
+                    }
+                  >
+                    {item.name}
+                  </NavLink>
+                </motion.li>
+              ))}
+            </ul>
+            {/* Mobile/Tablet Social Icons */}
+            <div className="flex justify-center space-x-6 py-4 border-t border-gray-100">
+            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaFacebookF />
+            </a>
+            <a href="https://www.tiktok.com/@greenwayproductspk" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaTiktok />
+            </a>
+           <a href=" https://www.linkedin.com/company/greenway-products-1/" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaLinkedinIn />
+            </a>
+            <a href="https://www.instagram.com/greenwayproductspakistan/" target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaInstagram />
+            </a>
+            <a href="https://www.youtube.com/@greenwayproducts1414/ " target="_blank" rel="noreferrer" className="p-1 bg-gray-900 text-white rounded-full hover:scale-110 transition-transform duration-300">
+              <FaYoutube />
+            </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-        {/* Center menu for larger screens */}
-        <div className="hidden lg:flex font-regular">
-          <ul className="menu menu-horizontal border-none rounded-none flex-nowrap buttontext p-0 m-0">
-            {/* Increased space between nav items */}
-            <li>
-              <NavLink
-                className={({ isActive }) => `
-									${isActive ? "text-primary  decoration-2  font-bold" : "text-black"}
-										
-								 `}
-                to="/"
-                onClick={() => handleClick("/")}
-              >
-                Home
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                className={({ isActive }) => `
-								${isActive ? "text-primary  decoration-2  font-bold " : "text-black"}
-									
-							 `}
-                to="/aboutus"
-                onClick={() => handleClick("/aboutus")}
-              >
-                About Us
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                className={({ isActive }) => `
-								${isActive ? "text-primary  decoration-2  font-bold" : "text-black"}
-									
-							 `}
-                to="/products"
-                onClick={() => handleClick("/products")}
-              >
-                Products
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                className={({ isActive }) => ` 
-							${isActive ? "text-primary  decoration-2  font-bold" : "text-black"}
-								
-						`}
-                to="/blog"
-                onClick={() => handleClick("/blog")}
-              >
-                Blogs
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                className={({ isActive }) => `
-								${isActive ? "text-primary  decoration-2  font-bold" : "text-black"}
-									
-							focus:text-primary  focus:decoration-2  `}
-                to="/exhibition"
-                onClick={() => handleClick("/exhibition")}
-              >
-                Exhibition
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                className={({ isActive }) => `
-								${isActive ? "text-primary  decoration-2  font-bold" : "text-black"}
-									
-							focus:text-primary  focus:decoration-2  `}
-                to="/contactus"
-                onClick={() => handleClick("/contactus")}
-              >
-                Contact Us
-              </NavLink>
-            </li>
-          </ul>
-        </div>
+
+
       </div>
-    </>
+     
+    </nav>
   );
 };
 

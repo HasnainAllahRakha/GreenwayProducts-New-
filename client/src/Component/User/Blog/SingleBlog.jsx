@@ -66,34 +66,12 @@ const SingleBlog = () => {
 	if (!blogData) return null;
 
 	return (
-		<div className="max-w-4xl mx-auto p-6 overflow-hidden">
-			<h1 className="text-4xl font-bold mb-6 break-words overflow-wrap-anywhere">
-				{blogData.title}
-			</h1>
-
-			<div className="flex flex-wrap items-center gap-6 mb-8">
-				<div className="flex items-center gap-2 min-w-0">
-					<div className="min-w-0">
-						<p className="font-medium break-words overflow-wrap-anywhere">
-							{blogData.author?.name}
-						</p>
-						<div className="flex items-center gap-2 text-sm text-gray-500">
-							<span className="whitespace-nowrap">
-								{new Date(blogData.createdAt).toLocaleDateString()}
-							</span>
-						</div>
-					</div>
-				</div>
-				<div className="flex items-center gap-2 text-sm text-gray-500">
-					<span className="whitespace-nowrap">
-						{calculateReadingTime(blogData.content)} min read
-					</span>
-				</div>
-			</div>
+		<div className="isolate_container flex flex-col md:flex-row w-full gap-12">
+		
 
 			{/* Responsive Featured Image */}
-			<div className="relative mb-8 rounded-lg overflow-hidden shadow-lg bg-gray-100">
-				<div className="w-full aspect-[16/9]">
+			<div className="relative mb-8 rounded-lg overflow-hidden shadow-lg bg-gray-100 w-full md:w-1/2  ">
+				
 					{!imageLoaded && (
 						<div className="absolute inset-0 flex items-center justify-center bg-gray-200 animate-pulse">
 							<div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
@@ -104,20 +82,39 @@ const SingleBlog = () => {
 							blogData.image ? `${blogData.image}` : noimage
 						}
 						alt={blogData.title}
-						className={`w-full h-full object-contain ${
+						className={` object-cover ${
 							imageLoaded ? "opacity-100" : "opacity-0"
 						} transition-opacity duration-300`}
 						onLoad={() => setImageLoaded(true)}
 						onError={handleImageError}
 					/>
-				</div>
+				
 			</div>
 
-			<div className="mb-8">
+			<div className="w-full md:w-1/2 ">
+			<h1 className="heading   break-words overflow-wrap-anywhere">
+				{blogData.title}
+			</h1>
+
+			<div className="flex flex-wrap items-center gap-6 mb-8">
+				<div className="flex items-center gap-2 min-w-0">
+					<div className="min-w-0">
+						<p className="subheading1 break-words overflow-wrap-anywhere">
+							{blogData.author?.name}
+						</p>
+						<div className="flex items-center gap-2 text-sm text-gray-500">
+							<span className="subheading3 whitespace-nowrap">
+								{new Date(blogData.createdAt).toLocaleDateString()}
+							</span>
+						</div>
+					</div>
+				</div>
+				
+			</div>
 				{blogData.content.split("\n").map((paragraph, index) => (
 					<p
 						key={index}
-						className="mb-4 font-regular leading-relaxed text-gray-700 text-lg break-words overflow-wrap-anywhere"
+						className="mb-4 font-regular leading-relaxed text-gray-700 content text-justify break-words overflow-wrap-anywhere"
 					>
 						{paragraph}
 					</p>

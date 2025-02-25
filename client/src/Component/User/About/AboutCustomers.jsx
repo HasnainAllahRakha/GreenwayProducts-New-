@@ -66,7 +66,7 @@ const AboutCustomers = () => {
 
 	return (
 		<div className="isolate_container space-y-6">
-			<h2 className="text-center heading">
+			<h2 className="text-center heading font-black">
 				TRUSTED BY PROFESSIONALS
 			</h2>
 
@@ -75,10 +75,10 @@ const AboutCustomers = () => {
 			) : (
 				
 
-					<div className="w-full flex  justify-evenly items-center lg:gap-14">
+					<div className="w-full flex  justify-evenly items-center gap-6 lg:gap-14">
 					<button
 						onClick={handlePrev}
-						className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12 md:mr-8 mr-2"
+						className=" button-gradient hover:reverse-button-gradient font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
 					>
 						❮
 					</button>
@@ -102,7 +102,7 @@ const AboutCustomers = () => {
 							))}
 							<button
 						onClick={handleNext}
-						className="bg-primary font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12 md:ml-8 ml-2"
+						className=" button-gradient hover:reverse-button-gradient font-bold py-2 px-4 rounded-full hover:bg-primary transition duration-300 text-white w-12 h-12"
 					>
 						❯
 					</button>

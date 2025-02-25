@@ -34,15 +34,17 @@ eventRouter.get("/get-by-status/:status", eventController.getEventsByStatus);
 // Route to update the event
 eventRouter.put(
   "/update/:id",
-  // verifyJwt,
-  // loggerMiddleware,
-  // checkPermission("update", "event"),
+
+  verifyJwt,
+  loggerMiddleware,
+  checkPermission("update", "event"),
   fileUploadMulter(
     (uploadPath = "../uploads"),
     (fileSizeLimit = 25 * 1024 * 1024), // 25 MB
     (allowedFileTypes = ["jpeg", "jpg", "png", "gif", "pdf", "txt"]),
     (fields = [
       { name: "banner", maxCount: 1 },
+
       { name: "images", maxCount: 4 },
     ])
   ),

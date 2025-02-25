@@ -42,17 +42,17 @@ const ExhibitionTables = () => {
   const [selectedImage, setSelectedImage] = useState(null); // New state for modal
   const [isexhibitionAddModalOpen, setIsexhibitionAddModalOpen] =
     useState(false);
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [statusFilter2, setStatusFilter2] = useState("All");
   const [showStatusDropdown, setShowStatusDropdown] = useState(false);
+  const [showStatusDropdown2, setShowStatusDropdown2] = useState(false);
   const [selectedexhibition, setSelectedexhibition] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [imgError, setImgError] = useState(false);
   const token = localStorage.getItem("token");
   const [isUpdateexhibitionModalOpen, setIsUpdateexhibitionModalOpen] =
     useState(false);
-  const { permissions, isLoading, error } = useSelector(
-    (state) => state.userPermissions
-  );
+  const { permissions } = useSelector((state) => state.userPermissions);
   const url = import.meta.env.VITE_GREENWAY_URL;
   // console.log("Env url is", url);
   // console.log("Url is :", config.baseUrl);
@@ -60,13 +60,16 @@ const ExhibitionTables = () => {
 
   const fetchexhibitions = async () => {
     try {
-
       const response = await fetch(`${config.baseUrl}/api/v1/event/get-all`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
         },
       });
+
+      // alert("response: ", response)
+
+
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -129,17 +132,11 @@ const ExhibitionTables = () => {
 
   //For updating exhibition status
   const updateexhibitionstatus = async (exhibitionId, isActive) => {
-    // Convert boolean to string to match Postman format
     const isActiveString = String(isActive);
-
-    // console.log("Updating exhibition status with:", {
-    // 	exhibitionId,
-    // 	isActive: isActiveString, // Now sending "true" or "false" as string
-    // });
 
     try {
       const response = await fetch(
-        `${config.baseUrl}/api/v1/event/${exhibitionId}`,
+        `${config.baseUrl}/api/v1/event/status-change/${exhibitionId}`,
         {
           method: "PATCH",
           headers: {
@@ -147,40 +144,40 @@ const ExhibitionTables = () => {
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({
-            isActive: isActiveString, // Send as string instead of boolean
+            isActive: isActiveString,
           }),
         }
       );
-
-      // console.log(
-      // 	"Request body:",
-      // 	JSON.stringify({ isActive: isActiveString })
-      // );
 
       if (!response.ok) {
         throw new Error("Failed to update exhibition status");
       }
 
       const data = await response.json();
-      // console.log("Response data:", data);
-
-      // Call the callback to update the UI
-      fetchexhibitions();
+      // Fetch exhibitions again to update the state with the latest data
+      fetchexhibitions(); // Fetch updated exhibitions after successful update
     } catch (error) {
       console.error("Error updating exhibition status:", error);
     }
   };
 
-  // Filter exhibitions based on status first
-  const filteredexhibitionsStatus = exhibitions.filter((exhibition) => {
-    if (statusFilter === "all") return true; // Show all if filter is 'all'
-    return exhibition.status == statusFilter; // Otherwise, filter by status
-  });
+  const filteredexhibitions = exhibitions
+    .filter((exhibition) => {
+      // Check status filter
+      const matchesStatus =
+        statusFilter === "All" || exhibition.status == statusFilter;
 
-  // Then filter by name search term
-  const filteredexhibitions = filteredexhibitionsStatus.filter((exhibition) =>
-    exhibition.title.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+      // Check active filter
+      const matchesActive =
+        statusFilter2 === "All" || exhibition.isActive == statusFilter2;
+
+      // Return true if both conditions are satisfied
+      return matchesStatus && matchesActive;
+    })
+    .filter((exhibition) =>
+      // Finally, filter by name search term
+      exhibition.title.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
   const indexOfLastexhibition = currentPage * exhibitionsPerPage;
   const indexOfFirstexhibition = indexOfLastexhibition - exhibitionsPerPage;
@@ -218,6 +215,10 @@ const ExhibitionTables = () => {
   };
 
   const openUpdateModal = (exhibition) => {
+    // console.log("exhibitions: ", exhibition)
+    // console.log("exhibitions: ")
+    // alert("open modal")
+
     setSelectedexhibition(exhibition); // Set the selected exhibition data
     // console.log(exhibition.content);
     setIsUpdateexhibitionModalOpen(true); // Open the update modal
@@ -228,7 +229,7 @@ const ExhibitionTables = () => {
   };
   const handleDeleteexhibition = async (exhibitionId) => {
     try {
-		console.log("I am in delete function");
+      console.log("I am in delete function");
       const response = await fetch(
         `${config.baseUrl}/api/v1/event/${exhibitionId}`,
         {
@@ -260,13 +261,121 @@ const ExhibitionTables = () => {
     }
   };
 
+  const updateExhibitionStatus = async (blogId, isActive) => {
+		// Convert boolean to string to match Postman format
+		const isActiveString = String(isActive);
+
+		// console.log("Updating blog status with:", {
+		// 	blogId,
+		// 	isActive: isActiveString, // Now sending "true" or "false" as string
+		// });
+
+		try {
+			const response = await fetch(`${config.baseUrl}/api/v1/blog/${blogId}`, {
+				method: "PATCH",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${token}`,
+				},
+				body: JSON.stringify({
+					isActive: isActiveString, // Send as string instead of boolean
+				}),
+			});
+
+			// console.log(
+			// 	"Request body:",
+			// 	JSON.stringify({ isActive: isActiveString })
+			// );
+
+			if (!response.ok) {
+				throw new Error("Failed to update blog status");
+			}
+
+			const data = await response.json();
+			// console.log("Response data:", data);
+
+			// Call the callback to update the UI
+			fetchBlog();
+		} catch (error) {
+			console.error("Error updating blog status:", error);
+		}
+	};
+
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
+      <div className="flex justify-between items-center mb-6 content">
+        <h2 className="subheading2 font-semibold text-gray-700">
           Exhibitions
         </h2>
+
         <div className="flex items-center gap-2">
+          <div className="flex items-center justify-center space-x-2">
+            Status
+            <div className="relative inline-block px-1">
+              <button
+                onClick={() => setShowStatusDropdown(!showStatusDropdown)}
+                className="flex items-center space-x-2 px-2 py-1 bg-white border rounded-md shadow-sm hover:bg-gray-50"
+              >
+                <ChevronDown className="w-4 h-4" />
+              </button>
+              {showStatusDropdown && (
+                <div
+                  className="fixed z-50 bg-white border rounded-md shadow-lg"
+                  style={{
+                    top: "auto",
+                    left: "auto",
+                    transform: "translateY(8px)",
+                    minWidth: "112px", // w-28 equivalent
+                  }}
+                >
+                  <div
+                    className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                    onClick={() => {
+                      setStatusFilter("All");
+                      setShowStatusDropdown(false);
+                      setCurrentPage(1);
+                    }}
+                  >
+                    Show All
+                  </div>
+                  <div
+                    className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                    onClick={() => {
+                      setStatusFilter("current");
+                      setShowStatusDropdown(false);
+                      setCurrentPage(1);
+                    }}
+                  >
+                    Current
+                  </div>
+                  <div
+                    className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                    onClick={() => {
+                      setStatusFilter("upcoming");
+                      setShowStatusDropdown(false);
+                      setCurrentPage(1);
+                    }}
+                  >
+                    Upcoming
+                  </div>
+                  <div
+                    className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                    onClick={() => {
+                      setStatusFilter("past");
+                      setShowStatusDropdown(false);
+                      setCurrentPage(1);
+                    }}
+                  >
+                    Past
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="bg-orange-50 p-2 rounded-lg border-2 border-orange-200 capitalize">
+            <p>{statusFilter}</p>
+          </div>
+
           <SearchBarBlog
             placeholder="Search by title..."
             onSearch={handleSearch}
@@ -288,27 +397,24 @@ const ExhibitionTables = () => {
         <div className="w-full overflow-x-auto">
           <table className="w-full text-sm sm:text-base table-auto">
             <thead>
-              <tr className="text-center text-gray-500 border-b text-[12px]">
-                <th className="pb-4 font-medium">Image</th>
-                <th className="pb-4 font-medium">Title</th>
-                <th className="pb-4 font-medium">Link</th>
-                <th className="pb-4 font-medium">Location</th>
-                <th className="pb-4 font-medium">Time</th>
-                <th className="pb-4 font-medium">Date</th>
-
-                <th className="pb-4 font-medium">
+              <tr className="text-left text-gray-500 border-b content ">
+                <th className="pb-4 font-semibold">Image</th>
+                <th className="pb-4 font-semibold pl-16">Title</th>
+                <th className="pb-4 font-semibold">Date</th>
+               
+                <th className="pb-4 font-semibold text-center">
                   <div className="flex items-center justify-center space-x-2">
                     Status
                     <div className="relative inline-block px-1">
                       <button
                         onClick={() =>
-                          setShowStatusDropdown(!showStatusDropdown)
+                          setShowStatusDropdown2(!showStatusDropdown2)
                         }
                         className="flex items-center space-x-2 px-2 py-1 bg-white border rounded-md shadow-sm hover:bg-gray-50"
                       >
                         <ChevronDown className="w-4 h-4" />
                       </button>
-                      {showStatusDropdown && (
+                      {showStatusDropdown2 && (
                         <div
                           className="fixed z-50 bg-white border rounded-md shadow-lg"
                           style={{
@@ -321,8 +427,8 @@ const ExhibitionTables = () => {
                           <div
                             className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
                             onClick={() => {
-                              setStatusFilter("all");
-                              setShowStatusDropdown(false);
+                              setStatusFilter2("all");
+                              setShowStatusDropdown2(false);
                               setCurrentPage(1);
                             }}
                           >
@@ -331,32 +437,22 @@ const ExhibitionTables = () => {
                           <div
                             className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
                             onClick={() => {
-                              setStatusFilter("current");
-                              setShowStatusDropdown(false);
+                              setStatusFilter2(true);
+                              setShowStatusDropdown2(false);
                               setCurrentPage(1);
                             }}
                           >
-                            Current
+                            Active
                           </div>
                           <div
                             className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
                             onClick={() => {
-                              setStatusFilter("upcoming");
-                              setShowStatusDropdown(false);
+                              setStatusFilter2(false);
+                              setShowStatusDropdown2(false);
                               setCurrentPage(1);
                             }}
                           >
-                            Upcoming
-                          </div>
-                          <div
-                            className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                            onClick={() => {
-                              setStatusFilter("past");
-                              setShowStatusDropdown(false);
-                              setCurrentPage(1);
-                            }}
-                          >
-                            Past
+                            Inactive
                           </div>
                         </div>
                       )}
@@ -364,18 +460,23 @@ const ExhibitionTables = () => {
                   </div>
                 </th>
 
-                <th className="pb-4 font-medium">Actions</th>
+                <th className="pb-4 font-semibold text-center">Actions</th>
               </tr>
             </thead>
             <tbody>
               {currentexhibitions.map((exhibition) => (
                 <tr
-                  key={exhibition.id}
-                  className="border-b text-center border-gray-100 text-[12px]"
+                key={exhibition.id}
+                className="border-b text-left border-gray-100 content"
                 >
+                  {/* {alert("exhibition: ", exhibition)} */}
                   <td className="py-4 text-gray-600 w-16 px-2">
                     <img
-                      src={exhibition?.bannerImage ? `${exhibition.bannerImage}` : noimage}
+                      src={
+                        exhibition?.bannerImage
+                          ? `${exhibition.bannerImage}`
+                          : noimage
+                      }
                       alt={exhibition.title || "No image"}
                       className="w-16 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition-opacity"
                       // onClick={() => handleImageClick(exhibition?.image)}
@@ -384,23 +485,18 @@ const ExhibitionTables = () => {
                       }}
                     />
                   </td>
-                  <td className="py-4 text-gray-600 font-semibold">
+                  <td className="py-4 text-gray-600 truncate text-wrap max-w-xs pl-16">
                     {exhibition.title}
                   </td>
-                  <td className="py-4 px-2 text-gray-600 max-w-px truncate overflow-hidden whitespace-nowrap">
-                    {exhibition.link}
-                  </td>
-                  <td className="py-4 text-gray-600">{exhibition.location}</td>
-                  <td className="py-4 text-gray-600">{exhibition.time}</td>
-                  <td className="py-4 text-gray-600">
+                  <td className="py-4 text-gray-600 text-wrap max-w-sm " >
                     {`${formatDate(
                       exhibition.schedule.fromDate
-                    )} - ${formatDate(exhibition.schedule.toDate)}`}
+                    )} `}
                   </td>
 
-                  <td className="py-4">
-                    <p></p>
-                    {/* <div className="flex items-center justify-center">
+                  
+                  <td className="py-4 text-center">
+                    <div className="flex items-center justify-center">
                       <div className="flex items-center">
                         <div
                           className={`w-2.5 h-2.5 rounded-full ${
@@ -444,10 +540,10 @@ const ExhibitionTables = () => {
                           </select>
                         )}
                       </div>
-                    </div> */}
+                    </div>
                   </td>
 
-                  <td className="py-4">
+                  <td className="py-4 text-center">
                     <button
                       onClick={() => openModal(exhibition)}
                       className="px-3 py-1 text-orange-500 rounded hover:bg-orange-600 hover:text-white transition-colors mr-2" // Add a right margin here
@@ -470,7 +566,7 @@ const ExhibitionTables = () => {
                       <button
                         onClick={() => openUpdateModal(exhibition)} // Pass exhibition data to openUpdateModal
                         className="px-3 py-1 text-primary hover:bg-primary hover:text-white rounded transition-colors"
-                      >
+                        >
                         <Pen className="w-5 h-5" />
                       </button>
                     )}
@@ -516,8 +612,8 @@ const ExhibitionTables = () => {
 
       {isModalOpen && (
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
-            <h2 className="text-xl font-semibold mb-4">exhibition Details</h2>
+          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto content scrollbar-hide">
+            <h2 className="subheading2 font-semibold mb-4">Exhibition Details</h2>
 
             {/* Display Product Images Carousel */}
             <div className="mb-4 relative">
@@ -537,17 +633,17 @@ const ExhibitionTables = () => {
 
             {/* Display Product Name */}
             <div className="mb-4">
-              <strong>Title:</strong> {selectedexhibition?.title || "No data"}
+              <strong>Title: </strong> {selectedexhibition?.title || "No data"}
             </div>
             <div className="mb-4">
-              <strong>Link:</strong> {selectedexhibition?.link || "No data"}
+              <strong>Link: </strong> {selectedexhibition?.link || "No data"}
             </div>
             <div className="mb-4">
-              <strong>Location:</strong>{" "}
+              <strong>Location: </strong>{" "}
               {selectedexhibition?.location || "No data"}
             </div>
             <div className="mb-4">
-              <strong>Date:</strong>
+              <strong>Date: </strong>
               {selectedexhibition?.schedule?.fromDate &&
               selectedexhibition?.schedule?.toDate
                 ? `${formatDate(
@@ -555,28 +651,26 @@ const ExhibitionTables = () => {
                   )} - ${formatDate(selectedexhibition.schedule.toDate)}`
                 : "No data"}
             </div>
-			<div className="mb-4">
-              <strong>Time:</strong>
+            <div className="mb-4">
+              <strong>Time: </strong>
               {selectedexhibition?.time || "No data"}
             </div>
-			<div className="mb-4">
-              <strong>Status:</strong>
+            <div className="mb-4 capitalize">
+              <strong>Status: </strong>
               {selectedexhibition?.status || "No data"}
             </div>
-			<div className="mb-4">
-              <strong>Description1:</strong>
+            <div className="mb-4">
+              <strong>Description 1: </strong>
               {selectedexhibition?.description1 || "No data"}
             </div>
-			<div className="mb-4">
-              <strong>Description2:</strong>
+            <div className="mb-4">
+              <strong>Description 2: </strong>
               {selectedexhibition?.description2 || "No data"}
             </div>
-			<div className="mb-4">
-              <strong>Description2:</strong>
+            <div className="mb-4">
+              <strong>Description 3: </strong>
               {selectedexhibition?.description3 || "No data"}
             </div>
-
-            
 
             {/* Buttons */}
             <div className="flex justify-end gap-2">
@@ -615,6 +709,7 @@ const ExhibitionTables = () => {
           onClose={closeUpdateModal}
           exhibitionData={selectedexhibition} // Pass selected exhibition data to modal
           fetchexhibitions={fetchexhibitions} // Pass the fetchexhibitions function to modal
+          onRefresh={fetchexhibitions} // Pass the refresh function
         />
       )}
     </div>

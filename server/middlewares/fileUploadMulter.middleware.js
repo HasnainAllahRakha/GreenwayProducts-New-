@@ -5,7 +5,7 @@ const path = require("path");
 const fileUploadMulter = (
   uploadPath = "../uploads",
   fileSizeLimit = 25 * 1024 * 1024, // 25 MB
-  allowedFileTypes = ["jpeg", "jpg", "png", "gif", "pdf", "txt"],
+  allowedFileTypes = ["jpeg", "jpg", "png"],
   fields = [
     { name: "image", maxCount: 1 },
     { name: "images", maxCount: 4 },

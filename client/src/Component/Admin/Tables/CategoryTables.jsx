@@ -1,6 +1,6 @@
- import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Loader from "../Common/LoaderAdmin";
-import SearchBarBlog from "../../User/Blog/Common/SearchBarBlog"
+import SearchBarBlog from "../../User/Blog/Common/SearchBarBlog";
 import noimage from "/Common/noimage.png";
 import AddSubcategory from "../Common/Modals/AddSubCategory";
 import AddCategory from "../Common/Modals/AddCategory";
@@ -66,6 +66,7 @@ const CategoriesTable = () => {
   };
 
   useEffect(() => {
+    // console.log("Permissions are folloeing",permissions.permissions)
     fetchUserPermissions();
     fetchCategories();
   }, []);
@@ -296,10 +297,8 @@ const CategoriesTable = () => {
 
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
-          Categories
-        </h2>
+      <div className="flex justify-between items-center mb-6 content">
+        <h2 className="subheading2 font-semibold text-gray-700">Categories</h2>
         <div className="flex items-center gap-2">
           <SearchBarBlog placeholder="Search by name" onSearch={handleSearch} />
           {permissions.permissions?.category?.create && (
@@ -317,22 +316,22 @@ const CategoriesTable = () => {
         <Loader />
       ) : (
         <div className="w-full overflow-x-auto">
-          <table className="w-full text-sm sm:text-base table-auto">
+          <table className="w-full content table-auto">
             <thead>
-              <tr className="text-center text-gray-500 border-b text-[12px]">
-                <th className="pb-4 font-medium">Image</th>
-                <th className="pb-4 font-medium">Name</th>
-                <th className="pb-4 font-medium">Description</th>
-                <th className="pb-4 font-medium">Created At</th>
-                <th className="pb-4 font-medium">Updated At</th>
-                <th className="pb-4 font-medium">Actions</th>
-                <th className="pb-4 font-medium">SubCategory</th>
+              <tr className="text-left text-gray-500 border-b content">
+                <th className="pb-4 font-semibold">Image</th>
+                <th className="pb-4 font-semibold pl-16">Name</th>
+
+                <th className="pb-4 font-semibold ">Created At</th>
+                <th className="pb-4 font-semibold ">Updated At</th>
+                <th className="pb-4 font-semibold text-center">Actions</th>
+                <th className="pb-4 font-semibold text-center">Sub Category</th>
               </tr>
             </thead>
             <tbody>
               {currentCategories.map((category) => (
                 <React.Fragment key={category._id}>
-                  <tr className="border-b text-center border-gray-100 text-[12px]">
+                  <tr className="border-b text-left border-gray-100 content ">
                     <td className="py-4 text-gray-600 w-16 px-2">
                       <img
                         src={category?.image ? `${category.image}` : noimage}
@@ -345,14 +344,14 @@ const CategoriesTable = () => {
                         }}
                       />
                     </td>
-                    <td className="py-4 text-gray-600 px-2">{category.name}</td>
-                    <td className="py-4 text-gray-600 max-w-4 truncate overflow-hidden whitespace-nowrap">
-                      {category.description}
+                    <td className="py-4 text-gray-600 px-2 pl-16">
+                      {category.name}
                     </td>
-                    <td className="py-4 text-gray-600">
+
+                    <td className="py-4 text-gray-600 ">
                       {formatDate(category.createdAt)}
                     </td>
-                    <td className="py-4 text-gray-600">
+                    <td className="py-4 text-gray-600 ">
                       {formatDate(category.updatedAt)}
                     </td>
                     <td className="py-8 flex items-center justify-center">
@@ -389,7 +388,7 @@ const CategoriesTable = () => {
                                 openSubCategoryModal(category);
                                 //setActiveDropdown(null);
                               }}
-                              className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors flex items-center gap-1"
+                              className="px-3 py-1 bg-primary text-white rounded hover:bg-primary/80 transition-colors flex items-center gap-1"
                             >
                               <CornerLeftDown className="w-4 h-4" />{" "}
                               {/* Removed mt-2 */}
@@ -399,7 +398,7 @@ const CategoriesTable = () => {
                         <button
                           type="button"
                           onClick={() => handleDropdownClick(category._id)}
-                          className="px-2 py-1 bg-primary border rounded-md shadow-sm text-white"
+                          className="px-2 py-2 bg-primary border rounded-md shadow-sm text-white"
                         >
                           {activeDropdown === category._id ? (
                             <ChevronDown className="w-4 h-4" />
@@ -419,10 +418,10 @@ const CategoriesTable = () => {
                           className="py-2 px-8 border-l-4 border-primary overflow-y-auto"
                           style={{ maxHeight: "400px" }}
                         >
-                          <h3 className="text-[13px] font-medium mb-2 text-primary flex items-center">
-                            <span className="mr-2">Subcategories</span>
+                          <h3 className="subheading3 font-medium mb-2 text-primary flex items-center ">
+                            <span className="mr-2">Sub Categories</span>
 
-                            <span className="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-[11px]">
+                            <span className="bg-primary/10 text-primary px-2 py-0.5 rounded-full subheading3">
                               {subCategories.length}
                             </span>
                           </h3>
@@ -431,26 +430,28 @@ const CategoriesTable = () => {
                               <Loader />
                             </div>
                           ) : (
-                            <table className="w-full text-[11px]">
+                            <table className="w-full content">
                               <thead>
-                                <tr className="text-center text-gray-500 border-b">
+                                <tr className="text-left text-gray-500 border-b">
                                   <th className="py-1.5">Image</th>
 
-                                  <th className="py-1.5">Name</th>
-                                  <th className="py-1.5">Description</th>
+                                  <th className="py-1.5  pl-16">Name</th>
+
                                   <th className="py-1.5">Created At</th>
-                                  <th className="py-1.5">Actions</th>
+                                  <th className="py-1.5 text-center">
+                                    Actions
+                                  </th>
                                 </tr>
                               </thead>
                               <tbody>
                                 {subCategories.map((subCategory) => (
                                   <tr
                                     key={subCategory._id}
-                                    className="border-b border-gray-100 hover:bg-gray-50/50 text-center" // Added hover effect
+                                    className="border-b border-gray-100 hover:bg-gray-50/50 text-left" // Added hover effect
                                   >
                                     <td className="py-1.5">
                                       {subCategory.image && (
-                                        <div className="flex items-center justify-center">
+                                        <div className="flex items-center justify-left">
                                           <img
                                             src={`${subCategory.image}`}
                                             alt={subCategory.name}
@@ -462,12 +463,10 @@ const CategoriesTable = () => {
                                         </div>
                                       )}
                                     </td>
-                                    <td className="py-1.5 text-gray-600">
+                                    <td className="py-1.5 text-gray-600 pl-16">
                                       {subCategory.name}
                                     </td>
-                                    <td className="py-1.5 px-2 text-gray-600 max-w-px truncate overflow-hidden whitespace-nowrap">
-                                      {subCategory.description}
-                                    </td>
+
                                     <td className="py-1.5 text-gray-600">
                                       {formatDate(subCategory.createdAt)}
                                     </td>
@@ -513,9 +512,9 @@ const CategoriesTable = () => {
                           {/* Modal remains the same */}
                           {isModalOpen && (
                             <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-                              <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
-                                <h2 className="text-xl font-semibold mb-4">
-                                  Subcategory Details
+                              <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto content">
+                                <h2 className="subheading2 font-semibold mb-4">
+                                  Sub Category Details
                                 </h2>
                                 <div className="mb-4 relative">
                                   {selectedSubCategory?.image?.length ? (
@@ -532,11 +531,11 @@ const CategoriesTable = () => {
                                   )}
                                 </div>
                                 <div className="mb-4">
-                                  <strong>Title:</strong>{" "}
+                                  <strong>Title: </strong>
                                   {selectedSubCategory?.name || "No data"}
                                 </div>
                                 <div className="mb-4 break-words">
-                                  <strong>Description:</strong>
+                                  <strong>Description: </strong>
                                   {selectedSubCategory?.description ||
                                     "No data"}
                                 </div>
@@ -563,7 +562,7 @@ const CategoriesTable = () => {
       )}
 
       {/* Pagination */}
-      <div className="flex justify-between items-center mt-4 text-xs sm:text-sm">
+      <div className="flex justify-between items-center mt-4 content font-semibold">
         <div className="text-gray-500">
           Showing {indexOfFirstCategories + 1} to{" "}
           {Math.min(indexOfLastCategories, filteredCategories.length)} of{" "}
@@ -597,8 +596,8 @@ const CategoriesTable = () => {
       {/* View Modal */}
       {isViewModalOpen && selectedCategory && (
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto">
-            <h2 className="text-xl font-semibold mb-4">Category Details</h2>
+          <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto content">
+            <h2 className="subheading2 font-semibold mb-4">Category Details</h2>
             <img
               src={`${selectedCategory.image}`}
               // alt={`Product Image ${currentIndex + 1}`}

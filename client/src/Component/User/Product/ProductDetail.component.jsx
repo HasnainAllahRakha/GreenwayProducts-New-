@@ -52,120 +52,121 @@ const ProductDetail = () => {
 
   return (
     <div className="">
-      <nav className="minicontent child_bars ">
-        <ol className="list-none p-0 hidden md:inline-flex">
-          <li className="flex items-center">
-            <a className="text-gray-500">
-              <Link to="/" className="hover:text-primary">
-                Home
-              </Link>
-            </a>
-            <svg
-              className="fill-current w-3 h-3 mx-3"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 320 512"
-            >
-              <path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z" />
-            </svg>
-          </li>
-          <li className="flex items-center">
-            <a className="text-gray-500">
-              <Link to="/products" className="hover:text-primary">
-                Products
-              </Link>
-            </a>
-            <svg
-              className="fill-current w-3 h-3 mx-3"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 320 512"
-            >
-              <path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z" />
-            </svg>
-          </li>
-          <li className="flex items-center">
+      <div className="flex flex-col  w-full child_container justify-between space-y-20">
+        <nav className="minicontent  ">
+          <ol className="list-none p-0 hidden md:inline-flex">
+            <li className="flex items-center">
+              <a className="text-gray-500">
+                <Link to="/" className="hover:text-gray-800">
+                  Home
+                </Link>
+              </a>
+              <svg
+                className="fill-current w-3 h-3 mx-3"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 320 512"
+              >
+                <path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z" />
+              </svg>
+            </li>
+            <li className="flex items-center">
+              <a className="text-gray-500">
+                <Link to="/products" className="hover:text-gray-800">
+                  Products
+                </Link>
+              </a>
+              <svg
+                className="fill-current w-3 h-3 mx-3"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 320 512"
+              >
+                <path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z" />
+              </svg>
+            </li>
+            <li className="flex items-center">
+              <button
+                className="text-gray-500"
+                onClick={() => {
+                  navigate(`/categoryShow/${product.category.name}`, {
+                    state: { categoryData: product.category }, // Pass all data here
+                  });
+                }}
+              >
+                {product.category.name}
+              </button>
+
+              <svg
+                className="fill-current w-3 h-3 mx-3"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 320 512"
+              >
+                <path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z" />
+              </svg>
+            </li>
+            <li>
+              <span className="text-gray-900 text-wrap">{product.name}</span>
+            </li>
+          </ol>
+        </nav>
+        <div className="flex flex-col md:flex-row gap-24 ">
+          {/* Three small images */}
+          <div className=" flex flex-col-reverse lg:flex-row w-full lg:w-3/5 space-y-6 lg:space-y-0 gap-24">
+            <div className="hidden md:flex flex-col md:flex-row w-full lg:w-1/5">
+              {product.images.map((img, index) => (
+                <div key={index} onClick={() => setSelectedImage(index)}>
+                  <img
+                    src={`${img}`}
+                    alt={`Product Image ${index + 1}`}
+                    className={`object-contain sm:max-w-[100px] h-auto mx-auto cursor-pointer border-[3px] rounded-md p-2 ${
+                      selectedImage === index ? "border-gray-800" : "opacity:50"
+                    }`}
+                    onError={(e) => {
+                      e.target.src = noImage; // Replace with fallback image if original image fails
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Large image */}
+            <div className="w-full  flex items-center justify-center border-gray-800/50 border-2 rounded-md">
+              <img
+                src={`${product?.images[selectedImage]}`}
+                alt="Image"
+                className="w-96 h-auto   object-contain"
+                onError={(e) => {
+                  e.target.src = noImage; // Fallback image when the main image fails to load
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Product information */}
+          <div className="w-full lg:w-2/5 space-y-24  ">
+            {" "}
+            {/* Adjust width here */}
+            <div className="space-y-6">
+            <h1 className="subheading1   text-left">{product.name}</h1>
+            <p className="content text-justify">
+              {product.description
+                .toLowerCase()
+                .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
+            </p>
+            </div>
             <button
-              className="text-gray-500"
-              onClick={() => {
-                navigate(`/categoryShow/${product.category.name}`, {
-                  state: { categoryData: product.category }, // Pass all data here
-                });
-              }}
+              className="button-gradient uppercase text-white  button buttontext px-8 rounded-lg hover:reverse-button-gradient transition duration-300"
+              onClick={() => setIsModalOpen(true)}
             >
-              {product.category.name}
+              Get Quote
             </button>
-
-            <svg
-              className="fill-current w-3 h-3 mx-3"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 320 512"
-            >
-              <path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z" />
-            </svg>
-          </li>
-          <li>
-            <span className="text-gray-900 text-wrap">{product.name}</span>
-          </li>
-        </ol>
-      </nav>
-
-      <div className="flex flex-col lg:flex-row w-full child_container justify-between items-center">
-        {/* Three small images */}
-        <div className="flex flex-col-reverse lg:flex-row w-full lg:w-1/2 space-y-6 lg:space-y-0 lg:container_difference">
-          <div className="flex flex-col md:flex-row w-full lg:w-1/3">
-            {product.images.map((img, index) => (
-              <div key={index} onClick={() => setSelectedImage(index)}>
-                <img
-                  src={`${img}`}
-                  alt={`Product Image ${index + 1}`}
-                  className={`object-contain sm:max-w-[100px] h-auto mx-auto cursor-pointer border-2 rounded-md p-2 ${
-                    selectedImage === index ? "border-primary" : ""
-                  }`}
-                  onError={(e) => {
-                    e.target.src = noImage; // Replace with fallback image if original image fails
-                  }}
-                />
-              </div>
-            ))}
           </div>
-
-          {/* Large image */}
-          <div className="w-full lg:w-2/3">
-            <img
-              src={`${product?.images[selectedImage]}`}
-              alt="Image"
-              className="w-full h-full object-contain"
-              onError={(e) => {
-                e.target.src = noImage; // Fallback image when the main image fails to load
-              }}
-            />
-          </div>
-        </div>
-
-        {/* Product information */}
-        <div className="w-full lg:w-1/2 space-y-6  ">
-          {" "}
-          {/* Adjust width here */}
-          <h1 className="heading  ">{product.name}</h1>
-          
-          <p className="content ">
-            {product.description
-              .toLowerCase()
-              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
-          </p>
-          <button
-            className="bg-primary uppercase text-white  button buttontext px-8 rounded-lg hover:bg-sky-500 transition duration-300"
-            onClick={() => setIsModalOpen(true)}
-          >
-            Get Quote
-          </button>
         </div>
       </div>
-
-      <div className="overflow-x-auto child_container">
+      <div className="overflow-x-auto isolate_container">
         <table className="min-w-full bg-white border border-gray-300 ">
           <tbody className="bg-white divide-y divide-gray-200">
-            <tr className="bg-primary border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
+            <tr className="bg-gray-800 border border-gray-300 text-white">
+              <td className="px-6 py-4 whitespace-normal font-semibold break-words subheading3 border border-gray-300">
                 Product Code
               </td>
               <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
@@ -173,69 +174,75 @@ const ProductDetail = () => {
               </td>
             </tr>
             <tr className="border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal font-semibold break-words subheading3 border border-gray-300">
                 Brand
               </td>
               <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
-                {product.brand .toLowerCase()
-              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
+                {product.brand
+                  .toLowerCase()
+                  .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
-            <tr className="border border-gray-300 bg-primary">
-              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
+            <tr className="border border-gray-300 bg-gray-800 text-white">
+              <td className="px-6 py-4 whitespace-normal font-semibold break-words subheading3 border border-gray-300">
                 Material
               </td>
               <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
-                {product.material .toLowerCase()
-              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
+                {product.material
+                  .toLowerCase()
+                  .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
             <tr className="border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal font-semibold break-words subheading3 border border-gray-300">
                 Package Quantity
               </td>
               <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
                 {product.packageQuantity}
               </td>
             </tr>
-            <tr className="border border-gray-300 bg-primary">
-              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
+            <tr className="border border-gray-300 bg-gray-800 text-white">
+              <td className="px-6 py-4 whitespace-normal font-semibold break-words subheading3 border border-gray-300">
                 Dimension
               </td>
               <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
-                {product.dimension .toLowerCase()
-              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
+                {product.dimension
+                  .toLowerCase()
+                  .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
             <tr className="border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal font-semibold break-words subheading3 border border-gray-300">
                 Special Feature
               </td>
               <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
-                {product.specialFeature .toLowerCase()
-              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
+                {product.specialFeature
+                  .toLowerCase()
+                  .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
-            <tr className=" border border-gray-300 bg-primary">
-              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
+            <tr className=" border border-gray-300 bg-gray-800 text-white">
+              <td className="px-6 py-4 whitespace-normal font-semibold break-words subheading3 border border-gray-300">
                 Recommended Surface
               </td>
               <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
-                {product.recommendedSurface .toLowerCase()
-              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
+                {product.recommendedSurface
+                  .toLowerCase()
+                  .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
             <tr className="border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
+              <td className="px-6 py-4 whitespace-normal font-semibold break-words subheading3 border border-gray-300">
                 Recommended Usage
               </td>
               <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">
-                {product.recommendedUsage .toLowerCase()
-              .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
+                {product.recommendedUsage
+                  .toLowerCase()
+                  .replace(/(^\w|\.\s*\w)/g, (char) => char.toUpperCase())}
               </td>
             </tr>
-            <tr className="bg-primary border border-gray-300">
-              <td className="px-6 py-4 whitespace-normal break-words subheading2 border border-gray-300">
+            <tr className="bg-gray-800 border border-gray-300 text-white">
+              <td className="px-6 py-4 whitespace-normal  font-semibold break-words subheading3 border border-gray-300">
                 Colors
               </td>
               <td className="px-6 py-4 whitespace-normal break-words  content border border-gray-300">

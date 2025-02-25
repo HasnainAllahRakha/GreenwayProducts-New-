@@ -16,7 +16,8 @@ import {
   Layers,
   FileClock,
   LogOut,
-  Images
+  Images,
+  NotepadText
 } from "lucide-react";
 import logo from "/Common/Logo/Logo.svg";
 import logosmall from "/Common/Logo/logosmall.svg";
@@ -56,7 +57,7 @@ const NavigationBar = ({ onMenuClick }) => {
       icon: <ShoppingCart className="w-5 h-5" />,
       key: "products",
     },
-    { title: "Blogs", icon: <Rss className="w-5 h-5" />, key: "blogs" },
+    { title: "Blogs", icon: <NotepadText className="w-5 h-5" />, key: "blogs" },
     {
       title: "Quotes",
       icon: <HelpCircle className="w-5 h-5" />,
@@ -136,102 +137,89 @@ const NavigationBar = ({ onMenuClick }) => {
   };
 
   return (
-    <div className="flex bg-gray-100 min-h-screen">
-      {/* Mobile Sidebar Overlay */}
-      <div
-        className={`lg:hidden fixed inset-0 bg-grey bg-opacity-50 z-50 transition-opacity duration-300 ${
-          isSidebarOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
-        onClick={() => setIsSidebarOpen(false)}
-      >
-        {/* Mobile Sidebar */}
-        <div
-          className={`fixed left-0 bg-grey w-64 mt-5 h-full flex flex-col pb-6 transform transition-transform duration-300 ease-in-out ${
-            isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-          }`}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div>
-            <div className="flex justify-between items-center mb-6">
-              <span className="text-[20px] font-bold text-white">Menu</span>
-              <button
-                onClick={() => setIsSidebarOpen(false)}
-                className="p-2 rounded-lg hover:bg-grey"
-              >
-                <X className="w-6 h-6 text-white" />
-              </button>
-            </div>
-            <div className="p-4 flex flex-col items-center mb-6">
-              <img src={logosmall} alt="Logo" className="lg:w-20 w-16 h-auto" />
-            </div>
-            <div className="flex flex-col gap-4">
-              {menuItems.map((item) => (
-                <button
-                  key={item.key}
-                  className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
-                  onClick={() => handleMenuClick(item.key)}
-                >
-                  <div
-                    className={`absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out ${
-                      activeMenuItem === item.key ? "w-[90%]" : "w-[5%]"
-                    } group-hover:w-[90%] rounded-r-sm`}
-                  />
-                  <div className="flex items-center gap-3 z-10 w-full">
-                    {item.icon}
-                    <span className="text-[11px]">{item.title}</span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="mt-auto text-center pb-1">
-            <div className="font-thin text-[10px] text-white">GWP_AD_V1.0</div>
-            <div className="text-sm text-white font-thin text-[10px]">
-              Powered By Digital Stationz
-            </div>
-          </div>
-        </div>
+   <div className="flex bg-gray-100 min-h-screen overflow-hidden">
+  {/* Mobile Sidebar Overlay */}
+  <div
+    className={`lg:hidden fixed inset-0 bg-grey bg-opacity-50 z-50 transition-opacity duration-300 ${
+      isSidebarOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+    }`}
+    onClick={() => setIsSidebarOpen(false)}
+  >
+    {/* Mobile Sidebar */}
+    <div
+      className={`fixed left-0 bg-grey w-64 mt-5 h-full flex flex-col pb-6 transform transition-transform duration-300 ease-in-out ${
+        isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+      }`}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="flex justify-between items-center mb-6 p-4">
+        <span className="content font-bold text-white">Menu</span>
+        <button onClick={() => setIsSidebarOpen(false)} className="p-2 rounded-lg hover:bg-grey">
+          <X className="w-6 h-6 text-white" />
+        </button>
       </div>
+      <div className="p-4 flex flex-col items-center mb-6">
+        <img src={logosmall} alt="Logo" className="lg:w-20 w-16 h-auto" />
+      </div>
+      <div className="flex flex-col gap-4 overflow-auto scrollbar-hide">
+        {menuItems.map((item) => (
+          <button
+            key={item.key}
+            className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
+            onClick={() => handleMenuClick(item.key)}
+          >
+            <div
+              className={`absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out ${
+                activeMenuItem === item.key ? "w-[90%]" : "w-[5%]"
+              } group-hover:w-[90%] rounded-r-sm`}
+            />
+            <div className="flex items-center gap-3 z-10 w-full">
+              {item.icon}
+              <span className="minicontent">{item.title}</span>
+            </div>
+          </button>
+        ))}
+      </div>
+      <div className="mt-auto text-center pb-1 text-white font-thin">
+        <div className="minicontent">GWP_AD_V1.0</div>
+        <div className="minicontent">Powered By Digital Stationz</div>
+      </div>
+    </div>
+  </div>
 
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col fixed left-0 top-0 h-full w-64 bg-grey shadow-md">
-        <div className="p-4 flex flex-col items-center mb-6">
-          <img src={logo} alt="Logo" className="w-28 h-auto mb-2" />
-        </div>
-        <div className="flex flex-col gap-4">
-          {menuItems.map((item) => (
-            <button
-              key={item.key}
-              className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
-              onClick={() => handleMenuClick(item.key)}
-            >
-              <div
-                className={`absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out ${
-                  activeMenuItem === item.key ? "w-[90%]" : "w-[5%]"
-                } group-hover:w-[90%] rounded-r-sm`}
-              />
-              <div className="flex items-center gap-3 z-10 w-full">
-                {item.icon}
-                <span className="text-[13px]">{item.title}</span>
-              </div>
-            </button>
-          ))}
-        </div>
-
-        <div className="flex-grow flex flex-col justify-end items-center pb-4">
-          <div className="text-center font-thin text-[12px] text-white">
-            GWP_AD_V1.0
+  {/* Desktop Sidebar */}
+  <aside className="hidden lg:flex flex-col fixed left-0 top-0 h-full w-64 bg-grey shadow-md overflow-auto scrollbar-hide">
+    <div className="p-4 flex flex-col items-center mb-6">
+      <img src={logo} alt="Logo" className="w-28 h-auto mb-2" />
+    </div>
+    <div className="flex flex-col gap-4">
+      {menuItems.map((item) => (
+        <button
+          key={item.key}
+          className="flex items-center gap-2 p-2 pl-8 rounded-md text-white w-full relative group"
+          onClick={() => handleMenuClick(item.key)}
+        >
+          <div
+            className={`absolute top-1/2 transform -translate-y-1/2 left-0 h-full bg-primary transition-all duration-300 ease-in-out ${
+              activeMenuItem === item.key ? "w-[90%]" : "w-[5%]"
+            } group-hover:w-[90%] rounded-r-sm`}
+          />
+          <div className="flex items-center gap-3 z-10 w-full">
+            {item.icon}
+            <span className="minicontent">{item.title}</span>
           </div>
-          <div className="text-center text-[12px] text-white font-thin">
-            Powered By Digital Stationz
-          </div>
-        </div>
-      </aside>
+        </button>
+      ))}
+    </div>
+    <div className="flex-grow flex flex-col justify-end items-center pb-4 text-white font-thin">
+      <div className="text-center">DSZ.GP.AP.1.00</div>
+      <div className="text-center">Powered By Digital Stationz</div>
+    </div>
+  </aside>
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col">
+
+{/* Main Content */}
+<div className="flex-1 flex flex-col">
         <nav className="bg-white shadow-md fixed top-0 z-50 w-full lg:left-64 lg:w-[calc(100%-16rem)] p-4">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-4">
@@ -241,7 +229,7 @@ const NavigationBar = ({ onMenuClick }) => {
               >
                 <Menu className="w-6 h-6" />
               </button>
-              <span className="text-xl font-bold">Welcome!</span>
+              <span className="subheading1 font-bold">Welcome!</span>
             </div>
 
             <div className="flex items-center gap-4">
@@ -250,10 +238,10 @@ const NavigationBar = ({ onMenuClick }) => {
                   className="flex items-center gap-2 p-2 rounded-lg hover:bg-primary"
                   onClick={handleProfileClick}
                 >
-                  <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white">
+                  <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white content">
                     {user?.username?.charAt(0).toUpperCase() || "U"}
                   </div>
-                  <span className="hidden md:inline pr-8 truncate max-w-[15ch] overflow-hidden whitespace-nowrap">
+                  <span className="hidden md:inline pr-8 truncate max-w-[15ch] overflow-hidden whitespace-nowrap content">
                     {user?.username || "User Name"}
                   </span>
                 </button>
@@ -266,7 +254,7 @@ const NavigationBar = ({ onMenuClick }) => {
                     {navMenuItems.map((item, index) => (
                       <button
                         key={index}
-                        className="flex items-center gap-2 px-4 py-2 hover:bg-primary w-full"
+                        className="flex items-center gap-2 px-4 py-2 hover:bg-primary w-full content"
                         onClick={item.onClick}
                       >
                         {item.icon}
@@ -295,7 +283,8 @@ const NavigationBar = ({ onMenuClick }) => {
           navigate("/admin/login");
         }}
       />
-    </div>
+</div>
+
   );
 };
 
