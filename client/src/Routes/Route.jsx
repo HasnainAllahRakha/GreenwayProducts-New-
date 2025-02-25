@@ -138,7 +138,8 @@ const AppRouter = () => {
             pauseOnHover
           />
           <AdminLayout />
-          <NavigateToTop />
+          {/* Conditionally render NavigateToTop based on the current path */}
+          {window.location.pathname !== "/admin/login" && <NavigateToTop />}
           <ScrollToTop />
         </>
       ),
@@ -155,7 +156,6 @@ const AppRouter = () => {
         //   path: "/admin/DigitalStationz#898649627268263872368223signUp",
         //   element: isAuthenticated ? <Admin /> : <Signup />,
         // },
-
         {
           path: "reset-password/:token",
           element: isAuthenticated ? <Admin /> : <ResetPassword />,
