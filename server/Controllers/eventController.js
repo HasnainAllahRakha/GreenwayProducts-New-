@@ -358,3 +358,59 @@ exports.statusChangeOfEvent = async (req, res) => {
     });
   }
 };
+
+// Delete specific image from event
+exports.deleteImage = async (req, res) => {
+  try {
+    const { imageUrl } = req.body;
+    const { id } = req.params;
+
+    if (!imageUrl) {
+      return res.status(400).json({
+        success: false,
+        message: "Image URL is required",
+      });
+    }
+
+    // Find the event
+    const event = await Event.findById(id);
+    if (!event) {
+      return res.status(404).json({
+        success: false,
+        message: "Event not found",
+      });
+    }
+
+    // Check if the image exists in the event's images array
+    if (!event.images.includes(imageUrl)) {
+      return res.status(404).json({
+        success: false,
+        message: "Image not found in event",
+      });
+    }
+
+    // Delete image from Cloudinary
+    try {
+      const publicId = extractPublicId(imageUrl);
+      await cloudinary.uploader.destroy(publicId);
+    } catch (error) {
+      console.error("Error deleting image from Cloudinary:", error);
+    }
+
+    // Remove image URL from the event's images array
+    event.images = event.images.filter(img => img !== imageUrl);
+    await event.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Image deleted successfully",
+      data: event,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Error deleting image",
+      error: error.message,
+    });
+  }
+};

@@ -34,7 +34,6 @@ eventRouter.get("/get-by-status/:status", eventController.getEventsByStatus);
 // Route to update the event
 eventRouter.put(
   "/update/:id",
-
   verifyJwt,
   loggerMiddleware,
   checkPermission("update", "event"),
@@ -68,5 +67,8 @@ eventRouter.delete(
   verifyRole("superAdmin"),
   eventController.deleteEvent
 );
+
+
+router.delete('/delete/events/:id/image', eventController.deleteImage);
 
 module.exports = eventRouter;
