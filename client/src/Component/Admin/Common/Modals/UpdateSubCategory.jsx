@@ -1,7 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import { Trash2Icon } from "lucide-react";
+import { Trash2Icon,Plus } from "lucide-react";
 import config from "../../../../Config/config";
 
 const UpdateSubCategoryModal = ({
@@ -166,11 +166,21 @@ const UpdateSubCategoryModal = ({
 						) : (
 							<label className="cursor-pointer block">
 								<div className="w-full h-24 border-2 border-dashed border-blue-400 rounded-lg flex items-center justify-center hover:border-blue-500">
-									<div className="flex flex-col justify-center items-center">
-										<span className="text-3xl text-blue-400">+</span>
-										<span className="text-sm text-blue-400">
-											Image must be JPG, JPEG , PNG
-										</span>
+									<div className="flex  justify-center items-center">
+									<span className="text-sm text-blue-400 flex-col justify-center items-center">
+                    <Plus />{" "}
+                  </span>
+                  <div className="flex flex-col ">
+                    <span className="text-sm text-blue-400">
+                      {`Format: JPG, JPEG , PNG`}
+                    </span>
+                    <span className="text-sm text-blue-400">
+                      {` Size: 3 MB `}
+                    </span>
+                    <span className="text-sm text-blue-400">
+                      {`Dimension: 1000 x 1500 px.`}
+                    </span>
+                  </div>
 									</div>
 									<input
 										type="file"

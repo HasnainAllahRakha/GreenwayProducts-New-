@@ -166,7 +166,7 @@ const UserTable = () => {
         fetchUsers(); // Refresh the user list
         closePrivilegeModal(); // Close the modal
       } else {
-        toast.error("Failed to update role.");
+        toast.error(`${error}`);
         setDisableUpdateButton(false); // Re-enable button if update fails
       }
     } catch (error) {

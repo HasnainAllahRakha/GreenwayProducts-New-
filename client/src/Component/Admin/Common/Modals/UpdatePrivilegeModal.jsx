@@ -146,7 +146,7 @@ const UpdatePrivilegeModal = ({
 			}
 		} catch (error) {
 			console.error("Error updating permission:", error);
-			toast.error("Failed to update privileges");
+			toast.error(`${error}`);
 		}
 	};
 
