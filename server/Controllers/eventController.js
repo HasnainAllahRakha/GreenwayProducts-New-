@@ -181,7 +181,9 @@ exports.updateEvent = async (req, res) => {
   try {
     const {
       title,
-      description,
+      description1,
+      description2,
+      description3,
       link,
       fromDate,
       toDate,
@@ -206,7 +208,9 @@ exports.updateEvent = async (req, res) => {
 
     // Update fields
     if (title) event.title = title;
-    if (description) event.description = description;
+    if (description1) event.description1 = description1;
+    if (description2) event.description2 = description2;
+    if (description3) event.description3 = description3;
     if (link) event.link = link;
     if (fromDate) event.fromDate = fromDate;
     if (toDate) event.toDate = toDate;
