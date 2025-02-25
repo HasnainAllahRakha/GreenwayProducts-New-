@@ -340,12 +340,12 @@ const QuotesTables = () => {
 															? "bg-yellow-500"
 															: "bg-gray-300"
 													} ${
-														!permissions.permissions.quotations?.update
+														!permissions.permissions.quotations?.statusChange
 															? "mr-0"
 															: "mr-2"
 													}`}
 												></div>
-												{permissions.permissions.quotations?.update && (
+												{permissions.permissions.quotations?.statusChange && (
 													<select
 														value={quote.status}
 														onChange={(e) => {

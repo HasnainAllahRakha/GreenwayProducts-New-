@@ -66,6 +66,7 @@ const CategoriesTable = () => {
   };
 
   useEffect(() => {
+    // console.log("Permissions are folloeing",permissions.permissions)
     fetchUserPermissions();
     fetchCategories();
   }, []);
