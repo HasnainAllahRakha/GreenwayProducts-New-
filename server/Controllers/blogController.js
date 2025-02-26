@@ -13,12 +13,12 @@ exports.createBlog = async (req, res) => {
     if (!title) {
       return res
         .status(400)
-        .json({ status: false, messsage: "Title is required" });
+        .json({ status: false, message: "Title is required" });
     }
     if (!content) {
       return res
         .status(400)
-        .json({ status: false, messsage: "Content is required" });
+        .json({ status: false, message: "Content is required" });
     }
 
     const blog = new Blog({
@@ -31,10 +31,9 @@ exports.createBlog = async (req, res) => {
     const folderName = "Greenway";
 
     // Handle banner image upload
-    if (req.files && req.files["image"] && req.files["image"][0]) {
-      const bannerFile = req.files["image"][0];
-      const localFilePath = path.resolve(bannerFile.path);
-      const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
+    if (req.files && req.files.image) {
+      const bannerFile = req.files.image;
+      const cloudinaryUrl = await uploadToCloudinary(bannerFile, folderName);
       blog.image = cloudinaryUrl;
     }
 
@@ -62,6 +61,7 @@ exports.getAllBlogs = async (req, res) => {
     res.status(500).json({ status: false, message: error.message });
   }
 };
+
 exports.getActiveBlogs = async (req, res) => {
   try {
     const blogs = await Blog.find({ isActive: true })
@@ -99,22 +99,24 @@ exports.updateBlogbyId = async (req, res) => {
     const folderName = "Greenway";
 
     // Handle banner image upload
-    if (req.files && req.files["image"] && req.files["image"][0]) {
-      const bannerFile = req.files["image"][0];
-      const localFilePath = path.resolve(bannerFile.path);
+    if (req.files && req.files.image) {
+      const bannerFile = req.files.image;
       const cloudinaryUrl = await uploadToCloudinary(
-        localFilePath,
+        bannerFile,
         folderName,
         blog.image
       );
       blog.image = cloudinaryUrl;
-      await blog.save();
     }
 
-    const updatedBlog = await Blog.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-      runValidators: true,
-    });
+    const updatedBlog = await Blog.findByIdAndUpdate(
+      req.params.id,
+      { ...req.body, image: blog.image },
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
 
     if (!updatedBlog) {
       return res.status(404).json({ status: false, message: "Blog not found" });
@@ -125,28 +127,24 @@ exports.updateBlogbyId = async (req, res) => {
   }
 };
 
-// Delete a blog by ID
 exports.deleteBlogById = async (req, res) => {
   try {
-    // Find the blog to access its image before deletion
     const blog = await Blog.findById(req.params.id);
 
     if (!blog) {
       return res.status(404).json({ status: false, message: "Blog not found" });
     }
 
-    // Check if the blog has an image
+    // Delete the image from Cloudinary if it exists
     if (blog.image) {
-      // Delete the image from Cloudinary
       try {
-        const publicId = extractPublicId(blog.image); // Extract public_id from the image URL
+        const publicId = extractPublicId(blog.image);
         await cloudinary.uploader.destroy(publicId);
       } catch (error) {
         console.error("Error deleting image from Cloudinary:", error);
       }
     }
 
-    // Delete the blog document
     await Blog.findByIdAndDelete(req.params.id);
 
     res
@@ -161,7 +159,6 @@ exports.deleteBlogById = async (req, res) => {
 exports.uploadImage = async (req, res) => {
   const { id } = req.params;
   try {
-    // Check if product with the same name or productCode already exists
     const existingBlog = await Blog.findById(id);
     if (!existingBlog) {
       return res.status(400).json({
@@ -170,34 +167,32 @@ exports.uploadImage = async (req, res) => {
       });
     }
 
-    // Check if images were uploaded
-    if (!req.file) {
+    // Check if image was uploaded
+    if (!req.files || !req.files.image) {
       return res
         .status(400)
         .json({ status: false, message: "No image uploaded" });
     }
 
-    // Delete the existing image file if it exists
-    if (existingBlog.image) {
-      const existingImagePath = path.join(__dirname, "..", existingBlog.image);
-      fs.unlink(existingImagePath, (err) => {
-        if (err) {
-          console.error("Error deleting existing image:", err.message);
-        }
-      });
-    }
+    const folderName = "Greenway";
+    const bannerFile = req.files.image;
 
-    // Collect image URL
-    const imageUrl = `/uploads/blog_images/${req.file.filename}`;
-    if (existingBlog) {
-      existingBlog.image = imageUrl;
-      await existingBlog.save();
-      res.status(201).json({
-        status: true,
-        message: "Image uploaded Success",
-        data: existingBlog,
-      });
-    }
+    // Upload new image to Cloudinary
+    const cloudinaryUrl = await uploadToCloudinary(
+      bannerFile,
+      folderName,
+      existingBlog.image
+    );
+
+    // Update blog with new image
+    existingBlog.image = cloudinaryUrl;
+    await existingBlog.save();
+
+    res.status(201).json({
+      status: true,
+      message: "Image uploaded successfully",
+      data: existingBlog,
+    });
   } catch (error) {
     console.log(error.message);
     res.status(500).json({ status: false, message: "Internal Server error" });
