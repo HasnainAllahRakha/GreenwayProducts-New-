@@ -64,7 +64,7 @@ const Footer = () => {
               </p>
               <p className="content">+92 3011143779</p>
               <p className="content">16 km Raiwind Rd, Kot Araian</p>
-              <p className="content">Lahore, Pakistan</p>
+              <p className="content">Lahore, Punjab</p>
             </div>
 
             {/* Dubai Office */}
