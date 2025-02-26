@@ -173,7 +173,7 @@ const Heading = () => {
 						)}
 						<div className="flex content justify-end space-x-2">
 							<button
-								className="bg-gray-500 text-white px-4 py-2 rounded-lg"
+								className="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 disabled:opacity-50"
 								onClick={() => setIsModalOpen(false)}
 							>
 								Cancel

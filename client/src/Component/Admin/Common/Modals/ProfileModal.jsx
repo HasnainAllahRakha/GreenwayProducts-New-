@@ -248,7 +248,7 @@ const ProfileModal = ({
           <div className="flex justify-end gap-2 mt-4">
             <button
               onClick={handleCancel}
-              className="px-2 py-1 lg:px-4 lg:py-2 bg-gray-500 text-white text-sm lg:text-base rounded-lg"
+              className="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 disabled:opacity-50"
             >
               Cancel
             </button>
