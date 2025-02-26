@@ -38,13 +38,13 @@ const NavigationBar = ({ onMenuClick }) => {
     (state) => state.userPermissions
   );
 
-  if (!permissions.role) {
-    // If permissions are undefined, remove token and refresh page
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    console.error("Permissions not found! Token removed.");
-    window.location.reload(); // Refresh the page
-  }
+  // if (!permissions.role) {
+  //   // If permissions are undefined, remove token and refresh page
+  //   localStorage.removeItem("token");
+  //   localStorage.removeItem("user");
+  //   console.error("Permissions not found! Token removed.");
+  //   window.location.reload(); // Refresh the page
+  // }
 
   const dispatch = useDispatch();
   const navigate = useNavigate(); // Initialize navigate
