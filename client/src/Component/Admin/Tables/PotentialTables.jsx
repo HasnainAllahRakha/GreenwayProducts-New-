@@ -13,6 +13,28 @@ const PotentialTables = () => {
   const [searchTerm, setSearchTerm] = useState(""); // Search by email
   const potentialCustomersPerPage = 10;
 
+  // function isTokenExpired(token) {
+  //   try {
+  //     const payload = JSON.parse(atob(token.split(".")[1])); // Decode payload
+  //     const expiry = payload.exp * 1000; // Convert to milliseconds
+  //     console.log("Expiry is",expiry);
+  //     return Date.now() >= expiry; // Compare with current time
+  //   } catch (error) {
+  //     console.error("Invalid token format", error);
+  //     return true; // Consider token expired if there's an error
+  //   }
+  // }
+  
+  // // Usage:
+
+  // if (!token || isTokenExpired(token)) {
+  //   localStorage.removeItem("token");
+  //   localStorage.removeItem("user");
+  //   console.log("Token expired! Logging out...");
+  //   window.location.reload(); // Refresh the page or redirect
+  // }
+  
+
   // Fetch potentialCustomers from API
   const fetchPotentialCustomers = async () => {
     try {

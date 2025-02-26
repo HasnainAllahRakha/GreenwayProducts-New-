@@ -6,6 +6,7 @@ import config from "../../Config/config";
 import { set } from "react-hook-form";
 import { toast } from "react-toastify";
 import Loader from "../../Component/Admin/Common/LoaderAdmin";
+import SearchBarBlog from "../../Component/User/Blog/Common/SearchBarBlog";
 
 const PrivilegeManagement = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -128,13 +129,10 @@ const PrivilegeManagement = () => {
         <div className="flex items-center gap-2">
           {/* Search Bar */}
           <div className="relative">
-            <input
-              type="text"
+            <SearchBarBlog
               placeholder="Search by role"
-              onChange={(e) => handleSearch(e.target.value)}
-              className="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+              onSearch={handleSearch}
             />
-            <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" />
           </div>
 
           <button
