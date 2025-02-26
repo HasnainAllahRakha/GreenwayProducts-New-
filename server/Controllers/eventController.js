@@ -40,22 +40,20 @@ exports.createEvent = async (req, res) => {
     const folderName = "Greenway";
 
     // Handle banner image upload
-    if (req.files && req.files["banner"] && req.files["banner"][0]) {
-      const bannerFile = req.files["banner"][0];
-      const localFilePath = path.resolve(bannerFile.path);
-      const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
+    if (req.files && req.files["banner"]) {
+      const bannerFile = req.files["banner"];
+      const cloudinaryUrl = await uploadToCloudinary(
+        bannerFile.data,
+        folderName
+      );
       newEvent.bannerImage = cloudinaryUrl;
     }
 
     // Handle gallery images upload
-    if (req.files && req.files["images"] && req.files["images"].length > 0) {
+    if (req.files && req.files["images"]) {
       const uploadedImages = await Promise.all(
         req.files["images"].map(async (file) => {
-          const localFilePath = path.resolve(file.path);
-          const cloudinaryUrl = await uploadToCloudinary(
-            localFilePath,
-            folderName
-          );
+          const cloudinaryUrl = await uploadToCloudinary(file.data, folderName);
           return cloudinaryUrl;
         })
       );
@@ -177,7 +175,6 @@ exports.getEventsByStatus = async (req, res) => {
 
 // Update the event
 exports.updateEvent = async (req, res) => {
-  console.log("req.body", req.body);
   try {
     const {
       title,
@@ -221,26 +218,24 @@ exports.updateEvent = async (req, res) => {
     const folderName = "Greenway";
 
     // Handle banner image upload
-    if (req.files && req.files["banner"] && req.files["banner"][0]) {
-      const bannerFile = req.files["banner"][0];
-      const localFilePath = path.resolve(bannerFile.path);
-      const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
+    if (req.files && req.files["banner"]) {
+      const bannerFile = req.files["banner"];
+      const cloudinaryUrl = await uploadToCloudinary(
+        bannerFile.data,
+        folderName
+      );
       event.bannerImage = cloudinaryUrl;
     }
 
-    // Handle gallery images upload (embeds the logic for adding new images)
-    if (req.files && req.files["images"] && req.files["images"].length > 0) {
+    // Handle gallery images upload
+    if (req.files && req.files["images"]) {
       const uploadedImages = [];
       for (const file of req.files["images"]) {
-        const localFilePath = path.resolve(file.path);
-        const cloudinaryUrl = await uploadToCloudinary(
-          localFilePath,
-          folderName
-        );
+        const cloudinaryUrl = await uploadToCloudinary(file.data, folderName);
         uploadedImages.push(cloudinaryUrl);
       }
 
-      // Add uploaded images to the existing images array (max 3 images)
+      // Add uploaded images to the existing images array (max 4 images)
       if (event.images.length + uploadedImages.length <= 4) {
         event.images = [...event.images, ...uploadedImages];
       } else {
@@ -398,7 +393,7 @@ exports.deleteImage = async (req, res) => {
     }
 
     // Remove image URL from the event's images array
-    event.images = event.images.filter(img => img !== imageUrl);
+    event.images = event.images.filter((img) => img !== imageUrl);
     await event.save();
 
     res.status(200).json({

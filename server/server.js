@@ -5,12 +5,20 @@ const mongoose = require("mongoose");
 const routes = require("./Routes/index");
 const cors = require("cors");
 const path = require("path");
+const fileUpload = require("express-fileupload");
 
 // Creating Constants
 const app = express();
 
-app.use(cors({ origin: ["http://localhost:5173","https://greenwayproducts.eu","https://www.greenwayproducts.eu"] }));
-
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://greenwayproducts.eu",
+      "https://www.greenwayproducts.eu",
+    ],
+  })
+);
 
 // Using Express to Handle Json Response
 app.use(express.json());
@@ -25,6 +33,13 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(
+  fileUpload({
+    useTempFiles: true,
+    tempFileDir: "/tmp/",
+    limits: { fileSize: 25 * 1024 * 1024 },
+  })
+);
 // Assigning Path to Api
 app.use(routes);
 

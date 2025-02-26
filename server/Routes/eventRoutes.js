@@ -1,29 +1,18 @@
 const express = require("express");
 const eventRouter = express.Router();
 const eventController = require("../Controllers/eventController");
-const fileUploadMulter = require("../middlewares/fileUploadMulter.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const loggerMiddleware = require("../middlewares/logger.middleware");
 const checkPermission = require("../middlewares/permissionMiddleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
 
-const uploadImages = fileUploadMulter(
-  "../uploads", // Upload path
-  25 * 1024 * 1024, // File size limit (25MB)
-  ["jpeg", "jpg", "png"], // Allowed file types
-  (fields = [
-    { name: "banner", maxCount: 1 },
-    { name: "images", maxCount: 3 },
-  ])
-);
 // Route to create an event
 eventRouter.post(
   "/create",
-  uploadImages,
   verifyJwt,
   loggerMiddleware,
   checkPermission("create", "event"),
-  eventController.createEvent
+  eventController.createEvent // No file upload middleware needed
 );
 
 // Route to get the event
@@ -37,17 +26,7 @@ eventRouter.put(
   verifyJwt,
   loggerMiddleware,
   checkPermission("update", "event"),
-  fileUploadMulter(
-    (uploadPath = "../uploads"),
-    (fileSizeLimit = 25 * 1024 * 1024), // 25 MB
-    (allowedFileTypes = ["jpeg", "jpg", "png", "gif", "pdf", "txt"]),
-    (fields = [
-      { name: "banner", maxCount: 1 },
-
-      { name: "images", maxCount: 4 },
-    ])
-  ),
-  eventController.updateEvent
+  eventController.updateEvent // No file upload middleware needed
 );
 
 // Route to change event status
@@ -68,7 +47,6 @@ eventRouter.delete(
   eventController.deleteEvent
 );
 
-
-router.delete('/delete/events/:id/image', eventController.deleteImage);
+eventRouter.delete("/delete/events/:id/image", eventController.deleteImage);
 
 module.exports = eventRouter;

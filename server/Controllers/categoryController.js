@@ -2,13 +2,11 @@
 const Category = require("../Models/categoryModel");
 const SubCategory = require("../Models/subCategoryModel");
 const Product = require("../Models/productmodel");
-const fs = require("fs");
-const path = require("path");
 const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
 const { v2: cloudinary } = require("cloudinary");
 const { extractPublicId } = require("cloudinary-build-url");
 
-// Create a new product
+// Create a new category
 exports.createCategory = async (req, res) => {
   try {
     const { name, description } = req.body;
@@ -16,18 +14,17 @@ exports.createCategory = async (req, res) => {
     if (!name || !description) {
       return res
         .status(400)
-        .json({ succes: false, message: "All fields are required" });
+        .json({ success: false, message: "All fields are required" });
     }
 
     const existingCategory = await Category.findOne({ name });
     if (existingCategory) {
       return res.status(400).json({
-        succes: false,
+        success: false,
         message: "Category with this name already exists",
       });
     }
 
-    // const imageURL = `/uploads/product_images/${req.file.filename}`;
     const category = new Category({
       name,
       description,
@@ -37,17 +34,21 @@ exports.createCategory = async (req, res) => {
     const folderName = "Greenway";
 
     // Handle banner image upload
-    if (req.files && req.files["image"] && req.files["image"][0]) {
-      const bannerFile = req.files["image"][0];
-      const localFilePath = path.resolve(bannerFile.path);
-      const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
+    if (req.files && req.files.image) {
+      const bannerFile = req.files.image;
+      const cloudinaryUrl = await uploadToCloudinary(bannerFile, folderName);
       category.image = cloudinaryUrl;
+    } else {
+      return res.status(400).json({
+        success: false,
+        message: "No file uploaded.",
+      });
     }
 
     await category.save();
     res.status(201).json({ success: true, data: category });
   } catch (error) {
-    res.status(400).json({ succes: false, message: error.message });
+    res.status(400).json({ success: false, message: error.message });
   }
 };
 
@@ -86,7 +87,7 @@ exports.updateCategory = async (req, res) => {
     const updateData = {};
     if (name) updateData.name = name;
     if (description) updateData.description = description;
-    if (isActive) updateData.isActive = isActive;
+    if (isActive !== undefined) updateData.isActive = isActive;
 
     const category = await Category.findById(req.params.id);
     if (!category) {
@@ -94,17 +95,17 @@ exports.updateCategory = async (req, res) => {
         .status(404)
         .json({ success: false, message: "Category not found" });
     }
+
     // update image on db and cloudinary
     const folderName = "Greenway";
 
     // Handle banner image upload
-    if (req.files && req.files["image"] && req.files["image"][0]) {
-      const bannerFile = req.files["image"][0];
-      const localFilePath = path.resolve(bannerFile.path);
+    if (req.files && req.files.image) {
+      const bannerFile = req.files.image;
       const cloudinaryUrl = await uploadToCloudinary(
-        localFilePath,
+        bannerFile,
         folderName,
-        category.image
+        category.image // Pass the existing image URL to delete it
       );
       updateData.image = cloudinaryUrl;
     }
@@ -121,12 +122,6 @@ exports.updateCategory = async (req, res) => {
       updateData,
       { new: true, runValidators: true }
     );
-
-    if (!updatedCategory) {
-      return res
-        .status(404)
-        .json({ success: false, message: "Category not found" });
-    }
 
     res.status(200).json({ success: true, data: updatedCategory });
   } catch (error) {
@@ -165,9 +160,8 @@ exports.deleteCategory = async (req, res) => {
 
     // Delete the category's image if it exists
     if (category.image) {
-      // Delete the image from Cloudinary
       try {
-        const publicId = extractPublicId(category.image); // Extract public_id from the image URL
+        const publicId = extractPublicId(category.image);
         await cloudinary.uploader.destroy(publicId);
       } catch (error) {
         console.error("Error deleting image from Cloudinary:", error);
