@@ -16,3 +16,11 @@ frontend:
 # Label `backend` for changes to backend files.
 backend:
   - "./server/**"
+
+# Example labeler.yml content
+bug:
+  - "**/*.js"
+
+enhancement:
+  - "/**/*.js"
+  - "/**/*.js"
