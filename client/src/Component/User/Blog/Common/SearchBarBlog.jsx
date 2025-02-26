@@ -19,7 +19,7 @@ const SearchBarBlog = ({ placeholder, onSearch, className, ...rest }) => {
         onChange={handleChange} // Trigger search on change
         {...rest}
       />
-      <Search className="absolute left-3 h-4 w-4 text-primary" /> Lucide React Icon
+      <Search className="absolute left-3 h-4 w-4 text-primary" />
     </div>
   );
 };
