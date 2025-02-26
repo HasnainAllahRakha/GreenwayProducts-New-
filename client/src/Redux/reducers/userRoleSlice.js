@@ -10,22 +10,32 @@ const initialState = {
 export const fetchUserPermissions = createAsyncThunk(
 	"userPermissions/fetchUserPermissions",
 	async () => {
-		try {
-			const response = await fetch(
-				`${config.baseUrl}/api/v1/permission/by-admin`,
-				{
-					headers: {
-						Authorization: `Bearer ${localStorage.getItem("token")}`, // Replace with your token storage method
-					},
-				}
-			);
-			const data = await response.json();
-			return data.permission;
-		} catch (error) {
-			throw error;
+	  try {
+		const response = await fetch(`${config.baseUrl}/api/v1/permission/by-admin`, {
+		  headers: {
+			Authorization: `Bearer ${localStorage.getItem("token")}`,
+		  },
+		});
+  
+		const data = await response.json();
+  
+		if (!data.permission) {
+		  // If permissions are undefined, remove token and refresh page
+		  localStorage.removeItem("token");
+		  localStorage.removeItem("user");
+		  console.error("Permissions not found! Token removed.");
+		  window.location.reload(); // Refresh the page
+		  return;
 		}
+  
+		return data.permission;
+	  } catch (error) {
+		console.error("Error fetching permissions:", error);
+		throw error;
+	  }
 	}
-);
+  );
+  
 
 const userPermissionsSlice = createSlice({
 	name: "userPermissions",

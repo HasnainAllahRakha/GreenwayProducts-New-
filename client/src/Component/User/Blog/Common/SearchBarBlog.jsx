@@ -9,12 +9,12 @@ const SearchBarBlog = ({ placeholder, onSearch, className, ...rest }) => {
 	};
 
 	return (
-		<div className="relative flex items-center sm:mr-4">
+		<div className="relative flex items-center">
 			<input
 				type="text"
 				name="search"
 				placeholder={placeholder}
-				className={`w-full h-[37px] px-2 py-2 text-text font-medium bg-white border border-primary rounded-md pl-10 ${className}`}
+				className={`w-full h-[37px] px-4 py-2 text-text font-medium bg-white border border-primary rounded-md pl-10 ${className}`}
 				onChange={handleChange} // Trigger search on change
 			/>
 			<svg
