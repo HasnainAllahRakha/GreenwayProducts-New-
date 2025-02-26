@@ -37,7 +37,7 @@ const NavigationBar = ({ onMenuClick }) => {
   const { permissions, isLoading, error, role } = useSelector(
     (state) => state.userPermissions
   );
-
+console.log("Your role is",permissions.role)
   // if (!permissions.role) {
   //   // If permissions are undefined, remove token and refresh page
   //   localStorage.removeItem("token");

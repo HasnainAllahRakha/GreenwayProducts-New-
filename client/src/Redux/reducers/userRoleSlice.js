@@ -13,20 +13,21 @@ export const fetchUserPermissions = createAsyncThunk(
 	  try {
 		const response = await fetch(`${config.baseUrl}/api/v1/permission/by-admin`, {
 		  headers: {
-			Authorization: `Bearer ${localStorage.getItem("token")}`,
+			Authorization: `Bearer ${localStorage.getItem("toke")}`,
 		  },
 		});
   
 		const data = await response.json();
+		console.log("You are in redux section",data);
   
-		if (!data.permission) {
-		  // If permissions are undefined, remove token and refresh page
-		  localStorage.removeItem("token");
-		  localStorage.removeItem("user");
-		  console.error("Permissions not found! Token removed.");
-		  window.location.reload(); // Refresh the page
-		  return;
-		}
+		if (data.success === false) {
+			// If permissions are undefined or success is false, remove token and refresh page
+			localStorage.removeItem("token");
+			localStorage.removeItem("user");
+			console.error("Permissions not found or request failed! Token removed.");
+			window.location.reload(); // Refresh the page
+			return;
+		  }
   
 		return data.permission;
 	  } catch (error) {
