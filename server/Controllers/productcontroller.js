@@ -2,7 +2,7 @@
 const Product = require("../Models/productmodel");
 const path = require("path");
 const uploadToCloudinary = require("../middlewares/cloudinaryUploader.middleware");
-const cloudinary = require("cloudinary").v2;
+const { v2: cloudinary } = require("cloudinary");
 const { extractPublicId } = require("cloudinary-build-url");
 
 // Create a new product
@@ -44,7 +44,7 @@ exports.createProduct = async (req, res) => {
     }
 
     // Check if images were uploaded
-    if (!req.files || req.files.length === 0) {
+    if (!req.files || !req.files.images) {
       return res
         .status(400)
         .json({ status: false, message: "No images uploaded" });
@@ -69,22 +69,21 @@ exports.createProduct = async (req, res) => {
 
     const folderName = "Greenway";
     // Handle gallery images upload
-    if (req.files && req.files["images"] && req.files["images"].length > 0) {
-      const uploadedImages = await Promise.all(
-        req.files["images"].map(async (file) => {
-          const localFilePath = path.resolve(file.path);
-          const cloudinaryUrl = await uploadToCloudinary(
-            localFilePath,
-            folderName
-          );
-          return cloudinaryUrl;
-        })
-      );
-      product.images = uploadedImages;
+    let images = req.files.images;
+    // Convert to array if single file
+    if (!Array.isArray(images)) {
+      images = [images];
     }
 
-    await product.save();
+    const uploadedImages = await Promise.all(
+      images.map(async (file) => {
+        const cloudinaryUrl = await uploadToCloudinary(file, folderName);
+        return cloudinaryUrl;
+      })
+    );
+    product.images = uploadedImages;
 
+    await product.save();
     res.status(201).json({ success: true, data: product });
   } catch (error) {
     console.log(error.message);
@@ -411,58 +410,41 @@ exports.deleteProductImage = async (req, res) => {
 };
 
 exports.uploadImage = async (req, res) => {
-  const { id } = req.params;
-
   try {
-    // Check if the product exists
-    const existingProduct = await Product.findById(id);
-    if (!existingProduct) {
-      return res.status(400).json({
-        success: false,
-        message: "Product Not found",
-      });
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Product not found" });
     }
 
-    // Check if an image file was uploaded
-    if (!req.file) {
+    if (!req.files || !req.files.images) {
       return res
         .status(400)
-        .json({ success: false, message: "No images uploaded" });
+        .json({ status: false, message: "No images uploaded" });
     }
 
-    // Upload the image to Cloudinary
-    let imageUrl;
-    try {
-      if (req.files && req.files["image"] && req.files["image"][0]) {
-        const folderName = "Greenway";
-        const imageFile = req.files["images"][0];
-        const localFilePath = path.resolve(imageFile.path);
-        imageUrl = await uploadToCloudinary(localFilePath, folderName);
-      }
-    } catch (error) {
-      console.error("Error uploading image to Cloudinary:", error);
-      return res.status(500).json({
-        success: false,
-        message: "Error uploading image to Cloudinary",
-      });
+    const folderName = "Greenway";
+    let images = req.files.images;
+    // Convert to array if single file
+    if (!Array.isArray(images)) {
+      images = [images];
     }
 
-    // Add the uploaded image URL to the product's images array
-    if (existingProduct.images.length < 3) {
-      existingProduct.images = [...existingProduct.images, imageUrl];
-      await existingProduct.save();
-      res.status(201).json({
-        success: true,
-        message: "Image uploaded Success",
-        data: existingProduct,
-      });
-    } else {
-      res
-        .status(400)
-        .json({ success: false, message: "Only 3 Images are allowed" });
-    }
+    const uploadedImages = await Promise.all(
+      images.map(async (file) => {
+        const cloudinaryUrl = await uploadToCloudinary(file, folderName);
+        return cloudinaryUrl;
+      })
+    );
+
+    // Add new images to existing ones
+    product.images = [...product.images, ...uploadedImages];
+    await product.save();
+
+    res.status(200).json({ success: true, data: product });
   } catch (error) {
-    console.error("Error in uploadImage:", error.message);
-    res.status(500).json({ success: false, message: "Internal Server error" });
+    console.error(error);
+    res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
