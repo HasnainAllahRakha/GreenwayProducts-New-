@@ -8,9 +8,9 @@ const checkPermission = require("../middlewares/permissionMiddleware");
 
 subCategoryRouter.post(
   "/create",
-  // verifyJwt,
-  // loggerMiddleware,
-  // checkPermission("create", "subCategory"),
+  verifyJwt,
+  loggerMiddleware,
+  checkPermission("create", "subCategory"),
   subCategoryController.createSubCategory
 );
 
