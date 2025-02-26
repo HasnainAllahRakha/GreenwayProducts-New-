@@ -177,6 +177,7 @@ exports.getEventsByStatus = async (req, res) => {
 
 // Update the event
 exports.updateEvent = async (req, res) => {
+  console.log("req.body", req.body);
   try {
     const {
       title,
@@ -184,17 +185,18 @@ exports.updateEvent = async (req, res) => {
       description2,
       description3,
       link,
-      location,
       fromDate,
       toDate,
-      time,
+      location,
+      pastEventDetails,
+      isActive,
     } = req.body;
 
     const event = await Event.findById(req.params.id);
     if (!event) {
       return res
         .status(404)
-        .json({ success: false, message: "Event not found." });
+        .json({ success: false, message: "No event found to update." });
     }
 
     if (fromDate && toDate && new Date(fromDate) >= new Date(toDate)) {
@@ -204,28 +206,54 @@ exports.updateEvent = async (req, res) => {
       });
     }
 
-    // Update fields if they exist in request
+    // Update fields
     if (title) event.title = title;
     if (description1) event.description1 = description1;
     if (description2) event.description2 = description2;
     if (description3) event.description3 = description3;
     if (link) event.link = link;
+    if (fromDate) event.fromDate = fromDate;
+    if (toDate) event.toDate = toDate;
     if (location) event.location = location;
-    if (fromDate || toDate) {
-      event.schedule = {
-        ...event.schedule,
-        ...(fromDate && { fromDate }),
-        ...(toDate && { toDate }),
-      };
+    if (pastEventDetails) event.pastEventDetails = pastEventDetails;
+    if (isActive !== undefined) event.isActive = isActive;
+
+    const folderName = "Greenway";
+
+    // Handle banner image upload
+    if (req.files && req.files["banner"] && req.files["banner"][0]) {
+      const bannerFile = req.files["banner"][0];
+      const localFilePath = path.resolve(bannerFile.path);
+      const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
+      event.bannerImage = cloudinaryUrl;
     }
-    if (time) event.time = time;
+
+    // Handle gallery images upload (embeds the logic for adding new images)
+    if (req.files && req.files["images"] && req.files["images"].length > 0) {
+      const uploadedImages = [];
+      for (const file of req.files["images"]) {
+        const localFilePath = path.resolve(file.path);
+        const cloudinaryUrl = await uploadToCloudinary(
+          localFilePath,
+          folderName
+        );
+        uploadedImages.push(cloudinaryUrl);
+      }
+
+      // Add uploaded images to the existing images array (max 3 images)
+      if (event.images.length + uploadedImages.length <= 4) {
+        event.images = [...event.images, ...uploadedImages];
+      } else {
+        return res
+          .status(400)
+          .json({ success: false, message: "Only 4 images are allowed." });
+      }
+    }
 
     await event.save();
-    res.status(200).json({
-      success: true,
-      message: "Event updated successfully.",
-      data: event,
-    });
+    res
+      .status(200)
+      .json({ success: true, message: "Event updated successfully.", event });
   } catch (error) {
     res.status(500).json({
       success: false,
