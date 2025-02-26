@@ -33,12 +33,16 @@ const PotentialTables = () => {
           localStorage.removeItem("token");
           localStorage.removeItem("user");
           console.error("Unauthorized! Token removed from localStorage.");
-          // Optionally, you can redirect the user to the login page or show a message
+      
+          // Refresh the page
+          window.location.reload();
+          
           return;
         }
-
+      
         throw new Error(`HTTP error! status: ${response.status}`);
       }
+      
 
       const json = await response.json();
       console.log(json.data);
