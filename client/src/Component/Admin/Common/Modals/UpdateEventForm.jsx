@@ -319,7 +319,7 @@ const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
       // Handle banner image separately
       if (key === "bannerImage") {
         if (value instanceof File) {
-          formDataToSubmit.append(key, value);
+          formDataToSubmit.append("banner", value);
         }
         return;
       }
