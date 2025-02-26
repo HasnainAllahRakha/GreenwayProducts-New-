@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useSelector } from "react-redux";
 import { X } from "lucide-react"; // Using lucide-react for the close icon
 import Loader from "../Common/LoaderAdmin";
@@ -58,6 +58,8 @@ const ExhibitionTables = () => {
   // console.log("Url is :", config.baseUrl);
   const exhibitionsPerPage = 10;
 
+  const dropdownRef = useRef(null);
+
   const fetchexhibitions = async () => {
     try {
       const response = await fetch(`${config.baseUrl}/api/v1/event/get-all`, {
@@ -68,8 +70,6 @@ const ExhibitionTables = () => {
       });
 
       // alert("response: ", response)
-
-
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -87,9 +87,21 @@ const ExhibitionTables = () => {
   };
 
   useEffect(() => {
+    const handleClickOutside = (click) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setShowStatusDropdown(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
     // console.log("Fetching exhibitions...");
     fetchUserPermissions();
     fetchexhibitions();
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   const handleNextPage = () => {
@@ -262,117 +274,85 @@ const ExhibitionTables = () => {
   };
 
   const updateExhibitionStatus = async (blogId, isActive) => {
-		// Convert boolean to string to match Postman format
-		const isActiveString = String(isActive);
+    // Convert boolean to string to match Postman format
+    const isActiveString = String(isActive);
 
-		// console.log("Updating blog status with:", {
-		// 	blogId,
-		// 	isActive: isActiveString, // Now sending "true" or "false" as string
-		// });
+    // console.log("Updating blog status with:", {
+    // 	blogId,
+    // 	isActive: isActiveString, // Now sending "true" or "false" as string
+    // });
 
-		try {
-			const response = await fetch(`${config.baseUrl}/api/v1/blog/${blogId}`, {
-				method: "PATCH",
-				headers: {
-					"Content-Type": "application/json",
-					Authorization: `Bearer ${token}`,
-				},
-				body: JSON.stringify({
-					isActive: isActiveString, // Send as string instead of boolean
-				}),
-			});
+    try {
+      const response = await fetch(`${config.baseUrl}/api/v1/blog/${blogId}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          isActive: isActiveString, // Send as string instead of boolean
+        }),
+      });
 
-			// console.log(
-			// 	"Request body:",
-			// 	JSON.stringify({ isActive: isActiveString })
-			// );
+      // console.log(
+      // 	"Request body:",
+      // 	JSON.stringify({ isActive: isActiveString })
+      // );
 
-			if (!response.ok) {
-				throw new Error("Failed to update blog status");
-			}
+      if (!response.ok) {
+        throw new Error("Failed to update blog status");
+      }
 
-			const data = await response.json();
-			// console.log("Response data:", data);
+      const data = await response.json();
+      // console.log("Response data:", data);
 
-			// Call the callback to update the UI
-			fetchBlog();
-		} catch (error) {
-			console.error("Error updating blog status:", error);
-		}
-	};
+      // Call the callback to update the UI
+      fetchBlog();
+    } catch (error) {
+      console.error("Error updating blog status:", error);
+    }
+  };
 
   return (
     <div className="p-6 bg-white rounded-xl shadow-sm">
       <div className="flex justify-between items-center mb-6 content">
-        <h2 className="subheading2 font-semibold text-gray-700">
-          Exhibitions
-        </h2>
+        <h2 className="subheading2 font-semibold text-gray-700">Exhibitions</h2>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center justify-center space-x-2">
-            Status
-            <div className="relative inline-block px-1">
-              <button
-                onClick={() => setShowStatusDropdown(!showStatusDropdown)}
-                className="flex items-center space-x-2 px-2 py-1 bg-white border rounded-md shadow-sm hover:bg-gray-50"
-              >
-                <ChevronDown className="w-4 h-4" />
-              </button>
-              {showStatusDropdown && (
-                <div
-                  className="fixed z-50 bg-white border rounded-md shadow-lg"
-                  style={{
-                    top: "auto",
-                    left: "auto",
-                    transform: "translateY(8px)",
-                    minWidth: "112px", // w-28 equivalent
-                  }}
+          <div className="relative flex items-center gap-2">
+            <div className="flex items-center justify-center space-x-2">
+              Status
+              <div className="relative inline-block px-1" ref={dropdownRef}>
+                <button
+                  onClick={() => setShowStatusDropdown(!showStatusDropdown)}
+                  className="flex items-center space-x-2 px-2 py-1 bg-white border rounded-md shadow-sm hover:bg-gray-50"
                 >
+                  <ChevronDown className="w-4 h-4" />
+                </button>
+                {showStatusDropdown && (
                   <div
-                    className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                    onClick={() => {
-                      setStatusFilter("All");
-                      setShowStatusDropdown(false);
-                      setCurrentPage(1);
-                    }}
+                    className="absolute z-50 bg-white border rounded-md shadow-lg mt-2"
+                    style={{ minWidth: "112px" }}
                   >
-                    Show All
+                    {["All", "Current", "Upcoming", "Past"].map((status) => (
+                      <div
+                        key={status}
+                        className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                        onClick={() => {
+                          setStatusFilter(status.toLowerCase());
+                          setShowStatusDropdown(false);
+                          setCurrentPage(1);
+                        }}
+                      >
+                        {status}
+                      </div>
+                    ))}
                   </div>
-                  <div
-                    className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                    onClick={() => {
-                      setStatusFilter("current");
-                      setShowStatusDropdown(false);
-                      setCurrentPage(1);
-                    }}
-                  >
-                    Current
-                  </div>
-                  <div
-                    className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                    onClick={() => {
-                      setStatusFilter("upcoming");
-                      setShowStatusDropdown(false);
-                      setCurrentPage(1);
-                    }}
-                  >
-                    Upcoming
-                  </div>
-                  <div
-                    className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                    onClick={() => {
-                      setStatusFilter("past");
-                      setShowStatusDropdown(false);
-                      setCurrentPage(1);
-                    }}
-                  >
-                    Past
-                  </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
-          <div className="bg-orange-50 p-2 rounded-lg border-2 border-orange-200 capitalize">
+          <div className="bg-orange-50 p-1 rounded-lg border-2 border-orange-200 capitalize">
             <p>{statusFilter}</p>
           </div>
 
@@ -401,7 +381,7 @@ const ExhibitionTables = () => {
                 <th className="pb-4 font-semibold">Image</th>
                 <th className="pb-4 font-semibold pl-16">Title</th>
                 <th className="pb-4 font-semibold">Date</th>
-               
+
                 <th className="pb-4 font-semibold text-center">
                   <div className="flex items-center justify-center space-x-2">
                     Status
@@ -466,8 +446,8 @@ const ExhibitionTables = () => {
             <tbody>
               {currentexhibitions.map((exhibition) => (
                 <tr
-                key={exhibition.id}
-                className="border-b text-left border-gray-100 content"
+                  key={exhibition.id}
+                  className="border-b text-left border-gray-100 content"
                 >
                   {/* {alert("exhibition: ", exhibition)} */}
                   <td className="py-4 text-gray-600 w-16 px-2">
@@ -488,13 +468,10 @@ const ExhibitionTables = () => {
                   <td className="py-4 text-gray-600 truncate text-wrap max-w-xs pl-16">
                     {exhibition.title}
                   </td>
-                  <td className="py-4 text-gray-600 text-wrap max-w-sm " >
-                    {`${formatDate(
-                      exhibition.schedule.fromDate
-                    )} `}
+                  <td className="py-4 text-gray-600 text-wrap max-w-sm ">
+                    {`${formatDate(exhibition.schedule.fromDate)} `}
                   </td>
 
-                  
                   <td className="py-4 text-center">
                     <div className="flex items-center justify-center">
                       <div className="flex items-center">
@@ -566,7 +543,7 @@ const ExhibitionTables = () => {
                       <button
                         onClick={() => openUpdateModal(exhibition)} // Pass exhibition data to openUpdateModal
                         className="px-3 py-1 text-primary hover:bg-primary hover:text-white rounded transition-colors"
-                        >
+                      >
                         <Pen className="w-5 h-5" />
                       </button>
                     )}
@@ -613,7 +590,9 @@ const ExhibitionTables = () => {
       {isModalOpen && (
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
           <div className="bg-white p-6 rounded-lg shadow-lg max-w-md w-full max-h-[80vh] overflow-auto content scrollbar-hide">
-            <h2 className="subheading2 font-semibold mb-4">Exhibition Details</h2>
+            <h2 className="subheading2 font-semibold mb-4">
+              Exhibition Details
+            </h2>
 
             {/* Display Product Images Carousel */}
             <div className="mb-4 relative">
