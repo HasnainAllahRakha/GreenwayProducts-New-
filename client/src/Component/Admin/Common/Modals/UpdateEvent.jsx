@@ -307,7 +307,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 									type="button"
 									onClick={onClose}
 									disabled={isSubmitting}
-									className="px-4 py-2 text-sm font-medium text-gray-300 bg-gray-800 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-600"
+									className="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 disabled:opacity-50"
 								>
 									Cancel
 								</button>
