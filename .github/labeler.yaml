@@ -17,27 +17,13 @@ frontend:
 backend:
   - "./server/**"
 
-# Example labeler.yml content
+# .github/labeler.yml
 bug:
-  - "**/*.js"
-
+  - 'bug*'
+  - 'error*'
 enhancement:
-  - "/**/*.js"
-  - "/**/*.js"
-
-# Example configuration for 'actions/labeler'
-issue:
-  - label: "bug"
-    color: "f29513"
-    comment: "Thanks for taking the time to open this issue!"
-  - label: "enhancement"
-    color: "a2eeef"
-    comment: "Thanks for suggesting an enhancement!"
-
-pull_request:
-  - label: "bug"
-    color: "f29513"
-    comment: "This PR addresses a bug."
-  - label: "enhancement"
-    color: "a2eeef"
-    comment: "This PR suggests an enhancement."
+  - 'feat*'
+  - 'feature*'
+documentation:
+  - 'docs*'
+  - 'documentation*'
