@@ -13,7 +13,7 @@ export const fetchUserPermissions = createAsyncThunk(
 	  try {
 		const response = await fetch(`${config.baseUrl}/api/v1/permission/by-admin`, {
 		  headers: {
-			Authorization: `Bearer ${localStorage.getItem("toke")}`,
+			Authorization: `Bearer ${localStorage.getItem("GWP_Token")}`,
 		  },
 		});
   
