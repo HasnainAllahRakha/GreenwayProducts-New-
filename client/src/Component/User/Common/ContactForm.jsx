@@ -47,7 +47,7 @@ const ContactForm = () => {
         const data = await response.json();
         // console.log(data.data);
         setProducts(data.data);
-        setFilteredProducts(data.data.slice(0, 5));
+        setFilteredProducts(data.data);
       } catch (error) {
         console.error("Error fetching products:", error);
         setErrorMessage("Failed to load products");
@@ -61,8 +61,7 @@ const ContactForm = () => {
     const results = products
       .filter((product) =>
         product.name.toLowerCase().includes(searchTerm.toLowerCase())
-      )
-      .slice(0, 5);
+      );
     setFilteredProducts(results);
   }, [searchTerm, products]);
 
