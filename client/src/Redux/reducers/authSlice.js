@@ -21,7 +21,7 @@ export const login = createAsyncThunk(
 			if (response.ok) {
 				// If login is successful, return the GWP_Token and user data
 				return {
-					GWP_Token: data.GWP_Token,
+					GWP_Token: data.token,
 					message: data.message,
 					user: data.data, // Include user data from the response
 				};
