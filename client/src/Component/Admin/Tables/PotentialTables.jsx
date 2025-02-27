@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import config from "../../../Config/config";
 
 const PotentialTables = () => {
-  const GWP_Token = localStorage.getItem("GWP_Token");
+  const token = localStorage.getItem("token");
 
   const [potentialCustomers, setPotentialCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -13,20 +13,26 @@ const PotentialTables = () => {
   const [searchTerm, setSearchTerm] = useState(""); // Search by email
   const potentialCustomersPerPage = 10;
 
-  // function isTokenExpired(GWP_Token) {
+  // function isTokenExpired(token) {
   //   try {
-  //     const payload = JSON.parse(atob(GWP_Token.split(".")[1])); // Decode payload
+  //     const payload = JSON.parse(atob(token.split(".")[1])); // Decode payload
   //     const expiry = payload.exp * 1000; // Convert to milliseconds
   //     console.log("Expiry is",expiry);
   //     return Date.now() >= expiry; // Compare with current time
   //   } catch (error) {
-  //     console.error("Invalid GWP_Token format", error);
-  //     return true; // Consider GWP_Token expired if there's an error
+  //     console.error("Invalid token format", error);
+  //     return true; // Consider token expired if there's an error
   //   }
   // }
   
   // // Usage:
 
+  // if (!token || isTokenExpired(token)) {
+  //   localStorage.removeItem("token");
+  //   localStorage.removeItem("user");
+  //   console.log("Token expired! Logging out...");
+  //   window.location.reload(); // Refresh the page or redirect
+  // }
   
 
   // Fetch potentialCustomers from API
@@ -38,23 +44,23 @@ const PotentialTables = () => {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${GWP_Token}`,
+            Authorization: `Bearer ${token}`,
           },
         }
       );
 
-      if (!response.ok) {
-        if (response.status === 401) {
-          // Token is invalid or expired, delete it from localStorage
-          localStorage.removeItem("GWP_Token");
-          localStorage.removeItem("user");
-          console.error("Unauthorized! Token removed from localStorage.");
+      // if (!response.ok) {
+      //   if (response.status === 401) {
+      //     // Token is invalid or expired, delete it from localStorage
+      //     localStorage.removeItem("token");
+      //     localStorage.removeItem("user");
+      //     console.error("Unauthorized! Token removed from localStorage.");
       
-          // Refresh the page
-          window.location.reload();
+      //     // Refresh the page
+      //     window.location.reload();
           
-          return;
-        }
+      //     return;
+      //   }
       
         throw new Error(`HTTP error! status: ${response.status}`);
       }

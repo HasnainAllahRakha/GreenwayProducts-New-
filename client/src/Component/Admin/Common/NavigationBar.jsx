@@ -38,7 +38,13 @@ const NavigationBar = ({ onMenuClick }) => {
     (state) => state.userPermissions
   );
 console.log("Your role is",permissions.role)
-
+  // if (!permissions.role) {
+  //   // If permissions are undefined, remove GWP_Token and refresh page
+  //   localStorage.removeItem("GWP_Token");
+  //   localStorage.removeItem("user");
+  //   console.error("Permissions not found! Token removed.");
+  //   window.location.reload(); // Refresh the page
+  // }
 
   const dispatch = useDispatch();
   const navigate = useNavigate(); // Initialize navigate
