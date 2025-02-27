@@ -14,8 +14,8 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
-      "https://greenwayproducts.eu",
-      "https://www.greenwayproducts.eu",
+      "https://www.greenwayproducts.eu/",
+      "https://greenway-products-backend.vercel.app/"
     ],
   })
 );
