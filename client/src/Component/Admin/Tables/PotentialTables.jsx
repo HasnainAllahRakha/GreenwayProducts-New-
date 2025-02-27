@@ -49,18 +49,18 @@ const PotentialTables = () => {
         }
       );
 
-      // if (!response.ok) {
-      //   if (response.status === 401) {
-      //     // Token is invalid or expired, delete it from localStorage
-      //     localStorage.removeItem("token");
-      //     localStorage.removeItem("user");
-      //     console.error("Unauthorized! Token removed from localStorage.");
+      if (!response.ok) {
+        if (response.status === 401) {
+          // Token is invalid or expired, delete it from localStorage
+          // localStorage.removeItem("token");
+          // localStorage.removeItem("user");
+          console.error("Unauthorized! Token removed from localStorage.");
       
-      //     // Refresh the page
-      //     window.location.reload();
+          // // Refresh the page
+          // window.location.reload();
           
-      //     return;
-      //   }
+          return;
+        }
       
         throw new Error(`HTTP error! status: ${response.status}`);
       }
