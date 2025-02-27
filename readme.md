@@ -1,2 +1,1 @@
-Greenway Products Is Live on Vercel
-.
+Greenway Products Is Live on Vercel.
