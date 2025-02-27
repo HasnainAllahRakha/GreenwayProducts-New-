@@ -1,5 +1,5 @@
 //Base Url
-export let baseUrl = "https://greenway-products-backend.vercel.app/";
+export let baseUrl = "https://greenway-products-backend.vercel.app";
 //Url to add user via admin
 export let addUser = "/api/v1/admin/register";
 //Url to fetch exhibition
