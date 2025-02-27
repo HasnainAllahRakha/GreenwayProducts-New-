@@ -14,13 +14,13 @@ exports.createSubCategory = async (req, res) => {
     if (!name || !description || !category) {
       return res
         .status(400)
-        .json({ succes: false, message: "All fields are required" });
+        .json({ success: false, message: "All fields are required" });
     }
 
     const existingSubCategory = await SubCategory.findOne({ name });
     if (existingSubCategory) {
       return res.status(400).json({
-        succes: false,
+        success: false,
         message: "Sub Category already exists",
       });
     }
@@ -31,29 +31,36 @@ exports.createSubCategory = async (req, res) => {
       category,
     });
 
-    // upload image on db and cloudinary
+    // Upload image to Cloudinary
     const folderName = "Greenway";
 
     // Handle banner image upload
-    if (req.files && req.files["image"] && req.files["image"][0]) {
-      const bannerFile = req.files["image"][0];
-      const localFilePath = path.resolve(bannerFile.path);
-      const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
+    if (req.files && req.files.image) {
+      const bannerFile = req.files.image;
+
+      // Upload to Cloudinary
+      const cloudinaryUrl = await uploadToCloudinary(bannerFile, folderName);
       subCategory.image = cloudinaryUrl;
+    } else {
+      return res.status(400).json({
+        success: false,
+        message: "No file uploaded.",
+      });
     }
 
     await subCategory.save();
     res.status(201).json({ success: true, data: subCategory });
   } catch (error) {
-    res.status(400).json({ succes: false, message: error.message });
+    console.error("Error creating subcategory:", error);
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
 // Get all Sub categories
 exports.getAllSubCategories = async (req, res) => {
   try {
-    const subCategory = await SubCategory.find().sort({ createdAt: -1 });
-    res.status(200).json({ success: true, data: subCategory });
+    const subCategories = await SubCategory.find().sort({ createdAt: -1 });
+    res.status(200).json({ success: true, data: subCategories });
   } catch (error) {
     res.status(500).json({ success: false, message: "Internal Server error" });
   }
@@ -83,7 +90,7 @@ exports.updateSubCategory = async (req, res) => {
 
     const updateData = {};
     if (name) updateData.name = name;
-    if (category) updateData.description = category;
+    if (category) updateData.category = category;
     if (description) updateData.description = description;
 
     const subCategory = await SubCategory.findById(req.params.id);
@@ -93,17 +100,16 @@ exports.updateSubCategory = async (req, res) => {
         .json({ success: false, message: "Sub Category not found" });
     }
 
-    // update image on db and cloudinary
+    // Update image on db and cloudinary
     const folderName = "Greenway";
 
     // Handle banner image upload
-    if (req.files && req.files["image"] && req.files["image"][0]) {
-      const bannerFile = req.files["image"][0];
-      const localFilePath = path.resolve(bannerFile.path);
+    if (req.files && req.files.image) {
+      const bannerFile = req.files.image;
       const cloudinaryUrl = await uploadToCloudinary(
-        localFilePath,
+        bannerFile,
         folderName,
-        subCategory.image
+        subCategory.image // Pass the existing image URL to delete it
       );
       updateData.image = cloudinaryUrl;
     }
@@ -121,15 +127,9 @@ exports.updateSubCategory = async (req, res) => {
       { new: true, runValidators: true }
     );
 
-    if (!updatedSubCategory) {
-      return res
-        .status(404)
-        .json({ success: false, message: "Sub Category not found" });
-    }
-
     res.status(200).json({ success: true, data: updatedSubCategory });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Internal Server error" });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 

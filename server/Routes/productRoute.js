@@ -5,14 +5,12 @@ const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
 const checkPermission = require("../middlewares/permissionMiddleware");
-const fileUploadMulter = require("../middlewares/fileUploadMulter.middleware");
 
 productRouter.post(
   "/create",
   verifyJwt,
   loggerMiddleware,
   checkPermission("create", "product"),
-  fileUploadMulter(),
   productController.createProduct
 );
 
@@ -21,10 +19,10 @@ productRouter.patch(
   verifyJwt,
   loggerMiddleware,
   checkPermission("update", "product"),
-  fileUploadMulter(),
   productController.uploadImage
-),
-  productRouter.get("/", productController.getAllProducts);
+);
+
+productRouter.get("/", productController.getAllProducts);
 productRouter.get(
   "/products-by-category-id/:id",
   productController.getProductByCategoryId

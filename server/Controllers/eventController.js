@@ -40,22 +40,20 @@ exports.createEvent = async (req, res) => {
     const folderName = "Greenway";
 
     // Handle banner image upload
-    if (req.files && req.files["banner"] && req.files["banner"][0]) {
-      const bannerFile = req.files["banner"][0];
-      const localFilePath = path.resolve(bannerFile.path);
-      const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
+    if (req.files && req.files["banner"]) {
+      const bannerFile = req.files["banner"];
+      const cloudinaryUrl = await uploadToCloudinary(
+        bannerFile.data,
+        folderName
+      );
       newEvent.bannerImage = cloudinaryUrl;
     }
 
     // Handle gallery images upload
-    if (req.files && req.files["images"] && req.files["images"].length > 0) {
+    if (req.files && req.files["images"]) {
       const uploadedImages = await Promise.all(
         req.files["images"].map(async (file) => {
-          const localFilePath = path.resolve(file.path);
-          const cloudinaryUrl = await uploadToCloudinary(
-            localFilePath,
-            folderName
-          );
+          const cloudinaryUrl = await uploadToCloudinary(file.data, folderName);
           return cloudinaryUrl;
         })
       );
@@ -177,7 +175,6 @@ exports.getEventsByStatus = async (req, res) => {
 
 // Update the event
 exports.updateEvent = async (req, res) => {
-  console.log("req.body", req.body);
   try {
     const {
       title,
@@ -221,26 +218,24 @@ exports.updateEvent = async (req, res) => {
     const folderName = "Greenway";
 
     // Handle banner image upload
-    if (req.files && req.files["banner"] && req.files["banner"][0]) {
-      const bannerFile = req.files["banner"][0];
-      const localFilePath = path.resolve(bannerFile.path);
-      const cloudinaryUrl = await uploadToCloudinary(localFilePath, folderName);
+    if (req.files && req.files["banner"]) {
+      const bannerFile = req.files["banner"];
+      const cloudinaryUrl = await uploadToCloudinary(
+        bannerFile.data,
+        folderName
+      );
       event.bannerImage = cloudinaryUrl;
     }
 
-    // Handle gallery images upload (embeds the logic for adding new images)
-    if (req.files && req.files["images"] && req.files["images"].length > 0) {
+    // Handle gallery images upload
+    if (req.files && req.files["images"]) {
       const uploadedImages = [];
       for (const file of req.files["images"]) {
-        const localFilePath = path.resolve(file.path);
-        const cloudinaryUrl = await uploadToCloudinary(
-          localFilePath,
-          folderName
-        );
+        const cloudinaryUrl = await uploadToCloudinary(file.data, folderName);
         uploadedImages.push(cloudinaryUrl);
       }
 
-      // Add uploaded images to the existing images array (max 3 images)
+      // Add uploaded images to the existing images array (max 4 images)
       if (event.images.length + uploadedImages.length <= 4) {
         event.images = [...event.images, ...uploadedImages];
       } else {
@@ -354,6 +349,62 @@ exports.statusChangeOfEvent = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Error updating event status",
+      error: error.message,
+    });
+  }
+};
+
+// Delete specific image from event
+exports.deleteImage = async (req, res) => {
+  try {
+    const { imageUrl } = req.body;
+    const { id } = req.params;
+
+    if (!imageUrl) {
+      return res.status(400).json({
+        success: false,
+        message: "Image URL is required",
+      });
+    }
+
+    // Find the event
+    const event = await Event.findById(id);
+    if (!event) {
+      return res.status(404).json({
+        success: false,
+        message: "Event not found",
+      });
+    }
+
+    // Check if the image exists in the event's images array
+    if (!event.images.includes(imageUrl)) {
+      return res.status(404).json({
+        success: false,
+        message: "Image not found in event",
+      });
+    }
+
+    // Delete image from Cloudinary
+    try {
+      const publicId = extractPublicId(imageUrl);
+      await cloudinary.uploader.destroy(publicId);
+    } catch (error) {
+      console.error("Error deleting image from Cloudinary:", error);
+    }
+
+    // Remove image URL from the event's images array
+    event.images = event.images.filter((img) => img !== imageUrl);
+    await event.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Image deleted successfully",
+      data: event,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Error deleting image",
       error: error.message,
     });
   }

@@ -5,14 +5,12 @@ const loggerMiddleware = require("../middlewares/logger.middleware");
 const { verifyJwt } = require("../middlewares/verifyJwt.middleware");
 const { verifyRole } = require("../middlewares/verifyRole.middleware");
 const checkPermission = require("../middlewares/permissionMiddleware");
-const fileUploadMulter = require("../middlewares/fileUploadMulter.middleware");
 
 subCategoryRouter.post(
   "/create",
   verifyJwt,
   loggerMiddleware,
   checkPermission("create", "subCategory"),
-  fileUploadMulter(),
   subCategoryController.createSubCategory
 );
 
@@ -27,7 +25,6 @@ subCategoryRouter.patch(
   verifyJwt,
   loggerMiddleware,
   checkPermission("update", "subCategory"),
-  fileUploadMulter(),
   subCategoryController.updateSubCategory
 );
 subCategoryRouter.delete(

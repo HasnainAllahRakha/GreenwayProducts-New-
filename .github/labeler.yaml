@@ -1,0 +1,29 @@
+# .github/labeler.yml
+# Example configuration for labeling PRs based on file changes
+
+# Label `documentation` for changes to markdown files.
+documentation:
+  - "*.md"
+
+# Label `tests` for changes to test files.
+tests:
+  - "test/**"
+
+# Label `frontend` for changes to frontend files.
+frontend:
+  - "./client/**"
+
+# Label `backend` for changes to backend files.
+backend:
+  - "./server/**"
+
+# .github/labeler.yml
+bug:
+  - 'bug*'
+  - 'error*'
+enhancement:
+  - 'feat*'
+  - 'feature*'
+documentation:
+  - 'docs*'
+  - 'documentation*'
