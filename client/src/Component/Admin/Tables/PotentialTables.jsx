@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import config from "../../../Config/config";
 
 const PotentialTables = () => {
-  const token = localStorage.getItem("token");
+  const GWT_Token = localStorage.getItem("GWT_Token");
 
   const [potentialCustomers, setPotentialCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -13,22 +13,22 @@ const PotentialTables = () => {
   const [searchTerm, setSearchTerm] = useState(""); // Search by email
   const potentialCustomersPerPage = 10;
 
-  // function isTokenExpired(token) {
+  // function isTokenExpired(GWT_Token) {
   //   try {
-  //     const payload = JSON.parse(atob(token.split(".")[1])); // Decode payload
+  //     const payload = JSON.parse(atob(GWT_Token.split(".")[1])); // Decode payload
   //     const expiry = payload.exp * 1000; // Convert to milliseconds
   //     console.log("Expiry is",expiry);
   //     return Date.now() >= expiry; // Compare with current time
   //   } catch (error) {
-  //     console.error("Invalid token format", error);
-  //     return true; // Consider token expired if there's an error
+  //     console.error("Invalid GWT_Token format", error);
+  //     return true; // Consider GWT_Token expired if there's an error
   //   }
   // }
   
   // // Usage:
 
-  // if (!token || isTokenExpired(token)) {
-  //   localStorage.removeItem("token");
+  // if (!GWT_Token || isTokenExpired(GWT_Token)) {
+  //   localStorage.removeItem("GWT_Token");
   //   localStorage.removeItem("user");
   //   console.log("Token expired! Logging out...");
   //   window.location.reload(); // Refresh the page or redirect
@@ -44,7 +44,7 @@ const PotentialTables = () => {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${GWT_Token}`,
           },
         }
       );
@@ -52,7 +52,7 @@ const PotentialTables = () => {
       if (!response.ok) {
         if (response.status === 401) {
           // Token is invalid or expired, delete it from localStorage
-          localStorage.removeItem("token");
+          localStorage.removeItem("GWT_Token");
           localStorage.removeItem("user");
           console.error("Unauthorized! Token removed from localStorage.");
       

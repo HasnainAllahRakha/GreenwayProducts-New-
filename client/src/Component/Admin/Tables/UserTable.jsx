@@ -7,7 +7,7 @@ import config from "../../../Config/config";
 import { toast } from "react-toastify";
 import AddUser from "../Common/Modals/AddAdmin";
 const UserTable = () => {
-  const token = localStorage.getItem("token");
+  const GWT_Token = localStorage.getItem("GWT_Token");
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
@@ -28,7 +28,7 @@ const UserTable = () => {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${GWT_Token}`,
         },
       });
 
@@ -52,7 +52,7 @@ const UserTable = () => {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${GWT_Token}`,
         },
       });
 
@@ -155,7 +155,7 @@ const UserTable = () => {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${GWT_Token}`,
           },
           body: JSON.stringify({ role: selectedPrivilege }),
         }

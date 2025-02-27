@@ -29,7 +29,7 @@ const UpdateSubCategoryModal = ({
 		},
 	});
 
-	const token = localStorage.getItem("token");
+	const GWT_Token = localStorage.getItem("GWT_Token");
 
 	// Watch form fields for changes
 	const watchedName = watch("name");
@@ -119,7 +119,7 @@ const UpdateSubCategoryModal = ({
 				`${config.baseUrl}/api/v1/sub-category/${subCategory._id}`,
 				{
 					headers: {
-						Authorization: `Bearer ${token}`,
+						Authorization: `Bearer ${GWT_Token}`,
 					},
 					method: "PATCH",
 					body: formData,

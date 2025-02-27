@@ -22,7 +22,7 @@ const QuotesTables = () => {
 
 	const [statusFilter, setStatusFilter] = useState("all");
 	const [showStatusDropdown, setShowStatusDropdown] = useState(false);
-	const token = localStorage.getItem("token");
+	const GWT_Token = localStorage.getItem("GWT_Token");
 	const { permissions } = useSelector((state) => state.userPermissions);
 	// Filter quotes based on status first
 	const filteredQuotesStatus = quotes.filter((quote) => {
@@ -51,7 +51,7 @@ const QuotesTables = () => {
 				method: "GET",
 				headers: {
 					"Content-Type": "application/json",
-					Authorization: `Bearer ${token}`,
+					Authorization: `Bearer ${GWT_Token}`,
 				},
 			});
 
@@ -149,7 +149,7 @@ const QuotesTables = () => {
 					method: "DELETE",
 					headers: {
 						"Content-Type": "application/json",
-						Authorization: `Bearer ${token}`, // Pass Bearer token
+						Authorization: `Bearer ${GWT_Token}`, // Pass Bearer GWT_Token
 					},
 				}
 			);
@@ -186,7 +186,7 @@ const QuotesTables = () => {
 					method: "PATCH",
 					headers: {
 						"Content-Type": "application/json",
-						Authorization: `Bearer ${token}`,
+						Authorization: `Bearer ${GWT_Token}`,
 					},
 					body: JSON.stringify({
 						status, // Send status directly as string

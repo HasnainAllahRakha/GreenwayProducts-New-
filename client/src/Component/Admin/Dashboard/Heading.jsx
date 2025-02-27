@@ -17,7 +17,7 @@ const Heading = () => {
 	const [errorMessage, setErrorMessage] = useState("");
 	const [serverError, setServerError] = useState(false);
 	const [isInvalid, setIsInvalid] = useState(false);
-	const token = localStorage.getItem("token");
+	const GWT_Token = localStorage.getItem("GWT_Token");
 	const { permissions, isLoading, error } = useSelector(
 		(state) => state.userPermissions
 	);
@@ -54,7 +54,7 @@ const Heading = () => {
 				method: "PUT",
 				headers: {
 					"Content-Type": "application/json",
-					Authorization: `Bearer ${token}`,
+					Authorization: `Bearer ${GWT_Token}`,
 				},
 				body: JSON.stringify({ heading: newHeading }),
 			});

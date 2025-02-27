@@ -39,8 +39,8 @@ const NavigationBar = ({ onMenuClick }) => {
   );
 console.log("Your role is",permissions.role)
   // if (!permissions.role) {
-  //   // If permissions are undefined, remove token and refresh page
-  //   localStorage.removeItem("token");
+  //   // If permissions are undefined, remove GWT_Token and refresh page
+  //   localStorage.removeItem("GWT_Token");
   //   localStorage.removeItem("user");
   //   console.error("Permissions not found! Token removed.");
   //   window.location.reload(); // Refresh the page

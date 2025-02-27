@@ -24,7 +24,7 @@ const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
   const [selectedImage, setSelectedImage] = React.useState(null);
   const [isModified, setIsModified] = useState(false);
   const formatDate = (isoDate) => isoDate.split("T")[0];
-  const token = localStorage.getItem("token");
+  const GWT_Token = localStorage.getItem("GWT_Token");
 
   // Convert time to comparable format (24-hour)
   const convertTo24Hour = (hour, minute, period) => {
@@ -270,7 +270,7 @@ const UpdateEventForm = ({ isOpen, onClose, exhibitionData, onRefresh }) => {
           method: "PUT",
           body: formData, // Convert JSON object to a string
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${GWT_Token}`,
           },
         }
       );

@@ -19,7 +19,7 @@ const AddBlog = ({ isOpen, onClose, onAddBlog }) => {
   // Parse user from localStorage
   const user = JSON.parse(localStorage.getItem("user"));
   const author = user ? user._id : null;
-  const token = localStorage.getItem("token");
+  const GWT_Token = localStorage.getItem("GWT_Token");
 
   const handleImageChange = (event) => {
     const file = event.target.files[0];
@@ -58,7 +58,7 @@ const AddBlog = ({ isOpen, onClose, onAddBlog }) => {
         return;
       }
 
-      if (!author || !token) {
+      if (!author || !GWT_Token) {
         setError("Please log in to create a blog post");
         toast.error("Please log in to create a blog post");
         setIsLoading(false);
@@ -74,7 +74,7 @@ const AddBlog = ({ isOpen, onClose, onAddBlog }) => {
       const response = await fetch(`${config.baseUrl}/api/v1/event/create`, {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${GWT_Token}`,
         },
         body: formData,
       });

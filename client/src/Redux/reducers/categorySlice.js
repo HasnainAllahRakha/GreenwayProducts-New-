@@ -53,7 +53,7 @@ export const fetchCategoryById = createAsyncThunk(
 export const addCategory = createAsyncThunk(
 	"category/addCategory",
 	async (categoryData, { rejectWithValue }) => {
-		const token = localStorage.getItem("token"); // Get the token from localStorage
+		const GWT_Token = localStorage.getItem("GWT_Token"); // Get the GWT_Token from localStorage
 		const formData = new FormData();
 
 		// Append category data to FormData
@@ -66,7 +66,7 @@ export const addCategory = createAsyncThunk(
 				method: "POST",
 				headers: {
 					// No need to set Content-Type when using FormData
-					Authorization: `Bearer ${token}`, // Include the token in the request
+					Authorization: `Bearer ${GWT_Token}`, // Include the GWT_Token in the request
 				},
 				body: formData,
 			});

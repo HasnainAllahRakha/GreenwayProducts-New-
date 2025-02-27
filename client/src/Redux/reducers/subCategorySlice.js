@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { toast } from "react-toastify";
 import config from "../../Config/config";
 // Fetch all subcategories
-const token = localStorage.getItem("token");
+const GWT_Token = localStorage.getItem("GWT_Token");
 export const fetchSubCategories = createAsyncThunk(
 	"subCategory/fetchSubCategories",
 	async (_, { rejectWithValue }) => {
@@ -97,7 +97,7 @@ export const addSubCategory = createAsyncThunk(
 				{
 					method: "POST",
 					headers: {
-						Authorization: `Bearer ${token}`, // Pass Bearer token
+						Authorization: `Bearer ${GWT_Token}`, // Pass Bearer GWT_Token
 					},
 					body: subCategoryData, // FormData for file upload
 				}

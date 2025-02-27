@@ -89,18 +89,18 @@ exports.registerAdmin = async (req, res) => {
       dateOfBirth,
     });
 
-    // Generate JWT token
-    const token = jwt.sign(
+    // Generate JWT GWT_Token
+    const GWT_Token = jwt.sign(
       { id: admin._id, username: admin.username },
       process.env.JWT_SECRET,
       { expiresIn: "3d" }
     );
-    if (token) admin.save();
+    if (GWT_Token) admin.save();
 
     // remove password from admin data
-    // if (token) admin.password = undefined;
+    // if (GWT_Token) admin.password = undefined;
 
-    res.status(201).json({ status: true, token, data: admin });
+    res.status(201).json({ status: true, GWT_Token, data: admin });
   } catch (error) {
     res.status(500).json({ status: false, message: error.message });
   }

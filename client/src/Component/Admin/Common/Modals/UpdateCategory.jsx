@@ -12,7 +12,7 @@ const UpdateCategory = ({ isOpen, onClose, categoryData, fetchCategory }) => {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const token = localStorage.getItem("token");
+  const GWT_Token = localStorage.getItem("GWT_Token");
 
   const [image, setImage] = useState(
     categoryData?.image
@@ -145,7 +145,7 @@ const UpdateCategory = ({ isOpen, onClose, categoryData, fetchCategory }) => {
         {
           method: "PATCH",
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${GWT_Token}`,
           },
           body: formData,
         }

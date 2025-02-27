@@ -28,7 +28,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
   const minDate = tomorrow.toISOString().split("T")[0];
-  const token = localStorage.getItem("token");
+  const GWT_Token = localStorage.getItem("GWT_Token");
 
   const createEvent = async (formData) => {
     // Assuming `formData` is your FormData object
@@ -47,7 +47,7 @@ const EventForm = ({ isOpen, onClose, onAddexhibition }) => {
         method: "POST",
         body: formData,
         headers: {
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${GWT_Token}`,
         },
       });
 

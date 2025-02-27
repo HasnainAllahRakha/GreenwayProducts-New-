@@ -7,7 +7,7 @@ import config from "../../../../Config/config"
 
 
 const AddAdminModal = ({ isOpen, onClose, onAddUser }) => {
-  const token = localStorage.getItem("token");
+  const GWT_Token = localStorage.getItem("GWT_Token");
   const {
     register,
     handleSubmit,
@@ -34,7 +34,7 @@ const AddAdminModal = ({ isOpen, onClose, onAddUser }) => {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${GWT_Token}`,
       },
       body: JSON.stringify(userData),
     });

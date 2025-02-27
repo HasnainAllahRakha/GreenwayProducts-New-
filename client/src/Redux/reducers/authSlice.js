@@ -19,9 +19,9 @@ export const login = createAsyncThunk(
 			const data = await response.json(); // Parse JSON response
 
 			if (response.ok) {
-				// If login is successful, return the token and user data
+				// If login is successful, return the GWT_Token and user data
 				return {
-					token: data.token,
+					GWT_Token: data.GWT_Token,
 					message: data.message,
 					user: data.data, // Include user data from the response
 				};
@@ -56,9 +56,9 @@ export const register = createAsyncThunk(
 				return rejectWithValue(result.message || "Registration failed");
 			}
 
-			// Return the token and user data if successful
+			// Return the GWT_Token and user data if successful
 			return {
-				token: result.token,
+				GWT_Token: result.GWT_Token,
 				user: result.data,
 			};
 		} catch (error) {
@@ -68,15 +68,15 @@ export const register = createAsyncThunk(
 	}
 );
 
-// Initial state, check for existing token and user data in localStorage
+// Initial state, check for existing GWT_Token and user data in localStorage
 const initialState = {
 	user: localStorage.getItem("user")
 		? JSON.parse(localStorage.getItem("user"))
 		: null,
-	token: localStorage.getItem("token") || null,
+	GWT_Token: localStorage.getItem("GWT_Token") || null,
 	loading: false,
 	error: null,
-	isAuthenticated: !!localStorage.getItem("token"), // If token exists, set as authenticated
+	isAuthenticated: !!localStorage.getItem("GWT_Token"), // If GWT_Token exists, set as authenticated
 };
 
 const authSlice = createSlice({
@@ -87,17 +87,17 @@ const authSlice = createSlice({
 			state.user = null;
 			state.isAuthenticated = false; // Set authentication status to false
 
-			localStorage.removeItem("token");
+			localStorage.removeItem("GWT_Token");
 			localStorage.removeItem("user"); // Remove the entire user object from localStorage
 		},
 		setUserDataFromLocalStorage: (state) => {
 			// This reducer updates the state with localStorage data on app load
-			const token = localStorage.getItem("token");
+			const GWT_Token = localStorage.getItem("GWT_Token");
 			const user = localStorage.getItem("user");
 
-			if (token && user) {
+			if (GWT_Token && user) {
 				state.user = JSON.parse(user); // Parse the stored user object
-				state.token = token;
+				state.GWT_Token = GWT_Token;
 				state.isAuthenticated = true;
 			}
 		},
@@ -112,11 +112,11 @@ const authSlice = createSlice({
 			.addCase(login.fulfilled, (state, action) => {
 				state.loading = false;
 				state.user = action.payload.user; // Store user data in the state
-				state.token = action.payload.token;
+				state.GWT_Token = action.payload.GWT_Token;
 				state.isAuthenticated = true; // Set authentication status to true
 
-				// Store token and the entire user object in local storage
-				localStorage.setItem("token", action.payload.token);
+				// Store GWT_Token and the entire user object in local storage
+				localStorage.setItem("GWT_Token", action.payload.GWT_Token);
 				localStorage.setItem("user", JSON.stringify(action.payload.user)); // Store the entire user object as a JSON string
 			})
 			.addCase(login.rejected, (state, action) => {
@@ -131,11 +131,11 @@ const authSlice = createSlice({
 			.addCase(register.fulfilled, (state, action) => {
 				state.loading = false;
 				state.user = action.payload.user; // Store user data in the state
-				state.token = action.payload.token;
+				state.GWT_Token = action.payload.GWT_Token;
 				state.isAuthenticated = true; // Set authentication status to true
 
-				// Store token and the entire user object in local storage
-				localStorage.setItem("token", action.payload.token);
+				// Store GWT_Token and the entire user object in local storage
+				localStorage.setItem("GWT_Token", action.payload.GWT_Token);
 				localStorage.setItem("user", JSON.stringify(action.payload.user)); // Store the entire user object as a JSON string
 			})
 			.addCase(register.rejected, (state, action) => {

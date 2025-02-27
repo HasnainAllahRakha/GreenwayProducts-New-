@@ -21,7 +21,7 @@ const ProductsTables = () => {
   const [statusFilter, setStatusFilter] = useState("all");
   const [showStatusDropdown, setShowStatusDropdown] = useState(false);
   const { permissions } = useSelector((state) => state.userPermissions);
-  const token = localStorage.getItem("token");
+  const GWT_Token = localStorage.getItem("GWT_Token");
 
   // Filter quotes based on status first
   const filteredProductStatus = products.filter((product) => {
@@ -155,7 +155,7 @@ const ProductsTables = () => {
           method: "DELETE",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`, // Pass Bearer token
+            Authorization: `Bearer ${GWT_Token}`, // Pass Bearer GWT_Token
           },
         }
       );
@@ -210,7 +210,7 @@ const ProductsTables = () => {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`, // Pass Bearer token
+            Authorization: `Bearer ${GWT_Token}`, // Pass Bearer GWT_Token
           },
           body: JSON.stringify({
             isActive: isActiveString, // Send as string instead of boolean
