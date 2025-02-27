@@ -20,14 +20,7 @@ export const fetchUserPermissions = createAsyncThunk(
 		const data = await response.json();
 		console.log("You are in redux section",data);
   
-		// if (data.success === false) {
-		// 	// If permissions are undefined or success is false, remove GWP_Token and refresh page
-		// 	localStorage.removeItem("GWP_Token");
-		// 	localStorage.removeItem("user");
-		// 	console.error("Permissions not found or request failed! Token removed.");
-		// 	window.location.reload(); // Refresh the page
-		// 	return;
-		//   }
+
   
 		return data.permission;
 	  } catch (error) {

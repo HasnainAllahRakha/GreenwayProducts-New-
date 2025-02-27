@@ -27,12 +27,6 @@ const PotentialTables = () => {
   
   // // Usage:
 
-  // if (!GWP_Token || isTokenExpired(GWP_Token)) {
-  //   localStorage.removeItem("GWP_Token");
-  //   localStorage.removeItem("user");
-  //   console.log("Token expired! Logging out...");
-  //   window.location.reload(); // Refresh the page or redirect
-  // }
   
 
   // Fetch potentialCustomers from API
