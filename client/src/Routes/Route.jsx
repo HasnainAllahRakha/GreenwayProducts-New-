@@ -157,7 +157,7 @@ const AppRouter = () => {
         //   element: isAuthenticated ? <Admin /> : <Signup />,
         // },
         {
-          path: "reset-password/:GWT_Token",
+          path: "reset-password/:GWP_Token",
           element: isAuthenticated ? <Admin /> : <ResetPassword />,
         },
         {
@@ -188,7 +188,7 @@ const AppRouter = () => {
       ),
       children: [
         {
-          path: "reset-password/:GWT_Token",
+          path: "reset-password/:GWP_Token",
           element: isAuthenticated ? <Admin /> : <ResetPassword />,
         },
       ],

@@ -49,7 +49,7 @@ const ExhibitionTables = () => {
   const [selectedexhibition, setSelectedexhibition] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [imgError, setImgError] = useState(false);
-  const GWT_Token = localStorage.getItem("GWT_Token");
+  const GWP_Token = localStorage.getItem("GWP_Token");
   const [isUpdateexhibitionModalOpen, setIsUpdateexhibitionModalOpen] =
     useState(false);
   const { permissions } = useSelector((state) => state.userPermissions);
@@ -153,7 +153,7 @@ const ExhibitionTables = () => {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${GWT_Token}`,
+            Authorization: `Bearer ${GWP_Token}`,
           },
           body: JSON.stringify({
             isActive: isActiveString,
@@ -248,7 +248,7 @@ const ExhibitionTables = () => {
           method: "DELETE",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${GWT_Token}`, // Pass Bearer GWT_Token
+            Authorization: `Bearer ${GWP_Token}`, // Pass Bearer GWP_Token
           },
         }
       );
@@ -287,7 +287,7 @@ const ExhibitionTables = () => {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${GWT_Token}`,
+          Authorization: `Bearer ${GWP_Token}`,
         },
         body: JSON.stringify({
           isActive: isActiveString, // Send as string instead of boolean

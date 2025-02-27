@@ -13,7 +13,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 	});
 
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const GWT_Token = localStorage.getItem("GWT_Token");
+	const GWP_Token = localStorage.getItem("GWP_Token");
 
 	// Initialize image with full URL
 	const [image, setImage] = useState(
@@ -149,7 +149,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 					method: "PATCH",
 					headers: {
 						"Content-Type": "application/json",
-						Authorization: `Bearer ${GWT_Token}`,
+						Authorization: `Bearer ${GWP_Token}`,
 					},
 					body: JSON.stringify({ title: data.title, content: data.content }),
 				}
@@ -170,7 +170,7 @@ const UpdateBlogModal = ({ isOpen, onClose, blogData, fetchBlog }) => {
 						method: "PATCH",
 						body: formData,
 						headers: {
-							Authorization: `Bearer ${GWT_Token}`,
+							Authorization: `Bearer ${GWP_Token}`,
 						},	
 					}
 				);

@@ -21,7 +21,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
   const [subCategories, setSubCategories] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const GWT_Token = localStorage.getItem("GWT_Token");
+  const GWP_Token = localStorage.getItem("GWP_Token");
 
   const {
     register,
@@ -131,7 +131,7 @@ const ProductModal = ({ isOpen, onClose, onAddProduct }) => {
             method: "POST",
             body: formData,
             headers: {
-              Authorization: `Bearer ${GWT_Token}`, // Pass Bearer GWT_Token
+              Authorization: `Bearer ${GWP_Token}`, // Pass Bearer GWP_Token
             },
           }
         );

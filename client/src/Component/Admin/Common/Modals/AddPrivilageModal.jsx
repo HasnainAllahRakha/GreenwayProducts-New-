@@ -69,7 +69,7 @@ const AddPrivilegeModal = ({
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${localStorage.getItem("GWT_Token")}`,
+            Authorization: `Bearer ${localStorage.getItem("GWP_Token")}`,
           },
           body: JSON.stringify(formattedData),
         }

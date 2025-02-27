@@ -45,7 +45,7 @@ const CategoriesTable = () => {
     useState(false);
 
   const [statusFilter, setStatusFilter] = useState("all");
-  const GWT_Token = localStorage.getItem("GWT_Token");
+  const GWP_Token = localStorage.getItem("GWP_Token");
   const { permissions, isLoading, error } = useSelector(
     (state) => state.userPermissions
   );
@@ -181,7 +181,7 @@ const CategoriesTable = () => {
           method: "DELETE",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${GWT_Token}`, // Pass Bearer GWT_Token
+            Authorization: `Bearer ${GWP_Token}`, // Pass Bearer GWP_Token
           },
         }
       );
@@ -214,7 +214,7 @@ const CategoriesTable = () => {
           method: "DELETE",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${GWT_Token}`, // Pass Bearer GWT_Token
+            Authorization: `Bearer ${GWP_Token}`, // Pass Bearer GWP_Token
           },
         }
       );

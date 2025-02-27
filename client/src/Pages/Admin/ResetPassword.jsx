@@ -7,7 +7,7 @@ import Logo from "/Common/Logo/Logo.svg";
 import config from "../../Config/config";
 
 const ResetPassword = () => {
-	const { GWT_Token } = useParams();
+	const { GWP_Token } = useParams();
 	const {
 		register,
 		handleSubmit,
@@ -30,7 +30,7 @@ const ResetPassword = () => {
 
 		try {
 			const response = await fetch(
-				`${config.baseUrl}/api/v1/auth/reset-password/${GWT_Token}`,
+				`${config.baseUrl}/api/v1/auth/reset-password/${GWP_Token}`,
 				{
 					method: "POST",
 					headers: {

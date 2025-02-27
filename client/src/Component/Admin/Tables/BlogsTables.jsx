@@ -44,7 +44,7 @@ const BlogsTables = () => {
 	const [selectedBlog, setSelectedBlog] = useState(null);
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [imgError, setImgError] = useState(false);
-	const GWT_Token = localStorage.getItem("GWT_Token");
+	const GWP_Token = localStorage.getItem("GWP_Token");
 	const [isUpdateBlogModalOpen, setIsUpdateBlogModalOpen] = useState(false);
 	const { permissions, isLoading, error } = useSelector(
 		(state) => state.userPermissions
@@ -136,7 +136,7 @@ const BlogsTables = () => {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",
-					Authorization: `Bearer ${GWT_Token}`,
+					Authorization: `Bearer ${GWP_Token}`,
 				},
 				body: JSON.stringify({
 					isActive: isActiveString, // Send as string instead of boolean
@@ -217,7 +217,7 @@ const BlogsTables = () => {
 				method: "DELETE",
 				headers: {
 					"Content-Type": "application/json",
-					Authorization: `Bearer ${GWT_Token}`, // Pass Bearer GWT_Token
+					Authorization: `Bearer ${GWP_Token}`, // Pass Bearer GWP_Token
 				},
 			});
 

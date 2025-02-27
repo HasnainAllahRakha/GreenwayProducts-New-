@@ -15,7 +15,7 @@ const ProfileModal = ({
   const [errors, setErrors] = useState({});
   const [changedFields, setChangedFields] = useState({});
   const [isUpdating, setIsUpdating] = useState(false);
-  const GWT_Token = localStorage.getItem("GWT_Token");
+  const GWP_Token = localStorage.getItem("GWP_Token");
   
 
   useEffect(() => {
@@ -126,7 +126,7 @@ const ProfileModal = ({
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${GWT_Token}`,
+            Authorization: `Bearer ${GWP_Token}`,
           },
           body: JSON.stringify(updateData),
         }

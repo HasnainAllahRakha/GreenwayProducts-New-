@@ -21,10 +21,10 @@ const PrivilegeManagement = () => {
 
   const fetchPrivileges = async () => {
     try {
-      const GWT_Token = localStorage.getItem("GWT_Token");
+      const GWP_Token = localStorage.getItem("GWP_Token");
       const response = await fetch(`${config.baseUrl}/api/v1/permission/`, {
         headers: {
-          Authorization: `Bearer ${GWT_Token}`,
+          Authorization: `Bearer ${GWP_Token}`,
         },
       });
       const data = await response.json();
@@ -97,13 +97,13 @@ const PrivilegeManagement = () => {
   const handleDelete = async (privilegeId) => {
     // console.log("Deleting with id of ", privilegeId);
     try {
-      const GWT_Token = localStorage.getItem("GWT_Token");
+      const GWP_Token = localStorage.getItem("GWP_Token");
       const response = await fetch(
         `${config.baseUrl}/api/v1/permission/${privilegeId}`,
         {
           method: "DELETE",
           headers: {
-            Authorization: `Bearer ${GWT_Token}`,
+            Authorization: `Bearer ${GWP_Token}`,
           },
         }
       );

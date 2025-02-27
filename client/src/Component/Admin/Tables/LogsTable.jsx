@@ -14,7 +14,7 @@ const LogsTable = () => {
   const [searchTerm, setSearchTerm] = useState(""); // Add this if you need search functionality
 
   const LOGS_PER_PAGE = 10;
-  const GWT_Token = localStorage.getItem("GWT_Token");
+  const GWP_Token = localStorage.getItem("GWP_Token");
   const BaseURL = `${config.baseUrl}/api/v1/server-logger`;
 
   const fetchLogs = async (page) => {
@@ -25,7 +25,7 @@ const LogsTable = () => {
         {
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${GWT_Token}`,
+            Authorization: `Bearer ${GWP_Token}`,
           },
         }
       );

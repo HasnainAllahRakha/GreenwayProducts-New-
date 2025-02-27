@@ -121,14 +121,14 @@ const UpdatePrivilegeModal = ({
 		};
 
 		try {
-			const GWT_Token = localStorage.getItem("GWT_Token");
+			const GWP_Token = localStorage.getItem("GWP_Token");
 			const response = await fetch(
 				`${config.baseUrl}/api/v1/permission/${privilegeData._id}`,
 				{
 					method: "PATCH",
 					headers: {
 						"Content-Type": "application/json",
-						Authorization: `Bearer ${GWT_Token}`,
+						Authorization: `Bearer ${GWP_Token}`,
 					},
 					body: JSON.stringify(formattedData),
 				}

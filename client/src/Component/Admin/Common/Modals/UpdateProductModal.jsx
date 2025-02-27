@@ -38,7 +38,7 @@ const UpdateProductModal = ({ isOpen, onClose, productData, onUpdate }) => {
   const [subCategory, setSubCategory] = useState(null);
   const [hasChanges, setHasChanges] = useState(false);
   const [initialColors, setInitialColors] = useState([]);
-  const GWT_Token = localStorage.getItem("GWT_Token");
+  const GWP_Token = localStorage.getItem("GWP_Token");
 
   // Redux state: You may want to use Redux for subCategory data (or use local state)
   const { subCategoryData, loading } = useSelector(
@@ -355,7 +355,7 @@ const UpdateProductModal = ({ isOpen, onClose, productData, onUpdate }) => {
               method: "PATCH",
               body: formData,
               headers: {
-                Authorization: `Bearer ${GWT_Token}`,
+                Authorization: `Bearer ${GWP_Token}`,
               },
             }
           );
@@ -391,7 +391,7 @@ const UpdateProductModal = ({ isOpen, onClose, productData, onUpdate }) => {
           method: "DELETE",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${GWT_Token}`,
+            Authorization: `Bearer ${GWP_Token}`,
           },
           body: JSON.stringify({ imagePath: imagePath.trim() }),
         }
@@ -421,7 +421,7 @@ const UpdateProductModal = ({ isOpen, onClose, productData, onUpdate }) => {
           `${config.baseUrl}/api/v1/sub-category/by-category-id/${selectedId}`,
           {
             headers: {
-              Authorization: `Bearer ${GWT_Token}`,
+              Authorization: `Bearer ${GWP_Token}`,
             },
           }
         );
@@ -537,7 +537,7 @@ const UpdateProductModal = ({ isOpen, onClose, productData, onUpdate }) => {
           body: JSON.stringify(changedData),
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${GWT_Token}`,
+            Authorization: `Bearer ${GWP_Token}`,
           },
         }
       );

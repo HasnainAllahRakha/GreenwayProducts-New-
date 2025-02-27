@@ -39,7 +39,7 @@ exports.loginAdmin = async (req, res) => {
         .json({ status: false, message: "Invalid username or Password" });
     }
 
-    const GWT_Token = jwt.sign(
+    const GWP_Token = jwt.sign(
       { id: admin._id, username: admin.username },
       process.env.JWT_SECRET,
       { expiresIn: "3d" }
@@ -49,7 +49,7 @@ exports.loginAdmin = async (req, res) => {
     admin.password = undefined;
     res.status(200).json({
       status: true,
-      GWT_Token,
+      GWP_Token,
       message: "Login Successfull",
       data: admin,
     });
@@ -70,17 +70,17 @@ exports.forgotPassword = async (req, res) => {
       return res.status(404).json({ message: "Admin not found" });
     }
     // Generate JWT for password reset
-    const GWT_Token = jwt.sign({ email: admin.email }, process.env.JWT_SECRET, {
+    const GWP_Token = jwt.sign({ email: admin.email }, process.env.JWT_SECRET, {
       expiresIn: "5m",
     });
     // Construct reset URL
     // Get front-end URL from the request headers
     const frontendURL = req.headers.origin;
-    const resetURL = `${frontendURL}/reset-password/${GWT_Token}`;
+    const resetURL = `${frontendURL}/reset-password/${GWP_Token}`;
 
     // const resetURL = `${req.protocol}://${req.get(
     //   "host"
-    // )}/reset-password/${GWT_Token}`;
+    // )}/reset-password/${GWP_Token}`;
 
     // Send email with reset link
     const mailOptions = {
@@ -103,19 +103,19 @@ exports.forgotPassword = async (req, res) => {
 };
 
 exports.resetPassword = async (req, res) => {
-  const { GWT_Token } = req.params;
+  const { GWP_Token } = req.params;
   const { password } = req.body;
 
   try {
-    // Verify the GWT_Token
-    const decoded = jwt.verify(GWT_Token, process.env.JWT_SECRET);
+    // Verify the GWP_Token
+    const decoded = jwt.verify(GWP_Token, process.env.JWT_SECRET);
 
     // Find the admin using the decoded email
     const admin = await Admin.findOne({ email: decoded.email });
     if (!admin) {
       return res
         .status(400)
-        .json({ status: false, message: "Invalid or expired GWT_Token" });
+        .json({ status: false, message: "Invalid or expired GWP_Token" });
     }
 
     // Reset password
